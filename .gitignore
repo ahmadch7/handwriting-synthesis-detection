@@ -1,0 +1,24 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Data and weights stay out of git (too big, and IAM's license forbids redistribution)
+data/real/*
+data/fake/*
+!data/real/.gitkeep
+!data/fake/.gitkeep
+checkpoints/
+third_party/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+outputs/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
