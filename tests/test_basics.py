@@ -24,6 +24,16 @@ def test_preprocess_finds_lines():
     assert all(line.shape[0] == 64 for line in lines)
 
 
+def test_grid_paper_does_not_merge_lines():
+    """Regression: iPad grid template used to count as ink and merge a page into 1 line."""
+    img = fake_page(3)
+    for x in range(0, img.shape[1], 40):
+        cv2.line(img, (x, 0), (x, img.shape[0]), (200, 200, 200), 1)
+    for y in range(0, img.shape[0], 40):
+        cv2.line(img, (0, y), (img.shape[1], y), (200, 200, 200), 1)
+    assert len(preprocess_photo(img)) == 3
+
+
 def test_detector_forward():
     m = build_detector(pretrained=False)
     out = m(torch.rand(2, 1, 64, 256))

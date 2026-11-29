@@ -23,50 +23,129 @@ def to_gray(img: np.ndarray) -> np.ndarray:
     return img
 
 
-def binarize(gray: np.ndarray) -> np.ndarray:
+INK_THRESHOLD = 0.6  # fraction of local paper brightness; see binarize()
+
+
+def flatten_illumination(gray: np.ndarray) -> np.ndarray:
+    """Divide out the paper's brightness so shadows and gradients disappear.
+
+    A morphological closing with a kernel much bigger than a pen stroke erases the
+    ink and leaves only the paper -> that's the background estimate. ink / background
+    gives ~1.0 for paper everywhere (lit or shadowed) and a low ratio for ink.
+    Returns float32 in [0, 1].
+    """
+    k = max(31, (min(gray.shape) // 40) | 1)  # odd, scales with resolution
+    bg = cv2.morphologyEx(gray, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_RECT, (k, k)))
+    bg = cv2.medianBlur(bg, 21)
+    return np.clip(gray.astype(np.float32) / np.maximum(bg, 1), 0, 1)
+
+
+def remove_rules(ink: np.ndarray) -> np.ndarray:
+    """Delete long straight horizontal/vertical runs: notebook rules, iPad grid, page edges.
+
+    Morphological opening with a long thin kernel keeps only runs at least that long;
+    handwriting strokes are much shorter, so subtracting the result removes the grid
+    and leaves the writing. ink: uint8 mask, 1 = ink.
+    """
+    length = max(40, ink.shape[1] // 20)
+    hor = cv2.morphologyEx(ink, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_RECT, (length, 1)))
+    ver = cv2.morphologyEx(ink, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_RECT, (1, length)))
+    out = ink.copy()
+    out[(hor | ver) > 0] = 0
+    return out
+
+
+def drop_junk_components(ink: np.ndarray, min_area: int = 15) -> np.ndarray:
+    """Remove specks and anything touching the image border.
+
+    Border-touching blobs are almost never handwriting: they're the table, the page
+    edge, the dark shadow strip outside the paper. Tiny blobs are JPEG/sensor noise
+    and leftover grid-line dashes.
+    """
+    h, w = ink.shape
+    _, lab, st, _ = cv2.connectedComponentsWithStats(ink, connectivity=8)
+    x, y, bw, bh, area = st[:, 0], st[:, 1], st[:, 2], st[:, 3], st[:, 4]
+    border = (x <= 2) | (y <= 2) | (x + bw >= w - 3) | (y + bh >= h - 3)
+    keep = (area >= min_area) & ~border
+    keep[0] = False  # label 0 is the background
+    return keep[lab].astype(np.uint8)
+
+
+def drop_binding_holes(ink: np.ndarray, min_count: int = 12) -> np.ndarray:
+    """Remove a spiral-binding column (or punched holes) from the page margin.
+
+    The holes are a vertical stack of small, similar blobs near the left/right edge.
+    They put a little "ink" in every row, which hides the gaps the line splitter
+    needs. Detect: many small components whose x-centres fall in the same narrow
+    band within the outer 15% of the page. Bullet points also line up vertically,
+    but a page rarely has 12+ of them in one 2.5%-wide band.
+    """
+    h, w = ink.shape
+    n, lab, st, cent = cv2.connectedComponentsWithStats(ink, connectivity=8)
+    if n <= 1:
+        return ink
+    cx = cent[1:, 0]
+    small = (st[1:, 2] < 0.05 * w) & (st[1:, 3] < 0.05 * h)
+    margin = (cx < 0.15 * w) | (cx > 0.85 * w)
+    cand = small & margin
+    band = np.floor(cx / (0.025 * w)).astype(int)
+    drop = np.zeros(n, bool)
+    for b in np.unique(band[cand]):
+        near = cand & (np.abs(band - b) <= 1)
+        if (cand & (band == b)).sum() >= min_count:
+            drop[1:][near] = True
+    out = ink.copy()
+    out[drop[lab]] = 0
+    return out
+
+
+def binarize(img: np.ndarray) -> np.ndarray:
     """Ink -> 0, paper -> 255.
 
-    Adaptive (local) threshold instead of a single global one: phone photos have a
-    lighting gradient across the page, so one global cutoff would turn the dark corner
-    entirely black. blockSize must be larger than a stroke width but smaller than a
-    letter gap; 31 px works for typical 12 MP photos of lined paper.
+    Why not cv2.adaptiveThreshold: it marks anything locally darker than its
+    neighbours as ink, which includes light-grey iPad grid lines and blue notebook
+    rules. Every row then "has ink", the line splitter finds no gaps, and a whole
+    page collapses into one line. Measured on real notes: after flattening, black ink
+    sits below 0.1, blue ink ~0.35-0.45, grid lines 0.7-0.95. A fixed 0.6 cut keeps
+    both ink colours and drops the grid; remove_rules mops up darker rules.
     """
-    gray = to_gray(gray)
-    # Median blur kills salt-and-pepper sensor noise without smearing stroke edges
-    # the way a Gaussian would. Stroke edges carry style info, so keep them sharp.
-    blurred = cv2.medianBlur(gray, 3)
-    return cv2.adaptiveThreshold(
-        blurred, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY, 31, 15
-    )
+    gray = cv2.medianBlur(to_gray(img), 3)  # kill sensor speckle, keep stroke edges
+    ink = (flatten_illumination(gray) < INK_THRESHOLD).astype(np.uint8)
+    ink = drop_binding_holes(drop_junk_components(remove_rules(ink)))
+    return np.where(ink > 0, 0, 255).astype(np.uint8)
 
 
-def estimate_skew_deg(binary: np.ndarray) -> float:
-    """Estimate page rotation from the minimum-area rectangle around all ink pixels.
+def estimate_skew_deg(binary: np.ndarray, max_angle: float = 10.0, step: float = 0.5) -> float:
+    """Find the rotation that makes text lines most horizontal (projection-profile search).
 
-    Good enough for single paragraphs. For multi-column pages switch to a Hough
-    transform or projection-profile search.
+    For each candidate angle, rotate and sum ink per row. When lines are level, ink
+    piles into a few rows separated by empty gaps -> high variance of the row sums.
+    Tilted lines smear across rows -> low variance. Pick the angle with max variance.
+
+    Replaces a minAreaRect estimate, which measured the rotation of the whole ink
+    blob's bounding box and returned nonsense (-88, -60 deg) on pages with diagrams
+    or text in only one corner.
     """
-    ys, xs = np.where(binary < 128)
-    if len(xs) < 50:  # basically blank image, nothing to measure
+    ink = (binary < 128).astype(np.uint8) * 255
+    if cv2.countNonZero(ink) < 50:
         return 0.0
-    pts = np.column_stack([xs, ys]).astype(np.float32)
-    (_, _), (w, h), angle = cv2.minAreaRect(pts)
-    # OpenCV's angle convention changed across versions; normalise to the small
-    # rotation that makes the long side horizontal.
-    if w < h:
-        angle = angle - 90
-    if angle < -45:
-        angle += 90
-    elif angle > 45:
-        angle -= 90
-    return float(angle)
+    # Downscale: the search is 41 rotations, and 600 px wide is plenty to see lines.
+    scale = min(1.0, 600 / ink.shape[1])
+    small = cv2.resize(ink, None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA)
+    h, w = small.shape
+    best, best_score = 0.0, -1.0
+    for angle in np.arange(-max_angle, max_angle + 1e-6, step):
+        m = cv2.getRotationMatrix2D((w / 2, h / 2), angle, 1.0)
+        rows = cv2.warpAffine(small, m, (w, h)).sum(axis=1).astype(np.float64)
+        score = rows.var()
+        if score > best_score:
+            best, best_score = float(angle), score
+    return best
 
 
-def deskew(binary: np.ndarray, max_angle: float = 15.0) -> np.ndarray:
+def deskew(binary: np.ndarray) -> np.ndarray:
     angle = estimate_skew_deg(binary)
-    # A large estimate usually means the estimate is wrong (e.g. a doodle in the
-    # margin), not that the page is tilted 40 degrees. Refuse rather than mangle.
-    if abs(angle) < 0.3 or abs(angle) > max_angle:
+    if abs(angle) < 0.3:
         return binary
     h, w = binary.shape
     m = cv2.getRotationMatrix2D((w / 2, h / 2), angle, 1.0)
@@ -99,7 +178,15 @@ def split_lines(binary: np.ndarray, min_gap: int = 3, min_height: int = 8) -> li
                 start, gap = None, 0
     if start is not None and len(is_text) - start >= min_height:
         lines.append(binary[start:])
-    return [crop_to_ink(line) for line in lines]
+    lines = [crop_to_ink(line) for line in lines]
+    # Drop slivers: strips much shorter than a typical text line are leftover
+    # rule-line fragments or shadow edges. Scaled to 64 px tall they'd become
+    # absurdly wide images (aspect > 60:1) full of stretched noise.
+    if lines:
+        med_h = float(np.median([ln.shape[0] for ln in lines]))
+        lines = [ln for ln in lines if ln.shape[0] >= 0.5 * med_h
+                 and ln.shape[1] / ln.shape[0] < 60]
+    return lines
 
 
 def crop_to_ink(binary: np.ndarray, pad: int = 4) -> np.ndarray:
