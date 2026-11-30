@@ -1,56 +1,99 @@
 # Handwriting Synthesis & Detection (HWSD)
 
-Two sides of one problem, in one repo:
+A one-shot handwriting **generator** (writes any text in a person's style from one photo of their handwriting) and a **detector** that tells human handwriting from AI-generated handwriting, with a heatmap showing why.
 
-1. **Generator** — render any text in a person's handwriting style from **one** photo of their writing (one-shot style transfer, diffusion-based).
-2. **Detector** — a forensic classifier that tells whether a handwriting image was written by a human or produced by a generator like #1.
+The generator exists to give the detector a realistic adversary to train against. Every generated sample is labelled and carries a provenance record.
 
-The generator exists so the detector has a realistic adversary to train against. Every generator output is tagged with a provenance record so the detector side always has ground truth.
+![Detector on a real line and an AI-generated line, with Grad-CAM heatmaps](docs/figures/detect_examples.png)
 
-## Status
+## Results
 
-| Part | State |
-|---|---|
-| Photo -> clean line image preprocessing | Working (`hwsd.preprocess`) |
-| Detector model + training + eval | Working skeleton, needs data (`hwsd.detector`) |
-| Generator (One-DM wrapper) | Interface defined, backend integration is Milestone 2 (`hwsd.generator`) |
-| Web app (Gradio, two tabs) | Working shell (`app/app.py`) |
+The detector is a ResNet-18 trained on 64 px line images. Train, validation and test use **different writers** (IAM's writer-independent split). The flagging threshold is chosen on validation so that at most 1% of real handwriting is flagged, then applied to test without re-tuning.
 
-## Quick start
+| Detector | Test set | AUC | Fakes caught | Real flagged |
+|---|---|---|---|---|
+| 8 simple image statistics, no CNN (baseline) | One-DM, unseen writers | 0.906 | – | – |
+| CNN trained on One-DM fakes | One-DM, unseen writers | 0.9999 | 99.4% | 0.57% |
+| CNN trained on One-DM fakes | **unseen generator** (6 held-out handwriting fonts) | 0.879 | **25.7%** | 0.57% |
+| CNN trained on One-DM + 7 fonts | One-DM, unseen writers | 0.9999 | 97.6% | 0.0% |
+| CNN trained on One-DM + 7 fonts | **unseen generator** (6 held-out fonts) | **0.994** | **80.3%** | **0.0%** |
+
+Out-of-distribution check on the author's own handwriting (356 lines from phone and iPad photos, never used in training): the final detector flagged **0 of 356**.
+
+### What the numbers say
+1. **Catching fakes from the generator you trained on is the easy part.** A logistic regression on 8 image statistics already reaches AUC 0.906 on One-DM fakes.
+2. **A detector trained on one generator learns that generator's fingerprint.** On fakes from a generator it never saw, detection fell from 99% to 26%.
+3. **Training on two different generator families mostly fixes this.** Unseen-generator detection rose to 80% with zero false positives (AUC 0.879 → 0.994).
+
+## Method
+
+**Generator.** [One-DM](https://github.com/dailenson/One-DM) (ECCV 2024), a latent diffusion model conditioned on one style image, its high-frequency (Laplacian) edge map, and the target text as glyph images. It runs locally on an RTX 2060: about 1.8 s per word and 1.7 GB of GPU memory. Engineering added in this repo:
+- **Photo cleanup** (`hwsd.preprocess`). Turns phone and iPad photos into clean line crops: evens out lighting, removes ruled lines and iPad grids by morphological opening, detects spiral-binding holes, deskews using a projection-profile search, and splits lines.
+- **Edge map.** One-DM ships its edge maps precomputed without saying how. The recipe used here (Laplacian, then Otsu threshold) was reverse-engineered and overlaps the originals by 97–99.7%.
+- **Ink matching.** The style ink is remapped to IAM's grey level. Clean black ink is outside what the model was trained on.
+- **Paper whitening.** Each generated word's paper is whitened so pasted words don't sit in visible grey boxes.
+
+**Dataset (`scripts/build_fakes.py`).** 3,000 real/fake pairs: 2,000 train, 300 validation, 700 test. Each fake copies the style of a real writer from the *same* split, so the test fakes imitate writers the detector never saw.
+
+**Shortcut audit (`scripts/shortcut_check.py`).** Before training, a logistic regression on 8 simple statistics (width, brightness, ink amount, paper whiteness and so on) checked whether the data gave the answer away. The first version did: **AUC 0.98**. Generated text filled more of the image height and used heavier ink. Fixes applied to real and fake alike:
+- paper whitening on both classes;
+- random word gaps and baseline jitter;
+- word counts matched between real and fake;
+- text-height normalisation;
+- random stroke-width changes during training, so a heavy pen isn't treated as evidence of AI.
+
+**Detector (`hwsd.detector`).**
+- **Model:** ImageNet ResNet-18 with the first convolution collapsed to one grey channel.
+- **Training:** AdamW, cosine learning-rate schedule, mixed precision, 12 epochs (about 5 minutes on the 2060).
+- **Inference:** 256 px windows overlapping by 50%, averaged per line.
+- **Explanation:** a Grad-CAM heatmap from the last convolutional block.
+
+**Second generator (`scripts/build_font_fakes.py`).** 13 handwriting fonts from Google Fonts (OFL/Apache licences), each rendered to look scanned: grey ink, blur, rotation, uneven baselines and random gaps. They're split into a training group (7) and a test-only group (6).
+
+## Limitations
+- **Generator quality.** One-DM misspells some words and garbles long ones (e.g. "handwriting"), and the copied style is only a moderate likeness of the writer.
+- **Possible word-seam signal.** Grad-CAM on generated lines sometimes focuses on the joins between generated words. Part of the signal may be how words are pasted together, not the ink itself. Font fakes have no such joins and are still caught 80% of the time, so it isn't the whole story. Generating whole lines in one pass would settle it.
+- **Trade-off.** The validation-chosen threshold is cautious (0.94 for the final model). It flags no real writing but lets some fakes through: 5 of 8 fakes in the author's style were caught.
+- **Test generators.** Only two generator families were tested. A third diffusion model (e.g. [CONSTANT](https://github.com/duylebkHCM/CONSTANT), arXiv 2026) is the next test.
+- **Printing and scanning.** Not tested yet: fakes printed on paper and re-photographed.
+
+## Responsible use
+The detector's output is a statistical signal, not proof. The app says so, and the threshold favours missing a fake over accusing an honest writer. The generator is meant for research and for training detectors. Its outputs are labelled as AI-generated and saved with a provenance record.
+
+## Run it
 
 ```bash
-python -m venv .venv
-.venv\Scripts\activate            # Windows
+python -m venv .venv && .venv\Scripts\activate
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
 pip install -e ".[dev]"
-pytest                            # sanity tests
-python app/app.py                 # opens http://127.0.0.1:7860
+pytest
+python app/app.py            # http://127.0.0.1:7860 (Detect + Generate tabs)
 ```
 
-Train the detector once you have data in `data/real/` and `data/fake/`:
+Rebuilding the experiments (needs One-DM in `third_party/` via `SETUP_M2.bat`, and IAM via `scripts/download_iam.py`):
 
 ```bash
-python scripts/train_detector.py --data data --epochs 10 --out checkpoints/detector.pt
+python scripts/build_fakes.py --train 2000 --val 300 --test 700   # ~5 h on an RTX 2060
+python scripts/shortcut_check.py --data data/m3 --normalize
+python scripts/train_detector.py --data data/m3 --epochs 12
+python scripts/build_mix.py
+python scripts/train_detector.py --data data/m5_mix --epochs 12 --out checkpoints/detector_mix.pt --metrics-out outputs/m5/mix_metrics.json
+python scripts/eval_detector.py --data data/m5_fontB --name mix_on_fontB --ckpt checkpoints/detector_mix.pt --m4-metrics outputs/m5/mix_metrics.json
 ```
 
-## Repo layout
-
+## Layout
 ```
-src/hwsd/
-  preprocess/    photo -> deskewed, binarized, cropped text-line images
-  generator/     one-shot style generator (wraps One-DM)
-  detector/      real-vs-synthetic classifier: model, dataset, train, infer
-app/             Gradio UI: "Generate" tab + "Detect" tab
-scripts/         CLI entry points (train, build dataset, evaluate)
-configs/         YAML configs
-docs/PLAN.md     full build plan and milestones
-tests/           pytest
+src/hwsd/preprocess/   photo -> clean 64 px line crops
+src/hwsd/generator/    One-DM backend, line assembly, provenance
+src/hwsd/detector/     model, dataset (+ shortcut fixes), training, inference + Grad-CAM
+app/app.py             Gradio demo
+scripts/               dataset building, shortcut audit, training, evaluation
+docs/PLAN.md           original milestone plan
 ```
-
-See [docs/PLAN.md](docs/PLAN.md) for the roadmap.
 
 ## References
-
-- Dai et al., *One-DM: One-Shot Diffusion Mimicker for Handwritten Text Generation*, ECCV 2024 — https://github.com/dailenson/One-DM
-- Le et al., *CONSTANT: One-Shot Handwriting Generation*, WACV 2026 — https://github.com/duylebkHCM/CONSTANT
-- Carrière et al., *Beyond Human Forgeries: Detecting Diffusion-Generated Handwriting*, ICDAR 2023 Workshops
-- IAM Handwriting Database — https://fki.tic.heia-fr.ch/databases/iam-handwriting-database
+- Dai et al., *One-DM: One-Shot Diffusion Mimicker for Handwritten Text Generation*, ECCV 2024.
+- *CONSTANT* (one-shot styled handwriting generation), arXiv:2603.07543, 2026. Code: github.com/duylebkHCM/CONSTANT.
+- Carrière et al., *Beyond Human Forgeries: An Investigation into Detecting Diffusion-Generated Handwriting*, ICDAR 2023 Workshops.
+- Marti & Bunke, *The IAM-database*, IJDAR 2002 (line images via Teklia/IAM-line).
+- Selvaraju et al., *Grad-CAM*, ICCV 2017.
