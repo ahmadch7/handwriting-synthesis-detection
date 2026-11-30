@@ -23,8 +23,14 @@ NAMES = ["width", "mean", "std", "ink_frac", "ink_median", "paper_255_frac",
          "ink_rows_frac", "edge_density"]
 
 
+NORMALIZE = False
+
+
 def features(path: Path) -> list[float]:
     im = cv2.imread(str(path), cv2.IMREAD_GRAYSCALE)
+    if NORMALIZE:  # same text-height normalisation the detector's loader applies
+        from hwsd.detector.dataset import normalize_text_height
+        im = normalize_text_height(im)
     ink = im < 128
     edges = cv2.Canny(im, 50, 150) > 0
     return [im.shape[1], im.mean(), im.std(), ink.mean(),
@@ -44,7 +50,11 @@ def load(root: Path, split: str):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default="data/m3")
+    ap.add_argument("--normalize", action="store_true",
+                    help="apply the detector loader's text-height normalisation first")
     a = ap.parse_args()
+    global NORMALIZE
+    NORMALIZE = a.normalize
     root = Path(a.data)
     Xtr, ytr = load(root, "train")
     Xte, yte = load(root, "test")
