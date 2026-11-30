@@ -29,3 +29,4 @@ data/iam/
 # Personal handwriting photos stay on your PC, never on GitHub
 data/raw_photos/*
 !data/raw_photos/README.txt
+data/m3/
