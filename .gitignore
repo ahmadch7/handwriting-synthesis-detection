@@ -30,3 +30,4 @@ data/iam/
 data/raw_photos/*
 !data/raw_photos/README.txt
 data/m3/
+data/m5_font/
