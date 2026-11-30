@@ -14,6 +14,7 @@ from __future__ import annotations
 import random
 from pathlib import Path
 
+import cv2
 import numpy as np
 import torch
 from PIL import Image
@@ -58,11 +59,48 @@ def split_by_writer(samples, test_frac: float = 0.2, seed: int = 0):
     return train, test
 
 
+def normalize_text_height(arr: np.ndarray, pad: int = 4, height: int = 64) -> np.ndarray:
+    """Crop to the rows that contain ink, then rescale to a fixed height.
+
+    Found by scripts/shortcut_check.py on the M3 data: One-DM words fill more of the
+    64 px height than IAM lines do (ink in 92% vs 86% of rows), so "how much of the
+    image is text" separated the classes by itself. Applied identically to real and
+    fake, this cut the 8-statistic baseline's AUC from 0.96 to ~0.89.
+    """
+    rows = np.where((arr < 160).any(axis=1))[0]
+    if rows.size == 0:
+        return arr
+    y0, y1 = max(rows[0] - pad, 0), min(rows[-1] + pad + 1, arr.shape[0])
+    c = arr[y0:y1]
+    w = max(1, round(c.shape[1] * height / c.shape[0]))
+    return cv2.resize(c, (w, height), interpolation=cv2.INTER_AREA)
+
+
+def random_stroke_width(arr: np.ndarray, rng: random.Random) -> np.ndarray:
+    """Randomly thicken or thin the ink by ~1 px, for BOTH classes.
+
+    One-DM draws heavier strokes than most IAM writers (ink 6.9% vs 4.9% of pixels).
+    Left alone, the detector can learn "thick pen = fake", which would wrongly flag
+    real people who write heavily. Randomising stroke weight makes it useless as a
+    cue, so the model has to find generator texture instead.
+    Ink is dark: erode() grows dark regions (thicker), dilate() shrinks them (thinner).
+    """
+    r = rng.random()
+    k = np.ones((2, 2), np.uint8)
+    if r < 0.33:
+        return cv2.erode(arr, k)
+    if r < 0.66:
+        return cv2.dilate(arr, k)
+    return arr
+
+
 class HandwritingDataset(Dataset):
-    def __init__(self, samples, train: bool = True, height: int = 64, width: int = CROP_W):
+    def __init__(self, samples, train: bool = True, height: int = 64, width: int = CROP_W,
+                 normalize_height: bool = True):
         self.samples = samples
         self.train = train
         self.h, self.w = height, width
+        self.normalize_height = normalize_height
 
     def __len__(self) -> int:
         return len(self.samples)
@@ -85,6 +123,10 @@ class HandwritingDataset(Dataset):
     def __getitem__(self, idx):
         path, label, _ = self.samples[idx]
         arr = np.asarray(Image.open(path).convert("L"))
+        if self.normalize_height:
+            arr = normalize_text_height(arr, height=self.h)
+        if self.train:
+            arr = random_stroke_width(arr, random)
         arr = self._fit(arr)
         x = torch.from_numpy(arr.copy()).float().div(255.0).unsqueeze(0)  # (1, H, W)
         if self.train:
