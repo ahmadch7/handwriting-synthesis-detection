@@ -1,0 +1,64 @@
+"""Can trivial image statistics tell real from fake? If yes, the dataset leaks.
+
+python scripts/shortcut_check.py --data data/m3
+
+Fits a logistic regression on 8 hand-picked statistics (no pixels, no CNN) on the
+train split and reports test AUC. Interpretation:
+  ~0.5      no easy shortcut; a high CNN score has to come from the handwriting itself
+  0.5-0.7   mild leak; note it in the write-up
+  > 0.8     the dataset gives the answer away; fix data generation before training
+Also prints which single statistic leaks most, so it's clear what to fix.
+"""
+
+import argparse
+from pathlib import Path
+
+import cv2
+import numpy as np
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import roc_auc_score
+from sklearn.preprocessing import StandardScaler
+
+NAMES = ["width", "mean", "std", "ink_frac", "ink_median", "paper_255_frac",
+         "ink_rows_frac", "edge_density"]
+
+
+def features(path: Path) -> list[float]:
+    im = cv2.imread(str(path), cv2.IMREAD_GRAYSCALE)
+    ink = im < 128
+    edges = cv2.Canny(im, 50, 150) > 0
+    return [im.shape[1], im.mean(), im.std(), ink.mean(),
+            float(np.median(im[ink])) if ink.any() else 255.0,
+            (im == 255).mean(), ink.any(axis=1).mean(), edges.mean()]
+
+
+def load(root: Path, split: str):
+    X, y = [], []
+    for label, sub in ((0, "real"), (1, "fake")):
+        for p in sorted((root / split / sub).glob("*.png")):
+            X.append(features(p))
+            y.append(label)
+    return np.array(X), np.array(y)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--data", default="data/m3")
+    a = ap.parse_args()
+    root = Path(a.data)
+    Xtr, ytr = load(root, "train")
+    Xte, yte = load(root, "test")
+    sc = StandardScaler().fit(Xtr)
+    clf = LogisticRegression(max_iter=1000).fit(sc.transform(Xtr), ytr)
+    auc = roc_auc_score(yte, clf.predict_proba(sc.transform(Xte))[:, 1])
+    print(f"train {len(ytr)}  test {len(yte)}")
+    print(f"ALL 8 STATS -> test AUC {auc:.3f}")
+    print("single statistic AUC (0.5 = useless, far from 0.5 = leaks):")
+    for i, n in enumerate(NAMES):
+        a1 = roc_auc_score(yte, Xte[:, i])
+        print(f"  {n:15s} {a1:.3f}   real mean {Xte[yte == 0, i].mean():8.3f}   "
+              f"fake mean {Xte[yte == 1, i].mean():8.3f}")
+
+
+if __name__ == "__main__":
+    main()

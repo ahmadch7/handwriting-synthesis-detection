@@ -35,6 +35,18 @@ def collect_samples(root: str | Path) -> list[tuple[Path, int, str]]:
     return samples
 
 
+def collect_presplit(root: str | Path, split: str) -> list[tuple[Path, int, str]]:
+    """M3 layout: root/<split>/{real,fake}/*.png. The split folders already keep
+    writers apart (IAM's writer-independent split), so no re-splitting here."""
+    d = Path(root) / split
+    samples = []
+    for label, sub in ((0, "real"), (1, "fake")):
+        for p in sorted((d / sub).glob("*")):
+            if p.suffix.lower() in IMG_EXTS:
+                samples.append((p, label, split))
+    return samples
+
+
 def split_by_writer(samples, test_frac: float = 0.2, seed: int = 0):
     writers = sorted({w for _, _, w in samples})
     rng = random.Random(seed)
