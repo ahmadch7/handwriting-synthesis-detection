@@ -31,3 +31,5 @@ data/raw_photos/*
 !data/raw_photos/README.txt
 data/m3/
 data/m5_font/
+data/m5_mix/
+data/m5_fontB/

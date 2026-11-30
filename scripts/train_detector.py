@@ -13,9 +13,11 @@ def main():
     p.add_argument("--lr", type=float, default=3e-4)
     p.add_argument("--out", default="checkpoints/detector.pt")
     p.add_argument("--num-workers", type=int, default=2)
+    p.add_argument("--metrics-out", default="outputs/m4/metrics.json")
     a = p.parse_args()
     metrics = train(TrainConfig(data=a.data, epochs=a.epochs, batch_size=a.batch_size,
-                                lr=a.lr, out=a.out, num_workers=a.num_workers))
+                                lr=a.lr, out=a.out, num_workers=a.num_workers,
+                                metrics_out=a.metrics_out))
     print("final:", metrics)
 
 
