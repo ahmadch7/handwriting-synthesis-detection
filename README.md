@@ -74,12 +74,26 @@ Out-of-distribution check on the author's own handwriting (356 lines from phone 
 ## Responsible use
 The detector's output is a statistical signal, not proof. The app says so, and the threshold favours missing a fake over accusing an honest writer. The generator is meant for research and for training detectors. Its outputs are labelled as AI-generated and saved with a provenance record.
 
+## Use it
+
+**In Claude (easiest).** Add the skill in [`skill/ai-handwriting-detector/SKILL.md`](skill/ai-handwriting-detector/SKILL.md) to Claude, then attach a photo of handwriting and ask "is this AI-generated?". Claude installs the detector, runs it, and returns the verdict, the score and heatmaps, with the caveats.
+
+**From the command line** (CPU is fine; the weights ship with the package):
+```bash
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+pip install "hwsd @ git+https://github.com/ahmadch7/handwriting-synthesis-detection"
+hwsd-detect photo.jpg                         # verdict + score
+hwsd-detect photo.jpg --json --heatmap-dir out  # JSON + Grad-CAM heatmaps per line
+```
+
+**As a web app:** see "Run it" below (`python app/app.py`).
+
 ## Run it
 
 ```bash
 python -m venv .venv && .venv\Scripts\activate
 pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
-pip install -e ".[dev]"
+pip install -e ".[dev,gen]"
 pytest
 python app/app.py            # http://127.0.0.1:7860 (Detect + Generate tabs)
 ```
@@ -104,6 +118,9 @@ app/app.py             Gradio demo
 scripts/               dataset building, shortcut audit, training, evaluation
 docs/PLAN.md           original milestone plan
 ```
+
+## Licence
+Code: [MIT](LICENSE). Bundled detector weights: non-commercial research and educational use only, following the IAM database terms. See [MODEL_LICENSE.md](MODEL_LICENSE.md).
 
 ## References
 - Dai et al., *One-DM: One-Shot Diffusion Mimicker for Handwritten Text Generation*, ECCV 2024.

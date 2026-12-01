@@ -1,0 +1,12 @@
+{
+  "val_auc": 0.9997111111111111,
+  "test_auc": 0.9999142857142859,
+  "test_acc@0.5": 0.9935714285714285,
+  "threshold_1pct_fpr_from_val": 0.942900538444519,
+  "test_fpr_at_that_threshold": 0.0,
+  "test_tpr_at_that_threshold": 0.9757142857142858,
+  "n_train": 4000,
+  "n_val": 600,
+  "n_test": 1400,
+  "epochs": 12
+}

@@ -4,28 +4,36 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hwsd"
-version = "0.1.0"
-description = "One-shot handwriting synthesis and AI-generated handwriting detection"
+version = "0.2.0"
+description = "AI-generated handwriting detection (and a one-shot handwriting generator for research)"
 readme = "README.md"
 requires-python = ">=3.10"
+license = { text = "MIT (code); bundled detector weights: non-commercial research, see MODEL_LICENSE.md" }
+authors = [{ name = "Ahmad Chahoud" }]
+# Base install = the detector only, so `pip install` stays light (CPU torch is enough).
 dependencies = [
     "numpy>=1.26",
     "opencv-python-headless>=4.9",
     "pillow>=10.0",
     "torch>=2.2",
     "torchvision>=0.17",
-    "scikit-learn>=1.4",
-    "pyyaml>=6.0",
-    "tqdm>=4.66",
-    "datasets>=2.18",
 ]
 
 [project.optional-dependencies]
 app = ["gradio>=4.0"]
-dev = ["pytest>=8.0", "ruff>=0.4", "gradio>=4.0"]
+train = ["scikit-learn>=1.4", "tqdm>=4.66", "datasets>=2.18", "pyyaml>=6.0"]
+gen = ["diffusers>=0.27", "accelerate", "safetensors", "einops", "easydict", "omegaconf", "lmdb", "six"]
+dev = ["pytest>=8.0", "ruff>=0.4", "gradio>=4.0", "scikit-learn>=1.4", "tqdm>=4.66",
+       "datasets>=2.18", "pyyaml>=6.0"]
+
+[project.scripts]
+hwsd-detect = "hwsd.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+hwsd = ["weights/*.pt", "weights/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

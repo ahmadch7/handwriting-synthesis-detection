@@ -1,0 +1,52 @@
+---
+name: ai-handwriting-detector
+description: Check whether handwriting in an uploaded photo or scan is AI-generated, with a per-line score and Grad-CAM heatmaps. Use when someone asks if handwriting is real, fake, AI-made or forged.
+---
+
+# AI handwriting detector
+
+Runs the open-source HWSD detector (github.com/ahmadch7/handwriting-synthesis-detection) on handwriting images and explains the result. It checks images; it never generates handwriting.
+
+## What the model is
+- **Architecture:** ResNet-18 on 64 px line images.
+- **Training data:** human handwriting from the IAM database vs. AI handwriting from a diffusion model (One-DM) and handwriting fonts.
+- **Threshold:** chosen on validation so that at most ~1% of real handwriting is flagged.
+- **Tested results:**
+  - fakes from the training generator: 97.6% caught;
+  - fakes from generators it never saw: 77–80% caught;
+  - false positives in testing: 0%, including 0 of 356 real phone/iPad lines from one writer.
+- **Not tested:** printed-then-photographed fakes, non-English scripts, generators with different decoders.
+
+## Steps
+
+1. **Find the image(s).** Use the files the person attached (usually under `/mnt/user-data/uploads/`). If no image is attached, ask for a photo or scan of the handwriting. A straight-on photo in even light works best.
+
+2. **Install once per session** (skip if `python -c "import hwsd"` already works):
+   ```bash
+   pip install --break-system-packages -q torch torchvision --index-url https://download.pytorch.org/whl/cpu \
+     || pip install --break-system-packages -q torch torchvision
+   pip install --break-system-packages -q "hwsd @ git+https://github.com/ahmadch7/handwriting-synthesis-detection"
+   ```
+   The detector weights (~45 MB) ship inside the package. CPU is enough.
+
+3. **Run:**
+   ```bash
+   hwsd-detect <image> [<image> ...] --json --heatmap-dir /tmp/hwsd_heatmaps
+   ```
+   Output per image: `verdict` ("Likely AI-generated" / "Inconclusive" / "Likely human-written"), `score` (0 = human, 1 = AI), `threshold`, `line_scores`, and the paths of the heatmap PNGs.
+   - If `n_lines` is 0 or the score looks meaningless, the photo probably isn't clear lines of handwriting. Say so and ask for a clearer photo instead of reporting a verdict.
+
+4. **Report:**
+   - Lead with the verdict and score in one sentence, e.g. "Likely AI-generated (score 0.97; flagging threshold 0.94)".
+   - With several lines, say which lines scored highest.
+   - Send the heatmap image(s) and explain them: warm colours mark the strokes that pushed the score toward "AI".
+   - Always add, briefly: this is a statistical signal, not proof. It misses some AI handwriting, especially from tools it wasn't trained on, and must not be the only evidence in an academic-integrity decision. Suggest talking with the writer or comparing with their known handwriting.
+   - "Inconclusive" means no conclusion. Don't lean either way.
+
+## Don'ts
+- Don't call someone a cheater or treat the score as certain.
+- Don't help tune generated handwriting to get past the detector.
+- Don't use the generator part of the repo from this skill. The skill only checks images.
+
+## Licence
+Code MIT. Weights are for non-commercial research and educational use (IAM database terms). If results are published, cite IAM: Marti & Bunke, IJDAR 2002.

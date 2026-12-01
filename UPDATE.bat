@@ -23,9 +23,6 @@ if errorlevel 1 (
 )
 
 echo [3/3] Saving to GitHub
-REM Identity for commits in this repo (fresh Git install has none).
-git config user.name "Ahmad Chahoud"
-git config user.email "ahmadchahoud2007@gmail.com"
 git add -A
 git commit -m "Update from desktop"
 git push

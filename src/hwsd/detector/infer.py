@@ -26,7 +26,11 @@ from ..preprocess import preprocess_photo
 from .dataset import CROP_W, normalize_text_height
 from .model import build_detector
 
+# Search order: a locally trained checkpoint (when working in the repo), then the
+# weights shipped inside the package (when installed with pip, e.g. by the Claude skill).
+_PKG_WEIGHTS = Path(__file__).resolve().parent.parent / "weights"
 DEFAULT_CKPTS = [("checkpoints/detector_mix.pt", "outputs/m5/mix_metrics.json"),
+                 (str(_PKG_WEIGHTS / "detector_mix.pt"), str(_PKG_WEIGHTS / "detector_mix.json")),
                  ("checkpoints/detector.pt", "outputs/m4/metrics.json")]
 
 
@@ -57,7 +61,7 @@ class Detector:
         if ckpt is None:
             ckpt, metrics = next(((c, m) for c, m in DEFAULT_CKPTS if Path(c).exists()), (None, None))
             if ckpt is None:
-                raise FileNotFoundError("No trained detector found in checkpoints/")
+                raise FileNotFoundError("No trained detector found (checkpoints/ or hwsd/weights/)")
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
         self.model = build_detector(pretrained=False).to(self.device).eval()
         self.model.load_state_dict(torch.load(ckpt, map_location=self.device))
