@@ -29,7 +29,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--metrics", help="metrics JSON holding the threshold (default: bundled)")
     a = ap.parse_args(argv)
 
-    from .detector.infer import Detector, overlay  # heavy import (torch) only when used
+    from .detector.infer import Detector, overlay  # import the model only when used
 
     det = Detector(a.ckpt, a.metrics)
     results = []

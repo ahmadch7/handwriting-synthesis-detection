@@ -78,9 +78,8 @@ The detector's output is a statistical signal, not proof. The app says so, and t
 
 **In Claude (easiest).** Add the skill in [`skill/ai-handwriting-detector/SKILL.md`](skill/ai-handwriting-detector/SKILL.md) to Claude, then attach a photo of handwriting and ask "is this AI-generated?". Claude installs the detector, runs it, and returns the verdict, the score and heatmaps, with the caveats.
 
-**From the command line** (CPU is fine; the weights ship with the package):
+**From the command line** (CPU only, no PyTorch: the package runs the detector on onnxruntime and installs in about 10 seconds; the weights ship inside it):
 ```bash
-pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
 pip install "hwsd @ git+https://github.com/ahmadch7/handwriting-synthesis-detection"
 hwsd-detect photo.jpg                         # verdict + score
 hwsd-detect photo.jpg --json --heatmap-dir out  # JSON + Grad-CAM heatmaps per line

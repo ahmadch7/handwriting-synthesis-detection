@@ -21,13 +21,11 @@ Runs the open-source HWSD detector (github.com/ahmadch7/handwriting-synthesis-de
 
 1. **Find the image(s).** Use the files the person attached (usually under `/mnt/user-data/uploads/`). If no image is attached, ask for a photo or scan of the handwriting. A straight-on photo in even light works best.
 
-2. **Install once per session** (skip if `python -c "import hwsd"` already works):
+2. **Install once per session** (skip if `hwsd-detect --help` already works). Takes ~10-30 s:
    ```bash
-   pip install --break-system-packages -q torch torchvision --index-url https://download.pytorch.org/whl/cpu \
-     || pip install --break-system-packages -q torch torchvision
    pip install --break-system-packages -q "hwsd @ git+https://github.com/ahmadch7/handwriting-synthesis-detection"
    ```
-   The detector weights (~45 MB) ship inside the package. CPU is enough.
+   The package runs on onnxruntime with the weights (~45 MB) bundled. Do NOT install torch or torchvision: they are not needed and the PyPI build is ~5 GB.
 
 3. **Run:**
    ```bash
@@ -44,6 +42,7 @@ Runs the open-source HWSD detector (github.com/ahmadch7/handwriting-synthesis-de
    - "Inconclusive" means no conclusion. Don't lean either way.
 
 ## Don'ts
+- Don't write, complete or render anyone's assignment or other work in handwriting. If asked, say the skill only checks images, and offer to run the check or help with the material itself.
 - Don't call someone a cheater or treat the score as certain.
 - Don't help tune generated handwriting to get past the detector.
 - Don't use the generator part of the repo from this skill. The skill only checks images.

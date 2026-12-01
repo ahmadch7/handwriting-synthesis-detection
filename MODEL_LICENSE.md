@@ -1,6 +1,6 @@
 # Licence for the bundled detector weights
 
-`src/hwsd/weights/detector_mix.pt` was trained on:
+`src/hwsd/weights/detector_mix.onnx` (an ONNX export of `detector_mix.pt`) was trained on:
 - line images from the **IAM Handwriting Database** (Marti & Bunke, 2002), which may be used for non-commercial research purposes only;
 - handwriting generated locally with **One-DM** (MIT licence), decoded with the **Stable Diffusion 1.5 VAE** (CreativeML OpenRAIL-M);
 - text rendered with handwriting fonts from **Google Fonts** (SIL Open Font License / Apache 2.0).

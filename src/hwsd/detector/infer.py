@@ -6,6 +6,11 @@ Pipeline for one image (a photo or a line crop):
     -> 256-px windows with 50% overlap -> P(synthetic) per window -> mean per line
     -> mean over lines.
 
+Two backends, same numbers:
+  - .onnx (default when installed with pip / the Claude skill): onnxruntime only,
+    no PyTorch. The graph returns the logit and the CAM (see scripts/export_onnx.py).
+  - .pt (in the training environment): PyTorch with Grad-CAM hooks.
+
 Grad-CAM: for each window, weight the last conv block's feature maps by the gradient
 of the "synthetic" logit, keep the positive part, upsample to the window. Overlapping
 windows are averaged into one heatmap per line. Bright = the regions that pushed the
@@ -20,18 +25,24 @@ from pathlib import Path
 
 import cv2
 import numpy as np
-import torch
 
 from ..preprocess import preprocess_photo
-from .dataset import CROP_W, normalize_text_height
-from .model import build_detector
+from .lines import CROP_W, normalize_text_height
 
-# Search order: a locally trained checkpoint (when working in the repo), then the
-# weights shipped inside the package (when installed with pip, e.g. by the Claude skill).
+# Locally trained checkpoint first (working in the repo with torch installed), then the
+# ONNX weights shipped inside the package (pip install / the Claude skill).
 _PKG_WEIGHTS = Path(__file__).resolve().parent.parent / "weights"
 DEFAULT_CKPTS = [("checkpoints/detector_mix.pt", "outputs/m5/mix_metrics.json"),
-                 (str(_PKG_WEIGHTS / "detector_mix.pt"), str(_PKG_WEIGHTS / "detector_mix.json")),
+                 (str(_PKG_WEIGHTS / "detector_mix.onnx"), str(_PKG_WEIGHTS / "detector_mix.json")),
                  ("checkpoints/detector.pt", "outputs/m4/metrics.json")]
+
+
+def _torch_available() -> bool:
+    try:
+        import torch  # noqa: F401
+        return True
+    except ImportError:
+        return False
 
 
 @dataclass
@@ -56,23 +67,54 @@ class Verdict:
         return "Likely human-written"
 
 
-class Detector:
-    def __init__(self, ckpt: str | None = None, metrics: str | None = None, device: str | None = None):
-        if ckpt is None:
-            ckpt, metrics = next(((c, m) for c, m in DEFAULT_CKPTS if Path(c).exists()), (None, None))
-            if ckpt is None:
-                raise FileNotFoundError("No trained detector found (checkpoints/ or hwsd/weights/)")
+class _OnnxBackend:
+    def __init__(self, path: str):
+        import onnxruntime as ort
+        self.sess = ort.InferenceSession(path, providers=["CPUExecutionProvider"])
+
+    def __call__(self, batch: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        logit, cam = self.sess.run(None, {"windows": batch})
+        return 1 / (1 + np.exp(-logit)), cam
+
+
+class _TorchBackend:
+    def __init__(self, path: str, device: str | None):
+        import torch
+
+        from .model import build_detector
+        self.torch = torch
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
         self.model = build_detector(pretrained=False).to(self.device).eval()
-        self.model.load_state_dict(torch.load(ckpt, map_location=self.device))
-        # The operating threshold chosen on validation for <=1% false positives.
-        self.threshold = (json.loads(Path(metrics).read_text())["threshold_1pct_fpr_from_val"]
-                          if metrics and Path(metrics).exists() else 0.5)
-        self.ckpt = ckpt
+        self.model.load_state_dict(torch.load(path, map_location=self.device))
         self._acts, self._grads = None, None
         layer = self.model.layer4
         layer.register_forward_hook(lambda m, i, o: setattr(self, "_acts", o))
         layer.register_full_backward_hook(lambda m, gi, go: setattr(self, "_grads", go[0]))
+
+    def __call__(self, batch: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        torch = self.torch
+        x = torch.from_numpy(batch).to(self.device).requires_grad_(True)
+        self.model.zero_grad()
+        logits = self.model(x).squeeze(1)
+        logits.sum().backward()
+        weights = self._grads.mean(dim=(2, 3), keepdim=True)          # (N, C, 1, 1)
+        cams = torch.relu((weights * self._acts).sum(dim=1)).detach()  # (N, h, w)
+        return torch.sigmoid(logits).detach().cpu().numpy(), cams.cpu().numpy()
+
+
+class Detector:
+    def __init__(self, ckpt: str | None = None, metrics: str | None = None, device: str | None = None):
+        if ckpt is None:
+            usable = [(c, m) for c, m in DEFAULT_CKPTS
+                      if Path(c).exists() and (c.endswith(".onnx") or _torch_available())]
+            if not usable:
+                raise FileNotFoundError("No trained detector found (checkpoints/ or hwsd/weights/)")
+            ckpt, metrics = usable[0]
+        self.backend = _OnnxBackend(ckpt) if ckpt.endswith(".onnx") else _TorchBackend(ckpt, device)
+        # The operating threshold chosen on validation for <=1% false positives.
+        self.threshold = (json.loads(Path(metrics).read_text())["threshold_1pct_fpr_from_val"]
+                          if metrics and Path(metrics).exists() else 0.5)
+        self.ckpt = ckpt
 
     def _windows(self, line: np.ndarray) -> tuple[np.ndarray, list[int]]:
         w = line.shape[1]
@@ -87,26 +129,21 @@ class Detector:
     def score_line(self, line: np.ndarray) -> LineResult:
         line = normalize_text_height(line)
         padded, xs = self._windows(line)
-        batch = torch.from_numpy(np.stack([padded[:, x:x + CROP_W] for x in xs])).float()
-        batch = batch.div(255).unsqueeze(1).to(self.device).requires_grad_(True)
-        self.model.zero_grad()
-        logits = self.model(batch).squeeze(1)
-        logits.sum().backward()
-        probs = torch.sigmoid(logits).detach().cpu().numpy()
+        batch = np.stack([padded[:, x:x + CROP_W] for x in xs]).astype(np.float32)[:, None] / 255.0
+        probs, cams = self.backend(batch)
 
-        weights = self._grads.mean(dim=(2, 3), keepdim=True)          # (N, C, 1, 1)
-        cams = torch.relu((weights * self._acts).sum(dim=1)).detach()  # (N, h, w)
         heat = np.zeros(padded.shape, np.float32)
         count = np.zeros(padded.shape, np.float32)
-        for cam, x in zip(cams.cpu().numpy(), xs):
-            cam = cv2.resize(cam, (CROP_W, padded.shape[0]), interpolation=cv2.INTER_LINEAR)
+        for cam, x in zip(cams, xs):
+            cam = cv2.resize(cam.astype(np.float32), (CROP_W, padded.shape[0]),
+                             interpolation=cv2.INTER_LINEAR)
             heat[:, x:x + CROP_W] += cam
             count[:, x:x + CROP_W] += 1
         heat = heat / np.maximum(count, 1)
         heat = heat[:, : line.shape[1]]
         if heat.max() > 0:
             heat /= heat.max()
-        return LineResult(line, float(probs.mean()), heat)
+        return LineResult(line, float(np.mean(probs)), heat)
 
     def analyze(self, img: np.ndarray) -> Verdict:
         """img: grayscale or BGR uint8. Accepts a whole photo or a single line crop."""

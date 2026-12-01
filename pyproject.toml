@@ -4,26 +4,27 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hwsd"
-version = "0.2.0"
+version = "0.3.0"
 description = "AI-generated handwriting detection (and a one-shot handwriting generator for research)"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT (code); bundled detector weights: non-commercial research, see MODEL_LICENSE.md" }
 authors = [{ name = "Ahmad Chahoud" }]
-# Base install = the detector only, so `pip install` stays light (CPU torch is enough).
+# Base install = the detector only, on onnxruntime (~20 MB). No PyTorch: from PyPI it
+# pulls the CUDA build (~5 GB) and made the Claude skill take ~8 minutes to install.
 dependencies = [
     "numpy>=1.26",
     "opencv-python-headless>=4.9",
     "pillow>=10.0",
-    "torch>=2.2",
-    "torchvision>=0.17",
+    "onnxruntime>=1.17",
 ]
 
 [project.optional-dependencies]
+torch = ["torch>=2.2", "torchvision>=0.17"]
 app = ["gradio>=4.0"]
-train = ["scikit-learn>=1.4", "tqdm>=4.66", "datasets>=2.18", "pyyaml>=6.0"]
-gen = ["diffusers>=0.27", "accelerate", "safetensors", "einops", "easydict", "omegaconf", "lmdb", "six"]
-dev = ["pytest>=8.0", "ruff>=0.4", "gradio>=4.0", "scikit-learn>=1.4", "tqdm>=4.66",
+train = ["torch>=2.2", "torchvision>=0.17", "scikit-learn>=1.4", "tqdm>=4.66", "datasets>=2.18", "pyyaml>=6.0"]
+gen = ["torch>=2.2", "torchvision>=0.17", "diffusers>=0.27", "accelerate", "safetensors", "einops", "easydict", "omegaconf", "lmdb", "six"]
+dev = ["torch>=2.2", "torchvision>=0.17", "onnx>=1.15", "pytest>=8.0", "ruff>=0.4", "gradio>=4.0", "scikit-learn>=1.4", "tqdm>=4.66",
        "datasets>=2.18", "pyyaml>=6.0"]
 
 [project.scripts]
@@ -33,7 +34,7 @@ hwsd-detect = "hwsd.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-hwsd = ["weights/*.pt", "weights/*.json"]
+hwsd = ["weights/*.onnx", "weights/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

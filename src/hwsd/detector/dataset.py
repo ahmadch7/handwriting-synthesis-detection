@@ -21,7 +21,8 @@ from PIL import Image
 from torch.utils.data import Dataset
 
 IMG_EXTS = {".png", ".jpg", ".jpeg", ".bmp", ".tif", ".tiff"}
-CROP_W = 256  # fixed width crop; height is already 64 from preprocessing
+# Shared with inference, which must not need torch.
+from .lines import CROP_W, normalize_text_height
 
 
 def collect_samples(root: str | Path) -> list[tuple[Path, int, str]]:
@@ -57,23 +58,6 @@ def split_by_writer(samples, test_frac: float = 0.2, seed: int = 0):
     train = [s for s in samples if s[2] not in test_writers]
     test = [s for s in samples if s[2] in test_writers]
     return train, test
-
-
-def normalize_text_height(arr: np.ndarray, pad: int = 4, height: int = 64) -> np.ndarray:
-    """Crop to the rows that contain ink, then rescale to a fixed height.
-
-    Found by scripts/shortcut_check.py on the M3 data: One-DM words fill more of the
-    64 px height than IAM lines do (ink in 92% vs 86% of rows), so "how much of the
-    image is text" separated the classes by itself. Applied identically to real and
-    fake, this cut the 8-statistic baseline's AUC from 0.96 to ~0.89.
-    """
-    rows = np.where((arr < 160).any(axis=1))[0]
-    if rows.size == 0:
-        return arr
-    y0, y1 = max(rows[0] - pad, 0), min(rows[-1] + pad + 1, arr.shape[0])
-    c = arr[y0:y1]
-    w = max(1, round(c.shape[1] * height / c.shape[0]))
-    return cv2.resize(c, (w, height), interpolation=cv2.INTER_AREA)
 
 
 def random_stroke_width(arr: np.ndarray, rng: random.Random) -> np.ndarray:

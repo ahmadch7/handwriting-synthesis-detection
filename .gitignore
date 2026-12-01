@@ -35,4 +35,4 @@ data/m5_mix/
 data/m5_fontB/
 hf_space/
 data/m5_constant/
-!src/hwsd/weights/detector_mix.pt
+!src/hwsd/weights/detector_mix.onnx
