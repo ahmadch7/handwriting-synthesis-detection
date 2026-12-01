@@ -17,6 +17,8 @@ The detector is a ResNet-18 trained on 64 px line images. Train, validation and 
 | CNN trained on One-DM fakes | **unseen generator** (6 held-out handwriting fonts) | 0.879 | **25.7%** | 0.57% |
 | CNN trained on One-DM + 7 fonts | One-DM, unseen writers | 0.9999 | 97.6% | 0.0% |
 | CNN trained on One-DM + 7 fonts | **unseen generator** (6 held-out fonts) | **0.994** | **80.3%** | **0.0%** |
+| CNN trained on One-DM fakes | **unseen diffusion model** (CONSTANT, WACV 2026) | 0.995 | 84.3% | 0.57% |
+| CNN trained on One-DM + 7 fonts | **unseen diffusion model** (CONSTANT) | 0.990 | 77.3% | 0.0% |
 
 Out-of-distribution check on the author's own handwriting (356 lines from phone and iPad photos, never used in training): the final detector flagged **0 of 356**.
 
@@ -24,6 +26,7 @@ Out-of-distribution check on the author's own handwriting (356 lines from phone 
 1. **Catching fakes from the generator you trained on is the easy part.** A logistic regression on 8 image statistics already reaches AUC 0.906 on One-DM fakes.
 2. **A detector trained on one generator learns that generator's fingerprint.** On fakes from a generator it never saw, detection fell from 99% to 26%.
 3. **Training on two different generator families mostly fixes this.** Unseen-generator detection rose to 80% with zero false positives (AUC 0.879 → 0.994).
+4. **"Unseen" depends on how different the generator is.** The One-DM-only detector still caught 84% of fakes from CONSTANT, a newer diffusion model it never saw, but only 26% of font fakes. The likely reason: One-DM and CONSTANT both decode their images with the same Stable Diffusion VAE, so they share a fingerprint, while fonts don't use a VAE at all. Mixed training trades a little of that diffusion-specific sensitivity (84% → 77%) for zero false positives and robustness to non-diffusion fakes.
 
 ## Method
 
@@ -48,14 +51,25 @@ Out-of-distribution check on the author's own handwriting (356 lines from phone 
 - **Inference:** 256 px windows overlapping by 50%, averaged per line.
 - **Explanation:** a Grad-CAM heatmap from the last convolutional block.
 
+**Third generator: CONSTANT (`scripts/constant_driver.py`, `scripts/build_constant_set.py`).** A newer one-shot diffusion model (Le et al., WACV 2026). It runs in its own Python 3.10 environment and is used only as an unseen test set. Each CONSTANT fake reuses the *same* style image and text as the matching One-DM test fake, so the generator is the only thing that changes. Its English vocabulary is letters only, with at most 10 characters per word, so punctuation is dropped and longer words are left out. Three fixes were needed to run the released code on Windows: the VAE path, a trailing newline in the vocabulary file, and `eval()` returning None.
+
 **Second generator (`scripts/build_font_fakes.py`).** 13 handwriting fonts from Google Fonts (OFL/Apache licences), each rendered to look scanned: grey ink, blur, rotation, uneven baselines and random gaps. They're split into a training group (7) and a test-only group (6).
 
 ## Limitations
 - **Generator quality.** One-DM misspells some words and garbles long ones (e.g. "handwriting"), and the copied style is only a moderate likeness of the writer.
 - **Possible word-seam signal.** Grad-CAM on generated lines sometimes focuses on the joins between generated words. Part of the signal may be how words are pasted together, not the ink itself. Font fakes have no such joins and are still caught 80% of the time, so it isn't the whole story. Generating whole lines in one pass would settle it.
 - **Trade-off.** The validation-chosen threshold is cautious (0.94 for the final model). It flags no real writing but lets some fakes through: 5 of 8 fakes in the author's style were caught.
-- **Test generators.** Only two generator families were tested. A third diffusion model (e.g. [CONSTANT](https://github.com/duylebkHCM/CONSTANT), arXiv 2026) is the next test.
+- **Test generators.** Three generators were tested: two diffusion models that share the Stable Diffusion VAE, and fonts. A diffusion model with a different decoder, or a pen-plotter / robot-written fake, is still untested.
+- **Shared assembly.** CONSTANT and One-DM words were pasted into lines by the same code, so any artifact from that step is shared by both. This could inflate the CONSTANT result.
 - **Printing and scanning.** Not tested yet: fakes printed on paper and re-photographed.
+
+## Public demo
+`scripts/make_space.py` builds a detection-only Hugging Face Space in `hf_space/` (45 MB: code, final weights, threshold; no dataset images, no generator). The generator is left out of the public demo on purpose. Licences:
+- **IAM:** non-commercial research use, so the demo is non-commercial and ships no IAM images.
+- **One-DM:** MIT.
+- **Stable Diffusion VAE:** CreativeML OpenRAIL-M.
+- **Fonts:** OFL/Apache.
+- **CONSTANT:** no licence file in its repo, so it's used locally for evaluation only and nothing from it is redistributed.
 
 ## Responsible use
 The detector's output is a statistical signal, not proof. The app says so, and the threshold favours missing a fake over accusing an honest writer. The generator is meant for research and for training detectors. Its outputs are labelled as AI-generated and saved with a provenance record.
@@ -93,7 +107,7 @@ docs/PLAN.md           original milestone plan
 
 ## References
 - Dai et al., *One-DM: One-Shot Diffusion Mimicker for Handwritten Text Generation*, ECCV 2024.
-- *CONSTANT* (one-shot styled handwriting generation), arXiv:2603.07543, 2026. Code: github.com/duylebkHCM/CONSTANT.
+- Le, Pham, Vo, Mai & Tran, *CONSTANT: Towards High-Quality One-Shot Handwriting Generation with Patch Contrastive Enhancement and Style-Aware Quantization*, WACV 2026. Code: github.com/duylebkHCM/CONSTANT.
 - Carrière et al., *Beyond Human Forgeries: An Investigation into Detecting Diffusion-Generated Handwriting*, ICDAR 2023 Workshops.
 - Marti & Bunke, *The IAM-database*, IJDAR 2002 (line images via Teklia/IAM-line).
 - Selvaraju et al., *Grad-CAM*, ICCV 2017.
