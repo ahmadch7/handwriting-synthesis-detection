@@ -6,6 +6,8 @@ The generator exists to give the detector a realistic adversary to train against
 
 ![Detector on a real line and an AI-generated line, with Grad-CAM heatmaps](docs/figures/detect_examples.png)
 
+![Generator output: each STYLE IN line is a real handwriting sample, the lines under it are new text written in that style](docs/figures/generator_samples.png)
+
 ## Results
 
 The detector is a ResNet-18 trained on 64 px line images. Train, validation and test use **different writers** (IAM's writer-independent split). The flagging threshold is chosen on validation so that at most 1% of real handwriting is flagged, then applied to test without re-tuning.
