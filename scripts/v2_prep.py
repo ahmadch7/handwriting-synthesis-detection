@@ -1,4 +1,4 @@
-﻿"""V2 data prep (CPU, run once before the overnight job).
+"""V2 data prep (CPU, run once before the overnight job).
 
 1. Friends: render PDFs / copy photos into data/friends/<name>/pages/*.png (eval only).
 2. New REAL training lines from GNHK's *train* split (GNHK test split stays held out):

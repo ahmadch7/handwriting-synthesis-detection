@@ -1,4 +1,4 @@
-﻿"""Fourth generator: VATr++ (Vanherle et al., 2024; MIT; hf.co/blowing-up-groundhogs/vatrpp).
+"""Fourth generator: VATr++ (Vanherle et al., 2024; MIT; hf.co/blowing-up-groundhogs/vatrpp).
 A transformer generator with a convolutional (BigGAN-style) decoder: no diffusion, no
 Stable Diffusion VAE. It writes the WHOLE LINE in one pass (at_once=True), so unlike the
 One-DM / CONSTANT test fakes there are no pasted word seams.

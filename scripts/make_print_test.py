@@ -1,4 +1,4 @@
-﻿"""Print-and-rephotograph test sheet.
+"""Print-and-rephotograph test sheet.
 
 40 lines (20 real IAM test lines, 20 fakes: 10 One-DM, 5 CONSTANT, 5 unseen fonts), shuffled,
 one per row with wide gaps so the line splitter separates them, 10 rows per US-Letter page

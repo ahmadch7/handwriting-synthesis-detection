@@ -1,4 +1,4 @@
-﻿"""V2 fakes: One-DM lines in the styles of the NEW real writers (GNHK train/val).
+"""V2 fakes: One-DM lines in the styles of the NEW real writers (GNHK train/val).
 
 For each new real line, make one fake whose style comes from a DIFFERENT real line of
 the same split and whose text is n_words words from an IAM label line (n_words = the

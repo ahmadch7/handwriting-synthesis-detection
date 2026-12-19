@@ -1,4 +1,4 @@
-﻿"""V2 baseline: how often does the current detector flag REAL handwriting from strangers?
+"""V2 baseline: how often does the current detector flag REAL handwriting from strangers?
 
 GNHK (GoodNotes Handwriting Kollection, Lee et al., ICDAR 2021, CC BY 4.0) is 687
 phone photos of real English handwritten notes from several world regions. None of

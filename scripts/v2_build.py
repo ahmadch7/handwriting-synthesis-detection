@@ -1,4 +1,4 @@
-﻿"""V2 dataset = the V1 (mix) dataset + new GNHK-writer reals + One-DM fakes in those styles.
+"""V2 dataset = the V1 (mix) dataset + new GNHK-writer reals + One-DM fakes in those styles.
 
 data/v2/{train,val}/{real,fake} = data/m5_mix/{train,val} + data/v2_new/{train,val}
 data/v2/test = data/m5_mix/test (unchanged One-DM test, so V1 and V2 share it)

@@ -1,4 +1,4 @@
-﻿"""Compare detectors on every test set, the way the app scores (Detector.score_line /
+"""Compare detectors on every test set, the way the app scores (Detector.score_line /
 .analyze, each model at its OWN validation-chosen 1%-FPR threshold).
 
 python scripts/v2_compare.py --model v1   (or v2; results cached per model)

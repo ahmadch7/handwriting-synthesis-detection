@@ -1,4 +1,4 @@
-﻿"""Text-line gate experiment: a line can only count toward an AI verdict if it has at least
+"""Text-line gate experiment: a line can only count toward an AI verdict if it has at least
 MIN_BLOBS separate ink blobs (connected components, area >= 20 px at 64 px tall).
 Underlines, single strokes and slices of giant letters (line-splitter failures on photos of
 signs/marker text) have 1-2 blobs; real and generated 3-6 word lines have many.

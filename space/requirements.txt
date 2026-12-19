@@ -1,0 +1,2 @@
+hwsd @ git+https://github.com/ahmadch7/handwriting-synthesis-detection
+

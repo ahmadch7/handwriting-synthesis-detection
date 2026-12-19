@@ -1,4 +1,4 @@
-﻿"""Threshold + short-line-rule experiments on outputs/v2/linescores.csv (no GPU).
+"""Threshold + short-line-rule experiments on outputs/v2/linescores.csv (no GPU).
 
 Configs: model (v1 / v2), threshold source, min line width W (px at 64 px tall) below
 which a line can't be flagged on its own (it still counts toward the page mean? no -

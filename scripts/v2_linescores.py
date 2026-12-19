@@ -1,4 +1,4 @@
-﻿"""Score every line of every V2 test/val set with BOTH detectors in one pass, so threshold
+"""Score every line of every V2 test/val set with BOTH detectors in one pass, so threshold
 and short-line-rule experiments become table maths (outputs/v2/linescores.csv).
 
 Columns: set, item, line, label (0 real / 1 fake), width (px at 64 px tall, after

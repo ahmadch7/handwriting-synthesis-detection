@@ -1,4 +1,4 @@
-﻿"""IMGUR5K test split (Krishnan et al., CC BY-NC 4.0): fetch the images from imgur and
+"""IMGUR5K test split (Krishnan et al., CC BY-NC 4.0): fetch the images from imgur and
 keep only those whose MD5 matches the dataset's hash (imgur serves a placeholder for
 removed images, so a hash check is the only reliable way to know we got the real one)."""
 import hashlib, pathlib, sys, time, urllib.request

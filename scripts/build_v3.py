@@ -1,4 +1,4 @@
-﻿"""V3: three generator FAMILIES in training - diffusion (One-DM), fonts (group A), and
+"""V3: three generator FAMILIES in training - diffusion (One-DM), fonts (group A), and
 transformer/GAN (VATr++) - with the same number of fakes as V1, so only diversity changes.
 
 data/m7_v3/{train,val}: real = M3 reals; fake = 1/3 One-DM + 1/3 font-A + 1/3 VATr++.

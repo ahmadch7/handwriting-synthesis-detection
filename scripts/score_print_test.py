@@ -1,4 +1,4 @@
-﻿"""Score photos of the printed test sheet (scripts/make_print_test.py).
+"""Score photos of the printed test sheet (scripts/make_print_test.py).
 
 python scripts/score_print_test.py page1.jpg page2.jpg page3.jpg page4.jpg [--ckpt ... --metrics ...]
 Photos must be given in page order. Lines found on each photo are matched to the key by
