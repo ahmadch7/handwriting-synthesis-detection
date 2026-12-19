@@ -78,13 +78,30 @@ def random_stroke_width(arr: np.ndarray, rng: random.Random) -> np.ndarray:
     return arr
 
 
+def random_resolution(arr: np.ndarray, rng: random.Random, p: float) -> np.ndarray:
+    """With probability p, shrink the line to 40-80% and scale it back up, for BOTH classes.
+
+    V3 lesson: VATr++ draws at 32 px and the font fakes are rendered blurred, so most
+    fakes were softer than the (sharp, scanned) real lines and the detector learned
+    "blurry = AI" - which then flagged blurry phone photos of real notes. Giving real
+    lines the same random loss of resolution makes sharpness useless as evidence.
+    """
+    if p <= 0 or rng.random() >= p:
+        return arr
+    h, w = arr.shape
+    f = rng.uniform(0.4, 0.8)
+    small = cv2.resize(arr, (max(1, round(w * f)), max(1, round(h * f))), interpolation=cv2.INTER_AREA)
+    return cv2.resize(small, (w, h), interpolation=cv2.INTER_CUBIC)
+
+
 class HandwritingDataset(Dataset):
     def __init__(self, samples, train: bool = True, height: int = 64, width: int = CROP_W,
-                 normalize_height: bool = True):
+                 normalize_height: bool = True, res_aug: float = 0.0):
         self.samples = samples
         self.train = train
         self.h, self.w = height, width
         self.normalize_height = normalize_height
+        self.res_aug = res_aug
 
     def __len__(self) -> int:
         return len(self.samples)
@@ -111,6 +128,7 @@ class HandwritingDataset(Dataset):
             arr = normalize_text_height(arr, height=self.h)
         if self.train:
             arr = random_stroke_width(arr, random)
+            arr = random_resolution(arr, random, self.res_aug)
         arr = self._fit(arr)
         x = torch.from_numpy(arr.copy()).float().div(255.0).unsqueeze(0)  # (1, H, W)
         if self.train:

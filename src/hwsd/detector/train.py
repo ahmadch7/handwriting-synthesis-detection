@@ -20,6 +20,7 @@ from .model import build_detector
 class TrainConfig:
     data: str = "data"
     epochs: int = 10
+    res_aug: float = 0.0  # prob. of random down/up-scaling per training line (both classes)
     batch_size: int = 64
     lr: float = 3e-4
     weight_decay: float = 1e-4
@@ -90,7 +91,7 @@ def train(cfg: TrainConfig) -> dict:
         val_s = test_s
     print(f"train {len(train_s)} | val {len(val_s)} | test {len(test_s)} | device {device}")
 
-    train_dl = DataLoader(HandwritingDataset(train_s, train=True), cfg.batch_size,
+    train_dl = DataLoader(HandwritingDataset(train_s, train=True, res_aug=cfg.res_aug), cfg.batch_size,
                           shuffle=True, num_workers=cfg.num_workers, pin_memory=device == "cuda")
     val_dl = DataLoader(HandwritingDataset(val_s, train=False), cfg.batch_size,
                         num_workers=cfg.num_workers)

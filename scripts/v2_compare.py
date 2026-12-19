@@ -29,7 +29,9 @@ from eval_gnhk import decode, gt_lines  # noqa: E402
 from hwsd.detector.infer import Detector  # noqa: E402
 
 MODELS = {"v1": ("checkpoints/detector_mix.pt", "outputs/m5/mix_metrics.json"),
-          "v2": ("checkpoints/detector_v2.pt", "outputs/v2/metrics.json")}
+          "v2": ("checkpoints/detector_v2.pt", "outputs/v2/metrics.json"),
+          "v3": ("checkpoints/detector_v3.pt", "outputs/m7/metrics.json"),
+          "v3b": ("checkpoints/detector_v3b.pt", "outputs/m7b/metrics.json")}
 OUT = Path("outputs/v2")
 
 
@@ -83,7 +85,7 @@ def run(model: str, limit: int) -> None:
     det = Detector(ckpt, metrics)
     res = {"model": model, "ckpt": ckpt, "threshold": det.threshold}
     t0 = time.time()
-    lab = {"onedm_test": "data/m5_mix/test", "fonts_unseen": "data/m5_fontB/test", "constant": "data/m5_constant/test"}
+    lab = {"onedm_test": "data/m5_mix/test", "fonts_unseen": "data/m5_fontB/test", "constant": "data/m5_constant/test", "vatr": "data/m6_vatr/test"}
     for k, root in lab.items():
         res[k] = labelled(det, root); print(model, k, res[k], flush=True)
     s = line_scores(det, sorted(Path("data/real/ahmad").glob("*.png")))
@@ -103,10 +105,10 @@ def run(model: str, limit: int) -> None:
 
 
 def table() -> None:
-    R = {m: json.loads((OUT / f"compare_{m}.json").read_text()) for m in ("v1", "v2") if (OUT / f"compare_{m}.json").exists()}
+    R = {m: json.loads((OUT / f"compare_{m}.json").read_text()) for m in ("v1", "v2", "v3", "v3b") if (OUT / f"compare_{m}.json").exists()}
     pct = lambda x: f"{100 * x:.1f}%"
     rows = ["| Test set | Metric | " + " | ".join(m.upper() for m in R) + " |", "|---|---|" + "---|" * len(R)]
-    for k, name in (("onedm_test", "One-DM test"), ("fonts_unseen", "Unseen fonts"), ("constant", "CONSTANT")):
+    for k, name in (("onedm_test", "One-DM test"), ("fonts_unseen", "Unseen fonts"), ("constant", "CONSTANT"), ("vatr", "VATr++")):
         rows.append(f"| {name} | AUC / caught / real flagged | " + " | ".join(f"{R[m][k]['auc']:.4f} / {pct(R[m][k]['caught'])} / {pct(R[m][k]['real_flagged'])}" for m in R) + " |")
     rows.append("| Ahmad 356 lines | lines flagged | " + " | ".join(str(R[m]["ahmad"]["lines_flagged"]) for m in R) + " |")
     for k, name in (("gnhk_test", "GNHK test (phone photos)"), ("cvl", "CVL (scans, 310 writers)"), ("imgur5k", "IMGUR5K test"), ("friends", "Friends")):
