@@ -6,7 +6,7 @@ The generator exists to give the detector a realistic adversary to train against
 
 **Try it in your browser:** [ahmadch7.github.io/handwriting-synthesis-detection/demo](https://ahmadch7.github.io/handwriting-synthesis-detection/demo/) (the model runs locally in the page; images are never uploaded).
 
-**Technical report:** [Catching AI-Generated Handwriting: Cross-Generator Generalisation, Shortcuts, and False Alarms on Real Writers](paper/hwsd.pdf) (6 pages, LaTeX source in [`paper/`](paper/)).
+**Technical report:** [Catching AI-Generated Handwriting: Cross-Generator Generalisation, Shortcuts, and False Alarms on Real Writers](paper/hwsd.pdf) (7 pages, LaTeX source in [`paper/`](paper/)).
 
 ![Detector on a real line and an AI-generated line, with Grad-CAM heatmaps](docs/figures/detect_examples.png)
 
@@ -72,7 +72,9 @@ VATr++ (Vanherle et al., 2024; MIT) is a transformer generator with a GAN-style 
 - **The audit now measures image quality** (sharpness and high-frequency detail, `scripts/shortcut_check.py`). Run on the shipped detector's own training data, sharpness *alone* separates real from fake at AUC 0.80: every kind of fake is softer than scanned IAM lines. The shortcut was there from the start.
 - **V3c removed it from the data** (`scripts/build_v3c.py`): each real training line is shrunk and regrown to a sharpness drawn from the fakes, fakes untouched. The audit then reads chance (sharpness AUC 0.506). V3c caught 90% of VATr++ but less of everything else, and flagged 8 real pages: once sharpness is gone, every detector gets worse, so part of all their accuracy was sharpness.
 - **Why the shipped model still looks good on real photos:** the app binarises photos, so every real line it scores is crisp ink, which the detector reads as human. The flip side is a risk to test next: a fake that is printed and re-photographed is binarised into crisp ink too.
-- The rule set before the experiments was "ship only if it catches more without flagging more real writing". None did, so the shipped detector is unchanged. Its VATr++ blind spot and its reliance on sharpness are the main open problems.
+- **Printed and re-photographed fakes** (simulated: `scripts/sim_rephoto.py`, 350 lines laid out on pages, then perspective, defocus, uneven light, noise, phone resolution and JPEG). Through the app, the shipped detector's catch rate roughly halves: One-DM 96% -> 68%, CONSTANT 68% -> 38%, fonts 78% -> 32%, while real lines stay at 0.7% flagged. Scoring the grey photo pixels instead flags 25% of real lines, so that is not a fix.
+- **V4 trained on that capture chain** (`--photo-aug 0.5`, both classes): better on simulated photos (AUC 0.73 -> 0.90, One-DM 80%) but 189 IMGUR5K lines and 5 real pages flagged. Binarising the training fakes exposes faint seams between pasted words, which is likely what it learned; VATr++ (no seams) barely moved.
+- The rule set before the experiments was "ship only if it catches more without flagging more real writing". None of the six candidates did, so the shipped detector is unchanged. Its VATr++ blind spot, its reliance on sharpness, and print-and-rephotograph robustness are the main open problems. A real print test is prepared (`scripts/make_print_test.py`, `scripts/score_print_test.py`).
 
 ![Fakes caught per generator](docs/figures/catch_by_generator.png)
 
@@ -115,7 +117,7 @@ VATr++ (Vanherle et al., 2024; MIT) is a transformer generator with a GAN-style 
 - **Trade-off.** The validation-chosen threshold is cautious (0.94 for the final model). It flags no real writing but lets some fakes through: 5 of 8 fakes in the author's style were caught.
 - **Test generators.** Four generator families were tested: two diffusion models that share the Stable Diffusion VAE, fonts, and VATr++ (GAN/transformer). **The shipped detector catches only 14% of VATr++ fakes.** Pen-plotter / robot-written fakes are untested.
 - **Shared assembly.** CONSTANT and One-DM words were pasted into lines by the same code, so any artifact from that step is shared by both. This could inflate the CONSTANT result.
-- **Printing and scanning.** Not tested yet: fakes printed on paper and re-photographed.
+- **Printing and scanning.** In simulation, printing and re-photographing a fake roughly halves the chance it is caught (see above). A real printed test is prepared but not yet run.
 - **Line splitting on non-note photos.** Photos of signs or huge marker text can be cut into fragments (an underline, half a letter) that the classifier scores as AI. Pages are averaged over all lines, so no whole page was flagged, but single-line flags on such photos should be ignored.
 
 ## Public demo
