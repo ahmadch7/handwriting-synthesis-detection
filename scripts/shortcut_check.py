@@ -20,7 +20,11 @@ from sklearn.metrics import roc_auc_score
 from sklearn.preprocessing import StandardScaler
 
 NAMES = ["width", "mean", "std", "ink_frac", "ink_median", "paper_255_frac",
-         "ink_rows_frac", "edge_density"]
+         "ink_rows_frac", "edge_density",
+         # Image-quality statistics, added after V3: two generators (VATr++ at 32 px,
+         # blurred fonts) were much softer than real scans, the detector learned
+         # "blurry = AI", and the 8 original statistics could not see it.
+         "sharpness", "hf_ratio"]
 
 
 NORMALIZE = False
@@ -33,9 +37,14 @@ def features(path: Path) -> list[float]:
         im = normalize_text_height(im)
     ink = im < 128
     edges = cv2.Canny(im, 50, 150) > 0
+    sharp = cv2.Laplacian(im, cv2.CV_64F).var()          # variance of the Laplacian
+    h, w = im.shape                                         # detail lost by a 2x down/up round trip
+    rt = cv2.resize(cv2.resize(im, (max(1, w // 2), max(1, h // 2)), interpolation=cv2.INTER_AREA),
+                    (w, h), interpolation=cv2.INTER_LINEAR)
+    hf = float(np.abs(im.astype(np.float32) - rt).mean()) / (float(im.std()) + 1e-6)
     return [im.shape[1], im.mean(), im.std(), ink.mean(),
             float(np.median(im[ink])) if ink.any() else 255.0,
-            (im == 255).mean(), ink.any(axis=1).mean(), edges.mean()]
+            (im == 255).mean(), ink.any(axis=1).mean(), edges.mean(), sharp, hf]
 
 
 def load(root: Path, split: str):
@@ -50,6 +59,8 @@ def load(root: Path, split: str):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default="data/m3")
+    ap.add_argument("--eval-split", default="test",
+                    help="split to report on; use val when test has fewer generators than training")
     ap.add_argument("--normalize", action="store_true",
                     help="apply the detector loader's text-height normalisation first")
     a = ap.parse_args()
@@ -57,12 +68,12 @@ def main():
     NORMALIZE = a.normalize
     root = Path(a.data)
     Xtr, ytr = load(root, "train")
-    Xte, yte = load(root, "test")
+    Xte, yte = load(root, a.eval_split)
     sc = StandardScaler().fit(Xtr)
     clf = LogisticRegression(max_iter=1000).fit(sc.transform(Xtr), ytr)
     auc = roc_auc_score(yte, clf.predict_proba(sc.transform(Xte))[:, 1])
     print(f"train {len(ytr)}  test {len(yte)}")
-    print(f"ALL 8 STATS -> test AUC {auc:.3f}")
+    print(f"ALL {len(NAMES)} STATS -> {a.eval_split} AUC {auc:.3f}")
     print("single statistic AUC (0.5 = useless, far from 0.5 = leaks):")
     for i, n in enumerate(NAMES):
         a1 = roc_auc_score(yte, Xte[:, i])

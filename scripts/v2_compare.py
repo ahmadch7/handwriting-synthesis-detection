@@ -31,7 +31,8 @@ from hwsd.detector.infer import Detector  # noqa: E402
 MODELS = {"v1": ("checkpoints/detector_mix.pt", "outputs/m5/mix_metrics.json"),
           "v2": ("checkpoints/detector_v2.pt", "outputs/v2/metrics.json"),
           "v3": ("checkpoints/detector_v3.pt", "outputs/m7/metrics.json"),
-          "v3b": ("checkpoints/detector_v3b.pt", "outputs/m7b/metrics.json")}
+          "v3b": ("checkpoints/detector_v3b.pt", "outputs/m7b/metrics.json"),
+          "v3c": ("checkpoints/detector_v3c.pt", "outputs/m7c/metrics.json")}
 OUT = Path("outputs/v2")
 
 
@@ -105,7 +106,7 @@ def run(model: str, limit: int) -> None:
 
 
 def table() -> None:
-    R = {m: json.loads((OUT / f"compare_{m}.json").read_text()) for m in ("v1", "v2", "v3", "v3b") if (OUT / f"compare_{m}.json").exists()}
+    R = {m: json.loads((OUT / f"compare_{m}.json").read_text()) for m in ("v1", "v2", "v3", "v3b", "v3c") if (OUT / f"compare_{m}.json").exists()}
     pct = lambda x: f"{100 * x:.1f}%"
     rows = ["| Test set | Metric | " + " | ".join(m.upper() for m in R) + " |", "|---|---|" + "---|" * len(R)]
     for k, name in (("onedm_test", "One-DM test"), ("fonts_unseen", "Unseen fonts"), ("constant", "CONSTANT"), ("vatr", "VATr++")):
