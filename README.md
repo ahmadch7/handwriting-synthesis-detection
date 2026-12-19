@@ -4,6 +4,8 @@ A one-shot handwriting **generator** (writes any text in a person's style from o
 
 The generator exists to give the detector a realistic adversary to train against. Every generated sample is labelled and carries a provenance record.
 
+**Try it in your browser:** [ahmadch7.github.io/handwriting-synthesis-detection/demo](https://ahmadch7.github.io/handwriting-synthesis-detection/demo/) (the model runs locally in the page; images are never uploaded).
+
 **Technical report:** [Catching AI-Generated Handwriting: Cross-Generator Generalisation, Shortcuts, and False Alarms on Real Writers](paper/hwsd.pdf) (5 pages, LaTeX source in [`paper/`](paper/)).
 
 ![Detector on a real line and an AI-generated line, with Grad-CAM heatmaps](docs/figures/detect_examples.png)
@@ -114,7 +116,7 @@ VATr++ (Vanherle et al., 2024; MIT) is a transformer generator with a GAN-style 
 - **Line splitting on non-note photos.** Photos of signs or huge marker text can be cut into fragments (an underline, half a letter) that the classifier scores as AI. Pages are averaged over all lines, so no whole page was flagged, but single-line flags on such photos should be ignored.
 
 ## Public demo
-A detection-only Hugging Face Space: `app.py` + a `requirements.txt` that installs this package from GitHub (ONNX weights, CPU, no PyTorch, no dataset images, no generator). The generator is left out of the public demo on purpose. Licences:
+**Browser demo (`demo/index.html`, GitHub Pages).** The same ONNX model and the same preprocessing, ported to JavaScript (OpenCV.js + onnxruntime-web), run entirely in the visitor's browser, so handwriting is never uploaded. On test pages its scores match the Python package to within 0.0002, with identical line splits. A Gradio version for Hugging Face Spaces is in `space/` (Gradio Spaces now need a paid plan). The generator is left out of every public demo on purpose. Licences:
 - **IAM:** non-commercial research use, so the demo is non-commercial and ships no IAM images.
 - **One-DM:** MIT.
 - **Stable Diffusion VAE:** CreativeML OpenRAIL-M.

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI handwriting detector (runs in your browser)</title>
+<style>
+  :root { --ink:#1d2430; --muted:#5b6575; --line:#e3e7ee; --bg:#fbfbfc; --card:#fff; --ai:#b42318; --mid:#b54708; --hum:#067647; --accent:#2b6cb0; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width: 980px; margin: 0 auto; padding: 28px 20px 60px; }
+  h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); margin: 0 0 18px; }
+  .note { border:1px solid var(--line); background:var(--card); border-radius:10px; padding:12px 14px; font-size:14px; color:var(--muted); }
+  .note b { color: var(--ink); }
+  .drop { display:block; margin-top:18px; border:2px dashed #c6cdd8; border-radius:12px; background:var(--card); padding:28px; text-align:center; cursor:pointer; transition:border-color .15s; }
+  .drop:hover, .drop.over { border-color: var(--accent); }
+  .drop input { display:none; }
+  .drop .big { font-weight:600; font-size:16px; }
+  #status { margin:16px 0 0; color:var(--muted); min-height:1.4em; }
+  #verdict { display:none; margin-top:18px; border:1px solid var(--line); border-radius:12px; background:var(--card); padding:16px 18px; }
+  #verdict .label { font-size:20px; font-weight:700; }
+  .ai { color: var(--ai); } .mid { color: var(--mid); } .hum { color: var(--hum); }
+  .bar { height:8px; border-radius:4px; background:linear-gradient(90deg,#d1fadf,#fef0c7 47%,#fee4e2 94%); position:relative; margin:10px 0 4px; }
+  .bar i { position:absolute; top:-4px; width:3px; height:16px; background:var(--ink); border-radius:2px; }
+  .bar s { position:absolute; top:-6px; width:1px; height:20px; background:#98a2b3; }
+  .small { font-size:13px; color:var(--muted); }
+  #lines { margin-top:14px; display:grid; gap:10px; }
+  .ln { border:1px solid var(--line); border-radius:10px; background:var(--card); padding:8px 10px; }
+  .ln .hd { display:flex; justify-content:space-between; font-size:13px; color:var(--muted); margin-bottom:4px; }
+  .ln canvas { max-width:100%; height:auto; display:block; image-rendering:auto; }
+  #preview { max-width:100%; max-height:280px; margin-top:12px; border-radius:8px; border:1px solid var(--line); display:none; }
+  footer { margin-top:28px; font-size:13px; color:var(--muted); }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Is this handwriting AI-generated?</h1>
+  <p class="sub">Upload a photo or scan of handwriting. The page splits it into lines, scores each line with the detector from
+    <a href="https://github.com/ahmadch7/handwriting-synthesis-detection">handwriting-synthesis-detection</a>, and shows a heatmap of the strokes that pushed the score toward "AI".</p>
+  <div class="note">
+    <b>Your image never leaves your device.</b> The model (45&nbsp;MB, downloaded once) runs inside this browser tab; nothing is uploaded.<br>
+    <b>This is a statistical signal, not proof.</b> The threshold is set so that real handwriting is almost never flagged (0 of 1,623 real pages in testing), so some fakes get through on purpose. The detector misses most fakes from some generators (it catches only 14% from VATr++). Never use it as the only evidence against a person.
+  </div>
+
+  <label class="drop" id="drop">
+    <input type="file" id="file" accept="image/*">
+    <div class="big">Choose an image, or drop it here</div>
+    <div class="small">JPG or PNG: a page of notes or a single line</div>
+  </label>
+  <img id="preview" alt="">
+  <div id="status">Loading the detector…</div>
+
+  <section id="verdict">
+    <div class="label" id="vlabel"></div>
+    <div class="bar"><s id="vhalf"></s><s id="vthr"></s><i id="vmark"></i></div>
+    <div class="small" id="vtext"></div>
+  </section>
+  <div id="lines"></div>
+
+  <footer>Detector: ResNet-18 trained on IAM handwriting (non-commercial research use) vs. fakes from One-DM and handwriting fonts.
+    Method, results, limitations and the technical report are in the <a href="https://github.com/ahmadch7/handwriting-synthesis-detection">GitHub repo</a>.
+    Made by Ahmad Chahoud, Electronic Systems Engineering, Conestoga College.</footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@techstark/opencv-js@4.10.0-release.1/dist/opencv.js"></script>
+<script>
+// Port of hwsd.preprocess.pipeline + hwsd.detector.infer (Python) to the browser.
+// Every constant matches the Python package so scores agree with `hwsd-detect`.
+const MODEL_URL = "../src/hwsd/weights/detector_mix.onnx";
+const META_URL = "../src/hwsd/weights/detector_mix.json";
+const CROP_W = 256, H = 64, INK_THRESHOLD = 0.6;
+let session = null, threshold = 0.5, cvReady = null;
+const $ = id => document.getElementById(id);
+const status = t => { $("status").textContent = t; };
+
+// Python's round() rounds halves to even; JS Math.round does not. Sizes must match.
+function pyRound(x) { const f = Math.floor(x), d = x - f; if (d > 0.5) return f + 1; if (d < 0.5) return f; return f % 2 === 0 ? f : f + 1; }
+
+async function getCv() {
+  // opencv.js builds differ: window.cv may be a Promise, a module that is still
+  // compiling, or ready already. Poll instead of relying on onRuntimeInitialized,
+  // which never fires if the runtime finished before the handler was attached.
+  if (!cvReady) cvReady = (async () => {
+    for (let i = 0; i < 600; i++) {
+      const c = window.cv;
+      if (c && c.Mat) return c;
+      // Emscripten modules are "thenable" and resolve to themselves, so `await`
+      // on them never finishes. Register a callback once instead and keep polling.
+      if (c && typeof c.then === "function" && !c.__hwsdHooked) {
+        c.__hwsdHooked = true;
+        c.then(m => { if (m && m.Mat) { delete m.then; window.cv = m; } });
+      }
+      await new Promise(r => setTimeout(r, 100));
+    }
+    throw new Error("OpenCV.js did not load");
+  })();
+  return cvReady;
+}
+
+function rect(cv, w, h) { return cv.getStructuringElement(cv.MORPH_RECT, new cv.Size(w, h)); }
+
+function removeRules(cv, ink) {               // ink: CV_8U 0/1
+  const length = Math.max(40, Math.floor(ink.cols / 20));
+  const hor = new cv.Mat(), ver = new cv.Mat();
+  let k = rect(cv, length, 1); cv.morphologyEx(ink, hor, cv.MORPH_OPEN, k); k.delete();
+  k = rect(cv, 1, length); cv.morphologyEx(ink, ver, cv.MORPH_OPEN, k); k.delete();
+  const a = ink.data, h = hor.data, v = ver.data;
+  for (let i = 0; i < a.length; i++) if (h[i] | v[i]) a[i] = 0;
+  hor.delete(); ver.delete();
+}
+
+function dropJunk(cv, ink, minArea = 15) {
+  const lab = new cv.Mat(), st = new cv.Mat(), ce = new cv.Mat();
+  const n = cv.connectedComponentsWithStats(ink, lab, st, ce, 8, cv.CV_32S);
+  const w = ink.cols, h = ink.rows, s = st.data32S, keep = new Uint8Array(n);
+  for (let i = 1; i < n; i++) {
+    const x = s[i*5], y = s[i*5+1], bw = s[i*5+2], bh = s[i*5+3], area = s[i*5+4];
+    const border = x <= 2 || y <= 2 || x + bw >= w - 3 || y + bh >= h - 3;
+    keep[i] = (area >= minArea && !border) ? 1 : 0;
+  }
+  const L = lab.data32S, a = ink.data;
+  for (let i = 0; i < a.length; i++) a[i] = keep[L[i]];
+  lab.delete(); st.delete(); ce.delete();
+}
+
+function dropBindingHoles(cv, ink, minCount = 12) {
+  const lab = new cv.Mat(), st = new cv.Mat(), ce = new cv.Mat();
+  const n = cv.connectedComponentsWithStats(ink, lab, st, ce, 8, cv.CV_32S);
+  if (n <= 1) { lab.delete(); st.delete(); ce.delete(); return; }
+  const w = ink.cols, h = ink.rows, s = st.data32S, c = ce.data64F;
+  const cand = [], band = [];
+  for (let i = 1; i < n; i++) {
+    const cx = c[i*2], small = s[i*5+2] < 0.05*w && s[i*5+3] < 0.05*h, margin = cx < 0.15*w || cx > 0.85*w;
+    cand[i] = small && margin; band[i] = Math.floor(cx / (0.025*w));
+  }
+  const drop = new Uint8Array(n), counts = new Map();
+  for (let i = 1; i < n; i++) if (cand[i]) counts.set(band[i], (counts.get(band[i]) || 0) + 1);
+  for (const [b, cnt] of counts) if (cnt >= minCount) for (let i = 1; i < n; i++) if (cand[i] && Math.abs(band[i] - b) <= 1) drop[i] = 1;
+  const L = lab.data32S, a = ink.data;
+  for (let i = 0; i < a.length; i++) if (drop[L[i]]) a[i] = 0;
+  lab.delete(); st.delete(); ce.delete();
+}
+
+function binarize(cv, gray) {                 // returns CV_8U: ink 0, paper 255
+  const g = new cv.Mat(); cv.medianBlur(gray, g, 3);
+  const k = Math.max(31, Math.floor(Math.min(g.rows, g.cols) / 40) | 1);
+  const bg = new cv.Mat(), kk = rect(cv, k, k);
+  cv.morphologyEx(g, bg, cv.MORPH_CLOSE, kk); kk.delete(); cv.medianBlur(bg, bg, 21);
+  const ink = new cv.Mat(g.rows, g.cols, cv.CV_8U), gd = g.data, bd = bg.data, id = ink.data;
+  for (let i = 0; i < gd.length; i++) id[i] = (Math.fround(gd[i]) / Math.max(bd[i], 1)) < INK_THRESHOLD ? 1 : 0;
+  g.delete(); bg.delete();
+  removeRules(cv, ink); dropJunk(cv, ink); dropBindingHoles(cv, ink);
+  const out = new cv.Mat(ink.rows, ink.cols, cv.CV_8U), od = out.data;
+  for (let i = 0; i < id.length; i++) od[i] = id[i] ? 0 : 255;
+  ink.delete(); return out;
+}
+
+function estimateSkew(cv, binary) {
+  const ink = new cv.Mat(binary.rows, binary.cols, cv.CV_8U);
+  let nz = 0; for (let i = 0; i < binary.data.length; i++) { const v = binary.data[i] < 128 ? 255 : 0; ink.data[i] = v; if (v) nz++; }
+  if (nz < 50) { ink.delete(); return 0; }
+  const scale = Math.min(1, 600 / ink.cols), small = new cv.Mat();
+  cv.resize(ink, small, new cv.Size(0, 0), scale, scale, cv.INTER_AREA); ink.delete();
+  const w = small.cols, h = small.rows, rot = new cv.Mat();
+  let best = 0, bestScore = -1;
+  for (let k = 0; k <= 40; k++) {
+    const angle = -10 + 0.5 * k, M = cv.getRotationMatrix2D(new cv.Point(w / 2, h / 2), angle, 1);
+    cv.warpAffine(small, rot, M, new cv.Size(w, h)); M.delete();
+    const d = rot.data, rows = new Float64Array(h);
+    for (let y = 0; y < h; y++) { let s = 0; for (let x = 0; x < w; x++) s += d[y*w + x]; rows[y] = s; }
+    let mean = 0; for (const r of rows) mean += r; mean /= h;
+    let v = 0; for (const r of rows) v += (r - mean) ** 2; v /= h;
+    if (v > bestScore) { best = angle; bestScore = v; }
+  }
+  small.delete(); rot.delete(); return best;
+}
+
+function deskew(cv, binary) {
+  const angle = estimateSkew(cv, binary);
+  if (Math.abs(angle) < 0.3) return binary;
+  const M = cv.getRotationMatrix2D(new cv.Point(binary.cols / 2, binary.rows / 2), angle, 1), out = new cv.Mat();
+  cv.warpAffine(binary, out, M, new cv.Size(binary.cols, binary.rows), cv.INTER_NEAREST, cv.BORDER_CONSTANT, new cv.Scalar(255));
+  M.delete(); binary.delete(); return out;
+}
+
+function cropToInk(cv, m, pad = 4) {
+  let y0 = Infinity, y1 = -1, x0 = Infinity, x1 = -1; const w = m.cols, d = m.data;
+  for (let y = 0; y < m.rows; y++) for (let x = 0; x < w; x++) if (d[y*w + x] < 128) { if (y < y0) y0 = y; if (y > y1) y1 = y; if (x < x0) x0 = x; if (x > x1) x1 = x; }
+  if (y1 < 0) return m.clone();
+  const a = Math.max(y0 - pad, 0), b = Math.min(y1 + pad + 1, m.rows), c = Math.max(x0 - pad, 0), e = Math.min(x1 + pad + 1, m.cols);
+  return m.roi(new cv.Rect(c, a, e - c, b - a)).clone();
+}
+
+function splitLines(cv, binary, minGap = 3, minHeight = 8) {
+  const w = binary.cols, h = binary.rows, d = binary.data, thr = Math.max(1, Math.floor(0.01 * w));
+  const isText = new Array(h);
+  for (let y = 0; y < h; y++) { let c = 0; for (let x = 0; x < w; x++) if (d[y*w + x] < 128) c++; isText[y] = c > thr; }
+  const spans = []; let start = null, gap = 0;
+  for (let y = 0; y < h; y++) {
+    if (isText[y]) { if (start === null) start = y; gap = 0; }
+    else if (start !== null) { gap++; if (gap >= minGap) { const end = y - gap + 1; if (end - start >= minHeight) spans.push([start, end]); start = null; gap = 0; } }
+  }
+  if (start !== null && h - start >= minHeight) spans.push([start, h]);
+  let lines = spans.map(([a, b]) => { const r = binary.roi(new cv.Rect(0, a, w, b - a)); const c = cropToInk(cv, r); r.delete(); return c; });
+  if (lines.length) {
+    const hs = lines.map(l => l.rows).sort((p, q) => p - q), n = hs.length;
+    const med = n % 2 ? hs[(n - 1) / 2] : (hs[n/2 - 1] + hs[n/2]) / 2;
+    const kept = [];
+    for (const l of lines) { if (l.rows >= 0.5 * med && l.cols / l.rows < 60) kept.push(l); else l.delete(); }
+    lines = kept;
+  }
+  return lines;
+}
+
+function normalizeHeight(cv, line) {          // pipeline.normalize_height
+  const nw = Math.max(1, pyRound(line.cols * H / line.rows)), out = new cv.Mat();
+  cv.resize(line, out, new cv.Size(nw, H), 0, 0, line.rows > H ? cv.INTER_AREA : cv.INTER_CUBIC); return out;
+}
+
+function preprocessPhoto(cv, gray) {
+  let bin = binarize(cv, gray); bin = deskew(cv, bin);
+  const ls = splitLines(cv, bin); bin.delete();
+  return ls.map(l => { const n = normalizeHeight(cv, l); l.delete(); return n; });
+}
+
+function normalizeTextHeight(cv, arr, pad = 4) { // lines.normalize_text_height
+  const w = arr.cols, d = arr.data; let r0 = -1, r1 = -1;
+  for (let y = 0; y < arr.rows; y++) { for (let x = 0; x < w; x++) if (d[y*w + x] < 160) { if (r0 < 0) r0 = y; r1 = y; break; } }
+  if (r0 < 0) return arr.clone();
+  const y0 = Math.max(r0 - pad, 0), y1 = Math.min(r1 + pad + 1, arr.rows);
+  const c = arr.roi(new cv.Rect(0, y0, w, y1 - y0)), nw = Math.max(1, pyRound(c.cols * H / c.rows)), out = new cv.Mat();
+  cv.resize(c, out, new cv.Size(nw, H), 0, 0, cv.INTER_AREA); c.delete(); return out;
+}
+
+async function scoreLine(cv, raw) {
+  const line = normalizeTextHeight(cv, raw), lw = line.cols, W = Math.max(lw, CROP_W);
+  const padded = new Uint8Array(H * W).fill(255);
+  for (let y = 0; y < H; y++) padded.set(line.data.subarray(y*lw, y*lw + lw), y*W);
+  const xs = []; for (let x = 0; x <= W - CROP_W; x += CROP_W / 2) xs.push(x);
+  if (xs[xs.length - 1] !== W - CROP_W) xs.push(W - CROP_W);
+  const batch = new Float32Array(xs.length * H * CROP_W);
+  xs.forEach((x0, k) => { for (let y = 0; y < H; y++) for (let x = 0; x < CROP_W; x++) batch[k*H*CROP_W + y*CROP_W + x] = padded[y*W + x0 + x] / 255; });
+  const out = await session.run({ windows: new ort.Tensor("float32", batch, [xs.length, 1, H, CROP_W]) });
+  const logit = out.logit.data, cam = out.cam.data, [ , ch, cw] = out.cam.dims;
+  let mean = 0; for (const l of logit) mean += 1 / (1 + Math.exp(-l)); mean /= logit.length;
+  // Heatmap: each window's CAM resized (bilinear) to 256x64, overlapping windows averaged.
+  const heat = new Float32Array(H * W), cnt = new Float32Array(H * W);
+  xs.forEach((x0, k) => {
+    const src = cv.matFromArray(ch, cw, cv.CV_32F, Array.from(cam.subarray(k*ch*cw, (k+1)*ch*cw))), dst = new cv.Mat();
+    cv.resize(src, dst, new cv.Size(CROP_W, H), 0, 0, cv.INTER_LINEAR);
+    for (let y = 0; y < H; y++) for (let x = 0; x < CROP_W; x++) { heat[y*W + x0 + x] += dst.data32F[y*CROP_W + x]; cnt[y*W + x0 + x] += 1; }
+    src.delete(); dst.delete();
+  });
+  let mx = 0; for (let i = 0; i < heat.length; i++) { heat[i] /= Math.max(cnt[i], 1); if (i % W < lw && heat[i] > mx) mx = heat[i]; }
+  const img = new Uint8Array(line.data); line.delete();
+  return { score: mean, img, heat, lw, W, mx };
+}
+
+function jet(v) { // ~ cv2.COLORMAP_JET
+  const r = Math.min(Math.max(1.5 - Math.abs(4*v - 3), 0), 1), g = Math.min(Math.max(1.5 - Math.abs(4*v - 2), 0), 1), b = Math.min(Math.max(1.5 - Math.abs(4*v - 1), 0), 1);
+  return [r*255, g*255, b*255];
+}
+
+function drawLine(res) {
+  const c = document.createElement("canvas"); c.width = res.lw; c.height = H;
+  const ctx = c.getContext("2d"), im = ctx.createImageData(res.lw, H);
+  for (let y = 0; y < H; y++) for (let x = 0; x < res.lw; x++) {
+    const g = res.img[y*res.lw + x], v = res.mx > 0 ? res.heat[y*res.W + x] / res.mx : 0, [r, gg, b] = jet(v), o = (y*res.lw + x) * 4;
+    im.data[o] = 0.6*g + 0.4*r; im.data[o+1] = 0.6*g + 0.4*gg; im.data[o+2] = 0.6*g + 0.4*b; im.data[o+3] = 255;
+  }
+  ctx.putImageData(im, 0, 0); return c;
+}
+
+function labelFor(s) { return s >= threshold ? ["Likely AI-generated", "ai"] : s >= threshold / 2 ? ["Inconclusive", "mid"] : ["Likely human-written", "hum"]; }
+
+async function analyzeImage(imgEl) {
+  const cv = await getCv();
+  const cnv = document.createElement("canvas"); cnv.width = imgEl.naturalWidth; cnv.height = imgEl.naturalHeight;
+  cnv.getContext("2d").drawImage(imgEl, 0, 0);
+  const rgba = cv.matFromImageData(cnv.getContext("2d").getImageData(0, 0, cnv.width, cnv.height)), gray = new cv.Mat();
+  cv.cvtColor(rgba, gray, cv.COLOR_RGBA2GRAY); rgba.delete();
+  let lines;
+  if (gray.cols / gray.rows > 4 && gray.rows <= 200) lines = [gray.clone()];        // already a single line crop
+  else { lines = preprocessPhoto(cv, gray); if (!lines.length) lines = [gray.clone()]; }
+  gray.delete();
+  const results = [];
+  for (let i = 0; i < lines.length; i++) { status(`Scoring line ${i + 1} of ${lines.length}…`); results.push(await scoreLine(cv, lines[i])); lines[i].delete(); }
+  return results;
+}
+
+function show(results) {
+  const page = results.reduce((a, r) => a + r.score, 0) / results.length, [lab, cls] = labelFor(page);
+  $("verdict").style.display = "block"; $("vlabel").textContent = lab; $("vlabel").className = "label " + cls;
+  $("vmark").style.left = `calc(${(page * 100).toFixed(2)}% - 1px)`;
+  $("vthr").style.left = `${threshold * 100}%`; $("vhalf").style.left = `${threshold * 50}%`;
+  $("vtext").textContent = `Score ${page.toFixed(3)} (0 = human, 1 = AI), mean over ${results.length} line(s). Flagged as AI at ${threshold.toFixed(3)} or above; inconclusive from ${(threshold / 2).toFixed(3)}.`;
+  const box = $("lines"); box.innerHTML = "";
+  results.forEach((r, i) => {
+    const d = document.createElement("div"), [l, c] = labelFor(r.score); d.className = "ln";
+    d.innerHTML = `<div class="hd"><span>Line ${i + 1}</span><span class="${c}">${r.score.toFixed(3)} · ${l}</span></div>`;
+    d.appendChild(drawLine(r)); box.appendChild(d);
+  });
+  status("Done. Brighter colours = strokes that pushed the score toward AI.");
+}
+
+async function handle(file) {
+  if (!file || !session) return;
+  const url = URL.createObjectURL(file), img = $("preview");
+  img.src = url; img.style.display = "block"; await img.decode();
+  $("verdict").style.display = "none"; $("lines").innerHTML = ""; status("Finding lines…");
+  await new Promise(r => setTimeout(r, 30));
+  try { show(await analyzeImage(img)); } catch (e) { console.error(e); status("Could not analyse this image: " + e.message); }
+}
+
+async function init() {
+  try {
+    ort.env.wasm.numThreads = 1;
+    const [meta] = await Promise.all([fetch(META_URL).then(r => r.json()), getCv()]);
+    threshold = meta.threshold_1pct_fpr_from_val;
+    status("Downloading the model (45 MB, once)…");
+    session = await ort.InferenceSession.create(MODEL_URL, { executionProviders: ["wasm"] });
+    status("Ready. Choose an image.");
+  } catch (e) { console.error(e); status("The detector failed to load: " + e.message); }
+}
+
+$("file").addEventListener("change", e => handle(e.target.files[0]));
+const drop = $("drop");
+["dragenter", "dragover"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave", "drop"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", e => handle(e.dataTransfer.files[0]));
+window.hwsdDemo = { analyzeImage, ready: () => !!session, threshold: () => threshold };   // used by tests
+init();
+</script>
+</body>
+</html>
