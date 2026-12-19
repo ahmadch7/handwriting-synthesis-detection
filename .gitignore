@@ -36,3 +36,13 @@ data/m5_fontB/
 hf_space/
 data/m5_constant/
 !src/hwsd/weights/detector_mix.onnx
+
+# Friends' handwriting: consent covers local testing only, never commit
+data/friends/
+# GNHK (CC BY 4.0) - big, re-download from HF instead
+data/gnhk/
+# V2 datasets (CVL / IMGUR5K are CC BY-NC; all big) and generated V2 data
+data/cvl/
+data/imgur5k/
+data/v2/
+data/v2_new/

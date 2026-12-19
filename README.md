@@ -24,6 +24,32 @@ The detector is a ResNet-18 trained on 64 px line images. Train, validation and 
 
 Out-of-distribution check on the author's own handwriting (356 lines from phone and iPad photos, never used in training): the final detector flagged **0 of 356**.
 
+### False alarms on real handwriting from strangers
+
+A detector for teachers is only usable if it almost never accuses a real writer, so the final detector was run, unchanged, on four sets of real handwriting it never saw in training. Each was scored the way the app scores (whole photo -> line split -> 256 px windows), at the same 0.94 threshold.
+
+| Real handwriting (never trained on) | Source | Pages flagged as AI | Lines flagged as AI |
+|---|---|---|---|
+| GNHK test split: phone photos of notes from Africa, Asia, Europe, N. America | Lee et al. 2021 | 0 / 172 | 1 / 2,068 |
+| CVL: scanned pages, 310 writers (texts 1-2 each) | Kleber et al. 2013 | 0 / 620 | 0 / 3,931 |
+| IMGUR5K test: photos of handwriting posted to imgur | Krishnan et al. 2021 | 0 / 819 | 2 / 4,821 |
+| Friends: tablet ink and phone photos (3 people) | collected with consent | 0 / 12 | 0 / 235 |
+| **Total** | | **0 / 1,623** | **3 / 11,055 (0.03%)** |
+
+Two of the three flagged lines are not handwriting lines at all: the line splitter cut an underline and a slice of a giant marker letter out of photos of signs. (Scored this way, sliding windows over the whole line, CONSTANT is caught 69% of the time rather than the 77% in the table above, which used one centre crop per line.)
+
+### V2 experiment: more training data from the same generator did not help
+V2 added 1,678 GNHK lines from new writers and 1,678 One-DM fakes in those writers' styles, then re-picked the threshold on validation (`scripts/v2_*.py`, overnight on the 2060).
+
+| | V1 (shipped) | V2, 1% FPR threshold | V2, zero-false-alarm threshold |
+|---|---|---|---|
+| One-DM caught | 96.1% | **99.7%** | 98.7% |
+| Unseen fonts caught | 77.0% | 77.4% | 71.7% |
+| CONSTANT caught | 69.4% | 69.1% | **56.6%** |
+| Real lines flagged (11,411) | 3 | 9 | 2 |
+
+V2 got better only on the generator it was trained on. Made as strict as V1, it lost 13 points on the unseen diffusion model: more One-DM data made the detector *more* One-DM-specific. Two other fixes were tested and rejected for the same reason: ignoring short lines (fakes are short too, so catch fell 10+ points) and requiring at least three ink blobs per line (removes 2 false alarms but skips up to 5% of joined-up script fakes). V1 stays the shipped model. The way forward is more *kinds* of generator, not more samples from one.
+
 ### What the numbers say
 1. **Catching fakes from the generator you trained on is the easy part.** A logistic regression on 8 image statistics already reaches AUC 0.906 on One-DM fakes.
 2. **A detector trained on one generator learns that generator's fingerprint.** On fakes from a generator it never saw, detection fell from 99% to 26%.
@@ -64,6 +90,7 @@ Out-of-distribution check on the author's own handwriting (356 lines from phone 
 - **Test generators.** Three generators were tested: two diffusion models that share the Stable Diffusion VAE, and fonts. A diffusion model with a different decoder, or a pen-plotter / robot-written fake, is still untested.
 - **Shared assembly.** CONSTANT and One-DM words were pasted into lines by the same code, so any artifact from that step is shared by both. This could inflate the CONSTANT result.
 - **Printing and scanning.** Not tested yet: fakes printed on paper and re-photographed.
+- **Line splitting on non-note photos.** Photos of signs or huge marker text can be cut into fragments (an underline, half a letter) that the classifier scores as AI. Pages are averaged over all lines, so no whole page was flagged, but single-line flags on such photos should be ignored.
 
 ## Public demo
 `scripts/make_space.py` builds a detection-only Hugging Face Space in `hf_space/` (45 MB: code, final weights, threshold; no dataset images, no generator). The generator is left out of the public demo on purpose. Licences:
@@ -129,3 +156,6 @@ Code: [MIT](LICENSE). Bundled detector weights: non-commercial research and educ
 - Carrière et al., *Beyond Human Forgeries: An Investigation into Detecting Diffusion-Generated Handwriting*, ICDAR 2023 Workshops.
 - Marti & Bunke, *The IAM-database*, IJDAR 2002 (line images via Teklia/IAM-line).
 - Selvaraju et al., *Grad-CAM*, ICCV 2017.
+- Lee, Chung & Lee, *GNHK: A Dataset for English Handwriting in the Wild*, ICDAR 2021 (CC BY 4.0).
+- Kleber, Fiel, Diem & Sablatnig, *CVL-DataBase*, ICDAR 2013 (CC BY-NC 4.0).
+- Krishnan et al., *TextStyleBrush* / IMGUR5K handwriting dataset, 2021 (CC BY-NC 4.0).
