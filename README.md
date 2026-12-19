@@ -4,6 +4,8 @@ A one-shot handwriting **generator** (writes any text in a person's style from o
 
 The generator exists to give the detector a realistic adversary to train against. Every generated sample is labelled and carries a provenance record.
 
+**Technical report:** [Catching AI-Generated Handwriting: Cross-Generator Generalisation, Shortcuts, and False Alarms on Real Writers](paper/hwsd.pdf) (5 pages, LaTeX source in [`paper/`](paper/)).
+
 ![Detector on a real line and an AI-generated line, with Grad-CAM heatmaps](docs/figures/detect_examples.png)
 
 ![Generator output: each STYLE IN line is a real handwriting sample, the lines under it are new text written in that style](docs/figures/generator_samples.png)
@@ -50,6 +52,25 @@ V2 added 1,678 GNHK lines from new writers and 1,678 One-DM fakes in those write
 
 V2 got better only on the generator it was trained on. Made as strict as V1, it lost 13 points on the unseen diffusion model: more One-DM data made the detector *more* One-DM-specific. Two other fixes were tested and rejected for the same reason: ignoring short lines (fakes are short too, so catch fell 10+ points) and requiring at least three ink blobs per line (removes 2 false alarms but skips up to 5% of joined-up script fakes). V1 stays the shipped model. The way forward is more *kinds* of generator, not more samples from one.
 
+### Fourth generator: VATr++, and two models that did not ship
+VATr++ (Vanherle et al., 2024; MIT) is a transformer generator with a GAN-style convolutional decoder: no diffusion, no Stable Diffusion VAE, and it writes whole lines in one pass, so its fakes have no pasted word seams. It was run with the same style images and texts as the One-DM test fakes (`scripts/vatr_driver.py`).
+
+| Test generator (centre crop) | One-DM only | **Shipped (One-DM + fonts)** | V3: + VATr++ | V3b: V3 + resolution augmentation |
+|---|---|---|---|---|
+| One-DM | 99.4% | 97.6% | 97.1% | 88.4% |
+| Held-out fonts | 25.7% | 80.3% | 93.9% | 75.0% |
+| CONSTANT (held out) | 84.3% | 77.3% | 83.3% | 59.0% |
+| VATr++ | 40.0% | **14.3%** | 99.9% | 83.7% |
+| Real pages flagged (1,623) | - | **0** | 2 | 2 |
+| Real lines flagged (11,411) | - | **3** | 210 | 3 |
+
+- **The shipped detector mostly misses VATr++** (14%, AUC 0.905). Training on diffusion + fonts did not teach it what a GAN/transformer generator leaves behind.
+- **V3 (three generator families) looked better on every generator, then failed on real data:** 188 IMGUR5K lines and one CVL page flagged. VATr++ draws at 32 px and the training fonts are blurred, so two thirds of V3's fakes were softer than real scans and the model learned "blurry = AI". The 8-statistic shortcut audit had no sharpness statistic, so it missed this.
+- **V3b fixed the shortcut** by randomly lowering the resolution of real *and* fake lines during training (`--res-aug 0.5`), but lost 9-18 points on One-DM and CONSTANT and still flagged 2 single-line web photos as whole pages.
+- The rule set before the experiment was "ship only if it catches more without flagging more real writing". Neither did, so the shipped detector is unchanged. Its VATr++ blind spot is the main open problem.
+
+![Fakes caught per generator](docs/figures/catch_by_generator.png)
+
 ### What the numbers say
 1. **Catching fakes from the generator you trained on is the easy part.** A logistic regression on 8 image statistics already reaches AUC 0.906 on One-DM fakes.
 2. **A detector trained on one generator learns that generator's fingerprint.** On fakes from a generator it never saw, detection fell from 99% to 26%.
@@ -85,20 +106,21 @@ V2 got better only on the generator it was trained on. Made as strict as V1, it 
 
 ## Limitations
 - **Generator quality.** One-DM misspells some words and garbles long ones (e.g. "handwriting"), and the copied style is only a moderate likeness of the writer.
-- **Possible word-seam signal.** Grad-CAM on generated lines sometimes focuses on the joins between generated words. Part of the signal may be how words are pasted together, not the ink itself. Font fakes have no such joins and are still caught 80% of the time, so it isn't the whole story. Generating whole lines in one pass would settle it.
+- **Possible word-seam signal.** Grad-CAM on generated lines sometimes focuses on the joins between generated words. VATr++ writes whole lines with no seams and, once trained on, is caught 99.9% of the time, so seams are not the main signal, but whole-line *diffusion* fakes are still untested.
 - **Trade-off.** The validation-chosen threshold is cautious (0.94 for the final model). It flags no real writing but lets some fakes through: 5 of 8 fakes in the author's style were caught.
-- **Test generators.** Three generators were tested: two diffusion models that share the Stable Diffusion VAE, and fonts. A diffusion model with a different decoder, or a pen-plotter / robot-written fake, is still untested.
+- **Test generators.** Four generator families were tested: two diffusion models that share the Stable Diffusion VAE, fonts, and VATr++ (GAN/transformer). **The shipped detector catches only 14% of VATr++ fakes.** Pen-plotter / robot-written fakes are untested.
 - **Shared assembly.** CONSTANT and One-DM words were pasted into lines by the same code, so any artifact from that step is shared by both. This could inflate the CONSTANT result.
 - **Printing and scanning.** Not tested yet: fakes printed on paper and re-photographed.
 - **Line splitting on non-note photos.** Photos of signs or huge marker text can be cut into fragments (an underline, half a letter) that the classifier scores as AI. Pages are averaged over all lines, so no whole page was flagged, but single-line flags on such photos should be ignored.
 
 ## Public demo
-`scripts/make_space.py` builds a detection-only Hugging Face Space in `hf_space/` (45 MB: code, final weights, threshold; no dataset images, no generator). The generator is left out of the public demo on purpose. Licences:
+A detection-only Hugging Face Space: `app.py` + a `requirements.txt` that installs this package from GitHub (ONNX weights, CPU, no PyTorch, no dataset images, no generator). The generator is left out of the public demo on purpose. Licences:
 - **IAM:** non-commercial research use, so the demo is non-commercial and ships no IAM images.
 - **One-DM:** MIT.
 - **Stable Diffusion VAE:** CreativeML OpenRAIL-M.
 - **Fonts:** OFL/Apache.
 - **CONSTANT:** no licence file in its repo, so it's used locally for evaluation only and nothing from it is redistributed.
+- **VATr++:** MIT; used locally for evaluation and the V3 experiments.
 
 ## Responsible use
 The detector's output is a statistical signal, not proof. The app says so, and the threshold favours missing a fake over accusing an honest writer. The generator is meant for research and for training detectors. Its outputs are labelled as AI-generated and saved with a provenance record.
@@ -156,6 +178,7 @@ Code: [MIT](LICENSE). Bundled detector weights: non-commercial research and educ
 - Carrière et al., *Beyond Human Forgeries: An Investigation into Detecting Diffusion-Generated Handwriting*, ICDAR 2023 Workshops.
 - Marti & Bunke, *The IAM-database*, IJDAR 2002 (line images via Teklia/IAM-line).
 - Selvaraju et al., *Grad-CAM*, ICCV 2017.
+- Vanherle, Pippi, Cascianelli, Michiels, Van Reeth & Cucchiara, *VATr++: Choose Your Words Wisely for Handwritten Text Generation*, arXiv:2402.10798, 2024.
 - Lee, Chung & Lee, *GNHK: A Dataset for English Handwriting in the Wild*, ICDAR 2021 (CC BY 4.0).
 - Kleber, Fiel, Diem & Sablatnig, *CVL-DataBase*, ICDAR 2013 (CC BY-NC 4.0).
 - Krishnan et al., *TextStyleBrush* / IMGUR5K handwriting dataset, 2021 (CC BY-NC 4.0).

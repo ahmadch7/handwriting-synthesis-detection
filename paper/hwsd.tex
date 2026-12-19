@@ -1,0 +1,143 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{graphicx,booktabs,amsmath,microtype,xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{1.1ex}{0.6ex}
+\titlespacing*{\subsection}{0pt}{0.9ex}{0.4ex}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+
+\title{\vspace{-1.5em}\textbf{Catching AI-Generated Handwriting:\\Cross-Generator Generalisation, Shortcuts,\\and False Alarms on Real Writers}}
+\author{Ahmad Chahoud\\\small Electronic Systems Engineering, Conestoga College, Kitchener, Ontario\\\small \href{https://github.com/ahmadch7/handwriting-synthesis-detection}{github.com/ahmadch7/handwriting-synthesis-detection}}
+\date{\small Technical report, December 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+\begin{abstract}
+\noindent
+One-shot handwriting generators can now write any text in a person's handwriting from a single photo, which makes handwritten assignments easy to fake. I built such a generator pipeline and a detector for its output, and studied when the detector can be trusted. Three findings stand out. (1) \emph{Same-generator detection is easy and therefore misleading}: eight hand-picked image statistics already separate One-DM fakes from real lines (AUC 0.906), and my first dataset leaked the answer (AUC 0.98) until it was fixed. (2) \emph{Detectors learn the generator, not ``AI handwriting''}: a ResNet-18 trained on one diffusion model caught 99.4\% of its fakes but only 26\% of font-rendered fakes, and a detector trained on diffusion + fonts caught just 14\% of fakes from VATr++, a transformer/GAN generator. Training on three generator families raised unseen-generator detection (fonts 80\%~$\rightarrow$~94\%, CONSTANT 77\%~$\rightarrow$~83\%), but taught a new shortcut, ``blurry = AI'', that flagged 1\% of real phone-photo lines; removing that shortcut with resolution augmentation (V3b) brought false alarms back down but cost up to 28 points on other generators and still flagged two single-line web photos as AI. (3) \emph{False alarms must be measured on real writers the detector never saw}: on 1,623 pages from four external sets (GNHK, CVL, IMGUR5K and friends' notes) the shipped detector flagged 0 pages and 3 of 11,055 lines, two of which were line-segmentation fragments rather than handwriting. A negative result is also reported: adding 1,678 new writers with matching One-DM fakes made the detector \emph{more} One-DM-specific, not more general.
+\end{abstract}
+
+\section{Introduction}
+Styled handwritten text generation (HTG) models such as One-DM~\cite{onedm}, CONSTANT~\cite{constant} and VATr++~\cite{vatrpp} imitate a writer from a single line of their handwriting, and diffusion-generated handwriting has already been shown to be detectable in a single-generator setting~\cite{carriere}. Printed, or written out by a pen plotter, their output could pass as a student's work. A detector used by teachers has an unusual cost structure: \textbf{a false accusation of an honest student is far worse than a missed fake}. This report therefore treats the false-alarm rate on real, unseen writers as the primary metric, and asks two questions: does a detector trained on some generators catch generators it has never seen, and how often does it flag real handwriting in the wild?
+
+\textbf{Contributions.} (i) An end-to-end, reproducible pipeline: photo clean-up, One-DM generation in a user's style, a ResNet-18 detector with Grad-CAM explanations, packaged as a pip-installable ONNX tool; (ii) a shortcut audit protocol and two shortcuts it caught; (iii) a cross-generator study over four generator families with matched style and text; (iv) a false-alarm study on 1,623 pages of real handwriting from four external sources; (v) two negative results.
+
+\section{Generators and data}
+\textbf{Real handwriting for training.} IAM line images~\cite{iam}, using IAM's writer-independent train / validation / test split so that test writers are never seen in training. All splits below are writer-disjoint.
+
+\textbf{Fakes.} Every generator writes the same kind of content: 3--6 words taken from a different IAM line, in the style of a real line from the \emph{same} split.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \textbf{One-DM}~\cite{onedm} (latent diffusion, Stable Diffusion VAE decoder), run locally on an RTX 2060 (1.8\,s/word). Words are generated one at a time and assembled with random gaps and baseline jitter.
+\item \textbf{Handwriting fonts}: 13 Google Fonts rendered to look scanned (grey ink, blur, rotation, uneven baseline), split 7 (training) / 6 (test only).
+\item \textbf{CONSTANT}~\cite{constant} (diffusion, same SD VAE). Test only. Each fake reuses the style image \emph{and} text of the matching One-DM test fake, so only the generator changes.
+\item \textbf{VATr++}~\cite{vatrpp} (transformer encoder, convolutional BigGAN-style decoder; no diffusion, no VAE). Writes the whole line in one pass, so it also has no pasted word seams. Same matched protocol as CONSTANT; 0.3\,s/line.
+\end{itemize}
+\textbf{Real handwriting for false-alarm testing} (never used in training): the GNHK test split~\cite{gnhk} (phone photos of notes from four continents), CVL~\cite{cvl} (scanned pages, 310 writers, two texts each), the IMGUR5K test split~\cite{imgur5k} (photos posted to imgur; 819 of 829 images still online and hash-verified), 12 pages from three friends who agreed to share them (tablet ink and phone photos; kept local), and the author's own 356 lines.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/generator_samples.png}
+\vspace{-1.5em}
+\caption{One-DM output in the author's handwriting. Each \texttt{STYLE IN} line is a real sample; the two lines under it are new text generated in that style (two seeds).}
+\label{fig:gen}
+\vspace{-0.8em}
+\end{figure}
+
+\section{Shortcut audit}
+Before training any CNN, a logistic regression is fit on eight trivial statistics per line (width, mean brightness, ink fraction, paper whiteness, text height, and so on). If it separates real from fake, the dataset leaks. The first One-DM dataset gave \textbf{AUC 0.98}: generated text filled more of the line height (92\% vs 86\% of rows) and used more ink (6.9\% vs 4.9\% of pixels). Fixes were applied to both classes: paper whitening, random word gaps and jitter, matched word counts, text-height normalisation, and random $\pm$1\,px stroke-width changes during training. The baseline fell to \textbf{0.906}; that number is the bar a CNN must clear for its score to mean anything. Every later dataset was re-audited (V2: 0.897, V3: 0.908). Section~\ref{sec:v3} describes a shortcut this audit did \emph{not} catch.
+
+\section{Detector and protocol}
+ImageNet ResNet-18 with the first convolution collapsed to one grey channel, trained with AdamW, a cosine schedule and mixed precision for 12 epochs ($\approx$5\,min on the RTX 2060). Inputs are 64\,px-tall lines; at inference a line is scored with 256\,px windows overlapping by 50\%, averaged. A page is split into lines (illumination flattening, rule removal, deskew, projection-profile splitting) and its score is the mean over lines. Grad-CAM~\cite{gradcam} heatmaps come out of the same ONNX graph.
+
+\textbf{Threshold.} Chosen once on validation so that at most 1\% of validation real lines are flagged, then frozen. Test sets are looked at once. Two scoring paths are reported: \emph{centre crop} (one 256\,px crop per line, used during development) and \emph{app scoring} (the full sliding-window path used by the shipped tool and the CLI). They agree in ranking but differ by a few points in catch rate.
+
+\section{Results}
+\subsection{Cross-generator detection}
+\begin{table}[h]
+\centering\small
+\caption{Fakes caught at each detector's own validation threshold (centre-crop scoring), and IAM test reals flagged. \textbf{Bold}: generator family never seen in training. M4 = One-DM only; V1 = One-DM + 7 fonts (shipped until this report); V3 = One-DM + fonts + VATr++; V3b = V3 + resolution augmentation (Sec.~\ref{sec:v3}).}
+\label{tab:cross}
+\begin{tabular}{lcccc}
+\toprule
+Test generator & M4 & V1 & V3 & V3b\\
+\midrule
+One-DM (unseen writers) & 99.4\% & 97.6\% & 97.1\% & 88.4\%\\
+Fonts, 6 held-out & \textbf{25.7\%} & \textbf{80.3\%} & \textbf{93.9\%} & \textbf{75.0\%}\\
+CONSTANT (diffusion, SD VAE) & \textbf{84.3\%} & \textbf{77.3\%} & \textbf{83.3\%} & \textbf{59.0\%}\\
+VATr++ (transformer/GAN) & \textbf{40.0\%} & \textbf{14.3\%} & 99.9\% & 83.7\%\\
+\midrule
+IAM test reals flagged & 0.57\% & 0.0\% & 0.43\% & 0.0\%\\
+AUC on VATr++ & 0.966 & 0.905 & 1.000 & 0.998\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:cross} shows the central pattern. A detector trained on one diffusion model catches a second diffusion model that shares its VAE decoder (84\% on CONSTANT), but not fonts (26\%) or a GAN/transformer generator (40\%). ``Unseen generator'' is not one thing: what matters is how much of the image-forming pipeline is shared. Adding fonts fixed fonts but made VATr++ \emph{harder} to catch (14\%), because the stricter threshold that zero false alarms required no longer covered it, even though VATr++ fakes still ranked above most real lines (AUC 0.905). Adding VATr++ as a third family improved every unseen test (fonts 94\%, CONSTANT 83\%), until real data was checked (Sec.~\ref{sec:v3}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/catch_by_generator.pdf}
+\vspace{-0.8em}
+\caption{Fakes caught per generator (centre crop), and whole pages of real handwriting wrongly flagged out of 1,623 (app scoring). No model is best everywhere; only V1 flags no real page.}
+\label{fig:bars}
+\vspace{-0.6em}
+\end{figure}
+
+\subsection{False alarms on real writers}
+\begin{table}[h]
+\centering\small
+\caption{Real handwriting never used in training, app scoring. Each cell: pages flagged as AI / lines flagged as AI.}
+\label{tab:fp}
+\begin{tabular}{lrccc}
+\toprule
+Source & pages / lines & V1 (shipped) & V3 & V3b\\
+\midrule
+GNHK test (phone photos) & 172 / 2,068 & 0 / 1 & 0 / \textbf{20} & 0 / 1\\
+CVL (scans, 310 writers) & 620 / 3,931 & 0 / 0 & \textbf{1} / 1 & 0 / 0\\
+IMGUR5K test (web photos) & 819 / 4,821 & 0 / 2 & \textbf{1} / \textbf{188} & \textbf{2} / 2\\
+Friends (tablet + phone) & 12 / 235 & 0 / 0 & 0 / 1 & 0 / 0\\
+Author's own lines & -- / 356 & -- / 0 & -- / 0 & -- / 0\\
+\midrule
+Total & 1,623 / 11,411 & \textbf{0 / 3} & 2 / 210 & 2 / 3\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Every flagged line was inspected. Of V1's three, two are not handwriting: an underline and a slice of an oversized marker letter, cut out of photos of signs by the line splitter. Because a page is scored by the mean of its lines, no page was flagged. A short-line rule and a ``$\ge$3 ink blobs'' gate were tested to remove such fragments and rejected: fakes are short too, and joined-up script fakes form few blobs, so both cost more detection than they saved (up to 10--30 and 0.4--5 points respectively).
+
+\subsection{Negative result: more data from the same generator}
+V2 added 1,678 GNHK lines from new writers and 1,678 One-DM fakes in those writers' styles (generated overnight under a time box). It improved only on One-DM (app scoring: 96.1\%~$\rightarrow$~99.7\%), its 1\% validation threshold flagged four times as many IMGUR5K lines (9 vs 2), and when made as strict as V1 it lost 13 points on CONSTANT (69\%~$\rightarrow$~57\%). More samples from one source specialise a detector; they do not generalise it.
+
+\subsection{A shortcut the audit missed: ``blurry = AI''}\label{sec:v3}
+V3's catch rates looked like a clear win, but on real data it flagged 20 of 2,068 GNHK lines and one whole CVL page. The cause was resolution. VATr++ draws at 32\,px and was upscaled to 64\,px; the training fonts are rendered with blur. Measured as the variance of the Laplacian, VATr++ fakes had a median sharpness of 305 and fonts 347, against 1,393 for real IAM lines. With two thirds of V3's fakes blurrier than any typical real line, blur became evidence of AI, and blurry phone photos of real notes paid for it. The eight-statistic audit did not include sharpness, so it could not see this. V3b applies the same random resolution loss (scale to 40--80\% and back, $p=0.5$) to \emph{both} classes during training, which makes sharpness useless as a cue. V3b removed the shortcut: on GNHK it flagged 1 line instead of 20, and on IMGUR5K 2 instead of 188, while still catching 84\% of VATr++. But it lost 9--18 points on One-DM and CONSTANT, and two IMGUR5K photos that contain a single line were flagged as whole pages. Neither V3 nor V3b meets the bar set before the experiment (\emph{better detection without more false alarms}), so V1 remains the shipped model, with its VATr++ blind spot stated in the README and the demo. The general lesson: when generators differ in image quality, the audit must include image-quality statistics (sharpness, resolution, compression), and the fix must equalise quality across classes without erasing the artefacts the detector relies on. Figure~\ref{fig:bars} summarises the trade-off.
+
+\section{Limitations and ethics}
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \textbf{Generator coverage.} Four families were tested, but a determined forger can use a fifth, or write the fake out with a pen plotter. Printing and re-photographing fakes is being tested separately.
+\item \textbf{Word seams.} One-DM and CONSTANT test fakes were assembled from single words by the same code. VATr++ writes whole lines and, once trained on, is caught at 99.9\%, which suggests seams are not the main signal, but whole-line diffusion fakes are untested.
+\item \textbf{Real-data coverage.} The external sets are mostly English and Latin script; children's handwriting and non-Latin scripts are untested.
+\item \textbf{Use.} The tool reports a statistical signal with a heatmap, not proof. Its threshold deliberately lets some fakes through to keep false accusations near zero, and it should never be the only evidence against a person. The public demo is detection-only; the generator is not offered as a service.
+\end{itemize}
+
+\section{Conclusion}
+For AI-handwriting detection, a high same-generator score says little. What matters is (a) whether the training data leaks trivial cues, including ones the first audit did not think of, (b) how many \emph{kinds} of generator the detector has seen, and (c) how often it flags real writers it has never seen, measured on real external data and inspected line by line.
+
+\small
+\textbf{Acknowledgements.} Code was written with the help of an AI coding assistant (Claude, Anthropic); the experimental protocol, shortcut analysis and interpretation are the author's. Thanks to the friends who shared their notes.
+
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}
+\bibitem{onedm} G.~Dai et al., ``One-DM: One-Shot Diffusion Mimicker for Handwritten Text Generation,'' ECCV, 2024.
+\bibitem{constant} Le, Pham, Vo, Mai and Tran, ``CONSTANT: Towards High-Quality One-Shot Handwriting Generation with Patch Contrastive Enhancement and Style-Aware Quantization,'' WACV, 2026.
+\bibitem{vatrpp} B.~Vanherle, V.~Pippi, S.~Cascianelli, N.~Michiels, F.~Van~Reeth and R.~Cucchiara, ``VATr++: Choose Your Words Wisely for Handwritten Text Generation,'' arXiv:2402.10798, 2024.
+\bibitem{iam} U.-V.~Marti and H.~Bunke, ``The IAM-database: an English sentence database for offline handwriting recognition,'' IJDAR, 2002.
+\bibitem{gnhk} A.~W.~C.~Lee, J.~Chung and M.~Lee, ``GNHK: A Dataset for English Handwriting in the Wild,'' ICDAR, 2021.
+\bibitem{cvl} F.~Kleber, S.~Fiel, M.~Diem and R.~Sablatnig, ``CVL-DataBase: An Off-Line Database for Writer Retrieval, Writer Identification and Word Spotting,'' ICDAR, 2013.
+\bibitem{imgur5k} P.~Krishnan et al., ``TextStyleBrush: Transfer of Text Aesthetics from a Single Example,'' 2021 (IMGUR5K dataset).
+\bibitem{gradcam} R.~R.~Selvaraju et al., ``Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization,'' ICCV, 2017.
+\bibitem{carriere} G.~Carri\`ere et al., ``Beyond Human Forgeries: An Investigation into Detecting Diffusion-Generated Handwriting,'' ICDAR Workshops, 2023.
+\end{thebibliography}
+\end{document}
