@@ -6,7 +6,7 @@ The generator exists to give the detector a realistic adversary to train against
 
 **Try it in your browser:** [ahmadch7.github.io/handwriting-synthesis-detection/demo](https://ahmadch7.github.io/handwriting-synthesis-detection/demo/) (the model runs locally in the page; images are never uploaded).
 
-**Technical report:** [Catching AI-Generated Handwriting: Cross-Generator Generalisation, Shortcuts, and False Alarms on Real Writers](paper/hwsd.pdf) (5 pages, LaTeX source in [`paper/`](paper/)).
+**Technical report:** [Catching AI-Generated Handwriting: Cross-Generator Generalisation, Shortcuts, and False Alarms on Real Writers](paper/hwsd.pdf) (6 pages, LaTeX source in [`paper/`](paper/)).
 
 ![Detector on a real line and an AI-generated line, with Grad-CAM heatmaps](docs/figures/detect_examples.png)
 
@@ -57,19 +57,22 @@ V2 got better only on the generator it was trained on. Made as strict as V1, it 
 ### Fourth generator: VATr++, and two models that did not ship
 VATr++ (Vanherle et al., 2024; MIT) is a transformer generator with a GAN-style convolutional decoder: no diffusion, no Stable Diffusion VAE, and it writes whole lines in one pass, so its fakes have no pasted word seams. It was run with the same style images and texts as the One-DM test fakes (`scripts/vatr_driver.py`).
 
-| Test generator (centre crop) | One-DM only | **Shipped (One-DM + fonts)** | V3: + VATr++ | V3b: V3 + resolution augmentation |
-|---|---|---|---|---|
-| One-DM | 99.4% | 97.6% | 97.1% | 88.4% |
-| Held-out fonts | 25.7% | 80.3% | 93.9% | 75.0% |
-| CONSTANT (held out) | 84.3% | 77.3% | 83.3% | 59.0% |
-| VATr++ | 40.0% | **14.3%** | 99.9% | 83.7% |
-| Real pages flagged (1,623) | - | **0** | 2 | 2 |
-| Real lines flagged (11,411) | - | **3** | 210 | 3 |
+| Test generator (centre crop) | One-DM only | **Shipped (One-DM + fonts)** | V3: + VATr++ | V3b: V3 + resolution augmentation | V3c: V3, sharpness-matched reals |
+|---|---|---|---|---|---|
+| One-DM | 99.4% | 97.6% | 97.1% | 88.4% | 88.0% |
+| Held-out fonts | 25.7% | 80.3% | 93.9% | 75.0% | 71.7% |
+| CONSTANT (held out) | 84.3% | 77.3% | 83.3% | 59.0% | 60.0% |
+| VATr++ | 40.0% | **14.3%** | 99.9% | 83.7% | 90.1% |
+| Real pages flagged (1,623) | - | **0** | 2 | 2 | 8 |
+| Real lines flagged (11,411) | - | **3** | 210 | 3 | 177 |
 
 - **The shipped detector mostly misses VATr++** (14%, AUC 0.905). Training on diffusion + fonts did not teach it what a GAN/transformer generator leaves behind.
 - **V3 (three generator families) looked better on every generator, then failed on real data:** 188 IMGUR5K lines and one CVL page flagged. VATr++ draws at 32 px and the training fonts are blurred, so two thirds of V3's fakes were softer than real scans and the model learned "blurry = AI". The 8-statistic shortcut audit had no sharpness statistic, so it missed this.
 - **V3b fixed the shortcut** by randomly lowering the resolution of real *and* fake lines during training (`--res-aug 0.5`), but lost 9-18 points on One-DM and CONSTANT and still flagged 2 single-line web photos as whole pages.
-- The rule set before the experiment was "ship only if it catches more without flagging more real writing". Neither did, so the shipped detector is unchanged. Its VATr++ blind spot is the main open problem.
+- **The audit now measures image quality** (sharpness and high-frequency detail, `scripts/shortcut_check.py`). Run on the shipped detector's own training data, sharpness *alone* separates real from fake at AUC 0.80: every kind of fake is softer than scanned IAM lines. The shortcut was there from the start.
+- **V3c removed it from the data** (`scripts/build_v3c.py`): each real training line is shrunk and regrown to a sharpness drawn from the fakes, fakes untouched. The audit then reads chance (sharpness AUC 0.506). V3c caught 90% of VATr++ but less of everything else, and flagged 8 real pages: once sharpness is gone, every detector gets worse, so part of all their accuracy was sharpness.
+- **Why the shipped model still looks good on real photos:** the app binarises photos, so every real line it scores is crisp ink, which the detector reads as human. The flip side is a risk to test next: a fake that is printed and re-photographed is binarised into crisp ink too.
+- The rule set before the experiments was "ship only if it catches more without flagging more real writing". None did, so the shipped detector is unchanged. Its VATr++ blind spot and its reliance on sharpness are the main open problems.
 
 ![Fakes caught per generator](docs/figures/catch_by_generator.png)
 

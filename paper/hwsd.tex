@@ -18,13 +18,13 @@
 \vspace{-1.5em}
 \begin{abstract}
 \noindent
-One-shot handwriting generators can now write any text in a person's handwriting from a single photo, which makes handwritten assignments easy to fake. I built such a generator pipeline and a detector for its output, and studied when the detector can be trusted. Three findings stand out. (1) \emph{Same-generator detection is easy and therefore misleading}: eight hand-picked image statistics already separate One-DM fakes from real lines (AUC 0.906), and my first dataset leaked the answer (AUC 0.98) until it was fixed. (2) \emph{Detectors learn the generator, not ``AI handwriting''}: a ResNet-18 trained on one diffusion model caught 99.4\% of its fakes but only 26\% of font-rendered fakes, and a detector trained on diffusion + fonts caught just 14\% of fakes from VATr++, a transformer/GAN generator. Training on three generator families raised unseen-generator detection (fonts 80\%~$\rightarrow$~94\%, CONSTANT 77\%~$\rightarrow$~83\%), but taught a new shortcut, ``blurry = AI'', that flagged 1\% of real phone-photo lines; removing that shortcut with resolution augmentation (V3b) brought false alarms back down but cost up to 28 points on other generators and still flagged two single-line web photos as AI. (3) \emph{False alarms must be measured on real writers the detector never saw}: on 1,623 pages from four external sets (GNHK, CVL, IMGUR5K and friends' notes) the shipped detector flagged 0 pages and 3 of 11,055 lines, two of which were line-segmentation fragments rather than handwriting. A negative result is also reported: adding 1,678 new writers with matching One-DM fakes made the detector \emph{more} One-DM-specific, not more general.
+One-shot handwriting generators can now write any text in a person's handwriting from a single photo, which makes handwritten assignments easy to fake. I built such a generator pipeline and a detector for its output, and studied when the detector can be trusted. Three findings stand out. (1) \emph{Same-generator detection is easy and therefore misleading}: eight hand-picked image statistics already separate One-DM fakes from real lines (AUC 0.906), and my first dataset leaked the answer (AUC 0.98) until it was fixed. (2) \emph{Detectors learn the generator, not ``AI handwriting''}: a ResNet-18 trained on one diffusion model caught 99.4\% of its fakes but only 26\% of font-rendered fakes, and a detector trained on diffusion + fonts caught just 14\% of fakes from VATr++, a transformer/GAN generator. Training on three generator families raised unseen-generator detection (fonts 80\%~$\rightarrow$~94\%, CONSTANT 77\%~$\rightarrow$~83\%), but taught a new shortcut, ``blurry = AI'', that flagged 1\% of real phone-photo lines; removing that shortcut with resolution augmentation (V3b) brought false alarms back down but cost up to 28 points on other generators and still flagged two single-line web photos as AI. (3) \emph{False alarms must be measured on real writers the detector never saw}: on 1,623 pages from four external sets (GNHK, CVL, IMGUR5K and friends' notes) the shipped detector flagged 0 pages and 3 of 11,055 lines, two of which were line-segmentation fragments rather than handwriting. Negative results are also reported: adding 1,678 new writers with matching One-DM fakes made the detector \emph{more} One-DM-specific, and once sharpness was equalised between real and fake training lines, every detector got worse, showing that part of the signal in all of them is image sharpness.
 \end{abstract}
 
 \section{Introduction}
 Styled handwritten text generation (HTG) models such as One-DM~\cite{onedm}, CONSTANT~\cite{constant} and VATr++~\cite{vatrpp} imitate a writer from a single line of their handwriting, and diffusion-generated handwriting has already been shown to be detectable in a single-generator setting~\cite{carriere}. Printed, or written out by a pen plotter, their output could pass as a student's work. A detector used by teachers has an unusual cost structure: \textbf{a false accusation of an honest student is far worse than a missed fake}. This report therefore treats the false-alarm rate on real, unseen writers as the primary metric, and asks two questions: does a detector trained on some generators catch generators it has never seen, and how often does it flag real handwriting in the wild?
 
-\textbf{Contributions.} (i) An end-to-end, reproducible pipeline: photo clean-up, One-DM generation in a user's style, a ResNet-18 detector with Grad-CAM explanations, packaged as a pip-installable ONNX tool; (ii) a shortcut audit protocol and two shortcuts it caught; (iii) a cross-generator study over four generator families with matched style and text; (iv) a false-alarm study on 1,623 pages of real handwriting from four external sources; (v) two negative results.
+\textbf{Contributions.} (i) An end-to-end, reproducible pipeline: photo clean-up, One-DM generation in a user's style, a ResNet-18 detector with Grad-CAM explanations, packaged as a pip-installable ONNX tool; (ii) a shortcut audit protocol and two shortcuts it caught; (iii) a cross-generator study over four generator families with matched style and text; (iv) a false-alarm study on 1,623 pages of real handwriting from four external sources; (v) three negative results, including a sharpness shortcut present in every training set; (vi) a browser-only public demo in which handwriting never leaves the user's device.
 
 \section{Generators and data}
 \textbf{Real handwriting for training.} IAM line images~\cite{iam}, using IAM's writer-independent train / validation / test split so that test writers are never seen in training. All splits below are writer-disjoint.
@@ -48,7 +48,7 @@ Styled handwritten text generation (HTG) models such as One-DM~\cite{onedm}, CON
 \end{figure}
 
 \section{Shortcut audit}
-Before training any CNN, a logistic regression is fit on eight trivial statistics per line (width, mean brightness, ink fraction, paper whiteness, text height, and so on). If it separates real from fake, the dataset leaks. The first One-DM dataset gave \textbf{AUC 0.98}: generated text filled more of the line height (92\% vs 86\% of rows) and used more ink (6.9\% vs 4.9\% of pixels). Fixes were applied to both classes: paper whitening, random word gaps and jitter, matched word counts, text-height normalisation, and random $\pm$1\,px stroke-width changes during training. The baseline fell to \textbf{0.906}; that number is the bar a CNN must clear for its score to mean anything. Every later dataset was re-audited (V2: 0.897, V3: 0.908). Section~\ref{sec:v3} describes a shortcut this audit did \emph{not} catch.
+Before training any CNN, a logistic regression is fit on eight trivial statistics per line (width, mean brightness, ink fraction, paper whiteness, text height, and so on). If it separates real from fake, the dataset leaks. The first One-DM dataset gave \textbf{AUC 0.98}: generated text filled more of the line height (92\% vs 86\% of rows) and used more ink (6.9\% vs 4.9\% of pixels). Fixes were applied to both classes: paper whitening, random word gaps and jitter, matched word counts, text-height normalisation, and random $\pm$1\,px stroke-width changes during training. The baseline fell to \textbf{0.906}; that number is the bar a CNN must clear for its score to mean anything. Every later dataset was re-audited (V2: 0.897, V3: 0.908). Section~\ref{sec:v3} describes a shortcut this audit did \emph{not} catch, and the two image-quality statistics added to it afterwards.
 
 \section{Detector and protocol}
 ImageNet ResNet-18 with the first convolution collapsed to one grey channel, trained with AdamW, a cosine schedule and mixed precision for 12 epochs ($\approx$5\,min on the RTX 2060). Inputs are 64\,px-tall lines; at inference a line is scored with 256\,px windows overlapping by 50\%, averaged. A page is split into lines (illumination flattening, rule removal, deskew, projection-profile splitting) and its score is the mean over lines. Grad-CAM~\cite{gradcam} heatmaps come out of the same ONNX graph.
@@ -59,19 +59,19 @@ ImageNet ResNet-18 with the first convolution collapsed to one grey channel, tra
 \subsection{Cross-generator detection}
 \begin{table}[h]
 \centering\small
-\caption{Fakes caught at each detector's own validation threshold (centre-crop scoring), and IAM test reals flagged. \textbf{Bold}: generator family never seen in training. M4 = One-DM only; V1 = One-DM + 7 fonts (shipped until this report); V3 = One-DM + fonts + VATr++; V3b = V3 + resolution augmentation (Sec.~\ref{sec:v3}).}
+\caption{Fakes caught at each detector's own validation threshold (centre-crop scoring), and IAM test reals flagged. \textbf{Bold}: generator family never seen in training. M4 = One-DM only; V1 = One-DM + 7 fonts (shipped until this report); V3 = One-DM + fonts + VATr++; V3b = V3 + resolution augmentation; V3c = V3 with sharpness-matched real lines (Sec.~\ref{sec:v3}).}
 \label{tab:cross}
-\begin{tabular}{lcccc}
+\begin{tabular}{lccccc}
 \toprule
-Test generator & M4 & V1 & V3 & V3b\\
+Test generator & M4 & V1 & V3 & V3b & V3c\\
 \midrule
-One-DM (unseen writers) & 99.4\% & 97.6\% & 97.1\% & 88.4\%\\
-Fonts, 6 held-out & \textbf{25.7\%} & \textbf{80.3\%} & \textbf{93.9\%} & \textbf{75.0\%}\\
-CONSTANT (diffusion, SD VAE) & \textbf{84.3\%} & \textbf{77.3\%} & \textbf{83.3\%} & \textbf{59.0\%}\\
-VATr++ (transformer/GAN) & \textbf{40.0\%} & \textbf{14.3\%} & 99.9\% & 83.7\%\\
+One-DM (unseen writers) & 99.4\% & 97.6\% & 97.1\% & 88.4\% & 88.0\%\\
+Fonts, 6 held-out & \textbf{25.7\%} & \textbf{80.3\%} & \textbf{93.9\%} & \textbf{75.0\%} & \textbf{71.7\%}\\
+CONSTANT (diffusion, SD VAE) & \textbf{84.3\%} & \textbf{77.3\%} & \textbf{83.3\%} & \textbf{59.0\%} & \textbf{60.0\%}\\
+VATr++ (transformer/GAN) & \textbf{40.0\%} & \textbf{14.3\%} & 99.9\% & 83.7\% & 90.1\%\\
 \midrule
-IAM test reals flagged & 0.57\% & 0.0\% & 0.43\% & 0.0\%\\
-AUC on VATr++ & 0.966 & 0.905 & 1.000 & 0.998\\
+IAM test reals flagged & 0.57\% & 0.0\% & 0.43\% & 0.0\% & 0.86\%\\
+AUC on VATr++ & 0.966 & 0.905 & 1.000 & 0.998 & 0.995\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -92,17 +92,17 @@ Table~\ref{tab:cross} shows the central pattern. A detector trained on one diffu
 \centering\small
 \caption{Real handwriting never used in training, app scoring. Each cell: pages flagged as AI / lines flagged as AI.}
 \label{tab:fp}
-\begin{tabular}{lrccc}
+\begin{tabular}{lrcccc}
 \toprule
-Source & pages / lines & V1 (shipped) & V3 & V3b\\
+Source & pages / lines & V1 (shipped) & V3 & V3b & V3c\\
 \midrule
-GNHK test (phone photos) & 172 / 2,068 & 0 / 1 & 0 / \textbf{20} & 0 / 1\\
-CVL (scans, 310 writers) & 620 / 3,931 & 0 / 0 & \textbf{1} / 1 & 0 / 0\\
-IMGUR5K test (web photos) & 819 / 4,821 & 0 / 2 & \textbf{1} / \textbf{188} & \textbf{2} / 2\\
-Friends (tablet + phone) & 12 / 235 & 0 / 0 & 0 / 1 & 0 / 0\\
-Author's own lines & -- / 356 & -- / 0 & -- / 0 & -- / 0\\
+GNHK test (phone photos) & 172 / 2,068 & 0 / 1 & 0 / \textbf{20} & 0 / 1 & 0 / \textbf{43}\\
+CVL (scans, 310 writers) & 620 / 3,931 & 0 / 0 & \textbf{1} / 1 & 0 / 0 & 0 / 0\\
+IMGUR5K test (web photos) & 819 / 4,821 & 0 / 2 & \textbf{1} / \textbf{188} & \textbf{2} / 2 & \textbf{8} / \textbf{131}\\
+Friends (tablet + phone) & 12 / 235 & 0 / 0 & 0 / 1 & 0 / 0 & 0 / 0\\
+Author's own lines & -- / 356 & -- / 0 & -- / 0 & -- / 0 & -- / 3\\
 \midrule
-Total & 1,623 / 11,411 & \textbf{0 / 3} & 2 / 210 & 2 / 3\\
+Total & 1,623 / 11,411 & \textbf{0 / 3} & 2 / 210 & 2 / 3 & 8 / 177\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -115,16 +115,20 @@ V2 added 1,678 GNHK lines from new writers and 1,678 One-DM fakes in those write
 \subsection{A shortcut the audit missed: ``blurry = AI''}\label{sec:v3}
 V3's catch rates looked like a clear win, but on real data it flagged 20 of 2,068 GNHK lines and one whole CVL page. The cause was resolution. VATr++ draws at 32\,px and was upscaled to 64\,px; the training fonts are rendered with blur. Measured as the variance of the Laplacian, VATr++ fakes had a median sharpness of 305 and fonts 347, against 1,393 for real IAM lines. With two thirds of V3's fakes blurrier than any typical real line, blur became evidence of AI, and blurry phone photos of real notes paid for it. The eight-statistic audit did not include sharpness, so it could not see this. V3b applies the same random resolution loss (scale to 40--80\% and back, $p=0.5$) to \emph{both} classes during training, which makes sharpness useless as a cue. V3b removed the shortcut: on GNHK it flagged 1 line instead of 20, and on IMGUR5K 2 instead of 188, while still catching 84\% of VATr++. But it lost 9--18 points on One-DM and CONSTANT, and two IMGUR5K photos that contain a single line were flagged as whole pages. Neither V3 nor V3b meets the bar set before the experiment (\emph{better detection without more false alarms}), so V1 remains the shipped model, with its VATr++ blind spot stated in the README and the demo. The general lesson: when generators differ in image quality, the audit must include image-quality statistics (sharpness, resolution, compression), and the fix must equalise quality across classes without erasing the artefacts the detector relies on. Figure~\ref{fig:bars} summarises the trade-off.
 
+\textbf{Extending the audit.} Two image-quality statistics were added: the variance of the Laplacian (sharpness) and the fraction of detail lost by a 2$\times$ down/up resize. Re-run on V1's own training data (One-DM + fonts), sharpness \emph{alone} separated real from fake with AUC 0.80, and all ten statistics reached 0.983 on validation. The shortcut was there from the start; V3 only made it stronger.
+
+\textbf{V3c: remove the cue from the data instead.} Rather than blurring everything (V3b), each \emph{real} training line was shrunk and regrown just enough to hit a sharpness drawn from the fakes of the same split; fakes were left untouched. The audit confirmed the cue was gone (sharpness AUC 0.506; all ten statistics 0.833, the lowest of any dataset). V3c then caught 90\% of VATr++, but less of everything else (One-DM 88\%, fonts 72\%, CONSTANT 60\%), and on real photos it was the worst model tested: 43 GNHK lines, 131 IMGUR5K lines and 8 whole pages flagged. Two conclusions follow. First, part of \emph{every} detector's accuracy here came from ``fakes are softer than scans''. Second, the shipped tool binarises photos before scoring, so every real line it sees is crisp; V1 treats crisp ink as human, which is plausibly part of why its false-alarm rate on real photos is so low. The corollary is a testable risk: an AI fake that is printed and re-photographed is also binarised into crisp ink and may pass as human. That print-and-rephotograph test is the next experiment.
+
 \section{Limitations and ethics}
 \begin{itemize}\setlength{\itemsep}{0pt}
-\item \textbf{Generator coverage.} Four families were tested, but a determined forger can use a fifth, or write the fake out with a pen plotter. Printing and re-photographing fakes is being tested separately.
+\item \textbf{Generator coverage.} Four families were tested, but a determined forger can use a fifth, or write the fake out with a pen plotter.\item \textbf{Sharpness reliance.} Part of the detectors' signal is image sharpness (Sec.~\ref{sec:v3}). Printed-and-rephotographed fakes are the most likely way around the shipped model and are not yet measured.
 \item \textbf{Word seams.} One-DM and CONSTANT test fakes were assembled from single words by the same code. VATr++ writes whole lines and, once trained on, is caught at 99.9\%, which suggests seams are not the main signal, but whole-line diffusion fakes are untested.
 \item \textbf{Real-data coverage.} The external sets are mostly English and Latin script; children's handwriting and non-Latin scripts are untested.
-\item \textbf{Use.} The tool reports a statistical signal with a heatmap, not proof. Its threshold deliberately lets some fakes through to keep false accusations near zero, and it should never be the only evidence against a person. The public demo is detection-only; the generator is not offered as a service.
+\item \textbf{Use.} The tool reports a statistical signal with a heatmap, not proof. Its threshold deliberately lets some fakes through to keep false accusations near zero, and it should never be the only evidence against a person. The public demo is detection-only and runs entirely in the visitor's browser (OpenCV.js and onnxruntime-web, scores within 0.0002 of the Python package), so uploaded handwriting never leaves the device; the generator is not offered as a service.
 \end{itemize}
 
 \section{Conclusion}
-For AI-handwriting detection, a high same-generator score says little. What matters is (a) whether the training data leaks trivial cues, including ones the first audit did not think of, (b) how many \emph{kinds} of generator the detector has seen, and (c) how often it flags real writers it has never seen, measured on real external data and inspected line by line.
+For AI-handwriting detection, a high same-generator score says little. What matters is (a) whether the training data leaks trivial cues, including image-quality cues the first audit did not think of, (b) how many \emph{kinds} of generator the detector has seen, and (c) how often it flags real writers it has never seen, measured on real external data and inspected line by line. The open problem this study leaves is a detector that catches GAN-style generators such as VATr++ \emph{without} relying on sharpness; the shipped model does not.
 
 \small
 \textbf{Acknowledgements.} Code was written with the help of an AI coding assistant (Claude, Anthropic); the experimental protocol, shortcut analysis and interpretation are the author's. Thanks to the friends who shared their notes.
