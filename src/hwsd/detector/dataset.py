@@ -94,14 +94,51 @@ def random_resolution(arr: np.ndarray, rng: random.Random, p: float) -> np.ndarr
     return cv2.resize(small, (w, h), interpolation=cv2.INTER_CUBIC)
 
 
+def camera_capture(arr: np.ndarray, rng: random.Random, p: float) -> np.ndarray:
+    """With probability p, pretend the line was printed, photographed and then run through
+    the app's own binarisation - for BOTH classes.
+
+    Why: in the app every photo is binarised before scoring, so the detector only ever
+    sees crisp black-on-white lines at inference, while it was trained on grey scans.
+    A simulated print-and-rephotograph test (scripts/sim_rephoto.py) showed that this
+    gap roughly halves detection of printed fakes. Training on the same capture chain
+    makes "looks like a binarised photo" useless as evidence either way.
+    """
+    if p <= 0 or rng.random() >= p:
+        return arr
+    from ..preprocess.pipeline import binarize, crop_to_ink, normalize_height  # lazy: avoid cycles
+    big = cv2.resize(arr, None, fx=2.0, fy=2.0, interpolation=cv2.INTER_CUBIC)       # printed larger
+    big = cv2.copyMakeBorder(big, 40, 40, 40, 40, cv2.BORDER_CONSTANT, value=255)     # paper around it
+    img = cv2.GaussianBlur(big.astype(np.float32), (0, 0), rng.uniform(0.8, 1.8))   # defocus
+    img = img * rng.uniform(0.82, 0.97) + np.random.default_rng(rng.randrange(1 << 30)).normal(0, 4, img.shape)
+    img = np.clip(img, 0, 255).astype(np.uint8)
+    f = rng.uniform(0.55, 0.85)                                                        # phone resolution
+    img = cv2.resize(img, (max(1, round(img.shape[1] * f)), max(1, round(img.shape[0] * f))), interpolation=cv2.INTER_AREA)
+    ok, enc = cv2.imencode(".jpg", img, [cv2.IMWRITE_JPEG_QUALITY, rng.randint(75, 92)])
+    img = cv2.imdecode(enc, cv2.IMREAD_GRAYSCALE)
+    out = crop_to_ink(binarize(img))
+    if out.size == 0 or (out < 128).mean() < 0.002:
+        return arr
+    out = normalize_height(out)
+    # Faint pencil can vanish in the 0.6 ink threshold, leaving a stray mark that would be a
+    # wrongly-labelled sample. Keep the original line when most of the ink was lost.
+    from .lines import normalize_text_height
+    ink_in = (normalize_text_height(arr) < 128).sum()
+    ink_out = (normalize_text_height(out) < 128).sum()
+    if ink_in == 0 or ink_out < 0.4 * ink_in:
+        return arr
+    return out
+
+
 class HandwritingDataset(Dataset):
     def __init__(self, samples, train: bool = True, height: int = 64, width: int = CROP_W,
-                 normalize_height: bool = True, res_aug: float = 0.0):
+                 normalize_height: bool = True, res_aug: float = 0.0, photo_aug: float = 0.0):
         self.samples = samples
         self.train = train
         self.h, self.w = height, width
         self.normalize_height = normalize_height
         self.res_aug = res_aug
+        self.photo_aug = photo_aug
 
     def __len__(self) -> int:
         return len(self.samples)
@@ -124,6 +161,8 @@ class HandwritingDataset(Dataset):
     def __getitem__(self, idx):
         path, label, _ = self.samples[idx]
         arr = np.asarray(Image.open(path).convert("L"))
+        if self.train:
+            arr = camera_capture(arr, random, self.photo_aug)
         if self.normalize_height:
             arr = normalize_text_height(arr, height=self.h)
         if self.train:
