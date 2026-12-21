@@ -145,13 +145,20 @@ class Detector:
             heat /= heat.max()
         return LineResult(line, float(np.mean(probs)), heat)
 
-    def analyze(self, img: np.ndarray) -> Verdict:
-        """img: grayscale or BGR uint8. Accepts a whole photo or a single line crop."""
+    def analyze(self, img: np.ndarray, mode: str = "binary") -> Verdict:
+        """img: grayscale or BGR uint8. Accepts a whole photo or a single line crop.
+
+        mode="binary" (default): lines are cut from the binarised page (original behaviour).
+        mode="grey": lines are found the same way but scored on their grey pixels
+        (see preprocess_photo_grey); needs a threshold calibrated on grey photo lines."""
         gray = img if img.ndim == 2 else cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
         # A short, wide image is already a line crop (e.g. a generated sample):
         # running the photo cleanup on it would only damage it.
         if gray.shape[1] / gray.shape[0] > 4 and gray.shape[0] <= 200:
             lines = [gray]
+        elif mode == "grey":
+            from ..preprocess.pipeline import preprocess_photo_grey
+            lines = preprocess_photo_grey(img) or [gray]
         else:
             lines = preprocess_photo(img) or [gray]
         results = [self.score_line(ln) for ln in lines]

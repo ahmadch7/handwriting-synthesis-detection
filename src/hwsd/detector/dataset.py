@@ -130,15 +130,47 @@ def camera_capture(arr: np.ndarray, rng: random.Random, p: float) -> np.ndarray:
     return out
 
 
+def camera_capture_grey(arr: np.ndarray, rng: random.Random, p: float) -> np.ndarray:
+    """Like camera_capture, but the result stays GREY: the line is printed, photographed and
+    then cut out the way preprocess_photo_grey does it (binarised only to find the ink,
+    pixels taken from the illumination-flattened photo, paper-whitened). Applied to BOTH
+    classes so capture conditions (blur, noise, JPEG, lighting) stop being evidence.
+    No binarised pixels reach the model, so seams between pasted words are not exposed."""
+    if p <= 0 or rng.random() >= p:
+        return arr
+    from ..generator.base import whiten_background
+    from ..preprocess.pipeline import binarize, flatten_illumination, normalize_height
+    big = cv2.resize(arr, None, fx=2.0, fy=2.0, interpolation=cv2.INTER_CUBIC)
+    big = cv2.copyMakeBorder(big, 40, 40, 40, 40, cv2.BORDER_CONSTANT, value=255)
+    img = cv2.GaussianBlur(big.astype(np.float32), (0, 0), rng.uniform(0.8, 1.8))
+    gx = np.linspace(rng.uniform(0.8, 0.95), rng.uniform(0.95, 1.05), img.shape[1])[None, :]
+    img = img * gx * rng.uniform(0.82, 0.97) + np.random.default_rng(rng.randrange(1 << 30)).normal(0, 4, img.shape)
+    img = np.clip(img, 0, 255).astype(np.uint8)
+    f = rng.uniform(0.55, 0.85)
+    img = cv2.resize(img, (max(1, round(img.shape[1] * f)), max(1, round(img.shape[0] * f))), interpolation=cv2.INTER_AREA)
+    ok, enc = cv2.imencode(".jpg", img, [cv2.IMWRITE_JPEG_QUALITY, rng.randint(75, 92)])
+    img = cv2.imdecode(enc, cv2.IMREAD_GRAYSCALE)
+    binary = binarize(img)
+    ys, xs = np.where(binary < 128)
+    if len(xs) < 20:
+        return arr
+    flat = (flatten_illumination(cv2.medianBlur(img, 3)) * 255).astype(np.uint8)
+    y0, y1 = max(ys.min() - 4, 0), min(ys.max() + 5, img.shape[0])
+    x0, x1 = max(xs.min() - 4, 0), min(xs.max() + 5, img.shape[1])
+    return whiten_background(normalize_height(flat[y0:y1, x0:x1]))
+
+
 class HandwritingDataset(Dataset):
     def __init__(self, samples, train: bool = True, height: int = 64, width: int = CROP_W,
-                 normalize_height: bool = True, res_aug: float = 0.0, photo_aug: float = 0.0):
+                 normalize_height: bool = True, res_aug: float = 0.0, photo_aug: float = 0.0,
+                 photo_grey_aug: float = 0.0):
         self.samples = samples
         self.train = train
         self.h, self.w = height, width
         self.normalize_height = normalize_height
         self.res_aug = res_aug
         self.photo_aug = photo_aug
+        self.photo_grey_aug = photo_grey_aug
 
     def __len__(self) -> int:
         return len(self.samples)
@@ -163,6 +195,7 @@ class HandwritingDataset(Dataset):
         arr = np.asarray(Image.open(path).convert("L"))
         if self.train:
             arr = camera_capture(arr, random, self.photo_aug)
+            arr = camera_capture_grey(arr, random, self.photo_grey_aug)
         if self.normalize_height:
             arr = normalize_text_height(arr, height=self.h)
         if self.train:

@@ -216,3 +216,51 @@ def preprocess_photo(img: np.ndarray) -> list[np.ndarray]:
     """Full pipeline: raw photo -> list of normalized line images."""
     binary = deskew(binarize(img))
     return [normalize_height(line) for line in split_lines(binary)]
+
+
+def preprocess_photo_grey(img: np.ndarray) -> list[np.ndarray]:
+    """Same line finding as preprocess_photo, but return GREY line crops.
+
+    Binarising throws away the fine stroke texture the detector relies on: in a real
+    print-and-photograph test every printed fake scored as human once binarised, while the
+    grey pixels of the same lines still separated real from fake (AUC 0.96). Here the
+    binarised page is only used to find the lines; each crop is taken from the
+    illumination-flattened grey page and paper-whitened, like the training lines.
+    """
+    from ..generator.base import whiten_background  # lazy: avoid import cycles
+    gray = to_gray(img)
+    binary = binarize(img)
+    angle = estimate_skew_deg(binary)
+    h, w = gray.shape
+    flat = (flatten_illumination(cv2.medianBlur(gray, 3)) * 255).astype(np.uint8)
+    if abs(angle) >= 0.3:
+        m = cv2.getRotationMatrix2D((w / 2, h / 2), angle, 1.0)
+        binary = cv2.warpAffine(binary, m, (w, h), flags=cv2.INTER_NEAREST, borderValue=255)
+        flat = cv2.warpAffine(flat, m, (w, h), flags=cv2.INTER_LINEAR, borderValue=255)
+    is_text = (binary < 128).sum(axis=1) > max(1, int(0.01 * w))
+    spans, start, gap = [], None, 0
+    for y, t in enumerate(is_text):
+        if t:
+            start = y if start is None else start
+            gap = 0
+        elif start is not None:
+            gap += 1
+            if gap >= 3:
+                end = y - gap + 1
+                if end - start >= 8:
+                    spans.append((start, end))
+                start, gap = None, 0
+    if start is not None and h - start >= 8:
+        spans.append((start, h))
+    out = []
+    for a, b in spans:
+        ys, xs = np.where(binary[a:b] < 128)
+        if not len(xs):
+            continue
+        y0, y1 = max(a + ys.min() - 4, 0), min(a + ys.max() + 5, h)
+        x0, x1 = max(xs.min() - 4, 0), min(xs.max() + 5, w)
+        out.append(whiten_background(normalize_height(flat[y0:y1, x0:x1])))
+    if out:
+        med = float(np.median([o.shape[0] for o in out]))
+        out = [o for o in out if o.shape[1] / o.shape[0] < 60]
+    return out
