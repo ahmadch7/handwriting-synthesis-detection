@@ -1,0 +1,150 @@
+{
+ "what": "Grey-pixel scoring (Detector.analyze(mode='grey')) for V1, V3b, V4 and V5 (V1 data + simulated print/photo kept grey, both classes). Threshold per model chosen ONLY on GNHK train-split phone photos (<=0.1% of lines and no page flagged). Rule fixed before results: 0 real pages, <=0.1% real lines, >50% printed fakes caught in simulation AND real photos.",
+ "result": "No model passes. V1 binary stays shipped.",
+ "models": {
+  "v1": {
+   "threshold": 0.9999,
+   "calib_lines": 6520,
+   "calib_pages": 515,
+   "gnhk_test": "pages 0/172, lines 5/2102",
+   "cvl": "pages 0/620, lines 1/4460",
+   "imgur5k": "pages 0/819, lines 15/6132",
+   "friends": "pages 0/12, lines 0/267",
+   "ahmad_photos": "pages 0/34, lines 2/457",
+   "REAL_total": "pages 0/1657, lines 23/13418 (0.171%)",
+   "onedm": "caught 33.0%, real flagged 0.00%",
+   "fonts_unseen": "caught 17.9%, real flagged 0.00%",
+   "constant": "caught 10.3%, real flagged 0.00%",
+   "vatr": "caught 0.0%, real flagged 0.00%",
+   "sim_print": {
+    "constant": 0.16,
+    "font": 0.08,
+    "onedm": 0.66,
+    "real": 0.007,
+    "vatr": 0.0
+   },
+   "real_print": {
+    "constant": "0/5",
+    "font": "0/5",
+    "onedm": "2/10",
+    "real": "0/20"
+   },
+   "rule": {
+    "a_no_real_pages": true,
+    "b_lines_le_0.1pct": false,
+    "c_print_gt_50pct": false,
+    "fakes_caught_sim": 0.225,
+    "fakes_caught_real_print": 0.1
+   },
+   "real_print_auc_all_40": 0.875
+  },
+  "v3b": {
+   "threshold": 0.9997,
+   "calib_lines": 6520,
+   "calib_pages": 515,
+   "gnhk_test": "pages 0/172, lines 2/2102",
+   "cvl": "pages 0/620, lines 0/4460",
+   "imgur5k": "pages 2/819, lines 19/6132",
+   "friends": "pages 0/12, lines 0/267",
+   "ahmad_photos": "pages 0/34, lines 0/457",
+   "REAL_total": "pages 2/1657, lines 21/13418 (0.157%)",
+   "onedm": "caught 21.7%, real flagged 0.00%",
+   "fonts_unseen": "caught 20.6%, real flagged 0.00%",
+   "constant": "caught 3.9%, real flagged 0.00%",
+   "vatr": "caught 16.7%, real flagged 0.00%",
+   "sim_print": {
+    "constant": 0.06,
+    "font": 0.06,
+    "onedm": 0.48,
+    "real": 0.0,
+    "vatr": 0.18
+   },
+   "real_print": {
+    "constant": "0/5",
+    "font": "0/5",
+    "onedm": "1/10",
+    "real": "0/20"
+   },
+   "rule": {
+    "a_no_real_pages": false,
+    "b_lines_le_0.1pct": false,
+    "c_print_gt_50pct": false,
+    "fakes_caught_sim": 0.195,
+    "fakes_caught_real_print": 0.05
+   },
+   "real_print_auc_all_40": 0.85
+  },
+  "v4": {
+   "threshold": 1.0,
+   "calib_lines": 6520,
+   "calib_pages": 515,
+   "gnhk_test": "pages 0/172, lines 2/2102",
+   "cvl": "pages 0/620, lines 0/4460",
+   "imgur5k": "pages 1/819, lines 7/6132",
+   "friends": "pages 0/12, lines 0/267",
+   "ahmad_photos": "pages 0/34, lines 0/457",
+   "REAL_total": "pages 1/1657, lines 9/13418 (0.067%)",
+   "onedm": "caught 11.4%, real flagged 0.00%",
+   "fonts_unseen": "caught 3.6%, real flagged 0.00%",
+   "constant": "caught 1.6%, real flagged 0.00%",
+   "vatr": "caught 0.0%, real flagged 0.00%",
+   "sim_print": {
+    "constant": 0.02,
+    "font": 0.08,
+    "onedm": 0.48,
+    "real": 0.007,
+    "vatr": 0.0
+   },
+   "real_print": {
+    "constant": "0/5",
+    "font": "0/5",
+    "onedm": "0/10",
+    "real": "0/20"
+   },
+   "rule": {
+    "a_no_real_pages": false,
+    "b_lines_le_0.1pct": true,
+    "c_print_gt_50pct": false,
+    "fakes_caught_sim": 0.145,
+    "fakes_caught_real_print": 0.0
+   },
+   "real_print_auc_all_40": 0.825
+  },
+  "v5": {
+   "threshold": 0.9993,
+   "calib_lines": 6520,
+   "calib_pages": 515,
+   "gnhk_test": "pages 0/172, lines 2/2102",
+   "cvl": "pages 0/620, lines 0/4460",
+   "imgur5k": "pages 0/819, lines 16/6132",
+   "friends": "pages 0/12, lines 0/267",
+   "ahmad_photos": "pages 0/34, lines 1/457",
+   "REAL_total": "pages 0/1657, lines 19/13418 (0.142%)",
+   "onedm": "caught 40.7%, real flagged 0.00%",
+   "fonts_unseen": "caught 27.3%, real flagged 0.00%",
+   "constant": "caught 3.9%, real flagged 0.00%",
+   "vatr": "caught 0.0%, real flagged 0.00%",
+   "sim_print": {
+    "constant": 0.0,
+    "font": 0.12,
+    "onedm": 0.22,
+    "real": 0.0,
+    "vatr": 0.0
+   },
+   "real_print": {
+    "constant": "0/5",
+    "font": "0/5",
+    "onedm": "2/10",
+    "real": "0/20"
+   },
+   "rule": {
+    "a_no_real_pages": true,
+    "b_lines_le_0.1pct": false,
+    "c_print_gt_50pct": false,
+    "fakes_caught_sim": 0.085,
+    "fakes_caught_real_print": 0.1
+   },
+   "real_print_auc_all_40": 0.948
+  }
+ }
+}

@@ -145,6 +145,26 @@ In simulation, printing and photographing a fake roughly \emph{halves} its chanc
 
 \textbf{V4: train on the capture chain.} V4 reuses V1's data but passes a random half of all training lines, real and fake alike, through the same simulated print, photograph and binarise chain. On the simulated photos it ranked fakes much better (AUC 0.73\,$\rightarrow$\,0.90) and caught more One-DM fakes (68\%\,$\rightarrow$\,80\%) at the same real-line rate. On real photos, however, it flagged 38 GNHK lines, 189 IMGUR5K lines and 5 whole pages (V1: 3 lines, no pages). A likely cause is visible in the augmented images: binarising the \emph{assembled} fakes exposes faint seams between pasted words, a cue that real generators writing whole lines would not share. Consistent with this, VATr++, which has no seams, gained almost nothing (14\%\,$\rightarrow$\,18\%). V4 is not shipped. Robustness to print-and-capture is, with VATr++, the main open problem.
 
+\textbf{Can grey-pixel scoring rescue printed fakes?} Since binarisation erases the signal, a grey mode was added (\texttt{Detector.analyze(mode="grey")}): lines are found on the binarised page but scored on their illumination-flattened grey pixels. A fifth model, V5, was trained on V1's data with the simulated capture chain applied to both classes but kept grey. For each model the threshold was chosen only on GNHK \emph{train} photos (no page and at most 0.1\% of lines flagged), and a rule was fixed before looking at results: no real page flagged, at most 0.1\% of real lines, and more than half of printed fakes caught both in simulation and in the real photos.
+
+\begin{table}[h]
+\centering\small
+\caption{Grey-pixel scoring. Real = 1,657 pages / 13,418 lines (GNHK test, CVL, IMGUR5K, friends, author's photos). Printed fakes caught at the calibrated threshold.}
+\label{tab:grey}
+\begin{tabular}{lccccc}
+\toprule
+Model & threshold & real pages / lines flagged & sim.\ print & real print & real-print AUC\\
+\midrule
+V1 & 0.9999 & 0 / 23 (0.17\%) & 22\% & 2/20 & 0.875\\
+V3b & 0.9997 & 2 / 21 & 20\% & 1/20 & 0.850\\
+V4 & 1.0000 & 1 / 9 & 15\% & 0/20 & 0.825\\
+V5 & 0.9993 & 0 / 19 (0.14\%) & 9\% & 2/20 & \textbf{0.948}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+No model passes (Table~\ref{tab:grey}). The grey pixels of printed fakes are separable from the grey pixels of the \emph{same} printed real lines (V5: AUC 0.95), but real phone photos of handwriting from other people already reach scores near 1, so a threshold that is safe for them lets almost every printed fake through. In grey space, ``photographed handwriting'' and ``photographed print-out of AI handwriting'' overlap for every model trained here. Detecting printed fakes safely will need training data of genuinely photographed real \emph{and} fake handwriting from many phones and lighting conditions; simulated capture was not enough.
+
 \section{Limitations and ethics}
 \begin{itemize}\setlength{\itemsep}{0pt}
 \item \textbf{Generator coverage.} Four families were tested, but a determined forger can use a fifth, or write the fake out with a pen plotter.\item \textbf{Sharpness and capture.} Part of the detectors' signal is image sharpness (Sec.~\ref{sec:v3}), and printing and photographing a fake roughly halves detection in simulation (Sec.~\ref{sec:print}). In a real printed test the shipped app caught \emph{none} of the printed fakes (Sec.~\ref{sec:print}); this is the most important limitation of the current tool.
@@ -154,7 +174,7 @@ In simulation, printing and photographing a fake roughly \emph{halves} its chanc
 \end{itemize}
 
 \section{Conclusion}
-For AI-handwriting detection, a high same-generator score says little. What matters is (a) whether the training data leaks trivial cues, including image-quality cues the first audit did not think of, (b) how many \emph{kinds} of generator the detector has seen, and (c) how often it flags real writers it has never seen, measured on real external data and inspected line by line. Seven detectors were trained; only the first shippable one (V1) was never beaten on both axes at once. The open problems this study leaves are a detector that catches GAN-style generators such as VATr++ \emph{without} relying on sharpness, and one that survives printing and re-photographing.
+For AI-handwriting detection, a high same-generator score says little. What matters is (a) whether the training data leaks trivial cues, including image-quality cues the first audit did not think of, (b) how many \emph{kinds} of generator the detector has seen, and (c) how often it flags real writers it has never seen, measured on real external data and inspected line by line. Eight detectors were trained; only the first shippable one (V1) was never beaten on both axes at once. The open problems this study leaves are a detector that catches GAN-style generators such as VATr++ \emph{without} relying on sharpness, and one that survives printing and re-photographing.
 
 \small
 \textbf{Acknowledgements.} Code was written with the help of an AI coding assistant (Claude, Anthropic); the experimental protocol, shortcut analysis and interpretation are the author's. Thanks to the friends who shared their notes.
