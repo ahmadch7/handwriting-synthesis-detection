@@ -1,0 +1,175 @@
+{
+ "what": "Real print-and-rephotograph test: scripts/make_print_test.py sheet (40 lines: 20 IAM real, 10 One-DM, 5 CONSTANT, 5 held-out fonts) printed on a home printer at 100% and photographed with a phone (2576 px wide), 2026-12-21. Scored with the shipped detector (V1).",
+ "threshold": 0.942900538444519,
+ "app_path": {
+  "lines_scored": 38,
+  "lines_flagged": 0,
+  "max_score": 0.001796456635929644,
+  "note": "app found 10/10 lines on two pages and 9/10 on two; every line scored <= 0.002, so no fake was caught"
+ },
+ "grey_path_matched_pages": {
+  "lines": 20,
+  "real_flagged": "1/11",
+  "fakes_caught": "7/9 (One-DM 5/6, CONSTANT 1/1, fonts 1/2)",
+  "auc": 0.96,
+  "note": "grey pixels of each line, only pages where 10/10 lines were found (small sample)"
+ },
+ "per_page": [
+  {
+   "page": 1,
+   "kinds": [
+    "font",
+    "font",
+    "constant",
+    "onedm",
+    "constant",
+    "real",
+    "real",
+    "constant",
+    "onedm",
+    "onedm"
+   ],
+   "app_scores": [
+    1e-05,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "grey_scores": [
+    0.6688,
+    0.8034,
+    0.9865,
+    1.0,
+    0.9906,
+    0.7759,
+    0.6147,
+    0.5973,
+    0.8362,
+    1.0,
+    0.2861
+   ]
+  },
+  {
+   "page": 2,
+   "kinds": [
+    "real",
+    "onedm",
+    "constant",
+    "real",
+    "real",
+    "real",
+    "real",
+    "real",
+    "real",
+    "font"
+   ],
+   "app_scores": [
+    0.0018,
+    0.0,
+    0.0,
+    0.0,
+    1e-05,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "grey_scores": [
+    0.0001,
+    0.7391,
+    0.9996,
+    0.9779,
+    0.5918,
+    0.4647,
+    0.6931,
+    0.9056,
+    0.6307,
+    0.5246,
+    0.0058
+   ]
+  },
+  {
+   "page": 3,
+   "kinds": [
+    "onedm",
+    "font",
+    "onedm",
+    "real",
+    "real",
+    "real",
+    "real",
+    "real",
+    "font",
+    "real"
+   ],
+   "app_scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    8e-05,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "grey_scores": [
+    0.9985,
+    0.6655,
+    0.981,
+    0.4709,
+    0.6812,
+    0.7645,
+    0.311,
+    0.3027,
+    0.9866,
+    0.0028
+   ]
+  },
+  {
+   "page": 4,
+   "kinds": [
+    "constant",
+    "real",
+    "real",
+    "real",
+    "onedm",
+    "onedm",
+    "onedm",
+    "onedm",
+    "real",
+    "real"
+   ],
+   "app_scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "grey_scores": [
+    0.9969,
+    0.3299,
+    0.9462,
+    0.6027,
+    0.998,
+    0.9988,
+    0.9992,
+    0.769,
+    0.0062,
+    0.3693
+   ]
+  }
+ ]
+}
