@@ -51,7 +51,7 @@ def main() -> None:
     a = ap.parse_args()
 
     net = build_detector(pretrained=False).eval()
-    net.load_state_dict(torch.load(a.ckpt, map_location="cpu"))
+    net.load_state_dict(torch.load(a.ckpt, map_location="cpu", weights_only=True))
     model = WithCam(net).eval()
     dummy = torch.rand(3, 1, 64, CROP_W)
     torch.onnx.export(model, dummy, a.out, input_names=["windows"], output_names=["logit", "cam"],

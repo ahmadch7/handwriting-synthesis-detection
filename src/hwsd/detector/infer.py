@@ -85,7 +85,7 @@ class _TorchBackend:
         self.torch = torch
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
         self.model = build_detector(pretrained=False).to(self.device).eval()
-        self.model.load_state_dict(torch.load(path, map_location=self.device))
+        self.model.load_state_dict(torch.load(path, map_location=self.device, weights_only=True))
         self._acts, self._grads = None, None
         layer = self.model.layer4
         layer.register_forward_hook(lambda m, i, o: setattr(self, "_acts", o))

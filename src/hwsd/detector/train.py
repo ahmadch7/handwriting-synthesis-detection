@@ -131,7 +131,7 @@ def train(cfg: TrainConfig) -> dict:
             torch.save(model.state_dict(), cfg.out)
 
     # Final, single evaluation of the best checkpoint on the held-out test writers.
-    model.load_state_dict(torch.load(cfg.out, map_location=device))
+    model.load_state_dict(torch.load(cfg.out, map_location=device, weights_only=True))
     yv, pv = predict(model, val_dl, device)
     thr = threshold_at_fpr(yv, pv, 0.01)
     yt, pt = predict(model, test_dl, device)

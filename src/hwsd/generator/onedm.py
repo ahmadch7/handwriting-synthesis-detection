@@ -150,7 +150,7 @@ class OneDMBackend(GeneratorBackend):
             attention_resolutions=(1, 1), channel_mult=(1, 1), num_heads=cfg.MODEL.NUM_HEADS,
             context_dim=cfg.MODEL.EMB_DIM,
         ).to(self.device)
-        self.unet.load_state_dict(torch.load(self.ckpt, map_location="cpu"))
+        self.unet.load_state_dict(torch.load(self.ckpt, map_location="cpu", weights_only=True))
         self.unet.eval()
 
         self.vae = AutoencoderKL.from_pretrained(VAE_ID, subfolder="vae").to(self.device)

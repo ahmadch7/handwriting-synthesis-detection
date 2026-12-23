@@ -32,7 +32,7 @@ def main():
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
     model = build_detector(pretrained=False).to(device)
-    model.load_state_dict(torch.load(a.ckpt, map_location=device))
+    model.load_state_dict(torch.load(a.ckpt, map_location=device, weights_only=True))
     thr = json.loads(Path(a.m4_metrics).read_text())["threshold_1pct_fpr_from_val"]
 
     samples = collect_presplit(a.data, a.split)

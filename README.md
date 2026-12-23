@@ -56,7 +56,15 @@ Thresholding alone is enough to do it. The model was trained on grey lines and r
 
 Scoring grey pixels and averaging pages with 4 or more lines (`scripts/grey_page_rule.py`, `results/grey_page_rule.json`) caught 25 of 40 One-DM pages, but flagged 3 of 1,324 real pages, so it failed the zero-false-accusation rule and is not used.
 
-The [browser demo](https://ahmadch7.github.io/handwriting-synthesis-detection/demo/) now accepts PDFs and reads their fonts: text stored in a known handwriting font was typed, not handwritten. This only works on the original PDF, not on a scan or screenshot, and only for fonts on its list.
+The [browser demo](https://ahmadch7.github.io/handwriting-synthesis-detection/demo/) accepts PDFs and reads the file before running the model. It reports three levels of evidence:
+
+- **Made with an AI tool:** the file's "made with" fields name one, or it carries the IPTC / Content Credentials label for AI-generated media.
+- **Likely made by AI or a script:** the text is in a handwriting font and each line is tilted by a different fraction of a degree (scripts add this to look human), or the file was built with a programming library.
+- **Typed in a handwriting font:** not handwritten, and nothing shows who typed it.
+
+This only works on the original file, not on a scan or screenshot, and it cannot tell an AI's script from a person's. It was checked on 4 PDFs typed the normal way and 8 real handwritten PDFs with no false alarms, which is a small test.
+
+**Security.** All libraries are hosted in `demo/vendor` and a Content-Security-Policy blocks the page from contacting any other site, so an uploaded file cannot be sent anywhere. OpenCV.js is patched to run without `eval` (`scripts/patch_opencv_csp.py`).
 
 ### V2 experiment: more training data from the same generator did not help
 V2 added 1,678 GNHK lines from new writers and 1,678 One-DM fakes in those writers' styles, then re-picked the threshold on validation (`scripts/v2_*.py`, overnight on the 2060).
