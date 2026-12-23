@@ -36,6 +36,8 @@ def fake_photo(page, rng):
 
 
 def main():
+    if "--check-only" in sys.argv:
+        return check()
     rng = random.Random(0)
     doc = fitz.open("outputs/v6_kit/v6_print_kit.pdf")
     for phone in ("phoneA", "phoneB"):
@@ -46,6 +48,10 @@ def main():
             (ROOT / phone / f"IMG_{i + 1:04d}.jpg").write_bytes(fake_photo(page, rng).tobytes())
     r = subprocess.run([sys.executable, "scripts/v6_ingest.py", str(ROOT)], capture_output=True, text=True)
     print(r.stdout[-2000:], r.stderr[-2000:])
+    check()
+
+
+def check():
     import pandas as pd
     sys.path.insert(0, "scripts")
     from v6_ingest import ink_crop
@@ -57,10 +63,11 @@ def main():
         a = cv2.imread(str(Path("data/v6_photo") / m.file), 0).astype(np.float32)
         b = ink_crop(cv2.imread(m.src, 0)).astype(np.float32)   # source cut the same way
         # Thin strokes 1-2 px apart barely overlap, so compare blurred ink, allowing small shifts.
+        # A 1-2 px difference in the ink box rescales the whole line, so match sizes first.
+        b = cv2.resize(b, (a.shape[1], a.shape[0]), interpolation=cv2.INTER_AREA)
         a, b = cv2.GaussianBlur(255 - a, (0, 0), 3), cv2.GaussianBlur(255 - b, (0, 0), 3)
-        wmin = min(a.shape[1], b.shape[1])
-        best = max(np.corrcoef(a[:, :wmin].ravel(), np.roll(np.roll(b, dx, 1), dy, 0)[:, :wmin].ravel())[0, 1]
-                   for dx in range(-8, 9, 2) for dy in (-2, 0, 2))
+        best = max(np.corrcoef(a.ravel(), np.roll(np.roll(b, dx, 1), dy, 0).ravel())[0, 1]
+                   for dx in range(-4, 5, 2) for dy in (-2, 0, 2))
         corr.append(best)
     corr = np.array(corr)
     ok = len(man) == expect and np.median(corr) > 0.8 and (corr > 0.5).mean() > 0.98
