@@ -1,0 +1,149 @@
+{
+ "clean_line_centre_crop": {
+  "_about": "scripts/eval_detector.py, 700 real and 700 fake lines per set. Each entry is [AUC, share of fakes caught, share of real lines flagged] at the threshold picked on validation.",
+  "v1": {
+   "thr": 0.9429,
+   "onedm": [0.99991, 0.9757, 0],
+   "fonts_unseen": [0.99357, 0.8029, 0],
+   "constant": [0.99049, 0.7729, 0],
+   "vatr": [0.90477, 0.1429, 0]
+  },
+  "onedm_only": {
+   "thr": 0.2946,
+   "onedm": [0.99991, 0.9943, 0.0057],
+   "fonts_unseen": [0.87896, 0.2571, 0.0057],
+   "constant": [0.99469, 0.8429, 0.0057],
+   "vatr": [0.96574, 0.4, 0.0057]
+  },
+  "v2": {
+   "thr": 0.7978,
+   "onedm": [0.99997, 0.9943, 0.0029],
+   "vatr": [0.8479, 0.0829, 0.0029]
+  },
+  "v3": {
+   "thr": 0.894,
+   "onedm": [0.99966, 0.9714, 0.0043],
+   "fonts_unseen": [0.9983, 0.9386, 0.0043],
+   "constant": [0.98995, 0.8329, 0.0043],
+   "vatr": [0.99999, 0.9986, 0.0043]
+  },
+  "v3b": {
+   "thr": 0.9277,
+   "onedm": [0.99923, 0.8843, 0],
+   "fonts_unseen": [0.98977, 0.75, 0],
+   "constant": [0.9841, 0.59, 0],
+   "vatr": [0.99837, 0.8371, 0]
+  },
+  "v3c": {
+   "thr": 0.9621,
+   "onedm": [0.99535, 0.88, 0.0086],
+   "fonts_unseen": [0.92926, 0.7171, 0.0086],
+   "constant": [0.95168, 0.6, 0.0086],
+   "vatr": [0.99521, 0.9014, 0.0086]
+  },
+  "v4": {
+   "thr": 0.9345,
+   "onedm": [0.99938, 0.9629, 0.0029],
+   "fonts_unseen": [0.98772, 0.8057, 0.0029],
+   "constant": [0.98886, 0.7343, 0.0029],
+   "vatr": [0.90728, 0.2529, 0.0029]
+  },
+  "v5": {
+   "thr": 0.954,
+   "onedm": [0.99958, 0.94, 0.0014]
+  }
+ },
+ "app_scoring": {
+  "_about": "scripts/v2_compare.py, windows over the whole line. fakes: share caught. real: [pages flagged, pages, lines flagged, lines]. IMGUR5K has 4,820 lines here and 4,821 in the first run.",
+  "v1": {
+   "fakes": {
+    "onedm": 0.9614,
+    "fonts_unseen": 0.77,
+    "constant": 0.6943,
+    "vatr": 0.0471
+   },
+   "real": {
+    "ahmad": [0, 0, 0, 356],
+    "gnhk_test": [0, 172, 1, 2068],
+    "cvl": [0, 620, 0, 3931],
+    "imgur5k": [0, 819, 2, 4820],
+    "friends": [0, 12, 0, 235]
+   }
+  },
+  "v2": {
+   "fakes": {
+    "onedm": 0.9971,
+    "fonts_unseen": 0.7743,
+    "constant": 0.6914,
+    "vatr": 0.0243
+   },
+   "real": {
+    "ahmad": [0, 0, 0, 356],
+    "gnhk_test": [0, 172, 0, 2068],
+    "cvl": [0, 620, 0, 3931],
+    "imgur5k": [0, 819, 9, 4820],
+    "friends": [0, 12, 0, 235]
+   }
+  },
+  "v3": {
+   "fakes": {
+    "onedm": 0.9686,
+    "fonts_unseen": 0.9286,
+    "constant": 0.7929,
+    "vatr": 0.9971
+   },
+   "real": {
+    "ahmad": [0, 0, 0, 356],
+    "gnhk_test": [0, 172, 20, 2068],
+    "cvl": [1, 620, 1, 3931],
+    "imgur5k": [1, 819, 188, 4820],
+    "friends": [0, 12, 1, 235]
+   }
+  },
+  "v3b": {
+   "fakes": {
+    "onedm": 0.8443,
+    "fonts_unseen": 0.6886,
+    "constant": 0.4157,
+    "vatr": 0.7757
+   },
+   "real": {
+    "ahmad": [0, 0, 0, 356],
+    "gnhk_test": [0, 172, 1, 2068],
+    "cvl": [0, 620, 0, 3931],
+    "imgur5k": [2, 819, 2, 4820],
+    "friends": [0, 12, 0, 235]
+   }
+  },
+  "v3c": {
+   "fakes": {
+    "onedm": 0.8229,
+    "fonts_unseen": 0.6643,
+    "constant": 0.4414,
+    "vatr": 0.8614
+   },
+   "real": {
+    "ahmad": [0, 0, 3, 356],
+    "gnhk_test": [0, 172, 43, 2068],
+    "cvl": [0, 620, 0, 3931],
+    "imgur5k": [8, 819, 131, 4820],
+    "friends": [0, 12, 0, 235]
+   }
+  },
+  "v4": {
+   "fakes": {
+    "onedm": 0.9371,
+    "fonts_unseen": 0.7829,
+    "constant": 0.6486,
+    "vatr": 0.0986
+   },
+   "real": {
+    "ahmad": [0, 0, 0, 356],
+    "gnhk_test": [0, 172, 38, 2068],
+    "cvl": [0, 620, 4, 3931],
+    "imgur5k": [5, 819, 189, 4820],
+    "friends": [0, 12, 2, 235]
+   }
+  }
+ }
+}

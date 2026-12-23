@@ -1,0 +1,62 @@
+{
+ "v1": {
+  "threshold": 0.9999515414237976,
+  "real_pages": "0/1657",
+  "real_lines": "15/13416",
+  "sim_print_caught": 0.18,
+  "onedm": 0.253,
+  "fonts_unseen": 0.123,
+  "constant": 0.067,
+  "vatr": 0.0
+ },
+ "v3b": {
+  "threshold": 0.9997307658195496,
+  "real_pages": "2/1657",
+  "real_lines": "21/13416",
+  "sim_print_caught": 0.185,
+  "onedm": 0.203,
+  "fonts_unseen": 0.194,
+  "constant": 0.037,
+  "vatr": 0.157
+ },
+ "v4": {
+  "threshold": 0.9999839663505554,
+  "real_pages": "1/1657",
+  "real_lines": "9/13416",
+  "sim_print_caught": 0.14,
+  "onedm": 0.107,
+  "fonts_unseen": 0.029,
+  "constant": 0.013,
+  "vatr": 0.0
+ },
+ "v5": {
+  "threshold": 0.9996688961982727,
+  "real_pages": "0/1657",
+  "real_lines": "13/13416",
+  "sim_print_caught": 0.06,
+  "onedm": 0.32,
+  "fonts_unseen": 0.209,
+  "constant": 0.024,
+  "vatr": 0.0
+ },
+ "v6": {
+  "threshold": 0.9999822974205017,
+  "real_pages": "1/1657",
+  "real_lines": "21/13416",
+  "sim_print_caught": 0.135,
+  "onedm": 0.226,
+  "fonts_unseen": 0.159,
+  "constant": 0.043,
+  "vatr": 0.017
+ },
+ "v7": {
+  "threshold": 0.9097318053245544,
+  "real_pages": "1/1657",
+  "real_lines": "34/13416",
+  "sim_print_caught": 0.45,
+  "onedm": 0.934,
+  "fonts_unseen": 0.689,
+  "constant": 0.246,
+  "vatr": 0.876
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "rule": "V7 (grey mode) replaces V1 only if ALL hold\n    (a) 0 real pages flagged on GNHK test, CVL, IMGUR5K, friends and Ahmad's photos\n    (b) <= 0.1% of those real lines flagged\n    (c) > 50% of the printed-and-photographed AI lines on the held-out kit pages 17-20 caught\n        (different writers; CONSTANT and font-B never trained on), over every phone\n  also reported, not part of the rule: printed REAL lines flagged on pages 17-20, a phone that\n  never photographed a training page (folder name starting with \"heldout\"), clean digital fakes.",
+ "models": {
+  "v7": {
+   "threshold": 0.9097318053245544,
+   "calib_lines": 3168,
+   "calib_pages": 258,
+   "gnhk_test": "pages 0/172, lines 4/2102",
+   "cvl": "pages 0/620, lines 1/4460",
+   "imgur5k": "pages 1/819, lines 29/6132",
+   "friends": "pages 0/12, lines 0/267",
+   "ahmad_photos": "pages 0/34, lines 0/457",
+   "REAL_total": "pages 1/1657, lines 34/13418 (0.253%)",
+   "onedm": "caught 93.4%, real flagged 0.00%",
+   "fonts_unseen": "caught 68.9%, real flagged 0.00%",
+   "constant": "caught 24.6%, real flagged 0.00%",
+   "vatr": "caught 87.6%, real flagged 0.00%",
+   "kit_test": {
+    "constant": "2/6",
+    "font_b": "4/6",
+    "onedm": "6/6",
+    "real": "0/24",
+    "vatr": "3/6"
+   },
+   "kit_test_by_phone": {
+    "iphone_ahmad": "fakes 15/24, real 0/24"
+   },
+   "kit_test_auc": 0.9878472222222223,
+   "rule_check": {
+    "a_no_real_pages": false,
+    "b_lines_le_0.1pct": false,
+    "c_kit_fakes_gt_50pct": true,
+    "kit_fakes_caught": 0.625,
+    "kit_real_printed_flagged": 0.0,
+    "heldout_phone_fakes_caught": null
+   },
+   "passes": false
+  }
+ },
+ "result": "V7 does not pass. V1 binary stays shipped."
+}

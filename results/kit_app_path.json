@@ -1,0 +1,29 @@
+{
+ "v1": {
+  "lines": 48,
+  "not_found": 0,
+  "validation_threshold": 0.942900538444519,
+  "auc_app_path": 0.806,
+  "auc_exact_crop": 0.903,
+  "app_path": "fakes 14/24, real 4/24",
+  "exact_crop": "fakes 14/24, real 1/24"
+ },
+ "v6": {
+  "lines": 48,
+  "not_found": 0,
+  "validation_threshold": 0.9173850417137146,
+  "auc_app_path": 0.878,
+  "auc_exact_crop": 0.964,
+  "app_path": "fakes 17/24, real 1/24",
+  "exact_crop": "fakes 18/24, real 2/24"
+ },
+ "v7": {
+  "lines": 48,
+  "not_found": 0,
+  "validation_threshold": 0.9116647839546204,
+  "auc_app_path": 0.939,
+  "auc_exact_crop": 0.988,
+  "app_path": "fakes 8/24, real 0/24",
+  "exact_crop": "fakes 15/24, real 0/24"
+ }
+}
