@@ -6,7 +6,7 @@ The generator exists to give the detector a realistic adversary to train against
 
 **Try it in your browser:** [ahmadch7.github.io/handwriting-synthesis-detection/demo](https://ahmadch7.github.io/handwriting-synthesis-detection/demo/) (the model runs locally in the page; images are never uploaded).
 
-**Technical report:** [Catching AI-Generated Handwriting: Cross-Generator Generalisation, Shortcuts, and False Alarms on Real Writers](paper/hwsd.pdf) (7 pages, LaTeX source in [`paper/`](paper/)).
+**Technical report:** [Catching AI-Generated Handwriting: Cross-Generator Generalisation, Shortcuts, and False Alarms on Real Writers](paper/hwsd.pdf) (LaTeX source in [`paper/`](paper/)).
 
 ![Detector on a real line and an AI-generated line, with Grad-CAM heatmaps](docs/figures/detect_examples.png)
 
@@ -54,6 +54,8 @@ The catch rates in the first table are for clean single-line images. The false-a
 
 Thresholding alone is enough to do it. The model was trained on grey lines and reads crisp black-and-white ink as human, so part of the reason no real page is flagged is that hardly anything on a page is. This was found when a worksheet typed in Caveat, a font the model was *trained* on, scored 0.06. More font data would not fix it: training and scoring have to use the same kind of image. That is what V6 (grey photos) is for.
 
+Scoring grey pixels and averaging pages with 4 or more lines (`scripts/grey_page_rule.py`, `results/grey_page_rule.json`) caught 25 of 40 One-DM pages, but flagged 3 of 1,324 real pages, so it failed the zero-false-accusation rule and is not used.
+
 The [browser demo](https://ahmadch7.github.io/handwriting-synthesis-detection/demo/) now accepts PDFs and reads their fonts: text stored in a known handwriting font was typed, not handwritten. This only works on the original PDF, not on a scan or screenshot, and only for fonts on its list.
 
 ### V2 experiment: more training data from the same generator did not help
@@ -88,8 +90,8 @@ VATr++ (Vanherle et al., 2024; MIT) is a transformer generator with a GAN-style 
 - **Why the shipped model still looks good on real photos:** the app binarises photos, so every real line it scores is crisp ink, which the detector reads as human. The flip side is a risk to test next: a fake that is printed and re-photographed is binarised into crisp ink too.
 - **Real print test (the most important limitation).** The 40-line test sheet was printed on a home printer and photographed with a phone. Through the app, **every line scored 0.002 or less: no AI line was caught** (and no real line was flagged). Binarising the photo erases whatever the detector relies on. Scoring the grey pixels of the same lines instead separated them well (7 of 9 fakes caught, 1 of 11 real lines flagged, AUC 0.96, on the 20 lines that could be matched exactly), so the signal survives printing, but the shipped pipeline throws it away. Results: `results/print_test_real.json`.
 - **Grey-pixel scoring did not fix it.** An optional grey mode (`Detector.analyze(img, mode="grey")`) and a fifth model (V5, trained on simulated captures kept grey) were tested with thresholds set only on GNHK training photos and a rule fixed in advance. To keep real phone photos unflagged the threshold has to sit at about 0.999, and then only 1-2 of 20 printed fakes are caught. Photographed real handwriting and photographed print-outs of AI handwriting overlap for every model trained here. Detecting printed fakes needs real photographed training data, not simulation. Results: `results/grey_mode.json`.
-- **Printed and re-photographed fakes** (simulated: `scripts/sim_rephoto.py`, 350 lines laid out on pages, then perspective, defocus, uneven light, noise, phone resolution and JPEG). Through the app, the shipped detector's catch rate roughly halves: One-DM 96% -> 68%, CONSTANT 68% -> 38%, fonts 78% -> 32%, while real lines stay at 0.7% flagged. Scoring the grey photo pixels instead flags 25% of real lines, so that is not a fix.
-- **V4 trained on that capture chain** (`--photo-aug 0.5`, both classes): better on simulated photos (AUC 0.73 -> 0.90, One-DM 80%) but 189 IMGUR5K lines and 5 real pages flagged. Binarising the training fakes exposes faint seams between pasted words, which is likely what it learned; VATr++ (no seams) barely moved.
+- **Printed and re-photographed fakes** (simulated: `scripts/sim_rephoto.py`, 350 lines laid out on pages, then perspective, defocus, uneven light, noise, phone resolution and JPEG). With the app's cleanup applied, the shipped detector catches 0%. (Corrected Dec 22: this line first said the catch rate only halved, 96% -> 68% for One-DM. Between 50% and 84% of those crops had skipped the cleanup, because the app treats short, wide images as ready-made lines.) Scoring the grey photo pixels instead flags 25% of real lines, so that is not a fix.
+- **V4 trained on that capture chain** (`--photo-aug 0.5`, both classes): better on the first, mixed version of the simulated photos (AUC 0.73 -> 0.90, One-DM 80%) but 189 IMGUR5K lines and 5 real pages flagged. Binarising the training fakes exposes faint seams between pasted words, which is likely what it learned; VATr++ (no seams) barely moved.
 - The rule set before the experiments was "ship only if it catches more without flagging more real writing". None of the six candidates (V2, V3, V3b, V3c, V4, V5) did, so the shipped detector is unchanged. Its VATr++ blind spot, its reliance on sharpness, and printed-and-photographed fakes are the main open problems.
 - **Next: V6, real photographed training data.** `scripts/v6_make_kit.py` makes a 20-page print kit (half real, half AI on every page, corner markers so every line is cut out of a phone photo exactly, 4 held-out test pages from other writers). `scripts/v6_run.ps1` ingests the photos, trains and applies a rule written before any result (`scripts/v6_gate.py`). Photo protocol: [`docs/v6_photo_guide.md`](docs/v6_photo_guide.md). The plumbing is checked on simulated photos (`scripts/v6_selftest.py`: 480/480 lines recovered); the real photos are not taken yet.
 
@@ -134,7 +136,7 @@ VATr++ (Vanherle et al., 2024; MIT) is a transformer generator with a GAN-style 
 - **Trade-off.** The validation-chosen threshold is cautious (0.94 for the final model). It flags no real writing but lets some fakes through: 5 of 8 fakes in the author's style were caught.
 - **Test generators.** Four generator families were tested: two diffusion models that share the Stable Diffusion VAE, fonts, and VATr++ (GAN/transformer). **The shipped detector catches only 14% of VATr++ fakes.** Pen-plotter / robot-written fakes are untested.
 - **Shared assembly.** CONSTANT and One-DM words were pasted into lines by the same code, so any artifact from that step is shared by both. This could inflate the CONSTANT result.
-- **Printing and scanning.** In simulation, printing and re-photographing a fake roughly halves the chance it is caught (see above). A real printed test is prepared but not yet run.
+- **Printing and scanning.** Printed and re-photographed fakes are not caught, in simulation or in a real printed test (see above).
 - **Line splitting on non-note photos.** Photos of signs or huge marker text can be cut into fragments (an underline, half a letter) that the classifier scores as AI. Pages are averaged over all lines, so no whole page was flagged, but single-line flags on such photos should be ignored.
 
 ## Public demo

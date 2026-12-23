@@ -100,6 +100,8 @@ def grey_lines(img):
         out = [o for o in out if o.shape[1] / o.shape[0] < 60]
     return out
 
+# NOTE: analyze() skips the cleanup for crops that are short and wide, so the "binarised" column here is
+# a mix. Force preprocess_photo(crop) for a true binarised score (0% caught); see README, Dec 22 correction.
 import sys
 CK = sys.argv[1:3] if len(sys.argv) > 2 else [None, None]
 TAG = sys.argv[3] if len(sys.argv) > 3 else 'v1'
