@@ -1,0 +1,36 @@
+{
+ "threshold": 0.942900538444519,
+ "n_per_set": 200,
+ "flagged_share": {
+  "onedm": {
+   "line_crop": 0.95,
+   "page_1x": 0.0,
+   "page_2x": 0.0,
+   "page_3x": 0.0
+  },
+  "fonts_unseen": {
+   "line_crop": 0.74,
+   "page_1x": 0.0,
+   "page_2x": 0.0,
+   "page_3x": 0.0
+  },
+  "constant": {
+   "line_crop": 0.715,
+   "page_1x": 0.0,
+   "page_2x": 0.0,
+   "page_3x": 0.0
+  },
+  "vatr": {
+   "line_crop": 0.06,
+   "page_1x": 0.0,
+   "page_2x": 0.0,
+   "page_3x": 0.0
+  },
+  "real_iam": {
+   "line_crop": 0.0,
+   "page_1x": 0.0,
+   "page_2x": 0.0,
+   "page_3x": 0.0
+  }
+ }
+}
