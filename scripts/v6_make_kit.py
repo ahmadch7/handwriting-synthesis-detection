@@ -19,6 +19,11 @@ Each page has four ArUco markers (DICT_4X4_250, ids 4*(page-1)+0..3, clockwise f
 scripts/v6_ingest.py finds them in a photo, undoes the perspective and cuts every line out by
 its known rectangle, so no line is lost to the line splitter and no label is guessed.
 Lines already used in the Dec 21 print test are excluded.
+
+Sharpness: every kind of fake is softer than the scanned IAM reals (shortcut audit: sharpness
+alone AUC 0.80), and that survives printing and photographing. So, as in V3c, each REAL line is
+shrunk and regrown to a sharpness drawn from the kit's own fakes of the same split before it is
+printed; fakes are untouched. Otherwise V6 could learn "blurry = AI" again (V3 did).
 """
 import json
 import random
@@ -27,6 +32,8 @@ from pathlib import Path
 import cv2
 import numpy as np
 from PIL import Image
+
+from hwsd.detector.lines import normalize_text_height
 
 OUT = Path("outputs/v6_kit")
 W, H = 2550, 3300                 # US Letter at 300 dpi
@@ -43,6 +50,30 @@ def marker_boxes():
     a, b = MARK_OFF, W - MARK_OFF - MARK
     c = H - MARK_OFF - MARK
     return [(a, a), (b, a), (b, c), (a, c)]
+
+
+def sharp(im):
+    return cv2.Laplacian(normalize_text_height(im), cv2.CV_64F).var()
+
+
+def degrade(im, f):
+    h, w = im.shape
+    small = cv2.resize(im, (max(1, round(w * f)), max(1, round(h * f))), interpolation=cv2.INTER_AREA)
+    return cv2.resize(small, (w, h), interpolation=cv2.INTER_CUBIC)
+
+
+def match_sharpness(im, target):
+    """Shrink-and-regrow factor (bisection) that brings the line closest to the target sharpness."""
+    if sharp(im) <= target:
+        return im, 1.0
+    lo, hi, best = 0.2, 1.0, (im, 1.0, abs(sharp(im) - target))
+    for _ in range(9):
+        f = (lo + hi) / 2; d = degrade(im, f); s = sharp(d)
+        if abs(s - target) < best[2]:
+            best = (d, f, abs(s - target))
+        if s > target: hi = f
+        else: lo = f
+    return best[0], best[1]
 
 
 def pool(d, n, rng, used, pattern="*.png", keep=None):
@@ -83,6 +114,14 @@ def main():
             out.append(pg)
         return out
 
+    # Target sharpness for each real line = a random fake line's sharpness from the same split.
+    targets = {}
+    for split, items in (("train", train), ("test", test)):
+        fake_sharp = [sharp(cv2.imread(str(p), cv2.IMREAD_GRAYSCALE)) for lab, _, p in items if lab == "fake"]
+        for lab, _, p in items:
+            if lab == "real":
+                targets[str(p)] = rng.choice(fake_sharp)
+
     layout = [("train", pg) for pg in pages_of(train, 16)] + [("test", pg) for pg in pages_of(test, 4)]
     adict = cv2.aruco.getPredefinedDictionary(DICT)
     images, key = [], []
@@ -94,6 +133,9 @@ def main():
                     cv2.FONT_HERSHEY_SIMPLEX, 1.4, 0, 2, cv2.LINE_AA)
         for row, (label, kind, p) in enumerate(items):
             im = cv2.imread(str(p), cv2.IMREAD_GRAYSCALE)
+            factor = 1.0
+            if label == "real":
+                im, factor = match_sharpness(im, targets[str(p)])
             # Keep the aspect ratio: a line too wide for the page is shrunk evenly (shorter row),
             # never squeezed sideways, which would distort the handwriting.
             s = min(LINE_H / im.shape[0], MAX_W / im.shape[1])
@@ -102,7 +144,8 @@ def main():
             y = TOP + row * (LINE_H + GAP) + (LINE_H - h) // 2
             page[y:y + h, LEFT:LEFT + w] = im
             key.append({"page": page_no, "row": row + 1, "split": split, "label": label, "kind": kind,
-                        "src": str(p).replace("\\", "/"), "rect": [LEFT, y, w, h]})
+                        "src": str(p).replace("\\", "/"), "rect": [LEFT, y, w, h],
+                        "sharpness_factor": round(factor, 3)})
         images.append(Image.fromarray(page))
     images[0].save(OUT / "v6_print_kit.pdf", save_all=True, append_images=images[1:], resolution=300)
     (OUT / "key.json").write_text(json.dumps({"page_size": [W, H], "marker": MARK, "marker_boxes": marker_boxes(),
