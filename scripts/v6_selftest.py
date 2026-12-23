@@ -29,7 +29,7 @@ def fake_photo(page, rng):
     M = cv2.getPerspectiveTransform(src, dst)
     img = cv2.warpPerspective(page, M, (ow, oh), flags=cv2.INTER_LINEAR, borderValue=90)
     grad = np.linspace(rng.uniform(0.75, 0.9), 1.0, ow, dtype=np.float32)[None, :]
-    img = np.clip(img.astype(np.float32) * grad + rng.normal(0, 4, img.shape), 0, 255).astype(np.uint8)
+    img = np.clip(img.astype(np.float32) * grad + np.random.default_rng(rng.randrange(1 << 30)).normal(0, 4, img.shape), 0, 255).astype(np.uint8)
     img = cv2.GaussianBlur(img, (0, 0), rng.uniform(0.6, 1.4))
     ok, buf = cv2.imencode(".jpg", cv2.cvtColor(img, cv2.COLOR_GRAY2BGR), [cv2.IMWRITE_JPEG_QUALITY, 88])
     return buf
