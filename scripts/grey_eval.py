@@ -20,6 +20,7 @@ MODELS = {"v1": ("checkpoints/detector_mix.pt", "outputs/m5/mix_metrics.json"),
           "v4": ("checkpoints/detector_v4.pt", "outputs/m8/metrics.json")}
 MODELS["v5"] = ("checkpoints/detector_v5.pt", "outputs/m9/metrics.json")
 MODELS["v6"] = ("checkpoints/detector_v6.pt", "outputs/m10/metrics.json")
+MODELS["v7"] = ("checkpoints/detector_v7.pt", "outputs/m11/metrics.json")
 ONLY = sys.argv[1:] or list(MODELS)
 D = {k: Detector(*MODELS[k]) for k in ONLY}
 OUT = Path("outputs/grey"); TAG = "_".join(ONLY); OUT.mkdir(parents=True, exist_ok=True)

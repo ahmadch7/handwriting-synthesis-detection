@@ -6,6 +6,8 @@ Rule fixed before running (Dec 22, 2026): use it only if 0 real test pages are f
 Caveat: page scores of the real test sets had been looked at in aggregate before this rule was written.
 V6 (added Dec 23, 2026, before any V6 page result): `grey_page_rule.py v6` applies the identical
 procedure and rule to V6. It is a second test beside scripts/v6_gate.py, not a replacement for it.
+V7 (added Dec 23, 2026, before V7 was trained): same again, but the threshold uses only the half of the
+GNHK train pages that V7 never trained on (outputs/m11/calib_pages.txt).
 Fake pages: 40 per generator, 10 test lines each at 2x on white, cut and scored like an upload."""
 import json,random,sys
 from pathlib import Path
@@ -14,10 +16,13 @@ from hwsd.detector.infer import Detector
 from hwsd.preprocess.pipeline import preprocess_photo_grey
 MODEL=sys.argv[1] if len(sys.argv)>1 else "v1"; MIN_LINES=4
 CSV,CKPT,MET,OUT={"v1":("greyscores_v1_v3b_v4","checkpoints/detector_mix.pt","outputs/m5/mix_metrics.json","results/grey_page_rule.json"),
-                  "v6":("greyscores_v1_v6","checkpoints/detector_v6.pt","outputs/m10/metrics.json","results/grey_page_rule_v6.json")}[MODEL]
+                  "v6":("greyscores_v1_v6","checkpoints/detector_v6.pt","outputs/m10/metrics.json","results/grey_page_rule_v6.json"),
+                  "v7":("greyscores_v7","checkpoints/detector_v7.pt","outputs/m11/metrics.json","results/grey_page_rule_v7.json")}[MODEL]
 d=pd.read_csv(f"outputs/grey/{CSV}.csv")
 pg=lambda s:(lambda g:g[g["size"]>=MIN_LINES])(d[d["set"]==s].groupby("item")[MODEL].agg(["mean","size"]))
-cal=pg("calib_gnhk_train")["mean"]; T=float(np.ceil(cal.max()*1000+1)/1000)
+cal=pg("calib_gnhk_train")["mean"]
+if MODEL=="v7": cal=cal[cal.index.isin(Path("outputs/m11/calib_pages.txt").read_text().split("\n"))]
+ T=float(np.ceil(cal.max()*1000+1)/1000)
 out={"min_lines":MIN_LINES,"threshold":T,"calibration_pages":len(cal),"calibration_top5":[round(x,3) for x in sorted(cal)[-5:]],"real":{},"fake":{}}
 for s in ["gnhk_test","cvl","imgur5k","friends","ahmad_photos"]:
     p=pg(s)["mean"]; out["real"][s]={"pages":len(p),"flagged":int((p>=T).sum()),"max":round(float(p.max()),3)}

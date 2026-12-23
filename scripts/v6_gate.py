@@ -14,8 +14,14 @@ like V1, V3b, V4 and V5:
   also reported, not part of the rule: printed REAL lines flagged on pages 17-20, a phone that
   never photographed a training page (folder name starting with "heldout"), clean digital fakes.
 Writes results/v6_photo.json.
+
+V7 (added Dec 23, 2026, before V7 was trained): `v6_gate.py v7` applies the same rule to V7 with its
+own scores (greyscores_v7.csv). V7 trains on half of the GNHK train pages, so its threshold comes
+only from the other half (outputs/m11/calib_pages.txt). The real test sets have now been used to
+judge many models, so a narrow pass would be weak evidence. Writes results/v7_photo.json.
 """
 import json
+import sys
 from pathlib import Path
 
 import cv2
@@ -39,14 +45,25 @@ def pick_threshold(cal, col):
     return 1.0
 
 
+NAME = sys.argv[1] if len(sys.argv) > 1 else "v6"
+CSV, RESULT = "outputs/grey/greyscores_v1_v6.csv", "results/v6_photo.json"
+if NAME == "v7":
+    MODELS = {"v7": ("checkpoints/detector_v7.pt", "outputs/m11/metrics.json")}
+    CSV, RESULT = "outputs/grey/greyscores_v7.csv", "results/v7_photo.json"
+
+
 def main():
-    df = pd.read_csv("outputs/grey/greyscores_v1_v6.csv")
+    df = pd.read_csv(CSV)
+    if NAME == "v7":   # keep only calibration pages V7 never trained on
+        ok = set(Path("outputs/m11/calib_pages.txt").read_text().split("\n"))
+        df = df[(df.set != "calib_gnhk_train") | df.item.isin(ok)]
+        assert df[df.set == "calib_gnhk_train"].item.nunique() == len(ok) == 258
     man = pd.read_csv("data/v6_photo/manifest.csv", keep_default_na=False)
     test = man[man.split == "test"].copy()
     dets = {k: Detector(*v) for k, v in MODELS.items()}
     for k, d in dets.items():
         test[k] = [d.score_line(cv2.imread(str(Path("data/v6_photo") / f), 0)).score for f in test.file]
-    out = {"rule": __doc__.split("rule      :")[1].split("Writes")[0].strip(), "models": {}}
+    out = {"rule": __doc__.split("rule      :")[1].split("Writes")[0].strip().replace("V6 (grey", NAME.upper() + " (grey"), "models": {}}
     for k in MODELS:
         cal = df[df.set == "calib_gnhk_train"]
         thr = pick_threshold(cal, k)
@@ -78,10 +95,10 @@ def main():
                            "heldout_phone_fakes_caught": float((held[k] >= thr).mean()) if len(held) else None}
         r["passes"] = all(r["rule_check"][c] for c in ("a_no_real_pages", "b_lines_le_0.1pct", "c_kit_fakes_gt_50pct"))
         out["models"][k] = r
-    out["result"] = ("V6 passes: replace V1 in grey mode (review before shipping)." if out["models"]["v6"]["passes"]
-                     else "V6 does not pass. V1 binary stays shipped.")
+    out["result"] = (f"{NAME.upper()} passes: replace V1 in grey mode (review before shipping)." if out["models"][NAME]["passes"]
+                     else f"{NAME.upper()} does not pass. V1 binary stays shipped.")
     Path("results").mkdir(exist_ok=True)
-    Path("results/v6_photo.json").write_text(json.dumps(out, indent=1))
+    Path(RESULT).write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))
 
 
