@@ -94,12 +94,15 @@ def main():
                     cv2.FONT_HERSHEY_SIMPLEX, 1.4, 0, 2, cv2.LINE_AA)
         for row, (label, kind, p) in enumerate(items):
             im = cv2.imread(str(p), cv2.IMREAD_GRAYSCALE)
-            w = min(round(im.shape[1] * LINE_H / im.shape[0]), MAX_W)
-            im = cv2.resize(im, (w, LINE_H), interpolation=cv2.INTER_CUBIC)
-            y = TOP + row * (LINE_H + GAP)
-            page[y:y + LINE_H, LEFT:LEFT + w] = im
+            # Keep the aspect ratio: a line too wide for the page is shrunk evenly (shorter row),
+            # never squeezed sideways, which would distort the handwriting.
+            s = min(LINE_H / im.shape[0], MAX_W / im.shape[1])
+            w, h = round(im.shape[1] * s), round(im.shape[0] * s)
+            im = cv2.resize(im, (w, h), interpolation=cv2.INTER_CUBIC)
+            y = TOP + row * (LINE_H + GAP) + (LINE_H - h) // 2
+            page[y:y + h, LEFT:LEFT + w] = im
             key.append({"page": page_no, "row": row + 1, "split": split, "label": label, "kind": kind,
-                        "src": str(p).replace("\\", "/"), "rect": [LEFT, y, w, LINE_H]})
+                        "src": str(p).replace("\\", "/"), "rect": [LEFT, y, w, h]})
         images.append(Image.fromarray(page))
     images[0].save(OUT / "v6_print_kit.pdf", save_all=True, append_images=images[1:], resolution=300)
     (OUT / "key.json").write_text(json.dumps({"page_size": [W, H], "marker": MARK, "marker_boxes": marker_boxes(),
