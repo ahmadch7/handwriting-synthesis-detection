@@ -27,6 +27,7 @@
   .small { font-size:13px; color:var(--muted); }
   #lines { margin-top:14px; display:grid; gap:10px; }
   .ln { border:1px solid var(--line); border-radius:10px; background:var(--card); padding:8px 10px; }
+  .pg { font-weight:600; margin-top:8px; }
   .ln .hd { display:flex; justify-content:space-between; font-size:13px; color:var(--muted); margin-bottom:4px; }
   .ln canvas { max-width:100%; height:auto; display:block; image-rendering:auto; }
   #preview { max-width:100%; max-height:280px; margin-top:12px; border-radius:8px; border:1px solid var(--line); display:none; }
@@ -37,17 +38,17 @@
 <body>
 <main>
   <h1>Is this handwriting AI-generated?</h1>
-  <p class="sub">Upload a photo or scan of handwriting. The page splits it into lines, scores each line with the detector from
+  <p class="sub">Upload a photo, scan or PDF of handwriting. The page splits it into lines, scores each line with the detector from
     <a href="https://github.com/ahmadch7/handwriting-synthesis-detection">handwriting-synthesis-detection</a>, and shows a heatmap of the strokes that pushed the score toward "AI".</p>
   <div class="note">
-    <b>Your image never leaves your device.</b> The model (45&nbsp;MB, downloaded once) runs inside this browser tab; nothing is uploaded.<br>
-    <b>This is a statistical signal, not proof.</b> The threshold is set so that real handwriting is almost never flagged (0 of 1,623 real pages in testing), so some fakes get through on purpose. The detector misses most fakes from some generators (it catches only 14% from VATr++), and in a real test it caught <b>none</b> of the AI lines that had been printed and photographed. Never use it as the only evidence against a person.
+    <b>Your file never leaves your device.</b> The model (45&nbsp;MB, downloaded once) runs inside this browser tab; nothing is uploaded.<br>
+    <b>This is a statistical signal, not proof.</b> The stroke model works on clean single-line images. On <b>full pages</b> its black-and-white cleanup step currently erases the signal: in testing it flagged 0 of 1,623 real pages, but also caught 0 of 800 AI lines placed on a page. For PDFs, the page also checks for handwriting fonts, which is much stronger evidence. A low score does <b>not</b> prove a person wrote it. Never use it as the only evidence against a person.
   </div>
 
   <label class="drop" id="drop">
-    <input type="file" id="file" accept="image/*">
-    <div class="big">Choose an image, or drop it here</div>
-    <div class="small">JPG or PNG: a page of notes or a single line</div>
+    <input type="file" id="file" accept="image/*,application/pdf,.pdf">
+    <div class="big">Choose an image or PDF, or drop it here</div>
+    <div class="small">JPG, PNG or PDF. If you have the original PDF, use it instead of a screenshot: its fonts can be checked too.</div>
   </label>
   <img id="preview" alt="">
   <div id="status">Loading the detector…</div>
@@ -274,12 +275,16 @@ function drawLine(res) {
   ctx.putImageData(im, 0, 0); return c;
 }
 
-function labelFor(s) { return s >= threshold ? ["Likely AI-generated", "ai"] : s >= threshold / 2 ? ["Inconclusive", "mid"] : ["Likely human-written", "hum"]; }
+function labelFor(s) { return s >= threshold ? ["Likely AI-generated", "ai"] : s >= threshold / 2 ? ["Inconclusive", "mid"] : ["No AI signs found", "hum"]; }
 
 async function analyzeImage(imgEl) {
-  const cv = await getCv();
   const cnv = document.createElement("canvas"); cnv.width = imgEl.naturalWidth; cnv.height = imgEl.naturalHeight;
   cnv.getContext("2d").drawImage(imgEl, 0, 0);
+  return analyzeCanvas(cnv);
+}
+
+async function analyzeCanvas(cnv, where = "") {
+  const cv = await getCv();
   const rgba = cv.matFromImageData(cnv.getContext("2d").getImageData(0, 0, cnv.width, cnv.height)), gray = new cv.Mat();
   cv.cvtColor(rgba, gray, cv.COLOR_RGBA2GRAY); rgba.delete();
   let lines;
@@ -287,32 +292,141 @@ async function analyzeImage(imgEl) {
   else { lines = preprocessPhoto(cv, gray); if (!lines.length) lines = [gray.clone()]; }
   gray.delete();
   const results = [];
-  for (let i = 0; i < lines.length; i++) { status(`Scoring line ${i + 1} of ${lines.length}…`); results.push(await scoreLine(cv, lines[i])); lines[i].delete(); }
+  for (let i = 0; i < lines.length; i++) { status(`${where}Scoring line ${i + 1} of ${lines.length}…`); if (i % 4 === 0) await new Promise(r => setTimeout(r, 0)); results.push(await scoreLine(cv, lines[i])); lines[i].delete(); }
   return results;
 }
 
-function show(results) {
-  const page = results.reduce((a, r) => a + r.score, 0) / results.length, [lab, cls] = labelFor(page);
+const mean = rs => rs.reduce((a, r) => a + r.score, 0) / rs.length;
+
+// pages: [{ name, results }]. Each page is judged on its own (that is how false alarms were
+// measured); the headline is the highest-scoring page.
+function show(pages, note = "") {
+  const scored = pages.map(p => ({ ...p, score: mean(p.results) }));
+  const top = scored.reduce((a, p) => p.score > a.score ? p : a), page = top.score, [lab, cls] = labelFor(page);
   $("verdict").style.display = "block"; $("vlabel").textContent = lab; $("vlabel").className = "label " + cls;
+  document.querySelector(".bar").style.display = "";
   $("vmark").style.left = `calc(${(page * 100).toFixed(2)}% - 1px)`;
   $("vthr").style.left = `${threshold * 100}%`; $("vhalf").style.left = `${threshold * 50}%`;
-  $("vtext").textContent = `Score ${page.toFixed(3)} (0 = human, 1 = AI), mean over ${results.length} line(s). Flagged as AI at ${threshold.toFixed(3)} or above; inconclusive from ${(threshold / 2).toFixed(3)}.`;
+  const what = pages.length > 1 ? `highest of ${pages.length} pages (${top.name}), mean over its ${top.results.length} line(s)` : `mean over ${top.results.length} line(s)`;
+  $("vtext").textContent = `Score ${page.toFixed(3)}, ${what}. Flagged as AI at ${threshold.toFixed(3)} or above; inconclusive from ${(threshold / 2).toFixed(3)}. ` +
+    (cls === "hum" ? "A low score means the model found nothing suspicious. It is not proof that a person wrote it: many fakes score low, and full pages almost always do. " : "") + note;
   const box = $("lines"); box.innerHTML = "";
-  results.forEach((r, i) => {
-    const d = document.createElement("div"), [l, c] = labelFor(r.score); d.className = "ln";
-    d.innerHTML = `<div class="hd"><span>Line ${i + 1}</span><span class="${c}">${r.score.toFixed(3)} · ${l}</span></div>`;
-    d.appendChild(drawLine(r)); box.appendChild(d);
+  scored.forEach(p => {
+    if (pages.length > 1) { const h = document.createElement("div"); h.className = "pg"; h.textContent = `${p.name}: ${p.score.toFixed(3)} · ${labelFor(p.score)[0]}`; box.appendChild(h); }
+    p.results.forEach((r, i) => {
+      const d = document.createElement("div"), [l, c] = labelFor(r.score); d.className = "ln";
+      d.innerHTML = `<div class="hd"><span>Line ${i + 1}</span><span class="${c}">${r.score.toFixed(3)} · ${l}</span></div>`;
+      d.appendChild(drawLine(r)); box.appendChild(d);
+    });
   });
   status("Done. Brighter colours = strokes that pushed the score toward AI.");
 }
 
+// ---- PDF support -----------------------------------------------------------------------
+const PDFJS = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/";
+const PDF_DPI = 200, MAX_SCORED_PAGES = 5;
+// Fonts that imitate handwriting. Real pen or tablet ink is stored as strokes or pictures,
+// never as text in one of these fonts, so finding one shows that the text was typed.
+const HAND_FONTS = ["caveat", "architectsdaughter", "coveredbyyourgrace", "dancingscript", "gloriahallelujah", "handlee",
+  "homemadeapple", "indieflower", "kalam", "nanumpen", "nanumbrush", "patrickhand", "reeniebeanie", "shadowsintolight",
+  "permanentmarker", "rocksalt", "nothingyoucoulddo", "justanotherhand", "justmeagaindownhere", "waitingforthesunrise",
+  "gochihand", "neucha", "sueellenfrancisco", "schoolbell", "overtherainbow", "cedarvillecursive", "labelleaurore",
+  "zeyada", "mrssaintdelafield", "herrvonmuellerhoff", "marckscript", "badscript", "satisfy", "sacramento", "greatvibes",
+  "allura", "pacifico", "virgil", "excalifont", "gaegu", "himelody", "swankyandmoomoo", "delius", "kristi", "sedgwickave",
+  "nanumpenscript", "segoeprint", "segoescript", "inkfree", "bradleyhand", "lucidahandwriting", "noteworthy",
+  "markerfelt", "chalkduster", "snellroundhand", "freestylescript", "mistral", "journal", "handwriting", "handwritten"];
+const fontKey = n => n.replace(/^[A-Z]{6}\+/, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+const isHandFont = n => { const k = fontKey(n); return HAND_FONTS.some(f => k.includes(f)); };
+
+let pdfLib = null;
+async function getPdf() {
+  if (!pdfLib) { pdfLib = await import(PDFJS + "build/pdf.min.mjs"); pdfLib.GlobalWorkerOptions.workerSrc = PDFJS + "build/pdf.worker.min.mjs"; }
+  return pdfLib;
+}
+
+// Visible characters drawn per font, read from the page's drawing commands. Invisible text
+// (mode 3, the OCR layer that scanners add over a photo) is skipped.
+async function pageFonts(lib, page) {
+  const ops = await page.getOperatorList(), O = lib.OPS, used = new Map(), stack = [];
+  let st = { font: null, mode: 0 };
+  const nameOf = id => { try { const f = (id.startsWith("g_") ? page.commonObjs : page.objs).get(id); return (f && f.name) || id; } catch { return id; } };
+  ops.fnArray.forEach((fn, i) => {
+    const a = ops.argsArray[i];
+    if (fn === O.save || fn === O.paintFormXObjectBegin) stack.push({ ...st });
+    else if (fn === O.restore || fn === O.paintFormXObjectEnd) st = stack.pop() || st;
+    else if (fn === O.setFont) st.font = a[0];
+    else if (fn === O.setGState) { for (const [k, v] of a[0]) if (k === "Font") st.font = v[0]; }
+    else if (fn === O.setTextRenderingMode) st.mode = a[0];
+    else if (fn === O.showText && st.font && st.mode !== 3 && st.mode !== 7) {
+      const n = a[0].filter(g => g && typeof g === "object" && (g.unicode || "").trim()).length;
+      if (n) { const nm = nameOf(st.font); used.set(nm, (used.get(nm) || 0) + n); }
+    }
+  });
+  return used;
+}
+
+async function renderPage(page, dpi = PDF_DPI) {
+  const vp = page.getViewport({ scale: dpi / 72 }), c = document.createElement("canvas");
+  c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
+  const ctx = c.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
+  await page.render({ canvasContext: ctx, viewport: vp }).promise; return c;
+}
+
+function showFonts(hand, nPages) {
+  const chars = [...hand.values()].reduce((a, h) => a + h.chars, 0);
+  $("verdict").style.display = "block"; $("vlabel").textContent = "Typed in a handwriting font, not handwritten"; $("vlabel").className = "label ai";
+  document.querySelector(".bar").style.display = "none";
+  $("vtext").textContent = `This PDF stores ${chars.toLocaleString()} "handwritten" characters as typed text in ` +
+    [...hand].map(([n, h]) => `${n} (page${h.pages.length > 1 ? "s" : ""} ${h.pages.join(", ")} of ${nPages})`).join("; ") +
+    `. Real pen or tablet ink is stored as strokes or images, not as font characters. This shows the text was typed by a person or a program; it can't show which. The stroke model was not run, because this evidence is stronger.`;
+  $("lines").innerHTML = ""; status("Done. Checked the fonts on every page.");
+}
+
+async function handlePdf(file) {
+  status("Opening the PDF…");
+  const lib = await getPdf();
+  const task = lib.getDocument({ data: new Uint8Array(await file.arrayBuffer()), isEvalSupported: false,
+    standardFontDataUrl: PDFJS + "standard_fonts/", cMapUrl: PDFJS + "cmaps/", cMapPacked: true });
+  const doc = await task.promise;
+  try {
+    const first = await renderPage(await doc.getPage(1), 80);
+    $("preview").src = first.toDataURL(); $("preview").style.display = "block";
+    const hand = new Map(); let typed = 0;
+    for (let i = 1; i <= doc.numPages; i++) {
+      status(`Checking fonts: page ${i} of ${doc.numPages}…`);
+      const pg = await doc.getPage(i);
+      for (const [name, n] of await pageFonts(lib, pg)) {
+        typed += n;
+        if (isHandFont(name)) { const nm = name.replace(/^[A-Z]{6}\+/, ""), h = hand.get(nm) || { chars: 0, pages: [] }; h.chars += n; if (!h.pages.includes(i)) h.pages.push(i); hand.set(nm, h); }
+      }
+      pg.cleanup();
+    }
+    if (hand.size) return showFonts(hand, doc.numPages);
+    const n = Math.min(doc.numPages, MAX_SCORED_PAGES), pages = [];
+    for (let i = 1; i <= n; i++) pages.push({ name: `Page ${i}`, results: await analyzeCanvas(await renderPage(await doc.getPage(i)), `Page ${i} of ${n}. `) });
+    show(pages, "No known handwriting font was found in the PDF." +
+      (doc.numPages > n ? ` Only the first ${n} of ${doc.numPages} pages were scored.` : "") +
+      (typed > 50 ? " This PDF also contains ordinary typed text, which is scored along with any handwriting and makes the score less reliable." : ""));
+  } finally { task.destroy(); }
+}
+
+let busy = false;
 async function handle(file) {
-  if (!file || !session) return;
-  const url = URL.createObjectURL(file), img = $("preview");
-  img.src = url; img.style.display = "block"; await img.decode();
-  $("verdict").style.display = "none"; $("lines").innerHTML = ""; status("Finding lines…");
-  await new Promise(r => setTimeout(r, 30));
-  try { show(await analyzeImage(img)); } catch (e) { console.error(e); status("Could not analyse this image: " + e.message); }
+  if (!file || !session || busy) return;
+  busy = true;
+  $("verdict").style.display = "none"; $("lines").innerHTML = ""; $("preview").style.display = "none";
+  try {
+    if (file.type === "application/pdf" || /\.pdf$/i.test(file.name)) await handlePdf(file);
+    else {
+      const url = URL.createObjectURL(file), img = $("preview");
+      img.src = url; await img.decode(); img.style.display = "block"; status("Finding lines…");
+      await new Promise(r => setTimeout(r, 30));
+      show([{ name: "Image", results: await analyzeImage(img) }]);
+    }
+  } catch (e) {
+    console.error(e);
+    status(e.name === "PasswordException" ? "This PDF is password-protected. Remove the password and try again." : "Could not analyse this file: " + e.message);
+  } finally { busy = false; $("file").value = ""; }
 }
 
 async function init() {
@@ -322,7 +436,7 @@ async function init() {
     threshold = meta.threshold_1pct_fpr_from_val;
     status("Downloading the model (45 MB, once)…");
     session = await ort.InferenceSession.create(MODEL_URL, { executionProviders: ["wasm"] });
-    status("Ready. Choose an image.");
+    status("Ready. Choose an image or PDF.");
   } catch (e) { console.error(e); status("The detector failed to load: " + e.message); }
 }
 
@@ -331,7 +445,7 @@ const drop = $("drop");
 ["dragenter", "dragover"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add("over"); }));
 ["dragleave", "drop"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove("over"); }));
 drop.addEventListener("drop", e => handle(e.dataTransfer.files[0]));
-window.hwsdDemo = { analyzeImage, ready: () => !!session, threshold: () => threshold };   // used by tests
+window.hwsdDemo = { analyzeImage, handle, isHandFont, ready: () => !!session, threshold: () => threshold };   // used by tests
 init();
 </script>
 </body>

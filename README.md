@@ -42,6 +42,20 @@ A detector for teachers is only usable if it almost never accuses a real writer,
 
 Two of the three flagged lines are not handwriting lines at all: the line splitter cut an underline and a slice of a giant marker letter out of photos of signs. (Scored this way, sliding windows over the whole line, CONSTANT is caught 69% of the time rather than the 77% in the table above, which used one centre crop per line.)
 
+### Correction: on full pages, the shipped detector catches almost nothing
+The catch rates in the first table are for clean single-line images. The false-alarm table is for whole pages, which first go through the black-and-white cleanup (`preprocess_photo`). Those two numbers must not be read together. When 200 test fakes per generator were placed on a white page and scored the way an upload is (`scripts/page_path_eval.py`, `results/page_path.json`):
+
+| Generator | Caught as a line image | Caught on a page |
+|---|---|---|
+| One-DM | 95% | **0%** |
+| Held-out fonts | 74% | **0%** |
+| CONSTANT | 71.5% | **0%** |
+| VATr++ | 6% | **0%** |
+
+Thresholding alone is enough to do it. The model was trained on grey lines and reads crisp black-and-white ink as human, so part of the reason no real page is flagged is that hardly anything on a page is. This was found when a worksheet typed in Caveat, a font the model was *trained* on, scored 0.06. More font data would not fix it: training and scoring have to use the same kind of image. That is what V6 (grey photos) is for.
+
+The [browser demo](https://ahmadch7.github.io/handwriting-synthesis-detection/demo/) now accepts PDFs and reads their fonts: text stored in a known handwriting font was typed, not handwritten. This only works on the original PDF, not on a scan or screenshot, and only for fonts on its list.
+
 ### V2 experiment: more training data from the same generator did not help
 V2 added 1,678 GNHK lines from new writers and 1,678 One-DM fakes in those writers' styles, then re-picked the threshold on validation (`scripts/v2_*.py`, overnight on the 2060).
 
