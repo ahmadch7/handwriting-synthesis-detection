@@ -56,14 +56,16 @@ def main():
     for _, m in man.iterrows():
         a = cv2.imread(str(Path("data/v6_photo") / m.file), 0).astype(np.float32)
         b = ink_crop(cv2.imread(m.src, 0)).astype(np.float32)   # source cut the same way
+        # Thin strokes 1-2 px apart barely overlap, so compare blurred ink, allowing small shifts.
+        a, b = cv2.GaussianBlur(255 - a, (0, 0), 3), cv2.GaussianBlur(255 - b, (0, 0), 3)
         wmin = min(a.shape[1], b.shape[1])
-        best = max(np.corrcoef((255 - a[:, :wmin]).ravel(), (255 - np.roll(b, dx, 1)[:, :wmin]).ravel())[0, 1]
-                   for dx in range(-12, 13, 2))
+        best = max(np.corrcoef(a[:, :wmin].ravel(), np.roll(np.roll(b, dx, 1), dy, 0)[:, :wmin].ravel())[0, 1]
+                   for dx in range(-8, 9, 2) for dy in (-2, 0, 2))
         corr.append(best)
     corr = np.array(corr)
-    ok = len(man) == expect and np.median(corr) > 0.6 and (corr > 0.3).mean() > 0.98
+    ok = len(man) == expect and np.median(corr) > 0.8 and (corr > 0.5).mean() > 0.98
     print(f"lines {len(man)}/{expect}, crop-vs-source correlation median {np.median(corr):.3f}, "
-          f"min {corr.min():.3f}, share > 0.3: {(corr > 0.3).mean():.3f}")
+          f"min {corr.min():.3f}, share > 0.5: {(corr > 0.5).mean():.3f}")
     print("SELFTEST", "PASS" if ok else "FAIL")
 
 
