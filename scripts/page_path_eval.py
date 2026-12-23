@@ -20,7 +20,7 @@ for k,d in sets.items():
         for s in (1,2,3):
             b=cv2.resize(im,None,fx=s,fy=s,interpolation=cv2.INTER_CUBIC) if s>1 else im
             b=cv2.copyMakeBorder(b,200,200,200,200,cv2.BORDER_CONSTANT,value=255)
-            ls=preprocess_photo(b); r.setdefault(f"page_{s}x",[]).append(float(np.mean([D.score_line(x).score for x in ls])) if ls else 0.0)
+            ls=preprocess_photo(b); r.setdefault(f"page_{s}x",[]).append(float(np.mean([D.score_line(x).score for x in ls])) if ls else np.nan)
     out["flagged_share"][k]={m:round(float(np.mean(np.array(v)>=T)),3) for m,v in r.items()}
     print(k,out["flagged_share"][k],flush=True)
 Path("results/page_path.json").write_text(json.dumps(out,indent=1))

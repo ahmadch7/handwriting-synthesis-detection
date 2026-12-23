@@ -49,8 +49,11 @@ def parquet_pages(files):
             yield r["filename"], cv2.imdecode(np.frombuffer(r["image"]["bytes"], np.uint8), cv2.IMREAD_COLOR)
 
 def files(globs):
+    seen = set()
     for g in globs:
         for p in sorted(Path().glob(g)):
+            if p in seen: continue      # Windows globs ignore case, so *.jpg and *.JPG both match
+            seen.add(p)
             yield p.name, cv2.imread(str(p))
 
 t0 = time.time()

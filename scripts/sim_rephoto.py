@@ -100,8 +100,8 @@ def grey_lines(img):
         out = [o for o in out if o.shape[1] / o.shape[0] < 60]
     return out
 
-# NOTE: analyze() skips the cleanup for crops that are short and wide, so the "binarised" column here is
-# a mix. Force preprocess_photo(crop) for a true binarised score (0% caught); see README, Dec 22 correction.
+# Until Dec 23, 2026 this used analyze(crop), which treats short, wide crops as ready-made lines and
+# skipped the cleanup for 50-84% of them. The first published "binarised" numbers were wrong (README).
 import sys
 CK = sys.argv[1:3] if len(sys.argv) > 2 else [None, None]
 TAG = sys.argv[3] if len(sys.argv) > 3 else 'v1'
@@ -114,7 +114,7 @@ for pi in range(0, len(items), 10):
     for (kind, p), box in zip(chunk, boxes):
         crop = crop_line(photo, T, box)
         # binarised = the app's own path on this crop (binarise, split, score, mean over found lines)
-        b = det.analyze(cv2.cvtColor(crop, cv2.COLOR_GRAY2BGR)).score
+        b = det.analyze(crop, kind="page").score or 0.0   # kind="page": never skip the cleanup
         g = grey_lines(crop)
         gs = float(np.mean([det.score_line(x).score for x in g])) if g else b
         rows.append({"mode": "binarised", "kind": kind, "score": b})

@@ -11,7 +11,7 @@ paper-whitened like every other fake.
 Run with the VATr++ venv from the repo root:
   third_party\\vatrpp\\.venv\\Scripts\\python.exe scripts\\vatr_driver.py [--limit N]
 """
-import argparse, json, os, shutil, sys, time
+import argparse, json, os, shutil, sys, time, zlib
 from pathlib import Path
 import cv2, numpy as np, torch
 from PIL import Image
@@ -60,7 +60,7 @@ def main():
         if out.exists(): continue
         style = style_chunks(Image.open(ROOT / "data/iam" / IAM_DIR / r["style_src"]))
         text = "".join(ch for ch in r["text"] if ord(ch) < 128)
-        torch.manual_seed(hash(r["id"]) % 2**31)
+        torch.manual_seed(zlib.crc32(r["id"].encode()) % 2**31)
         t = time.time()
         with torch.no_grad():
             im = model.generate(gen_text=text, style_imgs=style, align_words=True, at_once=True)

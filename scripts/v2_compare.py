@@ -59,7 +59,7 @@ def real_pages(det, imgs, with_lines=None):
         if img is None:
             continue
         v = det.analyze(img)
-        ps.append(v.score)
+        ps.append(v.score or 0.0)   # None = no handwriting found, so nothing was flagged
         if words is not None:
             ls += [det.score_line(ln).score for _, _, ln in gt_lines(img, words)]
         else:

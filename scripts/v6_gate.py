@@ -42,7 +42,8 @@ def pick_threshold(cal, col):
     for t in np.unique(np.concatenate([s, [1.0]])):
         if (s >= t).mean() <= 0.001 and page_max < t:
             return float(t)
-    return 1.0
+    # Scores can reach exactly 1.0; returning 1.0 here would still flag them with >=.
+    raise SystemExit(f"{col}: no threshold protects the calibration photos; the model cannot be used")
 
 
 NAME = sys.argv[1] if len(sys.argv) > 1 else "v6"
@@ -53,7 +54,7 @@ if NAME == "v7":
 
 
 def main():
-    df = pd.read_csv(CSV)
+    df = pd.read_csv(CSV, low_memory=False).drop_duplicates(["set", "item", "line", "label"])
     if NAME == "v7":   # keep only calibration pages V7 never trained on
         ok = set(Path("outputs/m11/calib_pages.txt").read_text().split("\n"))
         df = df[(df.set != "calib_gnhk_train") | df.item.isin(ok)]

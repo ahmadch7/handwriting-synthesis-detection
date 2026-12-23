@@ -13,9 +13,12 @@ Runs the open-source HWSD detector (github.com/ahmadch7/handwriting-synthesis-de
 - **Threshold:** chosen on validation so that at most ~1% of real handwriting is flagged.
 - **Tested results:**
   - fakes from the training generator: 97.6% caught;
-  - fakes from generators it never saw: 77–80% caught;
-  - false positives in testing: 0%, including 0 of 356 real phone/iPad lines from one writer.
-- **Not tested:** printed-then-photographed fakes, non-English scripts, generators with different decoders.
+  - these numbers are for clean images of a **single line**. Fakes from generators it never saw: 80% (fonts) and 77% (CONSTANT) caught, but only 14% from VATr++;
+  - 0 of 700 real test lines flagged.
+- **Full pages barely work:** the black-and-white page cleanup erases the signal. 0 of 1,623 real pages were flagged, but 0 of 800 AI lines placed on a page were caught either. A low page score says nothing about who wrote it.
+- **Printed and photographed fakes:** none caught in a real test.
+- **Not tested:** non-English scripts.
+- **PDFs:** this tool reads images only. For a PDF, suggest the browser demo (ahmadch7.github.io/handwriting-synthesis-detection/demo/), which also checks the file for handwriting fonts and signs of a script.
 
 ## Steps
 
@@ -31,7 +34,7 @@ Runs the open-source HWSD detector (github.com/ahmadch7/handwriting-synthesis-de
    ```bash
    hwsd-detect <image> [<image> ...] --json --heatmap-dir /tmp/hwsd_heatmaps
    ```
-   Output per image: `verdict` ("Likely AI-generated" / "Inconclusive" / "Likely human-written"), `score` (0 = human, 1 = AI), `threshold`, `line_scores`, and the paths of the heatmap PNGs.
+   Output per image: `verdict` ("Likely AI-generated" / "Inconclusive" / "No AI signs found" / "No evidence either way" / "No handwriting found"), `score` (0 = nothing found, 1 = AI), `threshold`, `scored_as` ("line" or "page"), `note`, `line_scores`, and the paths of the heatmap PNGs.
    - If `n_lines` is 0 or the score looks meaningless, the photo probably isn't clear lines of handwriting. Say so and ask for a clearer photo instead of reporting a verdict.
 
 4. **Report:**
@@ -39,6 +42,7 @@ Runs the open-source HWSD detector (github.com/ahmadch7/handwriting-synthesis-de
    - With several lines, say which lines scored highest.
    - Send the heatmap image(s) and explain them: warm colours mark the strokes that pushed the score toward "AI".
    - Always add, briefly: this is a statistical signal, not proof. It misses some AI handwriting, especially from tools it wasn't trained on, and must not be the only evidence in an academic-integrity decision. Suggest talking with the writer or comparing with their known handwriting.
+   - Never say the writing is human or real. With `scored_as: page` and a low score, say the tool can't tell, and offer to check a clean crop of one line.
    - "Inconclusive" means no conclusion. Don't lean either way.
 
 ## Don'ts

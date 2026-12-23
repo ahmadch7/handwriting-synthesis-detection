@@ -16,6 +16,7 @@ the whole page the way the app does). Pages 15-16 -> val, 17-20 -> test.
 """
 import csv
 import json
+import shutil
 import sys
 from collections import Counter
 from pathlib import Path
@@ -30,7 +31,6 @@ KEY = json.loads(Path("outputs/v6_kit/key.json").read_text())
 W, H = KEY["page_size"]
 MARK = KEY["marker"]
 BOXES = KEY["marker_boxes"]
-OUT = Path("data/v6_photo")
 VAL_PAGES = {15, 16}
 PAD = 10
 EXTS = {".jpg", ".jpeg", ".png", ".heic", ".webp"}
@@ -76,7 +76,10 @@ def find_page(img, detector):
     return page, Hm, n
 
 
-def main(photo_root):
+def main(photo_root, out=None):
+    OUT = Path(out) if out else Path("data/v6_photo")
+    for sub in ("train", "val", "test", "pages"):          # never mix two ingests in one folder
+        shutil.rmtree(OUT / sub, ignore_errors=True)
     detector = cv2.aruco.ArucoDetector(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_4X4_250),
                                        cv2.aruco.DetectorParameters())
     lines_by_page = {}
@@ -128,4 +131,4 @@ def main(photo_root):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "data/v6_photos")
+    main(sys.argv[1] if len(sys.argv) > 1 else "data/v6_photos", sys.argv[2] if len(sys.argv) > 2 else None)

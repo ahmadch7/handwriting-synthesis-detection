@@ -60,7 +60,7 @@ def run_generate(photo: np.ndarray | None, text: str, seed: float):
         res = gen.generate_line(style, text.strip(), seed=int(seed))
     except ValueError as e:  # unsupported characters
         return style, None, f"Can't write that text: {e}", ""
-    verdict = detector().analyze(res.image)
+    verdict = detector().analyze(res.image, kind="line")   # our own output is always one clean line
     res.provenance.update({"detector_score": round(verdict.score, 4), "detector_label": verdict.label})
     note = (f"**AI-generated sample.** Detector on this output: **{verdict.label}** "
             f"(score {verdict.score:.3f}, threshold {verdict.threshold:.3f}).")
@@ -72,8 +72,10 @@ def run_detect(img: np.ndarray | None):
         return "Upload an image.", []
     bgr = cv2.cvtColor(img, cv2.COLOR_RGB2BGR) if img.ndim == 3 else img
     v = detector().analyze(bgr)
-    md = (f"## {v.label}\n"
-          f"Score **{v.score:.3f}** (0 = human, 1 = AI) over {len(v.lines)} line(s). "
+    if v.score is None:
+        return f"## {v.label}\nTry a sharper, evenly lit photo.", []
+    md = (f"## {v.label}\n{v.note}\n\n"
+          f"Score **{v.score:.3f}** (0 = nothing found, 1 = AI) over {len(v.lines)} line(s). "
           f"Flagging threshold **{v.threshold:.3f}**, chosen so that at most 1% of real "
           f"handwriting in validation was flagged.\n\n"
           f"This is a statistical signal, not proof. Treat it as a reason to look closer "

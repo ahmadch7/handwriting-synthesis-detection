@@ -46,7 +46,7 @@ def main():
             pix = pg.get_pixmap(dpi=300, colorspace=fitz.csGRAY)
             page = np.frombuffer(pix.samples, np.uint8).reshape(pix.height, pix.width)
             (ROOT / phone / f"IMG_{i + 1:04d}.jpg").write_bytes(fake_photo(page, rng).tobytes())
-    r = subprocess.run([sys.executable, "scripts/v6_ingest.py", str(ROOT)], capture_output=True, text=True)
+    r = subprocess.run([sys.executable, "scripts/v6_ingest.py", str(ROOT), "data/v6_photo_selftest"], capture_output=True, text=True)
     print(r.stdout[-2000:], r.stderr[-2000:])
     check()
 
@@ -55,12 +55,12 @@ def check():
     import pandas as pd
     sys.path.insert(0, "scripts")
     from v6_ingest import ink_crop
-    man = pd.read_csv("data/v6_photo/manifest.csv", keep_default_na=False)
+    man = pd.read_csv("data/v6_photo_selftest/manifest.csv", keep_default_na=False)
     expect = 2 * len(KEY["lines"])
     # Check each crop really is its source line: correlate with the source image at the same size.
     corr = []
     for _, m in man.iterrows():
-        a = cv2.imread(str(Path("data/v6_photo") / m.file), 0).astype(np.float32)
+        a = cv2.imread(str(Path("data/v6_photo_selftest") / m.file), 0).astype(np.float32)
         b = ink_crop(cv2.imread(m.src, 0)).astype(np.float32)   # source cut the same way
         # Thin strokes 1-2 px apart barely overlap, so compare blurred ink, allowing small shifts.
         # A 1-2 px difference in the ink box rescales the whole line, so match sizes first.

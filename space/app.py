@@ -16,8 +16,8 @@ INTRO = f"""# Is this handwriting AI-generated?
 Upload a photo or scan of handwriting. The model splits it into lines, scores each one,
 gives a verdict, and shows a heatmap of the strokes that pushed the score toward "AI".
 
-**This is a statistical signal, not proof.** The threshold is set so that real handwriting
-is almost never flagged, which means some fakes get through on purpose. Never use it as
+**This is a statistical signal, not proof.** It works on clean images of a single line. On full
+pages it currently catches almost no AI handwriting, so a low score there means nothing. Never use it as
 the only evidence against a person. Results, method, limitations and the paper: [{REPO}]({REPO})."""
 
 
@@ -26,7 +26,9 @@ def analyze(img):
         return "Upload an image.", []
     bgr = cv2.cvtColor(img, cv2.COLOR_RGB2BGR) if img.ndim == 3 else img
     v = det.analyze(bgr)
-    md = (f"## {v.label}\nScore **{v.score:.3f}** (0 = human, 1 = AI), mean over {len(v.lines)} "
+    if v.score is None:
+        return f"## {v.label}\nTry a sharper, evenly lit photo.", []
+    md = (f"## {v.label}\n{v.note}\n\nScore **{v.score:.3f}** (0 = nothing found, 1 = AI), mean over {len(v.lines)} "
           f"line(s). Flagging threshold **{v.threshold:.3f}**.")
     return md, [(overlay(r), f"line {i + 1}: {r.score:.3f}") for i, r in enumerate(v.lines)]
 

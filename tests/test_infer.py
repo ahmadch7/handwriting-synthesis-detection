@@ -1,0 +1,71 @@
+"""Behaviour that protects real writers: honest labels, no silent threshold, no crashes on odd files."""
+import json
+
+import cv2
+import numpy as np
+import pytest
+
+from hwsd.cli import main
+from hwsd.detector.infer import Detector, as_uint8
+
+WEIGHTS = ("src/hwsd/weights/detector_mix.onnx", "src/hwsd/weights/detector_mix.json")
+
+
+@pytest.fixture(scope="module")
+def det():
+    return Detector(*WEIGHTS)
+
+
+@pytest.fixture(scope="module")
+def line():
+    return cv2.imread("demo/samples/ai-line.png", 0)
+
+
+def on_page(line, n=3):
+    page = np.full((300 + 200 * n, line.shape[1] * 2 + 300), 255, np.uint8)
+    big = cv2.resize(line, None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC)
+    for i in range(n):
+        page[150 + 200 * i:150 + 200 * i + big.shape[0], 150:150 + big.shape[1]] = big
+    return page
+
+
+def test_ai_line_is_flagged(det, line):
+    v = det.analyze(line)
+    assert v.label == "Likely AI-generated" and v.path == "line"
+
+
+def test_a_low_page_score_is_never_called_human(det, line):
+    v = det.analyze(on_page(line))
+    assert v.path == "page" and v.label == "No evidence either way" and "human" not in v.label
+
+
+def test_missing_threshold_file_is_an_error():
+    with pytest.raises(FileNotFoundError):
+        Detector(WEIGHTS[0], "nope.json")
+    with pytest.raises(FileNotFoundError):
+        Detector(WEIGHTS[0])
+    assert Detector(WEIGHTS[0], threshold=0.9).threshold == 0.9
+
+
+@pytest.mark.parametrize("img", [np.full((800, 600, 3), 255, np.uint8), np.full((64, 700), 250, np.uint8), np.zeros((1, 1), np.uint8)])
+def test_blank_images_give_no_verdict(det, img):
+    v = det.analyze(img)
+    assert v.score is None and v.label == "No handwriting found"
+
+
+def test_odd_formats_score_like_the_plain_image(det, line):
+    want = det.analyze(line).score
+    alpha = np.dstack([np.zeros_like(line)] * 3 + [255 - line])         # black ink on transparent
+    for img in (line[:, :, None], line.astype(np.uint16) * 257, cv2.cvtColor(line, cv2.COLOR_GRAY2BGR), alpha):
+        assert abs(det.analyze(img).score - want) < 0.01
+    pale = np.clip(line.astype(int) // 4 + 190, 0, 255).astype(np.uint8)
+    det.analyze(cv2.resize(pale, None, fx=1.5, fy=1.5))                  # used to crash
+    with pytest.raises(ValueError):
+        as_uint8(np.zeros((0, 0), np.uint8))
+
+
+def test_cli_keeps_going_after_a_bad_file(tmp_path, capsys):
+    bad = tmp_path / "bad.png"; bad.write_bytes(b"nope")
+    code = main([str(bad), "demo/samples/ai-line.png", "--json", "--ckpt", WEIGHTS[0], "--metrics", WEIGHTS[1]])
+    r = json.loads(capsys.readouterr().out)["results"]
+    assert code == 1 and "error" in r[0] and r[1]["verdict"] == "Likely AI-generated"

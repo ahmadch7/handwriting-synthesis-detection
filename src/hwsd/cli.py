@@ -26,32 +26,43 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--json", action="store_true", help="print one JSON object per run")
     ap.add_argument("--heatmap-dir", help="save per-line Grad-CAM overlays here")
     ap.add_argument("--ckpt", help="detector weights (default: bundled)")
-    ap.add_argument("--metrics", help="metrics JSON holding the threshold (default: bundled)")
+    ap.add_argument("--metrics", help="metrics JSON holding the threshold (needed with --ckpt)")
+    ap.add_argument("--threshold", type=float, help="flagging threshold, instead of --metrics")
     a = ap.parse_args(argv)
 
     from .detector.infer import Detector, overlay  # import the model only when used
 
-    det = Detector(a.ckpt, a.metrics)
+    try:
+        det = Detector(a.ckpt, a.metrics, threshold=a.threshold)
+    except FileNotFoundError as e:
+        ap.error(str(e))
     results = []
-    for path in a.images:
-        img = cv2.imread(path, cv2.IMREAD_COLOR)
+    for n, path in enumerate(a.images):
+        img = cv2.imread(path, cv2.IMREAD_UNCHANGED)   # keep transparency; analyze() puts it on white
         if img is None:
             results.append({"image": path, "error": "could not read image"})
             continue
-        v = det.analyze(img)
+        try:
+            v = det.analyze(img)
+        except (ValueError, cv2.error) as e:      # one bad file must not lose the others
+            results.append({"image": path, "error": str(e)})
+            continue
         heatmaps = []
         if a.heatmap_dir:
             out = Path(a.heatmap_dir)
             out.mkdir(parents=True, exist_ok=True)
             for i, r in enumerate(v.lines):
-                hp = out / f"{Path(path).stem}_line{i + 1:02d}.png"
+                same = sum(Path(p).stem == Path(path).stem for p in a.images) > 1
+                hp = out / f"{Path(path).stem}{f'_{n + 1}' if same else ''}_line{i + 1:02d}.png"
                 cv2.imwrite(str(hp), cv2.cvtColor(overlay(r), cv2.COLOR_RGB2BGR))
                 heatmaps.append(str(hp))
         results.append({
             "image": path,
             "verdict": v.label,
-            "score": round(v.score, 4),
+            "score": None if v.score is None else round(v.score, 4),
             "threshold": round(v.threshold, 4),
+            "scored_as": v.path,
+            "note": v.note,
             "n_lines": len(v.lines),
             "line_scores": [round(r.score, 4) for r in v.lines],
             "heatmaps": heatmaps,
@@ -60,8 +71,7 @@ def main(argv: list[str] | None = None) -> int:
     if a.json:
         print(json.dumps({
             "detector": Path(det.ckpt).name,
-            "note": ("Statistical signal, not proof. Threshold keeps false positives at <=1% on "
-                     "validation; detection of unseen generators was 77-80% in testing."),
+            "note": "Statistical signal, not proof. A low score never proves that a person wrote it.",
             "results": results,
         }, indent=2))
     else:
@@ -69,9 +79,9 @@ def main(argv: list[str] | None = None) -> int:
             if "error" in r:
                 print(f"{r['image']}: ERROR {r['error']}")
                 continue
-            print(f"{r['image']}: {r['verdict']}  score {r['score']:.3f} "
-                  f"(threshold {r['threshold']:.3f}, {r['n_lines']} lines)")
-    return 0
+            score = "" if r["score"] is None else f"  score {r['score']:.3f} (threshold {r['threshold']:.3f}, {r['n_lines']} lines)"
+            print(f"{r['image']}: {r['verdict']}{score}\n  {r['note']}")
+    return 1 if any("error" in r for r in results) else 0
 
 
 if __name__ == "__main__":

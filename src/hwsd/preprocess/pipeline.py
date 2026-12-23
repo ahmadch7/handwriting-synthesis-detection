@@ -260,7 +260,6 @@ def preprocess_photo_grey(img: np.ndarray) -> list[np.ndarray]:
         y0, y1 = max(a + ys.min() - 4, 0), min(a + ys.max() + 5, h)
         x0, x1 = max(xs.min() - 4, 0), min(xs.max() + 5, w)
         out.append(whiten_background(normalize_height(flat[y0:y1, x0:x1])))
-    if out:
-        med = float(np.median([o.shape[0] for o in out]))
-        out = [o for o in out if o.shape[1] / o.shape[0] < 60]
-    return out
+    # Unlike split_lines, strips much shorter than the median line are kept here: all published
+    # grey-mode numbers were measured this way, so grey and binary line counts differ.
+    return [o for o in out if o.shape[1] / o.shape[0] < 60]

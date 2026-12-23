@@ -21,9 +21,10 @@ def normalize_text_height(arr: np.ndarray, pad: int = 4, height: int = 64) -> np
     fake, this cut the 8-statistic baseline's AUC from 0.96 to ~0.89.
     """
     rows = np.where((arr < 160).any(axis=1))[0]
-    if rows.size == 0:
-        return arr
-    y0, y1 = max(rows[0] - pad, 0), min(rows[-1] + pad + 1, arr.shape[0])
+    if rows.size == 0:   # very pale ink: keep every row, but still return the promised height
+        y0, y1 = 0, arr.shape[0]
+    else:
+        y0, y1 = max(rows[0] - pad, 0), min(rows[-1] + pad + 1, arr.shape[0])
     c = arr[y0:y1]
     w = max(1, round(c.shape[1] * height / c.shape[0]))
     return cv2.resize(c, (w, height), interpolation=cv2.INTER_AREA)

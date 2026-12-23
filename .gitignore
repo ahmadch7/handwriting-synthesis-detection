@@ -50,8 +50,8 @@ data/m6_vatr/
 data/m7_v3/
 data/m7_v3c/
 # V6: phone photos of the printed kit (IAM lines inside) and data built from them
-data/v6_photos/
-data/v6_photo/
+data/v6_photos
+data/v6_photo*
 data/v6/
 data/v6_photos_selftest/
 data/v7/

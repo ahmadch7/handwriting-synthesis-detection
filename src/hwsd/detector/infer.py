@@ -54,17 +54,59 @@ class LineResult:
 
 @dataclass
 class Verdict:
-    score: float
+    score: float | None    # None when no handwriting was found
     threshold: float
     lines: list[LineResult]
+    path: str = "line"     # "line": scored as given; "page": cut from the binarised page; "page-grey"
 
     @property
     def label(self) -> str:
+        """Never says "human": a low score is not evidence that a person wrote something.
+        On the binarised page path 0 of 800 test fakes were caught (results/page_path.json),
+        so a low score there means nothing at all."""
+        if self.score is None:
+            return "No handwriting found"
         if self.score >= self.threshold:
             return "Likely AI-generated"
         if self.score >= self.threshold / 2:
             return "Inconclusive"
-        return "Likely human-written"
+        return "No AI signs found" if self.path == "line" else "No evidence either way"
+
+    @property
+    def note(self) -> str:
+        if self.path == "page":
+            return ("Scored as a full page. This path catches almost no AI handwriting "
+                    "(0 of 800 test lines), so a low score says nothing about who wrote it.")
+        if self.path == "page-grey":
+            return "Experimental grey scoring: the bundled threshold was not calibrated for it."
+        return ("Scored as a single line image. On clean lines from unseen generators 74-80% (fonts), "
+                "70-77% (CONSTANT) and 5-14% (VATr++) were caught, so a low score is not proof of a human writer.")
+
+
+def as_uint8(img: np.ndarray) -> np.ndarray:
+    """Any image OpenCV or PIL can hand over -> uint8 grey or BGR, transparent areas on white."""
+    img = np.asarray(img)
+    if img.ndim not in (2, 3) or 0 in img.shape:
+        raise ValueError(f"not an image: shape {img.shape}")
+    if img.dtype == np.uint16:
+        img = (img / 257).round().astype(np.uint8)
+    elif img.dtype == bool:
+        img = img.astype(np.uint8) * 255
+    elif np.issubdtype(img.dtype, np.floating):
+        img = (np.clip(img, 0, 1) * 255 if img.max() <= 1 else np.clip(img, 0, 255)).astype(np.uint8)
+    elif img.dtype != np.uint8:
+        raise ValueError(f"unsupported pixel type {img.dtype}")
+    if img.ndim == 3:
+        c = img.shape[2]
+        if c in (2, 4):   # last channel is alpha: iPad exports are ink on transparent
+            a = img[:, :, -1:].astype(np.float32) / 255
+            img = (img[:, :, :-1] * a + 255 * (1 - a)).round().astype(np.uint8)
+            c -= 1
+        if c == 1:
+            img = img[:, :, 0]
+        elif c != 3:
+            raise ValueError(f"unsupported number of channels: {c}")
+    return img
 
 
 class _OnnxBackend:
@@ -103,7 +145,9 @@ class _TorchBackend:
 
 
 class Detector:
-    def __init__(self, ckpt: str | None = None, metrics: str | None = None, device: str | None = None):
+    def __init__(self, ckpt: str | None = None, metrics: str | None = None, device: str | None = None,
+                 threshold: float | None = None):
+        custom = ckpt is not None
         if ckpt is None:
             usable = [(c, m) for c, m in DEFAULT_CKPTS
                       if Path(c).exists() and (c.endswith(".onnx") or _torch_available())]
@@ -112,8 +156,13 @@ class Detector:
             ckpt, metrics = usable[0]
         self.backend = _OnnxBackend(ckpt) if ckpt.endswith(".onnx") else _TorchBackend(ckpt, device)
         # The operating threshold chosen on validation for <=1% false positives.
-        self.threshold = (json.loads(Path(metrics).read_text())["threshold_1pct_fpr_from_val"]
-                          if metrics and Path(metrics).exists() else 0.5)
+        # No silent fallback: a guessed threshold (0.5) would accuse far more real writers.
+        if threshold is None:
+            if not metrics or not Path(metrics).exists():
+                raise FileNotFoundError(f"threshold file {metrics!r} not found"
+                                        + ("; pass metrics= or threshold= with a custom checkpoint" if custom else ""))
+            threshold = json.loads(Path(metrics).read_text())["threshold_1pct_fpr_from_val"]
+        self.threshold = float(threshold)
         self.ckpt = ckpt
 
     def _windows(self, line: np.ndarray) -> tuple[np.ndarray, list[int]]:
@@ -145,24 +194,36 @@ class Detector:
             heat /= heat.max()
         return LineResult(line, float(np.mean(probs)), heat)
 
-    def analyze(self, img: np.ndarray, mode: str = "binary") -> Verdict:
+    def analyze(self, img: np.ndarray, mode: str = "binary", kind: str = "auto") -> Verdict:
         """img: grayscale or BGR uint8. Accepts a whole photo or a single line crop.
 
         mode="binary" (default): lines are cut from the binarised page (original behaviour).
         mode="grey": lines are found the same way but scored on their grey pixels
-        (see preprocess_photo_grey); needs a threshold calibrated on grey photo lines."""
+        (see preprocess_photo_grey); needs a threshold calibrated on grey photo lines.
+
+        kind="auto" (default) treats a short, wide image as one line; "line" / "page" force the
+        path. The two paths behave very differently, so Verdict.path records which one ran."""
+        if mode not in ("binary", "grey") or kind not in ("auto", "line", "page"):
+            raise ValueError(f"unknown mode {mode!r} or kind {kind!r}")
+        img = as_uint8(img)
         gray = img if img.ndim == 2 else cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
         # A short, wide image is already a line crop (e.g. a generated sample):
         # running the photo cleanup on it would only damage it.
-        if gray.shape[1] / gray.shape[0] > 4 and gray.shape[0] <= 200:
+        is_line = kind == "line" or (kind == "auto" and gray.shape[1] / gray.shape[0] > 4 and gray.shape[0] <= 200)
+        path = "line" if is_line else "page-grey" if mode == "grey" else "page"
+        if int(gray.max()) - int(gray.min()) < 25:   # blank paper
+            return Verdict(None, self.threshold, [], path)
+        if is_line:
             lines = [gray]
         elif mode == "grey":
             from ..preprocess.pipeline import preprocess_photo_grey
-            lines = preprocess_photo_grey(img) or [gray]
+            lines = preprocess_photo_grey(img)
         else:
-            lines = preprocess_photo(img) or [gray]
+            lines = preprocess_photo(img)
+        if not lines:
+            return Verdict(None, self.threshold, [], path)
         results = [self.score_line(ln) for ln in lines]
-        return Verdict(float(np.mean([r.score for r in results])), self.threshold, results)
+        return Verdict(float(np.mean([r.score for r in results])), self.threshold, results, path)
 
 
 def overlay(result: LineResult) -> np.ndarray:
