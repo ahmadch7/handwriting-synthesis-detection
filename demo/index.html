@@ -592,7 +592,7 @@ function showScores(name, pages, pdf) {
   headline(name, { ai: "Likely AI-generated", mid: "Unclear", "": "Nothing suspicious found" }[lv], lv,
     { ai: "The strokes look like the ones AI handwriting models produce.", mid: "Some strokes look generated, but not enough to flag it.",
       "": single ? "The strokes in this line look like real ink to the model. Some AI models still get past it." : "This does not mean a person wrote it. On full pages the stroke check misses almost all AI handwriting." }[lv],
-    lv === "ai" ? "Treat this as a reason to talk to the writer, not as proof." : single ? "Compare it with other writing by the same person." : "For a stronger check, use the original PDF, or crop a clean image of a single line.");
+    lv === "ai" ? "Treat this as a reason to talk to the writer, not as proof." : single ? "Compare it with other writing by the same person." : pdf ? "For a stronger check, crop a clean image of a single line and check that." : "For a stronger check, use the original PDF, or crop a clean image of a single line.");
   $("meter").hidden = false; $("meter").style.setProperty("--h", threshold * 50 + "%"); $("meter").style.setProperty("--t", threshold * 100 + "%"); $("vmark").style.left = `clamp(2px, ${top.score * 100}%, calc(100% - 2px))`;
   const rows = [["Score", `${top.score.toFixed(3)} (flagged from ${threshold.toFixed(3)})`], ["Lines checked", pages.reduce((a, p) => a + p.results.length, 0)]];
   if (pdf) { if (pdf.N > 1) rows.push(["Pages checked", pdf.N > pages.length ? `First ${pages.length} of ${pdf.N}` : `All ${pdf.N}`], ["Highest page", top.name]); rows.push(["Fonts", "No known handwriting font"]); if (pdf.typed > 50) rows.push(["Note", "Typed text on the page was scored too"]); }
