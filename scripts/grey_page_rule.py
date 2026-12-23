@@ -22,7 +22,7 @@ d=pd.read_csv(f"outputs/grey/{CSV}.csv")
 pg=lambda s:(lambda g:g[g["size"]>=MIN_LINES])(d[d["set"]==s].groupby("item")[MODEL].agg(["mean","size"]))
 cal=pg("calib_gnhk_train")["mean"]
 if MODEL=="v7": cal=cal[cal.index.isin(Path("outputs/m11/calib_pages.txt").read_text().split("\n"))]
- T=float(np.ceil(cal.max()*1000+1)/1000)
+T=float(np.ceil(cal.max()*1000+1)/1000)
 out={"min_lines":MIN_LINES,"threshold":T,"calibration_pages":len(cal),"calibration_top5":[round(x,3) for x in sorted(cal)[-5:]],"real":{},"fake":{}}
 for s in ["gnhk_test","cvl","imgur5k","friends","ahmad_photos"]:
     p=pg(s)["mean"]; out["real"][s]={"pages":len(p),"flagged":int((p>=T).sum()),"max":round(float(p.max()),3)}
