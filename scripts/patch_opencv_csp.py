@@ -24,4 +24,4 @@ fn('craftInvokerFunction','''function craftInvokerFunction(humanName,argTypes,cl
 if i>=0:
     fn('__emval_get_method_caller','function __emval_get_method_caller(argCount,argTypes){var types=__emval_lookupTypes(argCount,argTypes);var retType=types[0];return __emval_addMethodCaller(function(handle,name,destructors,args){var a=[],offset=0;for(var i=1;i<argCount;++i){a.push(types[i].readValueFromPointer(args+offset));offset+=types[i]["argPackAdvance"]}var rv=handle[name].apply(handle,a);for(var i=1;i<argCount;++i){if(types[i]["deleteObject"])types[i].deleteObject(a[i-1])}if(!retType.isVoid)return retType.toWireType(destructors,rv)})}')
 open(p,'w',encoding='utf-8').write('/* OpenCV.js 4.10.0 (@techstark/opencv-js, Apache-2.0). Modified: functions built from strings replaced by closures, see scripts/patch_opencv_csp.py */\n'+s)
-print('left:',len(re.findall(r'new Function|new_\(Function',s)))
+left = len(re.findall(r'new Function|new_\(Function', s)); print('left:', left); sys.exit(1 if left else 0)
