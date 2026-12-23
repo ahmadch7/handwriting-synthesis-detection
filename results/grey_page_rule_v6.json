@@ -1,0 +1,71 @@
+{
+ "min_lines": 4,
+ "threshold": 0.979,
+ "calibration_pages": 488,
+ "calibration_top5": [
+  0.817,
+  0.832,
+  0.837,
+  0.892,
+  0.977
+ ],
+ "real": {
+  "gnhk_test": {
+   "pages": 160,
+   "flagged": 0,
+   "max": 0.852
+  },
+  "cvl": {
+   "pages": 504,
+   "flagged": 1,
+   "max": 0.98
+  },
+  "imgur5k": {
+   "pages": 616,
+   "flagged": 1,
+   "max": 0.985
+  },
+  "friends": {
+   "pages": 12,
+   "flagged": 0,
+   "max": 0.617
+  },
+  "ahmad_photos": {
+   "pages": 32,
+   "flagged": 0,
+   "max": 0.628
+  },
+  "real_iam_pages": {
+   "pages": 40,
+   "flagged": 0,
+   "median": 0.393,
+   "max": 0.563
+  }
+ },
+ "fake": {
+  "onedm": {
+   "pages": 40,
+   "flagged": 22,
+   "median": 0.989,
+   "max": 1.0
+  },
+  "fonts_unseen": {
+   "pages": 40,
+   "flagged": 6,
+   "median": 0.94,
+   "max": 0.999
+  },
+  "constant": {
+   "pages": 40,
+   "flagged": 7,
+   "median": 0.878,
+   "max": 0.996
+  },
+  "vatr": {
+   "pages": 40,
+   "flagged": 0,
+   "median": 0.41,
+   "max": 0.657
+  }
+ }
+}

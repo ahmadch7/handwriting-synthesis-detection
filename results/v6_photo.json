@@ -1,0 +1,76 @@
+{
+ "rule": "V6 (grey mode) replaces V1 only if ALL hold\n    (a) 0 real pages flagged on GNHK test, CVL, IMGUR5K, friends and Ahmad's photos\n    (b) <= 0.1% of those real lines flagged\n    (c) > 50% of the printed-and-photographed AI lines on the held-out kit pages 17-20 caught\n        (different writers; CONSTANT and font-B never trained on), over every phone\n  also reported, not part of the rule: printed REAL lines flagged on pages 17-20, a phone that\n  never photographed a training page (folder name starting with \"heldout\"), clean digital fakes.",
+ "models": {
+  "v1": {
+   "threshold": 0.9999515414237976,
+   "calib_lines": 6520,
+   "calib_pages": 515,
+   "gnhk_test": "pages 0/172, lines 3/2102",
+   "cvl": "pages 0/620, lines 0/4460",
+   "imgur5k": "pages 0/819, lines 11/6132",
+   "friends": "pages 0/12, lines 0/267",
+   "ahmad_photos": "pages 0/34, lines 1/457",
+   "REAL_total": "pages 0/1657, lines 15/13418 (0.112%)",
+   "onedm": "caught 25.3%, real flagged 0.00%",
+   "fonts_unseen": "caught 12.3%, real flagged 0.00%",
+   "constant": "caught 6.7%, real flagged 0.00%",
+   "vatr": "caught 0.0%, real flagged 0.00%",
+   "kit_test": {
+    "constant": "0/6",
+    "font_b": "0/6",
+    "onedm": "1/6",
+    "real": "0/24",
+    "vatr": "0/6"
+   },
+   "kit_test_by_phone": {
+    "iphone_ahmad": "fakes 1/24, real 0/24"
+   },
+   "kit_test_auc": 0.9027777777777778,
+   "rule_check": {
+    "a_no_real_pages": true,
+    "b_lines_le_0.1pct": false,
+    "c_kit_fakes_gt_50pct": false,
+    "kit_fakes_caught": 0.041666666666666664,
+    "kit_real_printed_flagged": 0.0,
+    "heldout_phone_fakes_caught": null
+   },
+   "passes": false
+  },
+  "v6": {
+   "threshold": 0.9999822974205017,
+   "calib_lines": 6520,
+   "calib_pages": 515,
+   "gnhk_test": "pages 0/172, lines 3/2102",
+   "cvl": "pages 0/620, lines 0/4460",
+   "imgur5k": "pages 1/819, lines 18/6132",
+   "friends": "pages 0/12, lines 0/267",
+   "ahmad_photos": "pages 0/34, lines 0/457",
+   "REAL_total": "pages 1/1657, lines 21/13418 (0.157%)",
+   "onedm": "caught 22.6%, real flagged 0.00%",
+   "fonts_unseen": "caught 15.9%, real flagged 0.00%",
+   "constant": "caught 4.3%, real flagged 0.00%",
+   "vatr": "caught 1.7%, real flagged 0.00%",
+   "kit_test": {
+    "constant": "0/6",
+    "font_b": "0/6",
+    "onedm": "1/6",
+    "real": "0/24",
+    "vatr": "0/6"
+   },
+   "kit_test_by_phone": {
+    "iphone_ahmad": "fakes 1/24, real 0/24"
+   },
+   "kit_test_auc": 0.9635416666666667,
+   "rule_check": {
+    "a_no_real_pages": false,
+    "b_lines_le_0.1pct": false,
+    "c_kit_fakes_gt_50pct": false,
+    "kit_fakes_caught": 0.041666666666666664,
+    "kit_real_printed_flagged": 0.0,
+    "heldout_phone_fakes_caught": null
+   },
+   "passes": false
+  }
+ },
+ "result": "V6 does not pass. V1 binary stays shipped."
+}
