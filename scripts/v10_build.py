@@ -185,8 +185,8 @@ def main():
                 p.unlink()
     for split in ("train", "val"):
         print(split, flush=True); real, fake, tr = OUT / split / "real", OUT / split / "fake", split == "train"; r = random.Random(f"v10-{split}")
-        pages(num(f"ai_{split}"), fake, "img", 14, 1, 2, f"v10-img-{split}")
-        pages(num(f"web_{split}"), real, "web", 8, 1, 2, f"v10-web-{split}")
+        pages(num(f"ai_{split}"), fake, "img", 14, 2 if tr else 1, 4 if tr else 2, f"v10-img-{split}")
+        pages(num(f"web_{split}"), real, "web", 4, 1, 2, f"v10-web-{split}")
         q = [Path(f"data/imgur5k/images_train/{i}.jpg") for i in sorted(photos[split] - gone)]      # softer copies of web photos it already knows
         pages([(p.stem, p) for p in r.sample(q, min(len(q), 1000 if tr else 70))], real, "im10", 4, 0, 1, f"v10-im-{split}")
         for _, m in man[man.split == split].iterrows():
