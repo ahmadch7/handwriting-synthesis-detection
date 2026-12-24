@@ -9,3 +9,6 @@ Question: how do the shipped detector (V1, black-and-white page path and clean-l
 5. Everything is reported: wrong verdicts in both directions, and images the tools refuse to judge. No image is removed after scoring. If a label turns out to be wrong, both results are given.
 
 Limits: the set is small and depends on what is findable. Images stay on Ahmad's PC and are not republished.
+
+## Log
+- Dec 24, 2026: 121 images collected (62 real, 59 AI). SHA-256 of `key.csv`, recorded before scoring: `12f436690a8ae900812e27d64e8ad362813d3d1e34ee65f18ed325dd70df0996`. V9 was already trained and its thresholds fixed (`results/v9_pages.json`).
