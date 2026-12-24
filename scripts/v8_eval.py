@@ -134,7 +134,7 @@ def judge(models=None, csv=CSV, name="v8", cal_sets=CAL, old=OLD, new=NEW, need_
     # A missing or empty set must never look like "0 real pages flagged".
     for s, need in {"cal_gnhk": 258, "cal_imgur": 1400, "cal_cvl": 300, "gnhk_test": 172, "cvl_test": 600, "imgur_test": 819, "friends": 12, "ahmad": 34,
                     "lab_records": 200, "exam_essays": 200, "school_notebooks": 90, "kit_fake": 24, "kit_real": 24, **(need_more or {})}.items():
-        assert df[df.set == s].item.nunique() >= need, f"{s}: too few pages scored"
+        assert df[(df.set == s) & (df.line != -2)].item.nunique() >= need, f"{s}: too few pages scored"
     assert not df[df.line >= 0][list(MODELS)].isna().any().any()
     out = {"rule": rule or __doc__.split("PASS RULE, ")[1], "unreadable": {s: int(n) for s, n in df[df.line == -2].set.value_counts().items()}, "models": {}}
     for k in MODELS:

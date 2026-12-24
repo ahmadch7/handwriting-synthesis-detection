@@ -24,14 +24,17 @@ from hwsd.generator.base import whiten_background
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--count", type=int, default=420); ap.add_argument("--repo", default="third_party/Emuru"); a = ap.parse_args()
     sys.path.insert(0, a.repo)
-    from models.emuru import Emuru
+    from models.emuru import Emuru, EmuruConfig
     from huggingface_hub import snapshot_download
-    from safetensors import safe_open
+    from safetensors.torch import load_file
     local = snapshot_download("blowing-up-groundhogs/emuru", allow_patterns=["*.safetensors", "*.json"])
-    # One scalar is stored with shape [1] but declared as []: newer transformers skip it, so it is copied by hand.
-    model = Emuru.from_pretrained(local, ignore_mismatched_sizes=True)
-    with safe_open(f"{local}/model.safetensors", "pt") as f:
-        model.padding_token_threshold.data = f.get_tensor("padding_token_threshold").reshape(())
+    # Built by hand: the authors' class predates transformers 5, whose from_pretrained rejects it.
+    Emuru.init_weights = lambda self: None
+    cfg = json.loads(Path(local, "config.json").read_text()); model = Emuru(EmuruConfig(**{k: v for k, v in cfg.items() if k in (
+        "t5_name_or_path", "vae_name_or_path", "tokenizer_name_or_path", "slices_per_query", "vae_channels")}))
+    weights = load_file(f"{local}/model.safetensors"); weights["padding_token_threshold"] = weights["padding_token_threshold"].reshape(())
+    res = model.load_state_dict(weights, strict=False); model.T5.tie_weights()
+    assert not res.unexpected_keys and all("embed_tokens" in k or "lm_head" in k for k in res.missing_keys), res
     model = model.cuda().eval()
     text_of = {r["filename"]: r["text"] for r in csv.DictReader(open("data/iam/test/labels.csv", encoding="utf-8"))}
     rows = [json.loads(x) for x in open("data/m3/test/fake.jsonl", encoding="utf-8")][:a.count]

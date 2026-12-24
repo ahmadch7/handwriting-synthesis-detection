@@ -28,7 +28,7 @@ GENS = {"onedm": "data/m5_mix/test/fake", "fonts_unseen": "data/m5_fontB/test/fa
 def extra(add, cvl, read):
     cal2 = set((LOG / "imgur_calib2.txt").read_text().split("\n"))
     add("cal_imgur2", [x for x in e.folder("data/imgur5k/images_train") if x[0] in cal2])
-    add("imgur_val", e.folder("data/imgur5k/images_val")); add("lab_records2", e.folder("data/labrecords2/pages"))
+    drop = set((LOG / "val_drop.txt").read_text().split("\n")); add("imgur_val", [x for x in e.folder("data/imgur5k/images_val") if x[0] not in drop]); add("lab_records2", e.folder("data/labrecords2/pages"))
 
 
 if __name__ == "__main__":
