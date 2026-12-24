@@ -11,6 +11,7 @@ picking the threshold (scripts/v8_build.py). Images whose MD5 differs from the d
 because imgur serves a placeholder for removed pictures."""
 import hashlib
 import random
+import shutil
 import sys
 import urllib.request
 import zipfile
@@ -18,11 +19,18 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 N_IMGUR = 2200
+MENDELEY = "https://data.mendeley.com/public-files/datasets/"
+UA = {"User-Agent": "hwsd-research/0.3 (student project; github.com/ahmadch7/handwriting-synthesis-detection)", "Accept": "*/*"}
 # random.Random("v8-lab").sample(sorted(all 17 experiments), 4): (Mendeley file id, start of its SHA-256)
 LAB_FILES = {"tools": ("ee7846cd-3dcd-481f-a083-dfa24b18ab14", "7dfd9ea0"),
              "refrigerator": ("ae43ed72-09a0-440d-aed3-5460d299c5ee", "95c9b309"),
              "rectifier": ("fe720d75-b127-422f-9a81-825538744678", "3e92f1b8"),
              "3d_printer": ("4eb984c8-414d-4b98-8b65-1793294abd4b", "07a38ca9")}
+
+
+def save(url, path):
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r, open(path, "wb") as f:
+        shutil.copyfileobj(r, f)
 
 
 def imgur():
@@ -65,9 +73,9 @@ def notebooks():
     d = Path("data/school_en"); d.mkdir(parents=True, exist_ok=True); z = d / "images.zip"
     base = "https://huggingface.co/datasets/sberbank-ai/school_notebooks_EN/resolve/8f4edc041879a2e0162401ee1754a7555b660c6a/"
     if not z.exists():
-        urllib.request.urlretrieve(base + "images.zip", z)
+        save(base + "images.zip", z)
     for f in ("README.md", "annotations_test.json", "annotations_train.json", "annotations_val.json"):
-        urllib.request.urlretrieve(base + f, d / f)
+        save(base + f, d / f)
     (d / "images").mkdir(exist_ok=True)
     with zipfile.ZipFile(z) as f:      # flat file names only, so nothing can be written elsewhere
         for m in f.infolist():
@@ -80,16 +88,15 @@ def notebooks():
 def students():
     import pypdfium2 as pdfium
     rng = random.Random("v8-pages")
-    api = "https://data.mendeley.com/public-files/datasets/"
-    lab = LAB_FILES
-    for name, (url, sha) in lab.items():
+    api = MENDELEY
+    for name, (url, sha) in LAB_FILES.items():
         z = Path("data/labrecords") / f"ms_{name}.zip"
         if not z.exists():
-            urllib.request.urlretrieve(f"{api}cz8xsdyt22/files/{url}/file_downloaded", z)
+            save(f"{api}cz8xsdyt22/files/{url}/file_downloaded", z)
         assert hashlib.sha256(z.read_bytes()).hexdigest().startswith(sha), name
     z = Path("data/ewcce/EWCCE-DATA.zip")
     if not z.exists():
-        urllib.request.urlretrieve(f"{api}cd874w6g5k/files/8362aa30-3f3c-4cda-bc0b-e885adbb0e9f/file_downloaded", z)
+        save(f"{api}cd874w6g5k/files/8362aa30-3f3c-4cda-bc0b-e885adbb0e9f/file_downloaded", z)
     for root in ("labrecords", "ewcce"):
         out = Path("data") / root / "pages"; out.mkdir(exist_ok=True); n = bad = 0
         for z in sorted((Path("data") / root).glob("*.zip")):

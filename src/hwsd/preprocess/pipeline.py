@@ -218,7 +218,7 @@ def preprocess_photo(img: np.ndarray) -> list[np.ndarray]:
     return [normalize_height(line) for line in split_lines(binary)]
 
 
-def preprocess_photo_grey(img: np.ndarray) -> list[np.ndarray]:
+def preprocess_photo_grey(img: np.ndarray, drop_slivers: bool = False) -> list[np.ndarray]:
     """Same line finding as preprocess_photo, but return GREY line crops.
 
     Binarising throws away the fine stroke texture the detector relies on: in a real
@@ -252,7 +252,7 @@ def preprocess_photo_grey(img: np.ndarray) -> list[np.ndarray]:
                 start, gap = None, 0
     if start is not None and h - start >= 8:
         spans.append((start, h))
-    out = []
+    out, heights = [], []
     for a, b in spans:
         ys, xs = np.where(binary[a:b] < 128)
         if not len(xs):
@@ -260,6 +260,9 @@ def preprocess_photo_grey(img: np.ndarray) -> list[np.ndarray]:
         y0, y1 = max(a + ys.min() - 4, 0), min(a + ys.max() + 5, h)
         x0, x1 = max(xs.min() - 4, 0), min(xs.max() + 5, w)
         out.append(whiten_background(normalize_height(flat[y0:y1, x0:x1])))
-    # Unlike split_lines, strips much shorter than the median line are kept here: all published
-    # grey-mode numbers were measured this way, so grey and binary line counts differ.
+        heights.append(y1 - y0)
+    # Unlike split_lines, strips much shorter than the median line are kept by default: the grey-mode
+    # numbers up to V7 were measured that way. V8 drops them (rule fragments, underlines, page numbers).
+    if drop_slivers and out:
+        out = [o for o, k in zip(out, heights) if k >= 0.5 * float(np.median(heights))]
     return [o for o in out if o.shape[1] / o.shape[0] < 60]
