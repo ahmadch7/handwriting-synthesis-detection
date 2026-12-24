@@ -15,6 +15,9 @@ Who goes where (fixed seeds, no page or CVL writer in two roles):
   GNHK        V7's half of the train split           V7's other half (258 pages)        test split
   IMGUR5K     first 700 train-split images           next 1,500                         test split
   CVL         100 writers                            70 writers                         the other 140 writers
+Known limits: GNHK lines come from V7's build (same cutter, slivers not dropped); some One-DM fakes copy styles from
+GNHK calibration pages, which can only push the threshold up; composed lines never touch each other, so merged or
+crowded lines come almost only from real pages; real paper texture exists only in the real class (except the kit).
 Lists are written to outputs/m12/*.txt and read by v8_eval.py.
 """
 import json

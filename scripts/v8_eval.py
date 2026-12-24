@@ -8,11 +8,14 @@ page code (v8_build.page_lines). A page score is the mean of its lines; pages wi
   Threshold, from calibration pages only (GNHK 258, IMGUR5K 1,500, CVL 70 writers; none trained on, none removed):
     page  the highest calibration page score, plus 0.5 in log-odds. The test has more real pages than the
           calibration, so even a perfect model would be expected to put about one of them above the calibration maximum.
-    line  the lowest score that flags at most 0.1% of calibration lines and no calibration page.
+    line  the lowest score that flags at most 0.1% of calibration lines and no calibration page
+          (1.0 if no observed score does both; added after code review, before any V8 score existed).
   PAGE RULE  V8 may judge full pages only if ALL hold
     (a) 0 real test pages flagged, old and new sets together
     (b) more than half of the 160 clean AI pages caught (40 per generator)
-    (c) more than half of the same 160 pages caught after a simulated print and phone photo
+    (c) more than half of the same 160 pages caught after a simulated print and phone photo. The camera is
+        simulated with other code than the training pages but the same kind of effects, so (c) is weak evidence
+        about real phones. Only the printed kit (24 AI lines, one phone) tests that.
   LINE RULE  as for V6 and V7: 0 real pages, at most 0.1% of real lines, more than half of the printed kit fakes on
     pages 17-20, now with the lines found by the app.
 
@@ -29,7 +32,7 @@ import cv2
 import numpy as np
 import pandas as pd
 
-from hwsd.detector.infer import Detector
+from hwsd.detector.infer import Detector, as_uint8
 from v8_build import CVL, LOG, page_lines
 
 MODELS = {"v8": ("checkpoints/detector_v8.pt", "outputs/m12/metrics.json"),
@@ -38,8 +41,16 @@ CSV = LOG / "scores.csv"
 CAL, OLD, NEW = ["cal_gnhk", "cal_imgur", "cal_cvl"], ["gnhk_test", "imgur_test", "cvl_test", "friends", "ahmad"], ["lab_records", "exam_essays", "school_notebooks"]
 
 
+def grey(p):
+    """Like the app: transparent pages are put on white; phone rotation is applied."""
+    m = cv2.imread(str(p), cv2.IMREAD_UNCHANGED)
+    if m is not None and m.ndim == 3 and m.shape[2] == 4:
+        return cv2.cvtColor(as_uint8(m), cv2.COLOR_BGR2GRAY)
+    return cv2.imread(str(p), 0)
+
+
 def folder(d, pats=("*.png", "*.jpg", "*.jpeg", "*.JPG", "*.PNG")):
-    return [(str(p.relative_to(d)), lambda p=p: cv2.imread(str(p), 0)) for p in sorted({q for pat in pats for q in Path(d).rglob(pat)})]
+    return [(str(p.relative_to(d)), lambda p=p: grey(p)) for p in sorted({q for pat in pats for q in Path(d).rglob(pat)})]
 
 
 def gnhk(glob, only=None):
@@ -51,7 +62,7 @@ def gnhk(glob, only=None):
 
 def fake_pages():
     src = Path("scripts/sim_rephoto.py").read_text(encoding="utf-8"); g = {}
-    exec(src[:src.index("def grey_lines(img):")], g)       # its camera, which is not the one used for training pages
+    exec(src[:src.index("def grey_lines(img):")], g)
     for k, d in {"onedm": "data/m5_mix/test/fake", "fonts_unseen": "data/m5_fontB/test/fake", "constant": "data/m5_constant/test/fake",
                  "vatr": "data/m6_vatr/test/fake", "iam_real": "data/m5_mix/test/real"}.items():
         fs = random.Random("grey-page").sample(sorted(Path(d).glob("*.png")), 400)      # the pages V6 and V7 were scored on
@@ -71,13 +82,16 @@ def score():
         n = 0
         with ThreadPoolExecutor(4) as ex:
             def cut(it):
-                img = it[1]()
-                return it[0], None if img is None else page_lines(img)
+                try:
+                    img = it[1]()
+                    return it[0], None if img is None else page_lines(img)
+                except cv2.error as e:
+                    print("OpenCV error in", name, str(e)[:80], flush=True); return it[0], None
             todo = iter(items)
             while batch := [x for _, x in zip(range(32), todo)]:      # a few pages at a time, to keep memory flat
                 for item, ls in ex.map(cut, batch):
                     if ls is None:
-                        print("unreadable image in", name, flush=True); continue
+                        rows.append({"set": name, "item": item, "line": -2}); continue      # unreadable: counted by judge()
                     n += 1
                     for i, ln in enumerate(ls):
                         rows.append({"set": name, "item": item, "line": i, "w": ln.shape[1], **{k: d.score_line(ln).score for k, d in D.items()}})
@@ -114,12 +128,18 @@ def score():
 
 
 def judge():
-    df = pd.read_csv(CSV, low_memory=False, dtype={"item": str}); out = {"rule": __doc__.split("PASS RULE, ")[1], "models": {}}
+    df = pd.read_csv(CSV, low_memory=False, dtype={"item": str})
+    # A missing or empty set must never look like "0 real pages flagged".
+    for s, need in {"cal_gnhk": 258, "cal_imgur": 1400, "cal_cvl": 300, "gnhk_test": 172, "cvl_test": 600, "imgur_test": 819, "friends": 12, "ahmad": 34,
+                    "lab_records": 200, "exam_essays": 200, "school_notebooks": 90, "kit_fake": 24, "kit_real": 24}.items():
+        assert df[df.set == s].item.nunique() >= need, f"{s}: too few pages scored"
+    assert not df[df.line >= 0][list(MODELS)].isna().any().any()
+    out = {"rule": __doc__.split("PASS RULE, ")[1], "unreadable": {s: int(n) for s, n in df[df.line == -2].set.value_counts().items()}, "models": {}}
     for k in MODELS:
         d = df[df.line >= 0]; pg = d.groupby(["set", "item"])[k].agg(["mean", "size"]).reset_index(); big = pg[pg["size"] >= 4]
         cal = big[big.set.isin(CAL)]["mean"].max(); odds = np.exp(np.log(cal / (1 - cal)) + 0.5); tp = float(odds / (1 + odds))
         cl = d[d.set.isin(CAL)][k].to_numpy(); cp = pg[pg.set.isin(CAL)]["mean"].max()
-        ok = [t for t in np.unique(cl) if (cl >= t).mean() <= 0.001 and t > cp]; tl = float(ok[0]) if ok else None
+        ok = [t for t in np.append(np.unique(cl), 1.0) if (cl >= t).mean() <= 0.001 and t > cp]; tl = float(ok[0]) if ok else None
         r = {"page_threshold": tp, "calibration_page_max": float(cal), "calibration_pages": int(big.set.isin(CAL).sum()), "line_threshold": tl, "real_pages": {}, "real_lines": {}, "ai_pages": {}}
         for s in CAL + NEW + OLD + ["clean_iam_real", "photo_iam_real"]:
             q = big[big.set == s]["mean"]; r["real_pages"][s] = {"judged": len(q), "of": int(df[df.set == s].item.nunique()), "flagged": int((q >= tp).sum()), "max": round(float(q.max()), 3) if len(q) else None}
