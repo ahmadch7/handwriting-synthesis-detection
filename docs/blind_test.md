@@ -25,3 +25,10 @@ V9 caught 2 of 5 Handwriting-Transformers images and 3 of 7 multi-line images th
 The released package (0.5.0, default settings) was then run on the same images: same result, 5 of 59 and 0 of 62, no page verdict changed (`scripts/shipped_check.py`, `results/shipped_check.json`).
 
 **This set is now used up.** It may not train or tune any later model, and a later model needs a fresh blind set.
+
+# Second blind internet test (for V10)
+
+Same protocol, new images, a different collector. The first set is not used again.
+
+- Dec 24, 2026: 181 images collected (92 real, 89 AI, from 41 sources). SHA-256 of `key.csv`, recorded before V10 was trained and before any scoring: `06761dfd9435840bbecf15398440eaecf5bc0f66e5d8e93e10864990e03d6feb`. The collector never saw the training folders; the training side knows only these counts. Training pages that look like a blind image are removed by a script that prints only how many.
+- Known limit, from the collector: many AI items are staged desk photos and most real items are plain scans, so the scene could give the answer away. The detector sees only cut-out lines, not the scene.

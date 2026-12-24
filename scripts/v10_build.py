@@ -31,6 +31,7 @@ OUT, LOG = Path("data/v10"), Path("outputs/v10")
 AI, WEB, STROKES, KITB = Path("data/ai_pages"), Path("data/real_web"), Path("data/ai_strokes"), Path("data/v6_photo_b")
 HELD_OUT = ("gemini", "nano", "banana", "imagen", "imagefx", "whisk", "google", "notebooklm")      # Google's image models: test only
 UNKNOWN = ("", "unknown", "other", "mixed", "ai", "various")      # could be Google's: neither trained on nor tested
+CAL_ONLY = ("notes_bank", "humynlabs")      # real pages whose rights are unclear: they may help set the threshold but are not trained on
 EXT = {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".tif", ".tiff"}
 cut = lambda img: [ln for ln in page_lines(img, rescue=True) if ln.shape[1] >= b.MIN_W]
 
@@ -158,7 +159,7 @@ def split_lists():
     groups = sorted({who[str(p)] for p in web["train"]}); r.shuffle(groups); n = len(groups); role = {g: "web_train" if i < 0.5 * n else "web_val" if i < 0.57 * n else "web_cal" for i, g in enumerate(groups)}
     L.update(web_train=[], web_val=[], web_cal=[], web_test=web["test"], ai_test_new=google)
     for p in web["train"]:
-        L[role[who[str(p)]]].append(p)
+        L["web_cal" if any(c in p.as_posix().lower() for c in CAL_ONLY) else role[who[str(p)]]].append(p)
     print("AI training pages per tool", count(L["ai_train"]))
     # Lines V9 already holds from web photos that look like a new test or blind picture
     L["v9_drop"] = sorted(look_alikes(im_used, blind + web["test"])); print("  V9 training photos to remove:", len(L["v9_drop"]))
