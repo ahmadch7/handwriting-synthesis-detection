@@ -55,3 +55,8 @@ data/v6_photo*
 data/v6/
 data/v6_photos_selftest/
 data/v7/
+# V8: fresh real test pages (students' handwriting) and built training data
+data/v8/
+data/school_en/
+data/labrecords/
+data/ewcce/
