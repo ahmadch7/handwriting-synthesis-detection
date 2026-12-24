@@ -37,7 +37,7 @@ def main():
         im = whiten_background(im); im = im[:, :im.shape[1] // 8 * 8]
         x = torch.from_numpy(np.repeat(im[None], 3, 0).astype(np.float32) / 127.5 - 1).cuda()
         torch.manual_seed(zlib.crc32(r["id"].encode()))
-        with torch.inference_mode(), torch.autocast("cuda", dtype=torch.float16):
+        with torch.inference_mode():
             g = np.array(model.generate(style_text=text_of[src], gen_text=r["text"], style_img=x, max_new_tokens=140).convert("L"))
         xs = np.flatnonzero((g < 160).any(0))
         if len(xs) < 50:

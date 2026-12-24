@@ -82,8 +82,9 @@ def main():
         style = torch.from_numpy(np.stack([style_image(str(root / j["style"])) for j in b]))[:, None].to(dev)
         content = torch.stack([1.0 - symbols[[LETTERS.index(c) for c in j["text"]]] for j in b]).to(dev)
         torch.manual_seed(int(b[0]["id"].split("_")[1])); x = torch.randn(len(b), 4, 8, WIDTH // 8, device=dev)
-        with torch.no_grad(), torch.autocast(dev, dtype=torch.float16, enabled=dev == "cuda"):
+        with torch.no_grad():                                                 # full precision: float16 gives NaN images
             ims = dif.ddim_sample(net, vae, len(b), x, style, content, a.steps, 0.0)
+        assert torch.isfinite(ims).all(), "broken images"
         for j, im in zip(b, ims):
             g = (im.float().numpy().mean(0) * 255).clip(0, 255).astype(np.uint8); xs = np.flatnonzero((g < 160).any(0))
             if len(xs) < 50:
