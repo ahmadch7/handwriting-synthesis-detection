@@ -87,3 +87,11 @@ def test_cli_keeps_going_after_a_bad_file(tmp_path, capsys):
     code = main([str(bad), "demo/samples/ai-line.png", "--json", "--ckpt", WEIGHTS[0], "--metrics", WEIGHTS[1]])
     r = json.loads(capsys.readouterr().out)["results"]
     assert code == 1 and "error" in r[0] and r[1]["verdict"] == "Likely AI-generated"
+
+
+def test_demo_files_carry_the_package_version():
+    """Browsers cache app.js: without the version in its address, visitors ran the old code on the new page."""
+    from pathlib import Path
+    import hwsd
+    html = (Path(__file__).parent.parent / "demo/index.html").read_text(encoding="utf-8")
+    assert f'app.js?v={hwsd.__version__}"' in html and f'app.css?v={hwsd.__version__}"' in html
