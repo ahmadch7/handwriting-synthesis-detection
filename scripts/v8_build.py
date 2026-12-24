@@ -20,6 +20,7 @@ GNHK calibration pages, which can only push the threshold up; composed lines nev
 crowded lines come almost only from real pages; real paper texture exists only in the real class (except the kit).
 Lists are written to outputs/m12/*.txt and read by v8_eval.py.
 """
+import hashlib
 import json
 import random
 import shutil
@@ -127,6 +128,8 @@ def main():
     ids = [i for i in Path("data/imgur5k/v8_ids.txt").read_text().split()]
     have = lambda xs: [Path(f"data/imgur5k/images_train/{i}.jpg") for i in xs if Path(f"data/imgur5k/images_train/{i}.jpg").exists()]
     im_train, im_cal = have(ids[:700]), have(ids[700:])
+    md5 = lambda p: hashlib.md5(p.read_bytes()).hexdigest()          # some pictures were posted twice under two ids
+    seen = {md5(p) for p in im_train}; im_cal = [p for p in im_cal if md5(p) not in seen]
     writers = sorted({p.name[:4] for p in CVL.glob("*.tif")}); assert len(writers) == 310, len(writers)
     random.Random("v8-cvl").shuffle(writers)
     cw = {"train": writers[:85], "val": writers[85:100], "calib": writers[100:170], "test": writers[170:]}
