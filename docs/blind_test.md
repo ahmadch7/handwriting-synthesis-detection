@@ -22,4 +22,6 @@ Limits: the set is small and depends on what is findable. Images stay on Ahmad's
 
 V9 caught 2 of 5 Handwriting-Transformers images and 3 of 7 multi-line images the collector made with HiGAN+ and ink-diffusion. It missed every GPT-image, Nano Banana, Qwen, OpenHand-Synth, HandwritingAgent and Graves RNN image. The highest real score was 0.537, against a threshold of 0.673.
 
+The released package (0.5.0, default settings) was then run on the same images: same result, 5 of 59 and 0 of 62, no page verdict changed (`scripts/shipped_check.py`, `results/shipped_check.json`).
+
 **This set is now used up.** It may not train or tune any later model, and a later model needs a fresh blind set.

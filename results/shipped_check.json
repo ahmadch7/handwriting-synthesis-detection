@@ -1,0 +1,35 @@
+{
+ "blind": {
+  "ai line": {
+   "none": 5
+  },
+  "ai line-photo": {
+   "no verdict": 1
+  },
+  "ai page": {
+   "none": 31,
+   "ai": 5,
+   "no verdict": 3
+  },
+  "ai page-short": {
+   "no verdict": 14
+  },
+  "real line-photo": {
+   "no verdict": 8
+  },
+  "real page": {
+   "none": 42,
+   "no verdict": 4
+  },
+  "real page-short": {
+   "no verdict": 8
+  }
+ },
+ "real_top60": {
+  "highest_in_test": 0.6313775926828384,
+  "highest_shipped": 0.6313776324192683,
+  "verdicts": {
+   "none": 60
+  }
+ }
+}
