@@ -1,0 +1,11 @@
+# Blind internet test (protocol, written Dec 24, 2026, before any image was collected or scored)
+
+Question: how do the shipped detector (V1, black-and-white page path and clean-line path) and V9 do on handwriting picked from the internet by someone else?
+
+1. **Collector** (an AI agent) gathers images and never sees a detector score. Real: photos or scans of handwriting by people. AI: images made by handwriting generators, image models or text-to-handwriting tools. It draws items at random from each source instead of choosing them, skips anything used for training or testing in this repo, and records source, licence and why the label is believed.
+2. Files get random names in `data/blind/items`. The answers go to `data/blind_key/key.csv`, and its SHA-256 is recorded before scoring.
+3. **Tester** (a second agent) gets only the items. It is not told how many are AI, and it never opens the key. It runs the frozen models and writes one row per image.
+4. Verdicts and answers are joined afterwards. V9's threshold is the one from its own calibration and is not changed.
+5. Everything is reported: wrong verdicts in both directions, and images the tools refuse to judge. No image is removed after scoring. If a label turns out to be wrong, both results are given.
+
+Limits: the set is small and depends on what is findable. Images stay on Ahmad's PC and are not republished.
