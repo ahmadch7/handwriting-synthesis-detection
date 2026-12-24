@@ -17,9 +17,10 @@ async function getCv() {
   if (!cvReady) cvReady = (async () => {
     for (let i = 0; i < 600; i++) {
       const c = window.cv;
-      if (c && c.Mat) return c;
-      // Emscripten modules are "thenable" and resolve to themselves, so `await`
-      // on them never finishes. Register a callback once instead and keep polling.
+      // Emscripten modules are "thenable" and resolve to themselves, so awaiting or returning one from an async
+      // function loops forever and freezes the tab. This happened when OpenCV was ready before this script ran.
+      if (c && c.Mat) { delete c.then; if (c.then) c.then = undefined; return c; }
+      // Still compiling: register a callback once and keep polling.
       if (c && typeof c.then === "function" && !c.__hwsdHooked) {
         c.__hwsdHooked = true;
         c.then(m => { if (m && m.Mat) { delete m.then; window.cv = m; } });
