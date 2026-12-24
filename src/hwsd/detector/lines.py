@@ -12,6 +12,15 @@ import numpy as np
 CROP_W = 256  # fixed width crop; height is already 64 from preprocessing
 
 
+def on_white_paper(arr: np.ndarray) -> bool:
+    """True for a clean digital line (paper is pure white), False for a photo or scan with grey paper.
+
+    The shipped model learned lines on whitened paper. On photos and scans of ONE real line, cropped the way a
+    person would crop it, it flagged 98 of 5,675 real lines, among them 44 of 798 from students' exam essays.
+    With this check 2 remain, and no AI test line is lost (scripts/line_crop_check.py)."""
+    return bool((normalize_text_height(arr) >= 254).mean() >= 0.25)
+
+
 def normalize_text_height(arr: np.ndarray, pad: int = 4, height: int = 64) -> np.ndarray:
     """Crop to the rows that contain ink, then rescale to a fixed height.
 

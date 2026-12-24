@@ -181,14 +181,14 @@ async function scoreLine(cv, raw, stop = () => {}) {
   const xs = []; for (let x = 0; x <= W - CROP_W; x += CROP_W / 2) xs.push(x);
   if (xs[xs.length - 1] !== W - CROP_W) xs.push(W - CROP_W);
   const logit = [], cams = []; let ch, cw;
-  for (let s = 0; s < xs.length; s += 32) {     // at most 32 windows at a time, so Cancel keeps working
+  try { for (let s = 0; s < xs.length; s += 32) {     // at most 32 windows at a time, so Cancel keeps working
     if (s) { await breathe(); stop(); }
     const part = xs.slice(s, s + 32), batch = new Float32Array(part.length * H * CROP_W);
     part.forEach((x0, k) => { for (let y = 0; y < H; y++) for (let x = 0; x < CROP_W; x++) batch[k*H*CROP_W + y*CROP_W + x] = padded[y*W + x0 + x] / 255; });
     const out = await session.run({ windows: new ort.Tensor("float32", batch, [part.length, 1, H, CROP_W]) });
     [, ch, cw] = out.cam.dims; logit.push(...out.logit.data);
     for (let k = 0; k < part.length; k++) cams.push(Array.from(out.cam.data.subarray(k*ch*cw, (k+1)*ch*cw)));
-  }
+  } } catch (e) { line.delete(); throw e; }
   let mean = 0; for (const l of logit) mean += 1 / (1 + Math.exp(-l)); mean /= logit.length;
   // Heatmap: each window's CAM resized (bilinear) to 256x64, overlapping windows averaged.
   const heat = new Float32Array(H * W), cnt = new Float32Array(H * W);
@@ -249,10 +249,22 @@ async function getPdf() {
 // much of the page is covered by pictures, and how many pen-like strokes there are. Invisible text
 // (mode 3, the OCR layer scanners add), text off the page and comments are skipped.
 const mul = (m, n) => [m[0]*n[0] + m[2]*n[1], m[1]*n[0] + m[3]*n[1], m[0]*n[2] + m[2]*n[3], m[1]*n[2] + m[3]*n[3], m[0]*n[4] + m[2]*n[5] + m[4], m[1]*n[4] + m[3]*n[5] + m[5]];
+// Slanted or curved path pieces: pens and drawings make them, ruled lines and table borders don't.
+function penLike([ops, xy], O) {
+  let n = 0, i = 0, x = 0, y = 0;
+  for (const op of ops || []) {
+    if (op === O.moveTo) { x = xy[i]; y = xy[i + 1]; i += 2; }
+    else if (op === O.lineTo) { if (Math.abs(xy[i] - x) > 0.3 && Math.abs(xy[i + 1] - y) > 0.3) n++; x = xy[i]; y = xy[i + 1]; i += 2; }
+    else if (op === O.curveTo) { n++; x = xy[i + 4]; y = xy[i + 5]; i += 6; }
+    else if (op === O.curveTo2 || op === O.curveTo3) { n++; x = xy[i + 2]; y = xy[i + 3]; i += 4; }
+    else if (op === O.rectangle) i += 4;
+  }
+  return n;
+}
 const six = a => a.length === 6 ? a : a[0];
 async function readPage(lib, page) {
   const ops = await page.getOperatorList({ annotationMode: lib.AnnotationMode.DISABLE }), O = lib.OPS, ID = [1, 0, 0, 1, 0, 0];
-  const out = { used: new Map(), tilts: [], hand: 0, picture: 0, strokes: 0 }, stack = [], [x0, y0, x1, y1] = page.view, area = Math.max(1, (x1 - x0) * (y1 - y0));
+  const out = { used: new Map(), tilts: [], hand: 0, picture: 0, strokes: 0, ink: 0 }, stack = [], [x0, y0, x1, y1] = page.view, area = Math.max(1, (x1 - x0) * (y1 - y0));
   const pictures = new Set([O.paintImageXObject, O.paintInlineImageXObject, O.paintImageMaskXObject]);
   let st = { font: null, mode: 0, ctm: ID }, tm = ID;
   const nameOf = id => { try { const f = (id.startsWith("g_") ? page.commonObjs : page.objs).get(id); return (f && f.name) || id; } catch { return id; } };
@@ -269,7 +281,7 @@ async function readPage(lib, page) {
     else if (fn === O.setGState) { for (const [k, v] of a[0]) if (k === "Font") st.font = v[0]; }
     else if (fn === O.setTextRenderingMode) st.mode = a[0];
     else if (pictures.has(fn)) out.picture += Math.abs(st.ctm[0] * st.ctm[3] - st.ctm[1] * st.ctm[2]) / area;
-    else if (fn === O.constructPath) out.strokes += a[0].length || 0;
+    else if (fn === O.constructPath) out.strokes += penLike(a, O);
     else if (fn === O.showText && st.font && st.mode !== 3 && st.mode !== 7) {
       const n = a[0].filter(g => g && typeof g === "object" && (g.unicode || "").trim()).length, m = mul(st.ctm, tm);
       if (!n || m[4] < x0 - 20 || m[4] > x1 || m[5] < y0 - 20 || m[5] > y1 + 20) return;
@@ -277,12 +289,15 @@ async function readPage(lib, page) {
       if (isHandFont(nm)) { out.hand += n; out.tilts.push(Math.atan2(m[1], m[0]) * 180 / Math.PI); }
     }
   });
+  // Apple Pencil and other markup tools save handwriting as annotations, outside the page's own content.
+  out.ink = (await page.getAnnotations()).filter(a => ["Ink", "Stamp"].includes(a.subtype)).length;
   return out;
 }
 // A page is called "typed in a handwriting font" only when that text is the writing on it. A heading,
-// a signature or a teacher's worksheet filled in with a pen must never decide the verdict. Many strokes
-// mean drawings or tablet ink; such a page counts only when a program also faked the wobble of a hand.
-const isFontPage = (p, faked) => p.hand >= 100 && p.picture < 0.4 && (p.strokes < 250 || faked);
+// a signature or a teacher's worksheet filled in by hand must never decide the verdict. So one pen annotation,
+// a picture, or a dozen pen-like strokes is enough to hold back; strokes alone don't count when a program also
+// faked the wobble of a hand, because nobody does that to a worksheet.
+const isFontPage = (p, faked) => p.hand >= 100 && !p.ink && p.picture < 0.03 && (p.strokes < 12 || faked);
 
 // Programs that fake handwriting tilt each line by a different random fraction of a degree. Word
 // processors place typed text level, or all at one angle, so tilts are compared with their median;
@@ -298,7 +313,12 @@ const AI_TOOL = /\bchatgpt\b|\bopenai\b|\banthropic\b|\bclaude(\.ai| code| ai)\b
 const CODE_TOOL = /reportlab|pymupdf|\bfpdf|jspdf|pdfmake|weasyprint|\bborb\b|matplotlib/i;
 // Standard label (IPTC, also used in C2PA Content Credentials) that image generators write into files.
 const AI_LABEL = "digitalsourcetype/trainedAlgorithmicMedia";
-async function saysAiMade(file) { return new TextDecoder("latin1").decode(await file.arrayBuffer()).includes(AI_LABEL); }
+// "yes": every source label in the file says AI. "part": another part carries a different label, such as a camera's,
+// so the AI label may belong to a sticker or an edit and must not decide the verdict.
+async function saysAiMade(file) {
+  const text = new TextDecoder("latin1").decode(await file.arrayBuffer()); if (!text.includes(AI_LABEL)) return "";
+  return new Set([...text.matchAll(/digitalsourcetype\/(\w+)/g)].map(m => m[1])).size > 1 ? "part" : "yes";
+}
 
 async function renderPage(job, page, dpi = PDF_DPI) {
   // A page can claim to be any size, so cap the pixels: a hostile PDF must not eat all the memory.
@@ -354,14 +374,22 @@ async function waitForModel(job) {
   }
 }
 
+// A photo or scan of one line has grey paper. The model learned lines on pure white and wrongly flagged 98 of
+// 5,675 real photographed lines (2 with this check), so such a line gets no verdict. Same rule as lines.on_white_paper.
+function onWhitePaper(cv, gray) {
+  const n = normalizeTextHeight(cv, gray); let white = 0; for (const v of n.data) if (v >= 254) white++;
+  const share = white / n.data.length; n.delete(); return share >= 0.25;
+}
+
 // ---- Checking pages ---------------------------------------------------------------------
-function findLines(cv, cnv) {
+function findLines(cv, cnv, job) {
   const rgba = cv.matFromImageData(cnv.getContext("2d", { willReadFrequently: true }).getImageData(0, 0, cnv.width, cnv.height)), gray = new cv.Mat();
   cv.cvtColor(rgba, gray, cv.COLOR_RGBA2GRAY); rgba.delete();
   const oneLine = gray.cols / gray.rows > 4 && gray.rows <= 200;   // short and wide = already one line
   if (oneLine && gray.cols / gray.rows > 250) { gray.delete(); throw new Error("This image is too long and thin to be a line of handwriting."); }
   let lo = 255, hi = 0; for (const v of gray.data) { if (v < lo) lo = v; if (v > hi) hi = v; }
-  const lines = hi - lo < 25 ? [] : oneLine ? [gray.clone()] : preprocessPhoto(cv, gray);          // blank paper has no lines
+  const blank = hi - lo < 25; job.photoLine = !blank && oneLine && !onWhitePaper(cv, gray);
+  const lines = blank || job.photoLine ? [] : oneLine ? [gray.clone()] : preprocessPhoto(cv, gray);          // blank paper has no lines
   gray.delete(); return lines;
 }
 
@@ -376,13 +404,13 @@ async function scorePages(job, count, getCanvas) {
       const canvas = await getCanvas(i); stop(); if (i === 0) showPage({ canvas, results: [] });
       avgMp = canvas.width * canvas.height / 1e6; const step = avgMp * speed.mp, perPage = i ? winTotal / i : 70;
       await progress(`Finding the lines on ${name(i)}`, spent(), step * (count - i) + (winTotal + perPage * (count - i)) * speed.win, step); stop();
-      const t = performance.now(), lines = findLines(cv, canvas); learn("mp", (performance.now() - t) / avgMp);
+      const t = performance.now(), lines = findLines(cv, canvas, job); learn("mp", (performance.now() - t) / avgMp);
       winTotal += lines.reduce((a, l) => a + windowsIn(l.cols), 0); pages.push({ name: `Page ${i + 1}`, canvas, lines, results: [] });
     }
     for (const [i, p] of pages.entries()) for (const [k, ln] of p.lines.entries()) {
       const n = windowsIn(ln.cols), t = performance.now();
       await progress(`Checking line ${k + 1} of ${p.lines.length} on ${name(i)}`, spent(), (winTotal - winDone) * speed.win, n * speed.win); stop();
-      const r = await scoreLine(cv, ln, stop); learn("win", (performance.now() - t) / n); r.corners = ln.corners; p.results.push(r); winDone += n;
+      const r = await scoreLine(cv, ln, stop); learn("win", (performance.now() - t) / n); r.corners = ln.corners; p.results.push(r); winDone += n; stop();
     }
   } finally { pages.forEach(p => { (p.lines || []).forEach(l => l.delete()); delete p.lines; }); }
   const found = pages.filter(p => p.results.length);   // pages without handwriting get no score
@@ -396,8 +424,14 @@ async function checkImage(job, file) {
   if (img.naturalWidth * img.naturalHeight > MAX_IMAGE_PX) throw new Error("This image is too large to check here. Resize it to under 60 megapixels.");
   const c = document.createElement("canvas"); c.width = img.naturalWidth; c.height = img.naturalHeight;
   const ctx = c.getContext("2d", { willReadFrequently: true }); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(img, 0, 0);   // white behind transparent ink
-  if (labelled) { showPage({ canvas: c, results: [] }); return showLabel(file.name); }
-  showScores(file.name, await scorePages(job, 1, async () => c), null);
+  if (job.cancelled) throw new Cancelled();
+  if (labelled === "yes") { showPage({ canvas: c, results: [] }); return showLabel(file.name); }
+  const pages = await scorePages(job, 1, async () => c);
+  if (job.photoLine) {
+    headline(file.name, "Can't judge a photo of one line", "mid", "The paper isn't pure white, so this is a photo or scan. On those, the line check wrongly flags some real writers.", "Use the original digital file if there is one. Otherwise compare the writing with other work by the same person.");
+    $("meter").hidden = true; reasons([]); return facts([]);
+  }
+  showScores(file.name, pages, null, labelled ? ["Part of this file is labelled as AI-generated, another part is not. The label doesn't say which part."] : []);
 }
 
 async function checkPdf(job, file) {
@@ -422,7 +456,7 @@ async function checkPdf(job, file) {
     if (named) notes.push(`The file says it was made with ${named}. That can describe the PDF and not the writing in it.`);
     if (await saysAiMade(file)) notes.push("A picture inside this PDF is labelled as AI-generated. The label doesn't say which picture.");
     const n = Math.min(N, MAX_SCORED_PAGES), typed = read.reduce((a, p) => a + [...p.used.values()].reduce((x, y) => x + y, 0), 0);
-    showScores(file.name, await scorePages(job, n, async i => renderPage(job, await doc.getPage(i + 1))), { N, typed, notes });
+    showScores(file.name, await scorePages(job, n, async i => renderPage(job, await doc.getPage(i + 1))), { N, typed }, notes);
   } finally { job.render?.cancel(); task.destroy(); }
 }
 
@@ -483,19 +517,19 @@ function showLabel(name) {
   headline(name, "Labelled as AI-generated", "ai", "The file carries the standard label that AI image generators add.", "The label could have been added or copied by someone, so treat it as strong evidence, not proof.");
   $("meter").hidden = true; reasons(["Label found: trained algorithmic media (IPTC and Content Credentials)."]); facts([]);
 }
-function showScores(name, pages, pdf) {
+function showScores(name, pages, pdf, notes = []) {
   if (!pages.length) {
     headline(name, "No handwriting found", "mid", "The page looks blank, or the writing is too faint or blurred to separate into lines.", "Try a sharper photo in even light.");
-    $("meter").hidden = true; reasons(pdf?.notes || [], true); return facts([]);
+    $("meter").hidden = true; reasons(notes, true); return facts([]);
   }
   const top = pages.reduce((a, p) => p.score > a.score ? p : a), lv = levelOf(top.score), single = pages.length === 1 && !top.results[0].corners;
   headline(name, { ai: "Likely AI-generated", mid: "Unclear", "": single ? "No AI signs found" : "No evidence either way" }[lv], lv,
     { ai: "The strokes look like the ones AI handwriting models produce.", mid: "Some strokes look generated, but not enough to flag it.",
       "": single ? "The strokes in this line look like real ink to the model. Some AI models still get past it." : "This does not mean a person wrote it. On full pages the stroke check misses almost all AI handwriting." }[lv],
-    lv === "ai" ? "Treat this as a reason to talk to the writer, not as proof." : single ? "Compare it with other writing by the same person." : pdf ? "For a stronger check, crop a clean image of a single line and check that." : "For a stronger check, use the original PDF, or crop a clean image of a single line.");
-  $("meter").hidden = false; reasons(pdf?.notes || [], true); $("meter").style.setProperty("--h", threshold * 50 + "%"); $("meter").style.setProperty("--t", threshold * 100 + "%"); $("vmark").style.left = `clamp(2px, ${top.score * 100}%, calc(100% - 2px))`;
+    lv === "ai" ? "Treat this as a reason to talk to the writer, not as proof." : single ? "Compare it with other writing by the same person." : pdf ? "Compare it with other writing by the same person." : "If it was sent as a PDF, check the original PDF. Otherwise compare it with other writing by the same person.");
+  $("meter").hidden = false; reasons(notes, true); $("meter").style.setProperty("--h", threshold * 50 + "%"); $("meter").style.setProperty("--t", threshold * 100 + "%"); $("vmark").style.left = `clamp(2px, ${top.score * 100}%, calc(100% - 2px))`;
   const rows = [["Score", `${top.score.toFixed(3)} (flagged from ${threshold.toFixed(3)})`], ["Lines checked", pages.reduce((a, p) => a + p.results.length, 0)]];
-  if (pdf) { if (pdf.N > 1) rows.push(["Pages checked", pdf.N > pages.length ? `First ${pages.length} of ${pdf.N}` : `All ${pdf.N}`], ["Highest page", top.name]); if (!pdf.notes.length) rows.push(["Fonts", "No known handwriting font"]); if (pdf.typed > 50) rows.push(["Note", "Typed text on the page was scored too"]); }
+  if (pdf) { if (pdf.N > 1) rows.push(["Pages checked", pdf.N > pages.length ? `First ${pages.length} of ${pdf.N}` : `All ${pdf.N}`], ["Highest page", top.name]); if (!notes.length) rows.push(["Fonts", "No known handwriting font"]); if (pdf.typed > 50) rows.push(["Note", "Typed text on the page was scored too"]); }
   facts(rows);
   const open = p => { showPage(p); drawLines(false); [...$("tabs").children].forEach((b, i) => b.setAttribute("aria-pressed", pages[i] === p)); };
   $("tabs").hidden = pages.length < 2; $("tabs").replaceChildren(...pages.map(p => { const b = document.createElement("button"); b.textContent = `${p.name}: ${p.score.toFixed(2)}`; b.onclick = () => open(p); return b; }));
@@ -510,7 +544,7 @@ async function handle(file) {
     if (file.size > MAX_BYTES) throw new Error("This file is too large to check here. The limit is 150 MB.");
     await ((file.type === "application/pdf" || /\.pdf$/i.test(file.name)) ? checkPdf : checkImage)(me, file); }
   catch (e) {
-    if (e instanceof Cancelled) { setState("idle"); $("file").focus({ preventScroll: true }); }
+    if (e instanceof Cancelled || me.cancelled) { setState("idle"); $("file").focus({ preventScroll: true }); }
     else { console.error(e); headline(file.name, "This file could not be checked", "mid", e.message, "Nothing was uploaded. You can try another file."); $("meter").hidden = true; reasons([]); facts([]); $("page").hidden = !$("page").childElementCount; $("drop").hidden = !$("page").hidden; }
   } finally { job = null; $("file").value = ""; $("cancel").disabled = false; }
 }

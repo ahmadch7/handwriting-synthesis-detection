@@ -34,7 +34,7 @@ Runs the open-source HWSD detector (github.com/ahmadch7/handwriting-synthesis-de
    ```bash
    hwsd-detect <image> [<image> ...] --json --heatmap-dir /tmp/hwsd_heatmaps
    ```
-   Output per image: `verdict` ("Likely AI-generated" / "Inconclusive" / "No AI signs found" / "No evidence either way" / "No handwriting found"), `score` (0 = nothing found, 1 = AI), `threshold`, `scored_as` ("line" or "page"), `note`, `line_scores`, and the paths of the heatmap PNGs.
+   Output per image: `verdict` ("Likely AI-generated" / "Inconclusive" / "No AI signs found" / "No evidence either way" / "No handwriting found" / "Can't judge a photo of one line"), `score` (0 = nothing found, 1 = AI), `threshold`, `scored_as` ("line", "page" or "line-photo"), `note`, `line_scores`, and the paths of the heatmap PNGs.
    - If `n_lines` is 0 or the score looks meaningless, the photo probably isn't clear lines of handwriting. Say so and ask for a clearer photo instead of reporting a verdict.
 
 4. **Report:**
@@ -42,7 +42,7 @@ Runs the open-source HWSD detector (github.com/ahmadch7/handwriting-synthesis-de
    - With several lines, say which lines scored highest.
    - Send the heatmap image(s) and explain them: warm colours mark the strokes that pushed the score toward "AI".
    - Always add, briefly: this is a statistical signal, not proof. It misses some AI handwriting, especially from tools it wasn't trained on, and must not be the only evidence in an academic-integrity decision. Suggest talking with the writer or comparing with their known handwriting.
-   - Never say the writing is human or real. With `scored_as: page` and a low score, say the tool can't tell, and offer to check a clean crop of one line.
+   - Never say the writing is human or real. With `scored_as: page` and a low score, say the tool can't tell. Never suggest cropping one line out of a photo: on photographed lines the model wrongly flagged 98 of 5,675 real ones, so it refuses to judge them (`scored_as: line-photo`).
    - "Inconclusive" means no conclusion. Don't lean either way.
 
 ## Don'ts

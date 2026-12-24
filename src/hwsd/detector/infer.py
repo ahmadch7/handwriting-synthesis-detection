@@ -27,7 +27,7 @@ import cv2
 import numpy as np
 
 from ..preprocess import preprocess_photo
-from .lines import CROP_W, normalize_text_height
+from .lines import CROP_W, normalize_text_height, on_white_paper
 
 # Locally trained checkpoint first (working in the repo with torch installed), then the
 # ONNX weights shipped inside the package (pip install / the Claude skill).
@@ -57,13 +57,16 @@ class Verdict:
     score: float | None    # None when no handwriting was found
     threshold: float
     lines: list[LineResult]
-    path: str = "line"     # "line": scored as given; "page": cut from the binarised page; "page-grey"
+    path: str = "line"     # "line": scored as given; "page": cut from the binarised page; "page-grey";
+                           # "line-photo": a photo of one line, which the model must not judge
 
     @property
     def label(self) -> str:
         """Never says "human": a low score is not evidence that a person wrote something.
         On the binarised page path 0 of 800 test fakes were caught (results/page_path.json),
         so a low score there means nothing at all."""
+        if self.path == "line-photo":
+            return "Can't judge a photo of one line"
         if self.score is None:
             return "No handwriting found"
         if self.score >= self.threshold:
@@ -77,6 +80,9 @@ class Verdict:
         if self.path == "page":
             return ("Scored as a full page. This path catches almost no AI handwriting "
                     "(0 of 800 test lines), so a low score says nothing about who wrote it.")
+        if self.path == "line-photo":
+            return ("The paper is not pure white, so this is a photo or scan of a single line. On such images the "
+                    "model wrongly flagged 98 of 5,675 real lines, so it gives no verdict. Use the original digital file.")
         if self.path == "page-grey":
             return "Experimental grey scoring: the bundled threshold was not calibrated for it."
         return ("Scored as a single line image. On clean lines from unseen generators 74-80% (fonts), "
@@ -213,6 +219,8 @@ class Detector:
         path = "line" if is_line else "page-grey" if mode == "grey" else "page"
         if int(gray.max()) - int(gray.min()) < 25:   # blank paper
             return Verdict(None, self.threshold, [], path)
+        if is_line and not on_white_paper(gray):
+            return Verdict(None, self.threshold, [], "line-photo")
         if is_line:
             lines = [gray]
         elif mode == "grey":

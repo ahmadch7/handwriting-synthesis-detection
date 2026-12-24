@@ -1,6 +1,8 @@
 """Real handwriting for V8 (training, calibration) and a fresh real test set.
 
 python scripts/v8_fetch.py imgur       2,200 images of the IMGUR5K *train* split (CC BY-NC 4.0)
+Needs `pip install pypdfium2` for the student pages.
+
 python scripts/v8_fetch.py notebooks   School Notebooks EN (MIT)
 python scripts/v8_fetch.py students    lab records of 65 engineering students, phone-scanned (Mendeley cz8xsdyt22,
                                        CC BY-NC 4.0; 4 of 17 experiments, drawn at random) and 200 exam essays
@@ -29,12 +31,14 @@ LAB_FILES = {"tools": ("ee7846cd-3dcd-481f-a083-dfa24b18ab14", "7dfd9ea0"),
 
 
 def save(url, path):
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r, open(path, "wb") as f:
+    part = Path(f"{path}.part"); part.parent.mkdir(parents=True, exist_ok=True)      # a broken download never looks finished
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r, open(part, "wb") as f:
         shutil.copyfileobj(r, f)
+    part.replace(path)
 
 
 def imgur():
-    d = Path("data/imgur5k"); out = d / "images_train"; out.mkdir(exist_ok=True)
+    d = Path("data/imgur5k"); out = d / "images_train"; out.mkdir(parents=True, exist_ok=True)
     ids = sorted((d / "train_index_ids.lst").read_text().split())
     test = set((d / "test_index_ids.lst").read_text().split())
     ids = [i for i in ids if i not in test]          # the published lists overlap by a few images
@@ -93,7 +97,8 @@ def students():
         z = Path("data/labrecords") / f"ms_{name}.zip"
         if not z.exists():
             save(f"{api}cz8xsdyt22/files/{url}/file_downloaded", z)
-        assert hashlib.sha256(z.read_bytes()).hexdigest().startswith(sha), name
+        if not hashlib.sha256(z.read_bytes()).hexdigest().startswith(sha):
+            raise SystemExit(f"{z}: wrong checksum")
     z = Path("data/ewcce/EWCCE-DATA.zip")
     if not z.exists():
         save(f"{api}cd874w6g5k/files/8362aa30-3f3c-4cda-bc0b-e885adbb0e9f/file_downloaded", z)

@@ -39,6 +39,12 @@ def test_a_low_page_score_is_never_called_human(det, line):
     assert v.path == "page" and v.label == "No evidence either way" and "human" not in v.label
 
 
+def test_a_photo_of_one_line_gets_no_verdict(det, line):
+    grey_paper = (line.astype(np.float32) * 0.85).astype(np.uint8)
+    v = det.analyze(cv2.GaussianBlur(grey_paper, (0, 0), 1.0))
+    assert v.path == "line-photo" and v.score is None and v.label.startswith("Can't judge")
+
+
 def test_missing_threshold_file_is_an_error():
     with pytest.raises(FileNotFoundError):
         Detector(WEIGHTS[0], "nope.json")

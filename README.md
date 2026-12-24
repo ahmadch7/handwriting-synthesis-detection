@@ -102,7 +102,7 @@ VATr++ (Vanherle et al., 2024; MIT) is a transformer generator with a GAN-style 
 - **Grey-pixel scoring did not fix it.** An optional grey mode (`Detector.analyze(img, mode="grey")`) and a fifth model (V5, trained on simulated captures kept grey) were tested with thresholds set only on GNHK training photos and a rule fixed in advance. To keep real phone photos unflagged the threshold has to sit between 0.9993 and 1.0000, and then 0-2 of 20 printed fakes are caught. Photographed real handwriting and photographed print-outs of AI handwriting overlap for V1 to V5. Detecting printed fakes needs real photographed training data, not simulation. Results: `results/grey_mode.json`.
 - **Printed and re-photographed fakes** (simulated: `scripts/sim_rephoto.py`, 350 lines laid out on pages, then perspective, defocus, uneven light, noise, phone resolution and JPEG). With the app's cleanup applied, the shipped detector catches 0%. (Corrected Dec 22: this line first said the catch rate only halved, 96% -> 68% for One-DM. Between 50% and 84% of those crops had skipped the cleanup, because the app treats short, wide images as ready-made lines.) Scoring the grey photo pixels instead flags 25% of real lines, so that is not a fix.
 - **V4 trained on that capture chain** (`--photo-aug 0.5`, both classes): better on the first, mixed version of the simulated photos (AUC 0.73 -> 0.90, One-DM 80%) but 189 IMGUR5K lines and 5 real pages flagged. Binarising the training fakes exposes faint seams between pasted words, which is likely what it learned; VATr++ (no seams) barely moved.
-- The rule set before the experiments was "ship only if it catches more without flagging more real writing". None of the eight candidates (V2, V3, V3b, V3c, V4, V5, V6, V7) did, so the shipped detector is unchanged. Its VATr++ blind spot, its reliance on sharpness, and printed-and-photographed fakes are the main open problems.
+- The rule set before the experiments was "ship only if it catches more without flagging more real writing". None of the nine candidates (V2, V3, V3b, V3c, V4, V5, V6, V7, V8) did, so the shipped detector is unchanged. Its VATr++ blind spot, its reliance on sharpness, and printed-and-photographed fakes are the main open problems.
 - **V6, real photographed training data, did not pass either.** A 20-page kit (`scripts/v6_make_kit.py`, half real and half AI on every page) was printed and photographed with one phone; all 240 lines were recovered. On 4 held-out pages V6 caught 21 of 24 printed AI lines at its validation threshold and flagged 2 of 24 real ones (AUC 0.96, V1 0.90; lines cut at their known position). That threshold is slightly optimistic: validation pages 15-16 reuse text lines from the training pages, printed again. The held-out test pages share nothing with training. Scored through the app's own line finding instead, V6 caught 17 of 24 and flagged 1 (`results/kit_app_path.json`). At the threshold that keeps other people's phone photos safe, it caught 1 of 24 and still flagged 21 of 13,418 real lines and 1 page. A whole-page average failed as well (2 of 1,324 real pages flagged). Both rules were fixed before the results: `results/v6_photo.json`, `results/grey_page_rule_v6.json`. The likely gap is real pen writing photographed by many people, which V6 never saw in training.
 - **V7, the same plus photographed pen writing from strangers, is the best model so far and still did not pass.** It adds 1,392 real lines from half of GNHK's training photos, cut out by the app's own line finder, and as many extra fakes (`scripts/v7_build.py`). The other half of those photos only set the thresholds. Both rules were fixed before training.
 
@@ -116,6 +116,22 @@ VATr++ (Vanherle et al., 2024; MIT) is a transformer generator with a GAN-style 
 | *Whole-page rule:* real pages flagged (1,324) | 3 | 2 | **23** |
 
   Real lines from other people's phone photos scoring above 0.5 fell from 22-25% (V6) to about 2%, so the missing data was the right guess. What fails now is transfer: 22 of the 23 wrongly flagged pages are CVL scans and IMGUR5K web photos, and the threshold was set on GNHK phone photos only. Raising it after seeing those results would be tuning on the test set, so it was not done. The kit result also shrinks when the app has to find the lines itself: 8 of 24 caught, 0 of 24 real flagged. Results: `results/v7_photo.json`, `results/grey_page_rule_v7.json`, `results/grey_table.json`, `results/kit_app_path.json`. The next model needs scans and web photos in both training and calibration, and a new real test set, because these ones have now judged ten models.
+
+### V8: close, but one real writer flagged
+V8 fixes both weak points of V7. Every training line, real or fake, is laid out on a page and cut out again by the app's own page code, so "neatly cropped" no longer means AI. Phone photos, scans (CVL) and web photos (IMGUR5K) are used for training and, on separate pages and writers, for the threshold. The rule was committed before training (`scripts/v8_eval.py`). It also has a **new real test set that no earlier model had seen**: phone-scanned lab reports from 65 engineering students, 200 exam essays and 90 school notebook pages.
+
+| Whole pages, same path and same calibration pages | V7 | V8 |
+|---|---|---|
+| New real pages flagged (students) | 0 / 488 | **0 / 488** |
+| Older real pages flagged | 0 / 1,301 | **1 / 1,301** |
+| AI pages caught, clean | 27 / 160 | **110 / 160** |
+| AI pages caught, simulated phone photo | 18 / 160 | **103 / 160** |
+| of the clean ones: One-DM, unseen fonts, CONSTANT, VATr++ (40 each) | 25, 2, 0, 0 | 40, 30, **1**, 39 |
+
+**It fails the rule and is not shipped.** The rule allows no real page to be flagged, and one was: a photo of someone's calligraphy practice. Regular, flowing penmanship is what V8 confuses with AI; the highest calibration pages are the same kind. It also misses CONSTANT, the diffusion model it never trained on, and by line it caught only 5 of 24 printed kit fakes. The phone photos of AI pages are simulated with the same kind of effects as in training, so that row is weak evidence. Results: `results/v8_pages.json`.
+
+### Correction: photos of a single real line were wrongly flagged
+The table at the top says 0% of real lines are flagged. That holds for clean digital lines. A code review on Dec 24 asked what happens when someone photographs a page and crops out one line. Such an image skips the black-and-white cleanup, and the shipped detector flagged **98 of 5,675** lines cropped that way from real pages (44 of 798 from exam essays; some of those crops are printed question text). The model learned lines on pure white paper, and every flagged photo but two had grey paper. The demo, the package and the Claude skill now give no verdict on a single line unless its paper is pure white. That leaves 2 of 5,675 and loses none of the AI test lines (`scripts/line_crop_check.py`).
 
 ![Fakes caught per generator](docs/figures/catch_by_generator.png)
 
@@ -155,6 +171,7 @@ VATr++ (Vanherle et al., 2024; MIT) is a transformer generator with a GAN-style 
 ## Limitations
 - **Generator quality.** One-DM misspells some words and garbles long ones (e.g. "handwriting"), and the copied style is only a moderate likeness of the writer.
 - **Possible word-seam signal.** Grad-CAM on generated lines sometimes focuses on the joins between generated words. VATr++ writes whole lines with no seams and, once trained on, is caught 99.9% of the time, so seams are not the main signal, but whole-line *diffusion* fakes are still untested.
+- **Photos of one line are not judged** (see the correction above).
 - **Trade-off.** The validation-chosen threshold is cautious (0.94 for the final model). It flags no real writing but lets some fakes through: 5 of 8 fakes in the author's style were caught.
 - **Test generators.** Four generator families were tested: two diffusion models that share the Stable Diffusion VAE, fonts, and VATr++ (GAN/transformer). **The shipped detector catches only 14% of VATr++ fakes.** Pen-plotter / robot-written fakes are untested.
 - **Shared assembly.** CONSTANT and One-DM words were pasted into lines by the same code, so any artifact from that step is shared by both. This could inflate the CONSTANT result.
@@ -230,3 +247,6 @@ Code: [MIT](LICENSE). Bundled detector weights: non-commercial research and educ
 - Lee, Chung & Lee, *GNHK: A Dataset for English Handwriting in the Wild*, ICDAR 2021 (CC BY 4.0).
 - Kleber, Fiel, Diem & Sablatnig, *CVL-DataBase*, ICDAR 2013 (CC BY-NC 4.0).
 - Krishnan et al., *TextStyleBrush* / IMGUR5K handwriting dataset, 2021 (CC BY-NC 4.0).
+- Dinesh K. P., *A Multi-Session Smartphone-Scanned Handwriting Corpus for Open-Set Writer Identification*, Mendeley Data, 2026, doi:10.17632/cz8xsdyt22.1 (CC BY-NC 4.0).
+- Aladdin et al., *EWCCE-DATA: English Writing Corpus Collection and Evaluation*, Mendeley Data, 2026, doi:10.17632/cd874w6g5k.1 (CC BY 4.0).
+- Sber AI, *School Notebooks Dataset (EN)*, Hugging Face (MIT).
