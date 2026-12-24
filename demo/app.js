@@ -2,7 +2,7 @@
 // Port of hwsd.preprocess.pipeline + hwsd.detector.infer (Python) to the browser.
 // Every constant matches the Python package so scores agree with `hwsd-detect`.
 // Two models, one job each: "page" scores whole pages on grey pixels (V9), "line" scores one clean digital line (V1).
-const WEIGHTS = "../src/hwsd/weights/", MODELS = { page: { file: "detector_pages" }, line: { file: "detector_mix" } }, MIN_LINES = 4;
+const WEIGHTS = "../src/hwsd/weights/", MODELS = { page: { file: "detector_pages" }, line: { file: "detector_mix" } }, MIN_LINES = 4, MIN_RESCUE = 0.45;
 const CROP_W = 256, H = 64, INK_THRESHOLD = 0.6;
 let session = null, threshold = 0.5, lineMark = 0.5, kind = "page", cvReady = null;
 const $ = id => document.getElementById(id);
@@ -178,7 +178,101 @@ function pageLines(cv, gray, minW = 96) {
   }
   bin.delete(); flat.delete();
   const hs = [...heights].sort((p, q) => p - q), n = hs.length, med = n % 2 ? hs[(n - 1) / 2] : (hs[n/2 - 1] + hs[n/2]) / 2;
-  return out.filter((l, i) => { const ok = heights[i] >= 0.5 * med && l.cols / l.rows < 60 && l.cols >= minW; if (!ok) l.delete(); return ok; });
+  const lines = out.filter((l, i) => { const ok = heights[i] >= 0.5 * med && l.cols / l.rows < 60 && l.cols >= minW; if (!ok) l.delete(); return ok; });
+  if (!MODELS.page.rescue || (lines.length >= MIN_LINES && Math.abs(angle) < 9.5)) return lines;
+  const more = rescueLines(cv, gray).filter(l => { const ok = l.cols >= minW; if (!ok) l.delete(); return ok; });
+  const [use, drop] = more.length >= MIN_LINES ? [more, lines] : [lines, more]; drop.forEach(l => l.delete()); return use;
+}
+
+// ---- Second try for faint, crowded or tilted pages: pipeline.rescue_lines ------------------
+const percentile = (sorted, q) => { const p = (sorted.length - 1) * q / 100, i = Math.floor(p); return sorted[i] + (sorted[Math.min(i + 1, sorted.length - 1)] - sorted[i]) * (p - i); };
+const median = a => percentile([...a].sort((x, y) => x - y), 50);
+function skewOf(cv, small, angles) {          // small: 0/255
+  const h = small.rows, w = small.cols, d = Math.floor(Math.hypot(h, w)) + 2, rot = new cv.Mat(); let best = 0, top = -1;
+  for (const a of angles) {
+    const M = cv.getRotationMatrix2D(new cv.Point(w / 2, h / 2), a, 1); M.data64F[2] += d / 2 - w / 2; M.data64F[5] += d / 2 - h / 2;
+    cv.warpAffine(small, rot, M, new cv.Size(d, d)); M.delete();
+    const q = rot.data; let last = 0, v = 0;
+    for (let y = 0; y < d; y++) { let t = 0; for (let x = 0; x < d; x++) t += q[y*d + x]; if (y) v += (t - last) ** 2; last = t; }
+    if (v > top) { best = a; top = v; }
+  }
+  rot.delete(); return best;
+}
+function valleySpans(cv, rows) {              // pipeline._valley_spans
+  const n = rows.length, p = new Float64Array(n); let max = 0, mean = 0;
+  for (let i = 0; i < n; i++) { let t = 0; for (let k = -2; k <= 2; k++) t += rows[i + k] ?? 0; p[i] = t / 5; max = Math.max(max, p[i]); mean += p[i]; }
+  if (n < 60 || max <= 0) return [[], 0];
+  mean /= n; const lim = Math.max(15, Math.floor(n / 4)), ac = lag => { let t = 0; for (let i = lag; i < n; i++) t += (p[i] - mean) * (p[i - lag] - mean); return t; };
+  const A = []; for (let i = 0; i <= lim; i++) A.push(ac(i));
+  let pitch = 0; for (let i = 14; i < lim; i++) if (A[i] >= A[i - 1] && A[i] >= A[i + 1] && A[i] > 0.12 * A[0]) { pitch = i; break; }
+  if (!pitch) return [[], 0];
+  const m = cv.matFromArray(n, 1, cv.CV_32F, p); cv.GaussianBlur(m, m, new cv.Size(1, Math.max(3, Math.floor(pitch * 0.25)) | 1), 0); const g = Float32Array.from(m.data32F); m.delete();
+  const r = Math.max(3, Math.floor(pitch * 0.4)), top = 0.25 * percentile([...g].sort((x, y) => x - y), 95); let peaks = [];
+  for (let y = 0; y < n; y++) if (g[y] > top) { let hi = -1; for (let k = Math.max(0, y - r); k <= Math.min(n - 1, y + r); k++) hi = Math.max(hi, g[k]); if (g[y] === hi) peaks.push(y); }
+  peaks = peaks.filter((y, i) => !i || y - peaks[i - 1] > r); if (peaks.length < 2) return [[], 0];
+  const cuts = [], deep = [];
+  for (let i = 1; i < peaks.length; i++) { let c = peaks[i - 1]; for (let y = c; y < peaks[i]; y++) if (g[y] < g[c]) c = y; cuts.push(c); deep.push(1 - g[c] / Math.min(g[peaks[i - 1]], g[peaks[i]])); }
+  const half = Math.floor(0.75 * pitch), E = [Math.max(0, peaks[0] - half), ...cuts, Math.min(n, peaks.at(-1) + half)];
+  return [peaks.map((y, i) => [Math.max(E[i], y - pitch), Math.min(E[i + 1], y + pitch)]), median(deep)];
+}
+function rescueLines(cv, gray0) {
+  const k = 2200 / Math.max(gray0.rows, gray0.cols), scale = k < 1 ? k : 1, gray = new cv.Mat();
+  if (k < 1) cv.resize(gray0, gray, new cv.Size(Math.max(1, pyRound(gray0.cols * k)), Math.max(1, pyRound(gray0.rows * k))), 0, 0, cv.INTER_AREA); else gray0.copyTo(gray);
+  if (Math.min(gray.rows, gray.cols) < 60) { gray.delete(); return []; }
+  const h = gray.rows, w = gray.cols, flat = flatten(cv, gray), t = new cv.Mat(), sheet = new cv.Mat();
+  cv.resize(gray, t, new cv.Size(200, 200), 0, 0, cv.INTER_AREA); let e = rect(cv, 15, 15); cv.morphologyEx(t, t, cv.MORPH_CLOSE, e); e.delete();
+  cv.GaussianBlur(t, t, new cv.Size(0, 0), 3); const lit = 0.6 * percentile([...t.data].sort((x, y) => x - y), 90);
+  for (let i = 0, d = t.data; i < d.length; i++) d[i] = d[i] > lit ? 1 : 0;
+  cv.resize(t, sheet, new cv.Size(w, h), 0, 0, cv.INTER_NEAREST); t.delete(); gray.delete();
+  const inkOf = (f, on, cut) => { const m = new cv.Mat(f.rows, f.cols, cv.CV_8U), a = f.data, b = on.data, o = m.data, c = cut * 255; for (let i = 0; i < a.length; i++) o[i] = a[i] < c && b[i] ? 1 : 0; removeRules(cv, m); dropJunk(cv, m); return m; };
+  let best = [], bestScore = 0, sideways = false;
+  for (const cut of [0.6, 0.75, 0.87]) {
+    const ink = inkOf(flat, sheet, cut); let sum = 0; for (const v of ink.data) sum += v;
+    if (sum < 200) { ink.delete(); continue; }
+    const z = Math.min(1, 500 / Math.max(h, w)), small = new cv.Mat(); for (let i = 0, d = ink.data; i < d.length; i++) d[i] *= 255;
+    cv.resize(ink, small, new cv.Size(0, 0), z, z, cv.INTER_AREA); ink.delete(); for (let i = 0, d = small.data; i < d.length; i++) d[i] = d[i] > 60 ? 255 : 0;
+    for (const [lo, prior] of [[-45, 1], [45, 0.6]]) {
+      let a = skewOf(cv, small, Array.from({ length: 31 }, (_, i) => lo + 3 * i)); a = skewOf(cv, small, Array.from({ length: 13 }, (_, i) => a - 3 + 0.5 * i));
+      const M = cv.getRotationMatrix2D(new cv.Point(w / 2, h / 2), a, 1), c = Math.abs(M.data64F[0]), n = Math.abs(M.data64F[1]), W = Math.floor(h * n + w * c), H = Math.floor(h * c + w * n);
+      M.data64F[2] += W / 2 - w / 2; M.data64F[5] += H / 2 - h / 2; const f8 = new cv.Mat(), on = new cv.Mat(), size = new cv.Size(W, H);
+      cv.warpAffine(flat, f8, M, size, cv.INTER_LINEAR, cv.BORDER_CONSTANT, new cv.Scalar(255)); cv.warpAffine(sheet, on, M, size, cv.INTER_NEAREST, cv.BORDER_CONSTANT, new cv.Scalar(0)); M.delete();
+      const ink2 = inkOf(f8, on, cut); on.delete(); dropBindingHoles(cv, ink2);
+      const rows = new Float64Array(H); let all = 0; for (let y = 0, d = ink2.data; y < H; y++) { let q = 0; for (let x = 0; x < W; x++) q += d[y*W + x]; rows[y] = q; all += q; }
+      const [spans, depth] = valleySpans(cv, rows); let cand = [];
+      if (depth >= 0.4) {
+        const lab = new cv.Mat(), st = new cv.Mat(), ce = new cv.Mat(); cv.connectedComponentsWithStats(ink2, lab, st, ce, 8, cv.CV_32S);
+        const L = lab.data32S, S = st.data32S, d = ink2.data;
+        for (const [y0, y1] of spans) {
+          const cols = new Uint32Array(W); let cnt = 0, top = -1, bot = -1;
+          for (let y = y0; y < y1; y++) for (let x = 0; x < W; x++) if (d[y*W + x]) { cols[x]++; cnt++; if (top < 0) top = y; bot = y; }
+          if (cnt < 40) continue;
+          const nth = q => { let s2 = 0; for (let x = 0; x < W; x++) { s2 += cols[x]; if (s2 > q) return x; } return W - 1; }, pc = q => { const p = (cnt - 1) * q / 100, i = Math.floor(p), u = nth(i); return Math.floor(u + (nth(Math.min(i + 1, cnt - 1)) - u) * (p - i)); };
+          const y2 = Math.max(top - 4, 0), y3 = Math.min(bot + 5, H), x0 = Math.max(pc(0.5) - 6, 0), x1 = Math.min(pc(99.5) + 7, W), hh = y3 - y2, ww = x1 - x0;
+          let on2 = 0, tall = 0, huge = 0; for (let y = y2; y < y3; y++) for (let x = x0; x < x1; x++) if (d[y*W + x]) { on2++; const q = S[L[y*W + x]*5 + 3]; if (q >= 0.25 * hh) tall++; if (q > 2.5 * hh) huge++; }
+          const cover = on2 / (hh * ww); if (hh < 12 || ww / hh < 2.5 || ww / hh >= 60 || cover < 0.02 || cover > 0.4 || !(tall / on2 > 0.6) || !(huge / on2 < 0.35)) continue;
+          cand.push({ x: x0, y: y2, w: ww, h: hh, on: on2 });
+        }
+        lab.delete(); st.delete(); ce.delete();
+      }
+      if (cand.length) {
+        const med = median(cand.map(q => q.h)); cand = cand.filter(q => 0.5 * med <= q.h && q.h <= 1.8 * med);
+        const hist = new Uint32Array(256), d = ink2.data, f = f8.data; let nd = 0; for (const q of cand) for (let y = q.y; y < q.y + q.h; y++) for (let x = q.x; x < q.x + q.w; x++) if (d[y*W + x]) { hist[f[y*W + x]]++; nd++; }
+        const kth = i => { let s2 = 0; for (let v = 0; v < 256; v++) { s2 += hist[v]; if (s2 > i) return v; } return 255; }, p10 = (nd - 1) * 0.1, i10 = Math.floor(p10), dark = kth(i10) + (kth(Math.min(i10 + 1, nd - 1)) - kth(i10)) * (p10 - i10);
+        const span = Math.max(...cand.map(q => q.y + q.h)) - Math.min(...cand.map(q => q.y)), overlap = cand.reduce((s2, q) => s2 + q.h, 0) > 1.6 * span, inside = Math.min(cand.reduce((s2, q) => s2 + q.on, 0) / Math.max(all, 1), 1);
+        const score = cand.length >= 0.5 * spans.length && dark < (cut - 0.13) * 255 && !overlap ? depth ** 2 * inside * prior : 0;
+        if (score > Math.max(MIN_RESCUE, bestScore * (cut === 0.6 ? 1 : 1.15))) {
+          best.forEach(l => l.delete()); bestScore = score; sideways = lo > 0; const th = a * Math.PI / 180, co = Math.cos(th), si = Math.sin(th);
+          best = cand.map(q => {
+            const roi = f8.roi(new cv.Rect(q.x, q.y, q.w, q.h)), l = whiten(cv, normalizeHeight(cv, roi)); roi.delete();
+            l.corners = [[q.x, q.y], [q.x + q.w, q.y], [q.x + q.w, q.y + q.h], [q.x, q.y + q.h]].map(([X, Y]) => { const u = X - W / 2, v = Y - H / 2; return [(w / 2 + co*u - si*v) / scale, (h / 2 + si*u + co*v) / scale]; }); return l;
+          });
+        }
+      }
+      ink2.delete(); f8.delete();
+    }
+    small.delete();
+  }
+  flat.delete(); sheet.delete(); if (sideways) { best.forEach(l => l.delete()); return []; } return best;
 }
 
 function normalizeTextHeight(cv, arr, pad = 4) { // lines.normalize_text_height
@@ -380,7 +474,7 @@ function load(which) {
   (async () => {
     ort.env.wasm.numThreads = 1; ort.env.wasm.wasmPaths = new URL("vendor/ort/", document.baseURI).href;
     const [meta, bytes] = await Promise.all([fetch(WEIGHTS + m.file + ".json").then(r => r.json()), download(WEIGHTS + m.file + ".onnx", m.dl), getCv()]);
-    m.threshold = meta.page_threshold ?? meta.threshold_1pct_fpr_from_val; m.lineMark = meta.line_mark ?? m.threshold;
+    m.threshold = meta.page_threshold ?? meta.threshold_1pct_fpr_from_val; m.lineMark = meta.line_mark ?? m.threshold; m.rescue = !!meta.rescue;
     m.session = await ort.InferenceSession.create(bytes, { executionProviders: ["wasm"] });
   })().catch(e => { m.error = e; m.loading = false; console.error(e); });
 }

@@ -94,8 +94,8 @@ def main(photo_root, out=None):
             problems.append(f"{ph}: could not read (HEIC? export as JPEG)"); continue
         phone = ph.parent.name if ph.parent != Path(photo_root) else "unknown"
         page, Hm, n = find_page(img, detector)
-        if Hm is None:
-            problems.append(f"{ph}: {n} kit markers found (need 2+): retake with all 4 corners in frame"); continue
+        if Hm is None or n < 3:      # with 2 markers the page can slide by a row, which swaps real and fake labels
+            problems.append(f"{ph}: {n} kit markers found (need 3+): retake with all 4 corners in frame"); continue
         warped = cv2.warpPerspective(to_gray(img), Hm, (W, H), flags=cv2.INTER_CUBIC, borderValue=255)
         flat = (flatten_illumination(cv2.medianBlur(warped, 3)) * 255).astype(np.uint8)
         page_img = flat.copy()

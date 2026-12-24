@@ -68,3 +68,11 @@ data/blind/
 data/blind_key/
 # V10: pages made with ChatGPT and Gemini (private, not published)
 data/ai_pages/
+
+# V10: web pages, pen-stroke fakes, second blind test (all private)
+data/ai_strokes/
+data/m15_strokes/
+data/real_web/
+data/v10/
+data/blind2/
+data/blind2_key/

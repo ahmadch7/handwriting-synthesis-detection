@@ -212,9 +212,146 @@ def normalize_height(line: np.ndarray, height: int = TARGET_HEIGHT) -> np.ndarra
     return cv2.resize(line, (new_w, height), interpolation=interp)
 
 
-def page_lines(img: np.ndarray, min_w: int = 96) -> list[np.ndarray]:
-    """Lines of a page for the page model (V8, V9): grey pixels, without slivers and tiny fragments."""
-    return [ln for ln in preprocess_photo_grey(img, drop_slivers=True) if ln.shape[1] >= min_w]
+MIN_LINES = 4      # a page with fewer lines gets no verdict
+MIN_RESCUE = 0.45  # set on 139 calibration pages V9 could not read: keeps 53 of 57 pages of notes, drops most signs and textures
+
+
+def page_lines(img: np.ndarray, min_w: int = 96, rescue: bool = False) -> list[np.ndarray]:
+    """Lines of a page for the page model: grey pixels, without slivers and tiny fragments.
+
+    rescue=True (V10) tries again with rescue_lines() when fewer than 4 lines are found, or when the page is tilted
+    as far as the normal path can level it (10 degrees): beyond that its "lines" are slices across several rows.
+    All other pages give exactly the same crops with and without it."""
+    lines, angle = _grey_lines(img, drop_slivers=True)
+    lines = [ln for ln in lines if ln.shape[1] >= min_w]
+    if rescue and (len(lines) < MIN_LINES or abs(angle) >= 9.5):
+        more = [ln for ln, _ in rescue_lines(to_gray(img)) if ln.shape[1] >= min_w]
+        if len(more) >= MIN_LINES:
+            return more
+    return lines
+
+
+def _skew(ink: np.ndarray, angles) -> tuple[float, float]:
+    """(angle, sharpness of the row profile) for the best angle; ink 0/1, already small."""
+    h, w = ink.shape
+    d = int(np.hypot(h, w)) + 2
+    best = (0.0, -1.0)
+    for a in angles:
+        m = cv2.getRotationMatrix2D((w / 2, h / 2), float(a), 1.0)
+        m[0, 2] += d / 2 - w / 2
+        m[1, 2] += d / 2 - h / 2
+        p = cv2.warpAffine(ink * 255, m, (d, d)).sum(axis=1).astype(np.float64)
+        v = float((np.diff(p) ** 2).sum())      # steep edges between text rows and gaps
+        if v > best[1]:
+            best = (float(a), v)
+    return best
+
+
+def _valley_spans(rows: np.ndarray) -> tuple[list[tuple[int, int]], float]:
+    """Text rows of a crowded page: cut at the valleys of the ink profile instead of at empty rows.
+
+    Also returns how deep the valleys are (1 = empty rows between lines, 0 = no line structure at all)."""
+    n = len(rows)
+    p = np.convolve(rows, np.ones(5) / 5, "same")
+    if n < 60 or p.max() <= 0:
+        return [], 0.0
+    q = p - p.mean()
+    ac = np.correlate(q, q, "full")[n - 1:]                    # the line pitch repeats: first strong peak
+    k = [i for i in range(14, max(15, n // 4)) if ac[i] >= ac[i - 1] and ac[i] >= ac[i + 1] and ac[i] > 0.12 * ac[0]]
+    if not k:
+        return [], 0.0
+    pitch = k[0]
+    g = cv2.GaussianBlur(p.reshape(-1, 1).astype(np.float32), (1, max(3, int(pitch * 0.25)) | 1), 0).ravel()
+    r = max(3, int(pitch * 0.4))
+    top = 0.25 * np.percentile(g, 95)
+    peaks = [y for y in range(n) if g[y] > top and g[y] == g[max(0, y - r):y + r + 1].max()]
+    peaks = [y for i, y in enumerate(peaks) if i == 0 or y - peaks[i - 1] > r]
+    if len(peaks) < 2:
+        return [], 0.0
+    cuts = [a + int(np.argmin(g[a:b])) for a, b in zip(peaks, peaks[1:])]
+    depth = float(np.median([1 - g[c] / min(g[a], g[b]) for c, a, b in zip(cuts, peaks, peaks[1:])]))
+    half = int(0.75 * pitch)
+    edges = [max(0, peaks[0] - half), *cuts, min(n, peaks[-1] + half)]
+    return [(max(a, y - pitch), min(b, y + pitch)) for a, b, y in zip(edges, edges[1:], peaks)], depth
+
+
+def _texty(ink: np.ndarray, heights: np.ndarray) -> bool:
+    """Does this strip look like writing: enough pen marks about as tall as letters, not grain or a solid blob."""
+    h, w = ink.shape
+    cover = float(ink.mean())
+    if h < 12 or not 2.5 <= w / h < 60 or not 0.02 <= cover <= 0.40:
+        return False
+    tall = heights[ink > 0]                      # for each ink pixel, the height of the mark it belongs to
+    return float((tall >= 0.25 * h).mean()) > 0.6 and float((tall > 2.5 * h).mean()) < 0.35
+
+
+def rescue_lines(gray: np.ndarray, max_side: int = 2200) -> list[tuple[np.ndarray, tuple]]:
+    """Second try for pages the normal path cannot read: faint pencil, crowded or tilted lines, strong ruling.
+
+    Tries three ink cuts and two directions (about level, about sideways). For each: find the tilt, level the
+    GREY page, find the ink again (ruled lines are now level, so they can be removed), split at the valleys of
+    the row profile and keep strips that look like writing on the bright sheet. The attempt with the deepest
+    valleys and the most ink inside its lines wins; no clear line structure means no lines. Returns [(64 px line, box)]."""
+    from ..generator.base import whiten_background
+    k = max_side / max(gray.shape)
+    if k < 1:
+        gray = cv2.resize(gray, (max(1, round(gray.shape[1] * k)), max(1, round(gray.shape[0] * k))), interpolation=cv2.INTER_AREA)
+    h, w = gray.shape
+    if min(h, w) < 60:
+        return []
+    blur = cv2.medianBlur(gray, 3)
+    flat = (flatten_illumination(blur) * 255).astype(np.uint8)
+    # The sheet is the bright part: tables, keyboards and shadows outside it are not read.
+    light = cv2.GaussianBlur(cv2.morphologyEx(cv2.resize(gray, (200, 200), interpolation=cv2.INTER_AREA),
+                                              cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8)), (0, 0), 3)
+    sheet = cv2.resize((light > 0.6 * np.percentile(light, 90)).astype(np.uint8), (w, h), interpolation=cv2.INTER_NEAREST)
+    best, best_score, sideways = [], 0.0, False
+    for cut in (0.6, 0.75, 0.87):
+        ink = drop_junk_components(remove_rules(((flat < cut * 255) & (sheet > 0)).astype(np.uint8)))
+        if ink.sum() < 200:
+            continue
+        z = min(1.0, 500 / max(h, w))
+        small = (cv2.resize(ink * 255, None, fx=z, fy=z, interpolation=cv2.INTER_AREA) > 60).astype(np.uint8)
+        for lo, prior in ((-45, 1.0), (45, 0.6)):        # sideways text must be clearly better
+            a, _ = _skew(small, range(lo, lo + 91, 3))
+            a, _ = _skew(small, np.arange(a - 3, a + 3.1, 0.5))
+            m = cv2.getRotationMatrix2D((w / 2, h / 2), a, 1.0)
+            c, n = abs(m[0, 0]), abs(m[0, 1])
+            W, H = int(h * n + w * c), int(h * c + w * n)
+            m[0, 2] += W / 2 - w / 2
+            m[1, 2] += H / 2 - h / 2
+            f8 = cv2.warpAffine(flat, m, (W, H), flags=cv2.INTER_LINEAR, borderValue=255)
+            on = cv2.warpAffine(sheet, m, (W, H), flags=cv2.INTER_NEAREST, borderValue=0)
+            ink2 = drop_binding_holes(drop_junk_components(remove_rules(((f8 < cut * 255) & (on > 0)).astype(np.uint8))))
+            spans, depth = _valley_spans(ink2.sum(axis=1).astype(np.float64))
+            if depth < 0.4:
+                continue
+            _, lab, st, _ = cv2.connectedComponentsWithStats(ink2, connectivity=8)
+            tall = st[:, 3][lab]
+            cand = []
+            for y0, y1 in spans:
+                ys, xs = np.where(ink2[y0:y1] > 0)
+                if len(xs) < 40:
+                    continue
+                x0, x1 = (int(q) for q in np.percentile(xs, (0.5, 99.5)))
+                t, e = max(y0 + int(ys.min()) - 4, 0), min(y0 + int(ys.max()) + 5, H)
+                x0, x1 = max(x0 - 6, 0), min(x1 + 7, W)
+                if _texty(ink2[t:e, x0:x1], tall[t:e, x0:x1]):
+                    cand.append((e - t, (x0, t, x1 - x0, e - t), f8[t:e, x0:x1]))
+            if not cand:
+                continue
+            med = float(np.median([q[0] for q in cand]))
+            cand = [q for q in cand if 0.5 * med <= q[0] <= 1.8 * med]
+            # half of the rows must be writing, or it is a picture that happens to have a few stripes
+            inside = sum(int(ink2[b[1]:b[1] + b[3], b[0]:b[0] + b[2]].sum()) for _, b, _ in cand) / max(int(ink2.sum()), 1)
+            dark = np.concatenate([f8[b[1]:b[1] + b[3], b[0]:b[0] + b[2]][ink2[b[1]:b[1] + b[3], b[0]:b[0] + b[2]] > 0] for _, b, _ in cand])
+            pen = np.percentile(dark, 10) < (cut - 0.13) * 255          # paper grain is only just darker than paper
+            overlap = sum(b[3] for _, b, _ in cand) > 1.6 * (max(b[1] + b[3] for _, b, _ in cand) - min(b[1] for _, b, _ in cand))
+            score = depth ** 2 * min(inside, 1.0) * prior if len(cand) >= 0.5 * len(spans) and pen and not overlap else 0.0
+            if score > max(MIN_RESCUE, best_score * (1.0 if cut == 0.6 else 1.15)):      # a looser ink cut must earn its place
+                best, best_score, sideways = [(whiten_background(normalize_height(im)), (*box, a, f8.shape, score)) for _, box, im in cand], score, lo > 0
+    # Text running up or down the picture: which way is up is unknown, and the model never saw upside-down lines.
+    return [] if sideways else best
 
 
 def preprocess_photo(img: np.ndarray) -> list[np.ndarray]:
@@ -232,6 +369,11 @@ def preprocess_photo_grey(img: np.ndarray, drop_slivers: bool = False) -> list[n
     binarised page is only used to find the lines; each crop is taken from the
     illumination-flattened grey page and paper-whitened, like the training lines.
     """
+    return _grey_lines(img, drop_slivers)[0]
+
+
+def _grey_lines(img: np.ndarray, drop_slivers: bool = False) -> tuple[list[np.ndarray], float]:
+    """preprocess_photo_grey, plus the angle the page was levelled by."""
     from ..generator.base import whiten_background  # lazy: avoid import cycles
     gray = to_gray(img)
     binary = binarize(img)
@@ -270,4 +412,4 @@ def preprocess_photo_grey(img: np.ndarray, drop_slivers: bool = False) -> list[n
     # numbers up to V7 were measured that way. V8 drops them (rule fragments, underlines, page numbers).
     if drop_slivers and out:
         out = [o for o, k in zip(out, heights) if k >= 0.5 * float(np.median(heights))]
-    return [o for o in out if o.shape[1] / o.shape[0] < 60]
+    return [o for o in out if o.shape[1] / o.shape[0] < 60], angle

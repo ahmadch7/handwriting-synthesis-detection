@@ -52,3 +52,40 @@ def test_split_by_writer_has_no_overlap(tmp_path):
     x, y = HandwritingDataset(train)[0]
     assert x.shape == (1, 64, 256)
     assert y.item() in (0.0, 1.0)
+
+
+def _written_page(rows=9, step=95, faint=1.0, seed=0):
+    """A page of pen-like scribble: words of short joined strokes."""
+    r = np.random.default_rng(seed)
+    page = np.full((rows * step + 260, 1300), 245, np.uint8)
+    for k in range(rows):
+        x, y = 140, 150 + k * step
+        while x < 1080:
+            n = int(r.integers(3, 8))
+            pts = np.array([[x + 14 * i, y + int(r.integers(-20, 20))] for i in range(n)], np.int32)
+            cv2.polylines(page, [pts], False, int(245 - 215 * faint), 3, cv2.LINE_AA)
+            x += 14 * n + int(r.integers(20, 40))
+    return page
+
+
+def test_rescue_reads_faint_and_tilted_pages_and_leaves_others_alone():
+    from hwsd.preprocess import page_lines
+    page = _written_page()
+    a, b = page_lines(page), page_lines(page, rescue=True)
+    assert len(a) >= 8 and len(a) == len(b) and all((x == y).all() for x, y in zip(a, b))
+    faint = _written_page(faint=0.3)
+    assert len(page_lines(faint)) < 4 and 8 <= len(page_lines(faint, rescue=True)) <= 10
+    h, w = page.shape
+    m = cv2.getRotationMatrix2D((w / 2, h / 2), 24, 1.0)
+    m[:, 2] += 300
+    tilted = cv2.warpAffine(page, m, (w + 600, h + 600), borderValue=245)
+    level, old = page_lines(tilted, rescue=True), page_lines(tilted)          # the old path cuts across the rows here
+    assert 8 <= len(level) <= 10 and np.median([x.shape[1] for x in level]) > 2 * np.median([x.shape[1] for x in old])
+
+
+def test_rescue_finds_nothing_on_grain_and_blank_paper():
+    from hwsd.preprocess import page_lines
+    r = np.random.default_rng(1)
+    grain = np.clip(200 + r.normal(0, 14, (900, 1200)), 0, 255).astype(np.uint8)
+    assert len(page_lines(grain, rescue=True)) < 4
+    assert page_lines(np.full((900, 1200), 240, np.uint8), rescue=True) == []

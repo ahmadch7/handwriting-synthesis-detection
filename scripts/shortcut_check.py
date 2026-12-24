@@ -63,6 +63,7 @@ def main():
                     help="split to report on; use val when test has fewer generators than training")
     ap.add_argument("--normalize", action="store_true",
                     help="apply the detector loader's text-height normalisation first")
+    ap.add_argument("--max-auc", type=float, help="stop (exit 1) if the simple statistics separate the classes better than this")
     a = ap.parse_args()
     global NORMALIZE
     NORMALIZE = a.normalize
@@ -79,6 +80,8 @@ def main():
         a1 = roc_auc_score(yte, Xte[:, i])
         print(f"  {n:15s} {a1:.3f}   real mean {Xte[yte == 0, i].mean():8.3f}   "
               f"fake mean {Xte[yte == 1, i].mean():8.3f}")
+    if a.max_auc and auc > a.max_auc:
+        raise SystemExit(f"shortcut: AUC {auc:.3f} is above the limit {a.max_auc}")
 
 
 if __name__ == "__main__":
