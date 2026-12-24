@@ -2,6 +2,9 @@
 
 python scripts/v8_fetch.py imgur       2,200 images of the IMGUR5K *train* split (CC BY-NC 4.0)
 python scripts/v8_fetch.py notebooks   School Notebooks EN (MIT)
+python scripts/v8_fetch.py students    lab records of 65 engineering students, phone-scanned (Mendeley cz8xsdyt22,
+                                       CC BY-NC 4.0; 4 of 17 experiments, drawn at random) and 200 exam essays
+                                       (Mendeley cd874w6g5k, CC BY 4.0), rendered at 200 dpi
 
 IMGUR5K: ids are shuffled once with a fixed seed. The first 700 are for training, the other 1,500 only for
 picking the threshold (scripts/v8_build.py). Images whose MD5 differs from the dataset's hash are dropped,
@@ -15,15 +18,21 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 N_IMGUR = 2200
+# random.Random("v8-lab").sample(sorted(all 17 experiments), 4): (Mendeley file id, start of its SHA-256)
+LAB_FILES = {"tools": ("ee7846cd-3dcd-481f-a083-dfa24b18ab14", "7dfd9ea0"),
+             "refrigerator": ("ae43ed72-09a0-440d-aed3-5460d299c5ee", "95c9b309"),
+             "rectifier": ("fe720d75-b127-422f-9a81-825538744678", "3e92f1b8"),
+             "3d_printer": ("4eb984c8-414d-4b98-8b65-1793294abd4b", "07a38ca9")}
 
 
 def imgur():
     d = Path("data/imgur5k"); out = d / "images_train"; out.mkdir(exist_ok=True)
     ids = sorted((d / "train_index_ids.lst").read_text().split())
     test = set((d / "test_index_ids.lst").read_text().split())
-    assert not test & set(ids)
+    ids = [i for i in ids if i not in test]          # the published lists overlap by a few images
     random.Random("v8-imgur").shuffle(ids); ids = ids[:N_IMGUR]
     (d / "v8_ids.txt").write_text("\n".join(ids))
+    banned = {hashlib.md5(p.read_bytes()).hexdigest() for p in (d / "images").glob("*.jpg")}   # same picture, other id
     want = dict(ln.split()[:2] for ln in (d / "imgur5k_hashes.lst").read_text().splitlines() if ln.strip())
 
     def get(i):
@@ -35,8 +44,11 @@ def imgur():
             b = urllib.request.urlopen(r, timeout=30).read()
         except Exception as e:
             return type(e).__name__
-        if hashlib.md5(b).hexdigest() != want.get(i):
+        h = hashlib.md5(b).hexdigest()
+        if h != want.get(i):
             return "mismatch"
+        if h in banned:
+            return "also in the test set"
         p.write_bytes(b)
         return "ok"
 
@@ -65,5 +77,36 @@ def notebooks():
     print("NOTEBOOKS_DONE", len(list((d / "images").iterdir())), flush=True)
 
 
+def students():
+    import pypdfium2 as pdfium
+    rng = random.Random("v8-pages")
+    api = "https://data.mendeley.com/public-files/datasets/"
+    lab = LAB_FILES
+    for name, (url, sha) in lab.items():
+        z = Path("data/labrecords") / f"ms_{name}.zip"
+        if not z.exists():
+            urllib.request.urlretrieve(f"{api}cz8xsdyt22/files/{url}/file_downloaded", z)
+        assert hashlib.sha256(z.read_bytes()).hexdigest().startswith(sha), name
+    z = Path("data/ewcce/EWCCE-DATA.zip")
+    if not z.exists():
+        urllib.request.urlretrieve(f"{api}cd874w6g5k/files/8362aa30-3f3c-4cda-bc0b-e885adbb0e9f/file_downloaded", z)
+    for root in ("labrecords", "ewcce"):
+        out = Path("data") / root / "pages"; out.mkdir(exist_ok=True); n = bad = 0
+        for z in sorted((Path("data") / root).glob("*.zip")):
+            with zipfile.ZipFile(z) as f:
+                for m in sorted(f.namelist()):
+                    if not m.lower().endswith(".pdf") or "__MACOSX" in m:
+                        continue
+                    try:
+                        doc = pdfium.PdfDocument(f.read(m))
+                        for i in sorted(rng.sample(range(len(doc)), min(2, len(doc)))):   # at most 2 pages per file
+                            w, h = doc[i].get_size(); s = min(200 / 72, 3000 / max(w, h))
+                            doc[i].render(scale=s).to_pil().convert("L").save(out / f"{z.stem}_{Path(m).stem}_p{i + 1}.png"); n += 1
+                    except Exception as e:
+                        bad += 1; print("skip", z.stem, Path(m).name, type(e).__name__)
+        print(root, "pages", n, "unreadable files", bad, flush=True)
+    print("STUDENTS_DONE", flush=True)
+
+
 if __name__ == "__main__":
-    {"imgur": imgur, "notebooks": notebooks}[sys.argv[1]]()
+    {"imgur": imgur, "notebooks": notebooks, "students": students}[sys.argv[1]]()
