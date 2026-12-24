@@ -98,5 +98,6 @@ def test_rescue_survives_two_strips_of_very_different_height(monkeypatch):
     for y, h in ((100, 14), (300, 245)):
         for x in range(120, 1260, 40):
             cv2.line(page, (x, y), (x + 14, y + h), 20, 4)
+    monkeypatch.setattr(pipeline, "_texty", lambda ink, tall: True)
     monkeypatch.setattr(pipeline, "_valley_spans", lambda rows: ([(60, 200), (220, 740)], 0.9))
     assert isinstance(pipeline.rescue_lines(page), list)
