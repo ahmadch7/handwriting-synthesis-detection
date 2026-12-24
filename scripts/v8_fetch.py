@@ -4,6 +4,7 @@ python scripts/v8_fetch.py imgur       2,200 images of the IMGUR5K *train* split
 Needs `pip install pypdfium2` for the student pages.
 
 python scripts/v8_fetch.py notebooks   School Notebooks EN (MIT)
+python scripts/v8_fetch.py imgur_rest | imgur_val | students2      the extra data for V9
 python scripts/v8_fetch.py students    lab records of 65 engineering students, phone-scanned (Mendeley cz8xsdyt22,
                                        CC BY-NC 4.0; 4 of 17 experiments, drawn at random) and 200 exam essays
                                        (Mendeley cd874w6g5k, CC BY 4.0), rendered at 200 dpi
@@ -28,6 +29,11 @@ LAB_FILES = {"tools": ("ee7846cd-3dcd-481f-a083-dfa24b18ab14", "7dfd9ea0"),
              "refrigerator": ("ae43ed72-09a0-440d-aed3-5460d299c5ee", "95c9b309"),
              "rectifier": ("fe720d75-b127-422f-9a81-825538744678", "3e92f1b8"),
              "3d_printer": ("4eb984c8-414d-4b98-8b65-1793294abd4b", "07a38ca9")}
+# V9: random.Random("v9-lab").sample(sorted(the other 13), 4)
+LAB2_FILES = {"arc": ("61e68703-9557-433a-b8fd-482e7ae13005", "60552d72"),
+              "mcb": ("e1fa529a-164b-4de4-b859-f6c073b97b38", "2942aa6b"),
+              "microcontroller": ("4ee842db-46ce-4bec-bec3-effbed4288d6", "e98b687c"),
+              "ac": ("1e8c77c2-19c7-4583-942d-ef8e7c93ec2a", "7fc78c0c")}
 
 
 def save(url, path):
@@ -37,14 +43,21 @@ def save(url, path):
     part.replace(path)
 
 
-def imgur():
-    d = Path("data/imgur5k"); out = d / "images_train"; out.mkdir(parents=True, exist_ok=True)
+def imgur(split="v8"):
+    d = Path("data/imgur5k"); out = d / ("images_val" if split == "val" else "images_train"); out.mkdir(parents=True, exist_ok=True)
     ids = sorted((d / "train_index_ids.lst").read_text().split())
-    test = set((d / "test_index_ids.lst").read_text().split())
+    test = set((d / "test_index_ids.lst").read_text().split()); val = set((d / "val_index_ids.lst").read_text().split())
     ids = [i for i in ids if i not in test]          # the published lists overlap by a few images
-    random.Random("v8-imgur").shuffle(ids); ids = ids[:N_IMGUR]
-    (d / "v8_ids.txt").write_text("\n".join(ids))
+    random.Random("v8-imgur").shuffle(ids)
     banned = {hashlib.md5(p.read_bytes()).hexdigest() for p in (d / "images").glob("*.jpg")}   # same picture, other id
+    if split == "v8":
+        ids = ids[:N_IMGUR]
+    elif split == "rest":                            # V9: every train image V8 did not touch
+        ids = [i for i in ids[N_IMGUR:] if i not in val]
+    else:                                            # the val split is a new test set for V9: drop anything ever trained on
+        ids = sorted(val - test - set(ids[:N_IMGUR]))
+        banned |= {hashlib.md5(p.read_bytes()).hexdigest() for p in (d / "images_train").glob("*.jpg")}
+    (d / f"{split}_ids.txt").write_text("\n".join(ids))
     want = dict(ln.split()[:2] for ln in (d / "imgur5k_hashes.lst").read_text().splitlines() if ln.strip())
 
     def get(i):
@@ -89,21 +102,26 @@ def notebooks():
     print("NOTEBOOKS_DONE", len(list((d / "images").iterdir())), flush=True)
 
 
-def students():
+def students2():
+    """Four more experiments of the same 65 students, as pages no model has judged."""
+    students(LAB2_FILES, ("labrecords2",))
+
+
+def students(files=None, roots=("labrecords", "ewcce")):
     import pypdfium2 as pdfium
     rng = random.Random("v8-pages")
     api = MENDELEY
-    for name, (url, sha) in LAB_FILES.items():
-        z = Path("data/labrecords") / f"ms_{name}.zip"
+    for name, (url, sha) in (files or LAB_FILES).items():
+        z = Path("data") / roots[0] / f"ms_{name}.zip"
         if not z.exists():
             save(f"{api}cz8xsdyt22/files/{url}/file_downloaded", z)
         if not hashlib.sha256(z.read_bytes()).hexdigest().startswith(sha):
             raise SystemExit(f"{z}: wrong checksum")
     z = Path("data/ewcce/EWCCE-DATA.zip")
-    if not z.exists():
+    if "ewcce" in roots and not z.exists():
         save(f"{api}cd874w6g5k/files/8362aa30-3f3c-4cda-bc0b-e885adbb0e9f/file_downloaded", z)
-    for root in ("labrecords", "ewcce"):
-        out = Path("data") / root / "pages"; out.mkdir(exist_ok=True); n = bad = 0
+    for root in roots:
+        out = Path("data") / root / "pages"; out.mkdir(parents=True, exist_ok=True); n = bad = 0
         for z in sorted((Path("data") / root).glob("*.zip")):
             with zipfile.ZipFile(z) as f:
                 for m in sorted(f.namelist()):
@@ -121,4 +139,5 @@ def students():
 
 
 if __name__ == "__main__":
-    {"imgur": imgur, "notebooks": notebooks, "students": students}[sys.argv[1]]()
+    {"imgur": imgur, "notebooks": notebooks, "students": students, "students2": students2,
+     "imgur_rest": lambda: imgur("rest"), "imgur_val": lambda: imgur("val")}[sys.argv[1]]()

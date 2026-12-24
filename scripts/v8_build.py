@@ -35,6 +35,7 @@ from hwsd.preprocess.pipeline import preprocess_photo_grey
 
 OUT, LOG = Path("data/v8"), Path("outputs/m12")
 MIN_W = 128
+GAP = (25, 100)      # white space between composed lines, px
 CVL = Path("data/cvl/cvl-database-cropped-1-1")
 
 
@@ -47,7 +48,7 @@ def compose(ims, r):
     """Lay ready-made lines out on one page, about the size they have on a real scan or photo."""
     s = r.uniform(1.3, 2.6)
     ims = [cv2.resize(m, None, fx=s, fy=s, interpolation=cv2.INTER_CUBIC) for m in ims]
-    m, gap = r.randint(70, 220), r.randint(25, 100)
+    m, gap = r.randint(70, 220), r.randint(*GAP)
     W = max(i.shape[1] for i in ims) + 2 * m + 60
     H = 2 * m + sum(i.shape[0] + gap for i in ims)
     page = np.full((H, W), 255, np.uint8); y = m; ruled = r.random() < 0.4; tone = r.randint(150, 220)

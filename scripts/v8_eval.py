@@ -60,11 +60,11 @@ def gnhk(glob, only=None):
                 yield r["filename"], lambda b=r["image"]["bytes"]: cv2.imdecode(np.frombuffer(b, np.uint8), 0)
 
 
-def fake_pages():
+def fake_pages(gens=None):
     src = Path("scripts/sim_rephoto.py").read_text(encoding="utf-8"); g = {}
     exec(src[:src.index("def grey_lines(img):")], g)
-    for k, d in {"onedm": "data/m5_mix/test/fake", "fonts_unseen": "data/m5_fontB/test/fake", "constant": "data/m5_constant/test/fake",
-                 "vatr": "data/m6_vatr/test/fake", "iam_real": "data/m5_mix/test/real"}.items():
+    for k, d in (gens or {"onedm": "data/m5_mix/test/fake", "fonts_unseen": "data/m5_fontB/test/fake", "constant": "data/m5_constant/test/fake",
+                 "vatr": "data/m6_vatr/test/fake", "iam_real": "data/m5_mix/test/real"}).items():
         fs = random.Random("grey-page").sample(sorted(Path(d).glob("*.png")), 400)      # the pages V6 and V7 were scored on
         for i in range(40):
             ims = [cv2.resize(cv2.imread(str(f), 0), None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC) for f in fs[i * 10:i * 10 + 10]]
@@ -75,8 +75,8 @@ def fake_pages():
             yield f"photo_{k}", i, g["photograph"](P, random.Random(f"v8-{k}-{i}"))[0]
 
 
-def score():
-    D = {k: Detector(*v) for k, v in MODELS.items()}; rows, t0 = [], time.time()
+def score(models=None, csv=CSV, extra=lambda add, cvl, read: None, gens=None):
+    D = {k: Detector(*v) for k, v in (models or MODELS).items()}; rows, t0 = [], time.time()
 
     def add(name, items):
         n = 0
@@ -98,17 +98,18 @@ def score():
                     if not ls:
                         rows.append({"set": name, "item": item, "line": -1})
         print(f"{name}: {n} pages, {len(rows)} rows, {time.time() - t0:.0f} s", flush=True)
-        pd.DataFrame(rows).to_csv(CSV, index=False)
+        pd.DataFrame(rows).to_csv(csv, index=False)
 
     read = lambda f: set((LOG / f).read_text().split("\n"))
     cvl = lambda ws: [(p.name, lambda p=p: cv2.imread(str(p), 0)) for w in sorted(ws) for p in sorted(CVL.glob(f"{w}-*.tif"))]
     half = set(Path("outputs/m11/calib_pages.txt").read_text().split("\n")); assert len(half) == 258
     cal = read("imgur_calib.txt")
     fakes = {}
-    for s, i, p in fake_pages():
+    for s, i, p in fake_pages(gens):
         fakes.setdefault(s, []).append((str(i), lambda p=p: p))
     for s, it in fakes.items():
         add(s, it)
+    extra(add, cvl, read)
     add("cal_gnhk", gnhk("train-*.parquet", half))
     add("cal_imgur", [x for x in folder("data/imgur5k/images_train") if x[0] in cal])
     add("cal_cvl", cvl(read("cvl_calib.txt")))
@@ -124,17 +125,18 @@ def score():
         ls = page_lines(page[max(y - 30, 0):y + h + 30, max(x - 60, 0):x + w + 60])
         rows.append({"set": f"kit_{m.label}", "item": f"{m.kind}-{m.page}-{m.row}", "line": 0 if ls else -1,
                      **({k: float(np.mean([d.score_line(q).score for q in ls])) for k, d in D.items()} if ls else {})})
-    pd.DataFrame(rows).to_csv(CSV, index=False)
+    pd.DataFrame(rows).to_csv(csv, index=False)
 
 
-def judge():
-    df = pd.read_csv(CSV, low_memory=False, dtype={"item": str})
+def judge(models=None, csv=CSV, name="v8", cal_sets=CAL, old=OLD, new=NEW, need_more=None, gens=("onedm", "fonts_unseen", "constant", "vatr"), report=(), rule=None):
+    MODELS, CAL, OLD, NEW = models or globals()["MODELS"], cal_sets, old, new
+    df = pd.read_csv(csv, low_memory=False, dtype={"item": str})
     # A missing or empty set must never look like "0 real pages flagged".
     for s, need in {"cal_gnhk": 258, "cal_imgur": 1400, "cal_cvl": 300, "gnhk_test": 172, "cvl_test": 600, "imgur_test": 819, "friends": 12, "ahmad": 34,
-                    "lab_records": 200, "exam_essays": 200, "school_notebooks": 90, "kit_fake": 24, "kit_real": 24}.items():
+                    "lab_records": 200, "exam_essays": 200, "school_notebooks": 90, "kit_fake": 24, "kit_real": 24, **(need_more or {})}.items():
         assert df[df.set == s].item.nunique() >= need, f"{s}: too few pages scored"
     assert not df[df.line >= 0][list(MODELS)].isna().any().any()
-    out = {"rule": __doc__.split("PASS RULE, ")[1], "unreadable": {s: int(n) for s, n in df[df.line == -2].set.value_counts().items()}, "models": {}}
+    out = {"rule": rule or __doc__.split("PASS RULE, ")[1], "unreadable": {s: int(n) for s, n in df[df.line == -2].set.value_counts().items()}, "models": {}}
     for k in MODELS:
         d = df[df.line >= 0]; pg = d.groupby(["set", "item"])[k].agg(["mean", "size"]).reset_index(); big = pg[pg["size"] >= 4]
         cal = big[big.set.isin(CAL)]["mean"].max(); odds = np.exp(np.log(cal / (1 - cal)) + 0.5); tp = float(odds / (1 + odds))
@@ -144,9 +146,9 @@ def judge():
         for s in CAL + NEW + OLD + ["clean_iam_real", "photo_iam_real"]:
             q = big[big.set == s]["mean"]; r["real_pages"][s] = {"judged": len(q), "of": int(df[df.set == s].item.nunique()), "flagged": int((q >= tp).sum()), "max": round(float(q.max()), 3) if len(q) else None}
             z = d[d.set == s][k]; r["real_lines"][s] = f"{int((z >= tl).sum()) if tl else '-'}/{len(z)}"
-        for s in ("onedm", "fonts_unseen", "constant", "vatr"):
+        for s in gens + tuple(report):
             r["ai_pages"][s] = {c: f"{int((big[big.set == f'{c}_{s}']['mean'] >= tp).sum())}/40" for c in ("clean", "photo")}
-        got = {c: sum(int(v[c].split("/")[0]) for v in r["ai_pages"].values()) for c in ("clean", "photo")}
+        got = {c: sum(int(v[c].split("/")[0]) for g, v in r["ai_pages"].items() if g in gens) for c in ("clean", "photo")}
         bad = {n: sum(r["real_pages"][s]["flagged"] for s in g) for n, g in (("new", NEW), ("old", OLD))}
         n = {m: sum(r["real_pages"][s]["judged"] for s in g) for m, g in (("new", NEW), ("old", OLD))}
         r["page_rule"] = {"real_flagged": bad, "real_judged": n, "ai_clean": f"{got['clean']}/160", "ai_photo": f"{got['photo']}/160",
@@ -157,9 +159,9 @@ def judge():
             r["line_rule"] = {"real_pages_flagged": pf, "real_lines_flagged": f"{lf}/{len(t)}", "kit_fakes": "%d/%d" % kit["fake"], "kit_real": "%d/%d" % kit["real"],
                               "passes": pf == 0 and lf <= 0.001 * len(t) and kit["fake"][0] > 0.5 * kit["fake"][1]}
         out["models"][k] = r
-    v = out["models"]["v8"]
-    out["result"] = f"V8 page rule: {'PASS' if v['page_rule']['passes'] else 'FAIL'}. Line rule: {'PASS' if v.get('line_rule', {}).get('passes') else 'FAIL'}."
-    Path("results/v8_pages.json").write_text(json.dumps(out, indent=1)); print(json.dumps({m: {a: b for a, b in x.items()} for m, x in out["models"].items()}, indent=1)); print(out["result"])
+    v = out["models"][name]
+    out["result"] = f"{name.upper()} page rule: {'PASS' if v['page_rule']['passes'] else 'FAIL'}. Line rule: {'PASS' if v.get('line_rule', {}).get('passes') else 'FAIL'}."
+    Path(f"results/{name}_pages.json").write_text(json.dumps(out, indent=1)); print(json.dumps({m: {a: b for a, b in x.items()} for m, x in out["models"].items()}, indent=1)); print(out["result"])
 
 
 if __name__ == "__main__":
