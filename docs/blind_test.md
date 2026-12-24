@@ -12,3 +12,14 @@ Limits: the set is small and depends on what is findable. Images stay on Ahmad's
 
 ## Log
 - Dec 24, 2026: 121 images collected (62 real, 59 AI). SHA-256 of `key.csv`, recorded before scoring: `12f436690a8ae900812e27d64e8ad362813d3d1e34ee65f18ed325dd70df0996`. V9 was already trained and its thresholds fixed (`results/v9_pages.json`).
+- Dec 24, 2026, result. Verdicts were locked (SHA-256 starting `53110704`) before the key was opened. `results/blind_test.json` has the counts per source.
+
+| | V1, the detector that was online | V9 |
+|---|---|---|
+| AI images flagged | 0 of 59 | 5 of 59 (31 missed, 23 no verdict) |
+| Real images flagged | 0 of 62 | 0 of 62 (42 no evidence, 20 no verdict) |
+| AUC over all scored images | 0.49 | 0.73 |
+
+V9 caught 2 of 5 Handwriting-Transformers images and 3 of 7 multi-line images the collector made with HiGAN+ and ink-diffusion. It missed every GPT-image, Nano Banana, Qwen, OpenHand-Synth, HandwritingAgent and Graves RNN image. The highest real score was 0.537, against a threshold of 0.673.
+
+**This set is now used up.** It may not train or tune any later model, and a later model needs a fresh blind set.

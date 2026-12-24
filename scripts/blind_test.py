@@ -30,7 +30,7 @@ def score():
         img = cv2.imread(str(f), cv2.IMREAD_UNCHANGED)
         if img is None:
             rows.append({"file": f.name, "error": "unreadable", **{t: "no verdict" for t in TOOLS}}); continue
-        v = app.analyze(img); ls = page_lines(grey(f)); s = float(np.mean([v9.score_line(x).score for x in ls])) if ls else None
+        v = app.analyze(img, mode="binary"); ls = page_lines(grey(f)); s = float(np.mean([v9.score_line(x).score for x in ls])) if ls else None
         rows.append({"file": f.name, "error": "", "app_score": v.score, "app_path": v.path, "app": "no verdict" if v.score is None else "ai" if v.score >= app.threshold else "none",
                      "lines": len(ls), "v9_score": s, "v9": "no verdict" if len(ls) < 4 else "ai" if s >= tp else "none",
                      "v9_any": "no verdict" if not ls else "ai" if s >= (tp if len(ls) >= 4 else tl) else "none"})

@@ -35,8 +35,20 @@ def test_ai_line_is_flagged(det, line):
 
 
 def test_a_low_page_score_is_never_called_human(det, line):
-    v = det.analyze(on_page(line))
-    assert v.path == "page" and v.label == "No evidence either way" and "human" not in v.label
+    v = det.analyze(on_page(line))                       # a custom checkpoint keeps the old black-and-white path
+    assert v.path == "page-binary" and v.label == "No evidence either way" and "human" not in v.label
+
+
+def test_pages_use_the_page_model(line):
+    d = Detector(); v = d.analyze(on_page(line, 6))
+    assert v.path == "page" and v.label == "Likely AI-generated" and v.threshold == d.page_model()[1]["page_threshold"]
+    v = d.analyze(on_page(line, 2))
+    assert v.path == "page-short" and v.score is None and v.label.startswith("Too little")
+    r = np.random.default_rng(0); real = np.full((1400, 1000), 240, np.uint8)      # drawn squiggles: no crash, never "human"
+    for y in range(120, 1300, 110):
+        pts = np.stack([np.arange(80, 900, 6), y + np.cumsum(r.normal(0, 4, 137)).clip(-25, 25)], 1).astype(np.int32)
+        cv2.polylines(real, [pts], False, 40, 3, cv2.LINE_AA)
+    assert "human" not in d.analyze(real).label
 
 
 def test_a_photo_of_one_line_gets_no_verdict(det, line):

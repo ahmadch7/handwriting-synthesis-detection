@@ -76,8 +76,7 @@ def run_detect(img: np.ndarray | None):
         return f"## {v.label}\nTry a sharper, evenly lit photo.", []
     md = (f"## {v.label}\n{v.note}\n\n"
           f"Score **{v.score:.3f}** (0 = nothing found, 1 = AI) over {len(v.lines)} line(s). "
-          f"Flagging threshold **{v.threshold:.3f}**, chosen so that at most 1% of real "
-          f"handwriting in validation was flagged.\n\n"
+          f"Flagging threshold **{v.threshold:.3f}**, set on real handwriting before testing.\n\n"
           f"This is a statistical signal, not proof. Treat it as a reason to look closer "
           f"or talk to the student, never as the only evidence.")
     gallery = [(overlay(r), f"line {i + 1}: {r.score:.3f}") for i, r in enumerate(v.lines)]

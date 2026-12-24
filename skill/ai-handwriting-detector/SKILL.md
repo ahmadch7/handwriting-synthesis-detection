@@ -8,15 +8,12 @@ description: Check whether handwriting in an uploaded photo or scan is AI-genera
 Runs the open-source HWSD detector (github.com/ahmadch7/handwriting-synthesis-detection) on handwriting images and explains the result. It checks images; it never generates handwriting.
 
 ## What the model is
-- **Architecture:** ResNet-18 on 64 px line images.
-- **Training data:** human handwriting from the IAM database vs. AI handwriting from a diffusion model (One-DM) and handwriting fonts.
-- **Threshold:** chosen on validation so that at most ~1% of real handwriting is flagged.
-- **Tested results:**
-  - fakes from the training generator: 97.6% caught;
-  - these numbers are for clean images of a **single line**. Fakes from generators it never saw: 80% (fonts) and 77% (CONSTANT) caught, but only 14% from VATr++;
-  - 0 of 700 real test lines flagged.
-- **Full pages barely work:** the black-and-white page cleanup erases the signal. 0 of 1,623 real pages were flagged, but 0 of 800 AI lines placed on a page were caught either. A low page score says nothing about who wrote it.
-- **Printed and photographed fakes:** none caught in a real test.
+- **Architecture:** two ResNet-18 models on 64 px line images: one for full pages (V9), one for a single clean digital line (V1).
+- **Training data:** human handwriting (IAM; pages also GNHK, CVL, IMGUR5K) vs. output from handwriting generators (One-DM and fonts; pages also VATr++ and DiffBrush).
+- **Full pages, known kinds of tools:** 140 of 160 AI pages caught, 0 of 2,478 real pages flagged. A page needs at least 4 lines.
+- **Full pages, blind internet test:** only **5 of 59** AI images caught, none made with GPT, Gemini or Qwen image models; 0 of 62 real images flagged. So a low score says nothing about who wrote the page.
+- **One clean line:** 95% of One-DM, 74% of unseen fonts, 71.5% of CONSTANT and 6% of VATr++ lines caught, 0 of 200 real lines flagged.
+- **Printed and photographed fakes:** not tested enough (9 of 24 lines in a small test).
 - **Not tested:** non-English scripts.
 - **PDFs:** this tool reads images only. For a PDF, suggest the browser demo (ahmadch7.github.io/handwriting-synthesis-detection/demo/), which also checks the file for handwriting fonts and signs of a script.
 
@@ -34,11 +31,11 @@ Runs the open-source HWSD detector (github.com/ahmadch7/handwriting-synthesis-de
    ```bash
    hwsd-detect <image> [<image> ...] --json --heatmap-dir /tmp/hwsd_heatmaps
    ```
-   Output per image: `verdict` ("Likely AI-generated" / "Inconclusive" / "No AI signs found" / "No evidence either way" / "No handwriting found" / "Can't judge a photo of one line"), `score` (0 = nothing found, 1 = AI), `threshold`, `scored_as` ("line", "page" or "line-photo"), `note`, `line_scores`, and the paths of the heatmap PNGs.
+   Output per image: `verdict` ("Likely AI-generated" / "Inconclusive" / "No AI signs found" (single lines only) / "No evidence either way" / "Too little handwriting to judge" / "No handwriting found" / "Can't judge a photo of one line"), `score` (0 = nothing found, 1 = AI), `threshold`, `scored_as` ("line", "page", "page-short" or "line-photo"), `note`, `line_scores`, and the paths of the heatmap PNGs.
    - If `n_lines` is 0 or the score looks meaningless, the photo probably isn't clear lines of handwriting. Say so and ask for a clearer photo instead of reporting a verdict.
 
 4. **Report:**
-   - Lead with the verdict and score in one sentence, e.g. "Likely AI-generated (score 0.97; flagging threshold 0.94)".
+   - Lead with the verdict and score in one sentence, e.g. "Likely AI-generated (score 0.97; flagging threshold 0.67)". Use the `threshold` from the output: pages and single lines have different ones.
    - With several lines, say which lines scored highest.
    - Send the heatmap image(s) and explain them: warm colours mark the strokes that pushed the score toward "AI".
    - Always add, briefly: this is a statistical signal, not proof. It misses some AI handwriting, especially from tools it wasn't trained on, and must not be the only evidence in an academic-integrity decision. Suggest talking with the writer or comparing with their known handwriting.

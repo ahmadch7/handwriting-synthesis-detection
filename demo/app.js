@@ -1,10 +1,10 @@
 "use strict";
 // Port of hwsd.preprocess.pipeline + hwsd.detector.infer (Python) to the browser.
 // Every constant matches the Python package so scores agree with `hwsd-detect`.
-const MODEL_URL = "../src/hwsd/weights/detector_mix.onnx";
-const META_URL = "../src/hwsd/weights/detector_mix.json";
+// Two models, one job each: "page" scores whole pages on grey pixels (V9), "line" scores one clean digital line (V1).
+const WEIGHTS = "../src/hwsd/weights/", MODELS = { page: { file: "detector_pages" }, line: { file: "detector_mix" } }, MIN_LINES = 4;
 const CROP_W = 256, H = 64, INK_THRESHOLD = 0.6;
-let session = null, threshold = 0.5, cvReady = null;
+let session = null, threshold = 0.5, lineMark = 0.5, kind = "page", cvReady = null;
 const $ = id => document.getElementById(id);
 
 // Python's round() rounds halves to even; JS Math.round does not. Sizes must match.
@@ -117,15 +117,7 @@ function deskew(cv, binary) {                 // returns [page, angle]; angle 0 
   M.delete(); binary.delete(); return [out, angle];
 }
 
-function cropToInk(cv, m, pad = 4) {
-  let y0 = Infinity, y1 = -1, x0 = Infinity, x1 = -1; const w = m.cols, d = m.data;
-  for (let y = 0; y < m.rows; y++) for (let x = 0; x < w; x++) if (d[y*w + x] < 128) { if (y < y0) y0 = y; if (y > y1) y1 = y; if (x < x0) x0 = x; if (x > x1) x1 = x; }
-  if (y1 < 0) { const o = m.clone(); o.box = [0, 0, m.cols, m.rows]; return o; }
-  const a = Math.max(y0 - pad, 0), b = Math.min(y1 + pad + 1, m.rows), c = Math.max(x0 - pad, 0), e = Math.min(x1 + pad + 1, m.cols);
-  const r = m.roi(new cv.Rect(c, a, e - c, b - a)), o = r.clone(); r.delete(); o.box = [c, a, e - c, b - a]; return o;
-}
-
-function splitLines(cv, binary, minGap = 3, minHeight = 8) {
+function lineSpans(binary, minGap = 3, minHeight = 8) {
   const w = binary.cols, h = binary.rows, d = binary.data, thr = Math.max(1, Math.floor(0.01 * w));
   const isText = new Array(h);
   for (let y = 0; y < h; y++) { let c = 0; for (let x = 0; x < w; x++) if (d[y*w + x] < 128) c++; isText[y] = c > thr; }
@@ -135,15 +127,7 @@ function splitLines(cv, binary, minGap = 3, minHeight = 8) {
     else if (start !== null) { gap++; if (gap >= minGap) { const end = y - gap + 1; if (end - start >= minHeight) spans.push([start, end]); start = null; gap = 0; } }
   }
   if (start !== null && h - start >= minHeight) spans.push([start, h]);
-  let lines = spans.map(([a, b]) => { const r = binary.roi(new cv.Rect(0, a, w, b - a)); const c = cropToInk(cv, r); c.box[1] += a; r.delete(); return c; });
-  if (lines.length) {
-    const hs = lines.map(l => l.rows).sort((p, q) => p - q), n = hs.length;
-    const med = n % 2 ? hs[(n - 1) / 2] : (hs[n/2 - 1] + hs[n/2]) / 2;
-    const kept = [];
-    for (const l of lines) { if (l.rows >= 0.5 * med && l.cols / l.rows < 60) kept.push(l); else l.delete(); }
-    lines = kept;
-  }
-  return lines;
+  return spans;
 }
 
 function normalizeHeight(cv, line) {          // pipeline.normalize_height
@@ -157,10 +141,43 @@ function pageCorners([x, y, w, h], deg, cx, cy) {
   return [[x, y], [x + w, y], [x + w, y + h], [x, y + h]].map(([px, py]) => { const dx = px - cx, dy = py - cy; return [cx + c*dx - s*dy, cy + s*dx + c*dy]; });
 }
 
-function preprocessPhoto(cv, gray) {
-  const [bin, angle] = deskew(cv, binarize(cv, gray));
-  const cx = bin.cols / 2, cy = bin.rows / 2, ls = splitLines(cv, bin); bin.delete();
-  return ls.map(l => { const n = normalizeHeight(cv, l); n.corners = pageCorners(l.box, angle, cx, cy); l.delete(); return n; });
+// pipeline.page_lines: lines are found on the black-and-white page but cut from the grey one. Black and white
+// alone erased the fine stroke texture, and with it every sign of AI.
+function flatten(cv, gray) {                  // flatten_illumination(medianBlur(gray)) * 255
+  const g = new cv.Mat(); cv.medianBlur(gray, g, 3);
+  const k = Math.max(31, Math.floor(Math.min(g.rows, g.cols) / 40) | 1), bg = new cv.Mat(), kk = rect(cv, k, k);
+  cv.morphologyEx(g, bg, cv.MORPH_CLOSE, kk); kk.delete(); cv.medianBlur(bg, bg, 21);
+  const gd = g.data, bd = bg.data;
+  for (let i = 0; i < gd.length; i++) gd[i] = Math.fround(Math.min(Math.fround(gd[i] / Math.max(bd[i], 1)), 1) * 255);
+  bg.delete(); return g;
+}
+function whiten(cv, m) {                      // generator.base.whiten_background
+  const tmp = new cv.Mat(), t = cv.threshold(m, tmp, 0, 255, cv.THRESH_BINARY + cv.THRESH_OTSU); tmp.delete();
+  const d = m.data, hist = new Uint32Array(256); let n = 0; for (const v of d) if (v > t) { hist[v]++; n++; }
+  if (!n) return m;
+  const pos = (n - 1) * 0.1, lo = Math.floor(pos), at = k => { let c = 0; for (let v = 0; v < 256; v++) { c += hist[v]; if (c > k) return v; } return 255; };
+  const a = at(lo), white = Math.max(a + (at(Math.min(lo + 1, n - 1)) - a) * (pos - lo), 1), f = Math.fround(255 / white);
+  for (let i = 0; i < d.length; i++) d[i] = Math.min(Math.fround(d[i] * f), 255);
+  return m;
+}
+function pageLines(cv, gray, minW = 96) {
+  const [bin, angle] = deskew(cv, binarize(cv, gray)); let flat = flatten(cv, gray); const w = bin.cols, h = bin.rows, d = bin.data;
+  if (angle) {
+    const M = cv.getRotationMatrix2D(new cv.Point(w / 2, h / 2), angle, 1), o = new cv.Mat();
+    cv.warpAffine(flat, o, M, new cv.Size(w, h), cv.INTER_LINEAR, cv.BORDER_CONSTANT, new cv.Scalar(255)); M.delete(); flat.delete(); flat = o;
+  }
+  const out = [], heights = [];
+  for (const [a, b] of lineSpans(bin)) {
+    let y0 = Infinity, y1 = -1, x0 = Infinity, x1 = -1;
+    for (let y = a; y < b; y++) for (let x = 0; x < w; x++) if (d[y*w + x] < 128) { if (y < y0) y0 = y; if (y > y1) y1 = y; if (x < x0) x0 = x; if (x > x1) x1 = x; }
+    if (y1 < 0) continue;
+    y0 = Math.max(y0 - 4, 0); y1 = Math.min(y1 + 5, h); x0 = Math.max(x0 - 4, 0); x1 = Math.min(x1 + 5, w);
+    const r = flat.roi(new cv.Rect(x0, y0, x1 - x0, y1 - y0)), n = whiten(cv, normalizeHeight(cv, r)); r.delete();
+    n.corners = pageCorners([x0, y0, x1 - x0, y1 - y0], angle, w / 2, h / 2); out.push(n); heights.push(y1 - y0);
+  }
+  bin.delete(); flat.delete();
+  const hs = [...heights].sort((p, q) => p - q), n = hs.length, med = n % 2 ? hs[(n - 1) / 2] : (hs[n/2 - 1] + hs[n/2]) / 2;
+  return out.filter((l, i) => { const ok = heights[i] >= 0.5 * med && l.cols / l.rows < 60 && l.cols >= minW; if (!ok) l.delete(); return ok; });
 }
 
 function normalizeTextHeight(cv, arr, pad = 4) { // lines.normalize_text_height
@@ -349,29 +366,35 @@ async function progress(text, doneMs, leftMs, next = 0) {
 class Cancelled extends Error {}
 const orCancel = (job, promise) => Promise.race([promise, job.aborted]);   // Cancel works even inside a slow step
 
-// ---- Model: starts downloading at once; a file chosen early waits for it -----------------
-let dl = { got: 0, total: 44.8e6, t0: 0 }, loadError = null;
-async function download(url) {
+// ---- Models: the page model starts downloading at once, the line model only when a line is checked --
+async function download(url, dl) {
   const res = await fetch(url); if (!res.ok) throw new Error("the model could not be downloaded");
   const parts = [], rd = res.body.getReader(); dl.t0 = performance.now();
   if (!res.headers.get("content-encoding")) dl.total = +res.headers.get("content-length") || dl.total;
   for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); dl.got += value.length; }
   return new Uint8Array(await new Blob(parts).arrayBuffer());
 }
-const ready = (async () => {
-  ort.env.wasm.numThreads = 1; ort.env.wasm.wasmPaths = new URL("vendor/ort/", document.baseURI).href;
-  const [meta, bytes] = await Promise.all([fetch(META_URL).then(r => r.json()), download(MODEL_URL), getCv()]);
-  threshold = meta.threshold_1pct_fpr_from_val;
-  session = await ort.InferenceSession.create(bytes, { executionProviders: ["wasm"] });
-})().catch(e => { loadError = e; console.error(e); });
-async function waitForModel(job) {
-  while (!session) {
-    if (loadError) throw new Error("The detector did not load: " + loadError.message + ". Check your connection and reload the page.");
+function load(which) {
+  const m = MODELS[which]; if (m.loading) return; m.loading = true; m.error = null; m.dl = { got: 0, total: 44.8e6, t0: performance.now() };
+  (async () => {
+    ort.env.wasm.numThreads = 1; ort.env.wasm.wasmPaths = new URL("vendor/ort/", document.baseURI).href;
+    const [meta, bytes] = await Promise.all([fetch(WEIGHTS + m.file + ".json").then(r => r.json()), download(WEIGHTS + m.file + ".onnx", m.dl), getCv()]);
+    m.threshold = meta.page_threshold ?? meta.threshold_1pct_fpr_from_val; m.lineMark = meta.line_mark ?? m.threshold;
+    m.session = await ort.InferenceSession.create(bytes, { executionProviders: ["wasm"] });
+  })().catch(e => { m.error = e; m.loading = false; console.error(e); });
+}
+load("page");
+async function useModel(job, which) {
+  const m = MODELS[which]; if (!m.session) load(which);      // also retries after a failed download
+  while (!m.session) {
+    if (m.error) throw new Error("The detector did not load: " + m.error.message + ". Check your connection and try again.");
     if (job.cancelled) throw new Cancelled();
-    const ms = performance.now() - dl.t0, left = dl.got ? Math.max(0, dl.total - dl.got) * ms / dl.got : null;
-    await progress(`Downloading the detector, first visit only: ${Math.min(dl.got, dl.total) / 1e6 | 0} of ${Math.round(dl.total / 1e6)} MB`, ms, left);
+    const { got, total, t0 } = m.dl, ms = performance.now() - t0, left = got ? Math.max(0, total - got) * ms / got : null;
+    await progress(`Downloading the ${which} detector, first time only: ${Math.min(got, total) / 1e6 | 0} of ${Math.round(total / 1e6)} MB`, ms, left);
     await new Promise(r => setTimeout(r, 200));
   }
+  if (job.cancelled) throw new Cancelled();
+  kind = which; session = m.session; threshold = m.threshold; lineMark = m.lineMark;
 }
 
 // A photo or scan of one line has grey paper. The model learned lines on pure white and wrongly flagged 98 of
@@ -385,17 +408,17 @@ function onWhitePaper(cv, gray) {
 function findLines(cv, cnv, job) {
   const rgba = cv.matFromImageData(cnv.getContext("2d", { willReadFrequently: true }).getImageData(0, 0, cnv.width, cnv.height)), gray = new cv.Mat();
   cv.cvtColor(rgba, gray, cv.COLOR_RGBA2GRAY); rgba.delete();
-  const oneLine = gray.cols / gray.rows > 4 && gray.rows <= 200;   // short and wide = already one line
+  const oneLine = kind === "line";
   if (oneLine && gray.cols / gray.rows > 250) { gray.delete(); throw new Error("This image is too long and thin to be a line of handwriting."); }
   let lo = 255, hi = 0; for (const v of gray.data) { if (v < lo) lo = v; if (v > hi) hi = v; }
   const blank = hi - lo < 25; job.photoLine = !blank && oneLine && !onWhitePaper(cv, gray);
-  const lines = blank || job.photoLine ? [] : oneLine ? [gray.clone()] : preprocessPhoto(cv, gray);          // blank paper has no lines
+  const lines = blank || job.photoLine ? [] : oneLine ? [gray.clone()] : pageLines(cv, gray);          // blank paper has no lines
   gray.delete(); return lines;
 }
 
 // getCanvas(i) gives page i; count pages in total. Returns [{ name, canvas, results, score }].
-async function scorePages(job, count, getCanvas) {
-  await waitForModel(job); shown = 0;
+async function scorePages(job, count, getCanvas, which = "page") {
+  await useModel(job, which); shown = 0;
   const cv = await getCv(), t0 = performance.now(), pages = []; let winDone = 0, winTotal = 0, avgMp = 3.7;
   const spent = () => performance.now() - t0, stop = () => { if (job.cancelled) throw new Cancelled(); };
   const name = i => count > 1 ? `page ${i + 1} of ${count}` : "the page";
@@ -413,7 +436,8 @@ async function scorePages(job, count, getCanvas) {
       const r = await scoreLine(cv, ln, stop); learn("win", (performance.now() - t) / n); r.corners = ln.corners; p.results.push(r); winDone += n; stop();
     }
   } finally { pages.forEach(p => { (p.lines || []).forEach(l => l.delete()); delete p.lines; }); }
-  const found = pages.filter(p => p.results.length);   // pages without handwriting get no score
+  const found = pages.filter(p => p.results.length >= (which === "page" ? MIN_LINES : 1));   // too little handwriting: no score
+  job.short = !found.length && pages.some(p => p.results.length);
   found.forEach(p => p.score = p.results.reduce((a, r) => a + r.score, 0) / p.results.length);
   return found;
 }
@@ -426,12 +450,12 @@ async function checkImage(job, file) {
   const ctx = c.getContext("2d", { willReadFrequently: true }); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(img, 0, 0);   // white behind transparent ink
   if (job.cancelled) throw new Cancelled();
   if (labelled === "yes") { showPage({ canvas: c, results: [] }); return showLabel(file.name); }
-  const pages = await scorePages(job, 1, async () => c);
+  const pages = await scorePages(job, 1, async () => c, c.width / c.height > 4 && c.height <= 200 ? "line" : "page");   // short and wide = already one line
   if (job.photoLine) {
     headline(file.name, "Can't judge a photo of one line", "mid", "The paper isn't pure white, so this is a photo or scan. On those, the line check wrongly flags some real writers.", "Use the original digital file if there is one. Otherwise compare the writing with other work by the same person.");
     $("meter").hidden = true; reasons([]); return facts([]);
   }
-  showScores(file.name, pages, null, labelled ? ["Part of this file is labelled as AI-generated, another part is not. The label doesn't say which part."] : []);
+  showScores(file.name, pages, null, job, labelled ? ["Part of this file is labelled as AI-generated, another part is not. The label doesn't say which part."] : []);
 }
 
 async function checkPdf(job, file) {
@@ -456,13 +480,15 @@ async function checkPdf(job, file) {
     if (named) notes.push(`The file says it was made with ${named}. That can describe the PDF and not the writing in it.`);
     if (await saysAiMade(file)) notes.push("A picture inside this PDF is labelled as AI-generated. The label doesn't say which picture.");
     const n = Math.min(N, MAX_SCORED_PAGES), typed = read.reduce((a, p) => a + [...p.used.values()].reduce((x, y) => x + y, 0), 0);
-    showScores(file.name, await scorePages(job, n, async i => renderPage(job, await doc.getPage(i + 1))), { N, typed }, notes);
+    showScores(file.name, await scorePages(job, n, async i => renderPage(job, await doc.getPage(i + 1))), { N, typed }, job, notes);
   } finally { job.render?.cancel(); task.destroy(); }
 }
 
 // ---- Showing things -----------------------------------------------------------------------
-const levelOf = s => s >= threshold ? "ai" : s >= threshold / 2 ? "mid" : "";
-const wordFor = s => ({ ai: "Looks generated", mid: "Unclear", "": "Nothing found" })[levelOf(s)];
+// Pages have no "unclear" band: a real page may score right up to the threshold (highest so far 0.63).
+const levelOf = s => s >= threshold ? "ai" : kind === "line" && s >= threshold / 2 ? "mid" : "";
+const lineLevel = s => kind === "line" ? levelOf(s) : s >= lineMark ? "ai" : "";
+const wordFor = s => ({ ai: "Looks generated", mid: "Unclear", "": "Nothing found" })[lineLevel(s)];
 const FEW = 6, MAX_IMAGE_PX = 60e6, MAX_BYTES = 150e6; let current = null;
 function setState(st) {
   document.body.className = st; $("start").hidden = st !== "idle"; $("work").hidden = st !== "busy"; $("result").hidden = st !== "done";
@@ -472,7 +498,7 @@ function setState(st) {
 function showPage(p) {
   const box = $("page"), ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg"); current = p;
   svg.setAttribute("viewBox", `0 0 ${p.canvas.width} ${p.canvas.height}`); svg.setAttribute("aria-hidden", "true");
-  p.results.forEach((r, i) => { if (!r.corners) return; const g = document.createElementNS(ns, "polygon"); g.setAttribute("points", r.corners.map(c => c.map(v => v.toFixed(1)).join(",")).join(" ")); g.setAttribute("class", levelOf(r.score)); g.dataset.i = i; g.onclick = () => pick(i, true); svg.append(g); });
+  p.results.forEach((r, i) => { if (!r.corners) return; const g = document.createElementNS(ns, "polygon"); g.setAttribute("points", r.corners.map(c => c.map(v => v.toFixed(1)).join(",")).join(" ")); g.setAttribute("class", lineLevel(r.score)); g.dataset.i = i; g.onclick = () => pick(i, true); svg.append(g); });
   box.replaceChildren(p.canvas, svg);
 }
 function pick(i, jump) {
@@ -486,7 +512,7 @@ function drawLines(all) {
   if (rs.length <= FEW) list.sort((a, b) => a - b);
   $("lines").replaceChildren(...list.map(i => {
     const d = document.createElement("div"), a = document.createElement("span"), b = document.createElement("span"); d.className = "ln"; d.dataset.i = i;
-    a.textContent = `Line ${i + 1}`; b.textContent = `${wordFor(rs[i].score)}, ${rs[i].score.toFixed(2)}`; b.className = levelOf(rs[i].score);
+    a.textContent = `Line ${i + 1}`; b.textContent = `${wordFor(rs[i].score)}, ${rs[i].score.toFixed(2)}`; b.className = lineLevel(rs[i].score);
     d.append(a, drawLine(rs[i]), b); d.onmouseenter = () => pick(i); return d;
   }));
   $("more").hidden = rs.length <= FEW; $("more").textContent = all ? `Show only the ${FEW} highest` : `Show all ${rs.length} lines`; $("more").onclick = () => drawLines(!all); $("linesBox").hidden = false;
@@ -517,17 +543,21 @@ function showLabel(name) {
   headline(name, "Labelled as AI-generated", "ai", "The file carries the standard label that AI image generators add.", "The label could have been added or copied by someone, so treat it as strong evidence, not proof.");
   $("meter").hidden = true; reasons(["Label found: trained algorithmic media (IPTC and Content Credentials)."]); facts([]);
 }
-function showScores(name, pages, pdf, notes = []) {
+function showScores(name, pages, pdf, job, notes = []) {
+  if (!pages.length && job.short) {
+    headline(name, "Too little handwriting to judge", "mid", "The page check needs at least 4 lines of handwriting.", "Try a page with more writing on it.");
+    $("meter").hidden = true; reasons(notes, true); return facts([]);
+  }
   if (!pages.length) {
     headline(name, "No handwriting found", "mid", "The page looks blank, or the writing is too faint or blurred to separate into lines.", "Try a sharper photo in even light.");
     $("meter").hidden = true; reasons(notes, true); return facts([]);
   }
-  const top = pages.reduce((a, p) => p.score > a.score ? p : a), lv = levelOf(top.score), single = pages.length === 1 && !top.results[0].corners;
+  const top = pages.reduce((a, p) => p.score > a.score ? p : a), lv = levelOf(top.score), single = kind === "line";
   headline(name, { ai: "Likely AI-generated", mid: "Unclear", "": single ? "No AI signs found" : "No evidence either way" }[lv], lv,
     { ai: "The strokes look like the ones AI handwriting models produce.", mid: "Some strokes look generated, but not enough to flag it.",
-      "": single ? "The strokes in this line look like real ink to the model. Some AI models still get past it." : "This does not mean a person wrote it. On full pages the stroke check misses almost all AI handwriting." }[lv],
+      "": single ? "The strokes in this line look like real ink to the model. Some AI models still get past it." : "This does not mean a person wrote it. In a blind test on 59 AI images from the internet, the detector caught 5, and none made with GPT or Gemini." }[lv],
     lv === "ai" ? "Treat this as a reason to talk to the writer, not as proof." : single ? "Compare it with other writing by the same person." : pdf ? "Compare it with other writing by the same person." : "If it was sent as a PDF, check the original PDF. Otherwise compare it with other writing by the same person.");
-  $("meter").hidden = false; reasons(notes, true); $("meter").style.setProperty("--h", threshold * 50 + "%"); $("meter").style.setProperty("--t", threshold * 100 + "%"); $("vmark").style.left = `clamp(2px, ${top.score * 100}%, calc(100% - 2px))`;
+  $("meter").hidden = false; reasons(notes, true); $("meter").style.setProperty("--h", (single ? threshold * 50 : threshold * 100) + "%"); $("meter").style.setProperty("--t", threshold * 100 + "%"); $("vmark").style.left = `clamp(2px, ${top.score * 100}%, calc(100% - 2px))`;
   const rows = [["Score", `${top.score.toFixed(3)} (flagged from ${threshold.toFixed(3)})`], ["Lines checked", pages.reduce((a, p) => a + p.results.length, 0)]];
   if (pdf) { if (pdf.N > 1) rows.push(["Pages checked", pdf.N > pages.length ? `First ${pages.length} of ${pdf.N}` : `All ${pdf.N}`], ["Highest page", top.name]); if (!notes.length) rows.push(["Fonts", "No known handwriting font"]); if (pdf.typed > 50) rows.push(["Note", "Typed text on the page was scored too"]); }
   facts(rows);
@@ -560,4 +590,4 @@ $("samples").onclick = async e => {
 ["dragenter", "dragover"].forEach(t => addEventListener(t, e => { e.preventDefault(); $("drop").classList.add("over"); }));
 ["dragleave", "drop"].forEach(t => addEventListener(t, e => { e.preventDefault(); if (t === "drop" || !e.relatedTarget) $("drop").classList.remove("over"); }));
 addEventListener("drop", e => handle(e.dataTransfer.files[0]));
-window.hwsdDemo = { handle, ready: () => !!session };   // used by tests
+window.hwsdDemo = { handle, ready: () => !!MODELS.page.session };   // used by tests

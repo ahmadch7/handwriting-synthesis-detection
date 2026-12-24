@@ -1,10 +1,12 @@
 """Run the trained detector on a handwriting image and explain the decision.
 
-Pipeline for one image (a photo or a line crop):
-    photo -> preprocess_photo() line crops (or use the image as one line if it
-    already looks like a clean line) -> same text-height normalisation as training
-    -> 256-px windows with 50% overlap -> P(synthetic) per window -> mean per line
-    -> mean over lines.
+Two models, one job each (since 0.5.0):
+  - a page or photo: page_lines() cuts grey lines, the page model (V9) scores them, the page score is the
+    mean. It needs at least 4 lines. This is the first model that passed the pre-set rule for pages:
+    0 of 2,478 real test pages flagged. In a blind internet test it caught only 5 of 59 AI images.
+  - one clean digital line: the line model (V1), as before.
+Every line: text-height normalisation -> 256-px windows with 50% overlap -> P(synthetic) per window -> mean.
+A custom checkpoint, or mode="binary", keeps the old behaviour (V1 on black-and-white pages).
 
 Two backends, same numbers:
   - .onnx (default when installed with pip / the Claude skill): onnxruntime only,
@@ -26,7 +28,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from ..preprocess import preprocess_photo
+from ..preprocess import page_lines, preprocess_photo
 from .lines import CROP_W, normalize_text_height, on_white_paper
 
 # Locally trained checkpoint first (working in the repo with torch installed), then the
@@ -57,28 +59,37 @@ class Verdict:
     score: float | None    # None when no handwriting was found
     threshold: float
     lines: list[LineResult]
-    path: str = "line"     # "line": scored as given; "page": cut from the binarised page; "page-grey";
-                           # "line-photo": a photo of one line, which the model must not judge
+    path: str = "line"     # "line": scored as given; "page": the page model on grey lines;
+                           # "page-short": fewer than 4 lines, no verdict;
+                           # "line-photo": a photo of one line, which the model must not judge;
+                           # "page-binary", "page-grey": older ways to score a page
 
     @property
     def label(self) -> str:
         """Never says "human": a low score is not evidence that a person wrote something.
-        On the binarised page path 0 of 800 test fakes were caught (results/page_path.json),
-        so a low score there means nothing at all."""
+        On pages there is no "inconclusive" band: a real page may score up to the threshold."""
         if self.path == "line-photo":
             return "Can't judge a photo of one line"
+        if self.path == "page-short":
+            return "Too little handwriting to judge"
         if self.score is None:
             return "No handwriting found"
         if self.score >= self.threshold:
             return "Likely AI-generated"
-        if self.score >= self.threshold / 2:
+        if self.path != "page" and self.score >= self.threshold / 2:
             return "Inconclusive"
         return "No AI signs found" if self.path == "line" else "No evidence either way"
 
     @property
     def note(self) -> str:
         if self.path == "page":
-            return ("Scored as a full page. This path catches almost no AI handwriting "
+            return ("Scored as a full page. 0 of 2,478 real test pages were flagged. The model knows only some AI "
+                    "tools: it caught 5 of 59 AI images in a blind internet test and none made with GPT or Gemini "
+                    "image models, so a low score says nothing about who wrote it.")
+        if self.path == "page-short":
+            return "A page needs at least 4 lines of handwriting for a verdict."
+        if self.path == "page-binary":
+            return ("Scored as a black-and-white page. This path catches almost no AI handwriting "
                     "(0 of 800 test lines), so a low score says nothing about who wrote it.")
         if self.path == "line-photo":
             return ("The paper is not pure white, so this is a photo or scan of a single line. On such images the "
@@ -170,6 +181,14 @@ class Detector:
             threshold = json.loads(Path(metrics).read_text())["threshold_1pct_fpr_from_val"]
         self.threshold = float(threshold)
         self.ckpt = ckpt
+        self._page_model = None if custom else "not loaded"     # a custom checkpoint never mixes with the bundled one
+
+    def page_model(self):
+        """(detector, settings) for whole pages; loaded on first use."""
+        if self._page_model == "not loaded":
+            meta = json.loads((_PKG_WEIGHTS / "detector_pages.json").read_text())
+            self._page_model = (Detector(str(_PKG_WEIGHTS / "detector_pages.onnx"), threshold=meta["page_threshold"]), meta)
+        return self._page_model
 
     def _windows(self, line: np.ndarray) -> tuple[np.ndarray, list[int]]:
         w = line.shape[1]
@@ -200,25 +219,32 @@ class Detector:
             heat /= heat.max()
         return LineResult(line, float(np.mean(probs)), heat)
 
-    def analyze(self, img: np.ndarray, mode: str = "binary", kind: str = "auto") -> Verdict:
+    def analyze(self, img: np.ndarray, mode: str = "auto", kind: str = "auto") -> Verdict:
         """img: grayscale or BGR uint8. Accepts a whole photo or a single line crop.
 
-        mode="binary" (default): lines are cut from the binarised page (original behaviour).
+        mode="auto" (default): pages go to the page model; with a custom checkpoint, same as "binary".
+        mode="binary": lines are cut from the binarised page and scored by this model (up to 0.4.0).
         mode="grey": lines are found the same way but scored on their grey pixels
         (see preprocess_photo_grey); needs a threshold calibrated on grey photo lines.
 
         kind="auto" (default) treats a short, wide image as one line; "line" / "page" force the
         path. The two paths behave very differently, so Verdict.path records which one ran."""
-        if mode not in ("binary", "grey") or kind not in ("auto", "line", "page"):
+        if mode not in ("auto", "binary", "grey") or kind not in ("auto", "line", "page"):
             raise ValueError(f"unknown mode {mode!r} or kind {kind!r}")
         img = as_uint8(img)
         gray = img if img.ndim == 2 else cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
         # A short, wide image is already a line crop (e.g. a generated sample):
         # running the photo cleanup on it would only damage it.
         is_line = kind == "line" or (kind == "auto" and gray.shape[1] / gray.shape[0] > 4 and gray.shape[0] <= 200)
-        path = "line" if is_line else "page-grey" if mode == "grey" else "page"
+        path = "line" if is_line else "page-grey" if mode == "grey" else "page" if mode == "auto" and self._page_model else "page-binary"
         if int(gray.max()) - int(gray.min()) < 25:   # blank paper
             return Verdict(None, self.threshold, [], path)
+        if path == "page":
+            model, meta = self.page_model(); lines = page_lines(gray)
+            res = [model.score_line(ln) for ln in lines]
+            if len(res) < meta["min_lines"]:
+                return Verdict(None, model.threshold, res, "page-short" if res else path)
+            return Verdict(float(np.mean([r.score for r in res])), model.threshold, res, path)
         if is_line and not on_white_paper(gray):
             return Verdict(None, self.threshold, [], "line-photo")
         if is_line:

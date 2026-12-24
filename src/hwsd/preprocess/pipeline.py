@@ -212,6 +212,11 @@ def normalize_height(line: np.ndarray, height: int = TARGET_HEIGHT) -> np.ndarra
     return cv2.resize(line, (new_w, height), interpolation=interp)
 
 
+def page_lines(img: np.ndarray, min_w: int = 96) -> list[np.ndarray]:
+    """Lines of a page for the page model (V8, V9): grey pixels, without slivers and tiny fragments."""
+    return [ln for ln in preprocess_photo_grey(img, drop_slivers=True) if ln.shape[1] >= min_w]
+
+
 def preprocess_photo(img: np.ndarray) -> list[np.ndarray]:
     """Full pipeline: raw photo -> list of normalized line images."""
     binary = deskew(binarize(img))

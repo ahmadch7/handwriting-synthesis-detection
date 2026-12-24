@@ -12,6 +12,15 @@ The generator exists to give the detector a realistic adversary to train against
 
 ![Generator output: each STYLE IN line is a real handwriting sample, the lines under it are new text written in that style](docs/figures/generator_samples.png)
 
+## Where it stands
+| What you give it | AI caught | Real writing flagged |
+|---|---|---|
+| Full page, AI tools like the ones it learned from (V9) | 140 / 160 pages | 0 / 2,478 pages |
+| Full page, **blind test on images from the internet** (V9) | **5 / 59** | 0 / 62 |
+| One clean digital line (V1) | 95% One-DM, 74% unseen fonts, 6% VATr++ | 0 / 200 lines |
+
+Twelve detectors were trained; two are in use and nine failed the rules written before their tests. The sections below tell that story in order, so "the shipped detector" in the older ones means V1.
+
 ## Results
 
 The detector is a ResNet-18 trained on 64 px line images. Train, validation and test use **different writers** (IAM's writer-independent split). The flagging threshold is chosen on validation so that at most 1% of real handwriting is flagged, then applied to test without re-tuning.
@@ -102,7 +111,7 @@ VATr++ (Vanherle et al., 2024; MIT) is a transformer generator with a GAN-style 
 - **Grey-pixel scoring did not fix it.** An optional grey mode (`Detector.analyze(img, mode="grey")`) and a fifth model (V5, trained on simulated captures kept grey) were tested with thresholds set only on GNHK training photos and a rule fixed in advance. To keep real phone photos unflagged the threshold has to sit between 0.9993 and 1.0000, and then 0-2 of 20 printed fakes are caught. Photographed real handwriting and photographed print-outs of AI handwriting overlap for V1 to V5. Detecting printed fakes needs real photographed training data, not simulation. Results: `results/grey_mode.json`.
 - **Printed and re-photographed fakes** (simulated: `scripts/sim_rephoto.py`, 350 lines laid out on pages, then perspective, defocus, uneven light, noise, phone resolution and JPEG). With the app's cleanup applied, the shipped detector catches 0%. (Corrected Dec 22: this line first said the catch rate only halved, 96% -> 68% for One-DM. Between 50% and 84% of those crops had skipped the cleanup, because the app treats short, wide images as ready-made lines.) Scoring the grey photo pixels instead flags 25% of real lines, so that is not a fix.
 - **V4 trained on that capture chain** (`--photo-aug 0.5`, both classes): better on the first, mixed version of the simulated photos (AUC 0.73 -> 0.90, One-DM 80%) but 189 IMGUR5K lines and 5 real pages flagged. Binarising the training fakes exposes faint seams between pasted words, which is likely what it learned; VATr++ (no seams) barely moved.
-- The rule set before the experiments was "ship only if it catches more without flagging more real writing". None of the nine candidates (V2, V3, V3b, V3c, V4, V5, V6, V7, V8) did, so the shipped detector is unchanged. Its VATr++ blind spot, its reliance on sharpness, and printed-and-photographed fakes are the main open problems.
+- The rule set before the experiments was "ship only if it catches more without flagging more real writing". None of the nine candidates before V9 (V2, V3, V3b, V3c, V4, V5, V6, V7, V8) did.
 - **V6, real photographed training data, did not pass either.** A 20-page kit (`scripts/v6_make_kit.py`, half real and half AI on every page) was printed and photographed with one phone; all 240 lines were recovered. On 4 held-out pages V6 caught 21 of 24 printed AI lines at its validation threshold and flagged 2 of 24 real ones (AUC 0.96, V1 0.90; lines cut at their known position). That threshold is slightly optimistic: validation pages 15-16 reuse text lines from the training pages, printed again. The held-out test pages share nothing with training. Scored through the app's own line finding instead, V6 caught 17 of 24 and flagged 1 (`results/kit_app_path.json`). At the threshold that keeps other people's phone photos safe, it caught 1 of 24 and still flagged 21 of 13,418 real lines and 1 page. A whole-page average failed as well (2 of 1,324 real pages flagged). Both rules were fixed before the results: `results/v6_photo.json`, `results/grey_page_rule_v6.json`. The likely gap is real pen writing photographed by many people, which V6 never saw in training.
 - **V7, the same plus photographed pen writing from strangers, is the best model so far and still did not pass.** It adds 1,392 real lines from half of GNHK's training photos, cut out by the app's own line finder, and as many extra fakes (`scripts/v7_build.py`). The other half of those photos only set the thresholds. Both rules were fixed before training.
 
@@ -129,6 +138,36 @@ V8 fixes both weak points of V7. Every training line, real or fake, is laid out 
 | of the clean ones: One-DM, unseen fonts, CONSTANT, VATr++ (40 each) | 25, 2, 0, 0 | 40, 30, **1**, 39 |
 
 **It fails the rule and is not shipped.** The rule allows no real page to be flagged, and one was: a photo of someone's calligraphy practice. Regular, flowing penmanship is what V8 confuses with AI; the highest calibration pages are the same kind. It also misses CONSTANT, the diffusion model it never trained on, and by line it caught only 5 of 24 printed kit fakes. The phone photos of AI pages are simulated with the same kind of effects as in training, so that row is weak evidence. Results: `results/v8_pages.json`.
+
+### V9: passed the page rule, now used for full pages
+V9 adds a fourth trained-on generator (DiffBrush), more web photos, and lines whose neighbours touch them, in both classes. The rule is V8's, word for word, committed before training. The real test pages are V8's plus 689 judged pages that no model had seen.
+
+| Whole pages, same calibration pages for both | V8 | **V9** |
+|---|---|---|
+| Real pages flagged | 0 / 2,478 | **0 / 2,478** |
+| AI pages caught, clean | 70 / 160 | **140 / 160** |
+| AI pages caught, simulated phone photo | 67 / 160 | **134 / 160** |
+| of V9's clean ones: One-DM, unseen fonts, CONSTANT (never trained on), VATr++ | | 40, 34, 26, 40 of 40 |
+| Emuru, a newer generator never trained on | | **0 / 40** |
+
+The margin is narrow: the highest real page scored 0.631 and the threshold is 0.673. Pages with fewer than 4 readable lines get no verdict and are not in these counts. (V8 flags nobody here because the larger calibration set raises its threshold from its own test, which also costs it AI pages.) V9 failed the separate rule for single lines (28 of 29,520 real lines flagged, 9 of 24 printed fakes caught), so V1 still judges clean digital lines. Results: `results/v9_pages.json`.
+
+### Blind internet test: most AI handwriting out there is still missed
+One agent collected 121 images from the internet and wrote down the answers; a second agent, without the answers, ran the frozen models. The answer key's hash was committed before scoring ([protocol and log](docs/blind_test.md)).
+
+| 62 real and 59 AI images | V1 | V9 |
+|---|---|---|
+| AI images flagged | 0 / 59 | **5 / 59** |
+| Real images flagged | 0 / 62 | **0 / 62** |
+
+This is the number to remember. V9 recognises the kinds of generators it was trained on. It caught **none** of the images made with GPT, Gemini (Nano Banana) or Qwen image models and none from pen-stroke models such as OpenHand-Synth. For 43 of the 121 images it gave no verdict: 20 show a single line, which the page model does not judge, and on 23 pages or blocks it found fewer than 4 lines. It ships because it is better than V1 on pages and accused nobody, and the demo shows these numbers next to every result.
+
+### Next: V10
+1. **More kinds of AI.** Train on current image models and pen-stroke models, and hold one of each back for testing.
+2. **Find lines on real-world pages.** On 23 of 100 multi-line internet images it found fewer than 4 lines: faint, sideways, dense or ruled pages.
+3. **A second phone.** Printed fakes have been photographed with one phone only.
+4. **More margin** between the highest real page (0.631) and the threshold (0.673).
+5. **A fresh blind set**, collected the same way. The first one is used up and may not be trained on.
 
 ### Correction: photos of a single real line were wrongly flagged
 The table at the top says 0% of real lines are flagged. That holds for clean digital lines. A code review on Dec 24 asked what happens when someone photographs a page and crops out one line. Such an image skips the black-and-white cleanup, and the shipped detector flagged **98 of 5,675** lines cropped that way from real pages (44 of 798 from exam essays; some of those crops are printed question text). The model learned lines on pure white paper, and every flagged photo but two had grey paper. The demo, the package and the Claude skill now give no verdict on a single line unless its paper is pure white. That leaves 2 of 5,675 and loses none of the AI test lines (`scripts/line_crop_check.py`; the crops are drawn at random, and a second draw gave 100 before and 2 after).
@@ -169,17 +208,18 @@ The table at the top says 0% of real lines are flagged. That holds for clean dig
 **Second generator (`scripts/build_font_fakes.py`).** 13 handwriting fonts from Google Fonts (OFL/Apache licences), each rendered to look scanned: grey ink, blur, rotation, uneven baselines and random gaps. They're split into a training group (7) and a test-only group (6).
 
 ## Limitations
+- **Most AI handwriting on the internet is missed:** 5 of 59 images caught in the blind test, none from GPT, Gemini or Qwen image models. A low score means nothing.
 - **Generator quality.** One-DM misspells some words and garbles long ones (e.g. "handwriting"), and the copied style is only a moderate likeness of the writer.
-- **Possible word-seam signal.** Grad-CAM on generated lines sometimes focuses on the joins between generated words. VATr++ writes whole lines with no seams and, once trained on, is caught 99.9% of the time, so seams are not the main signal, but whole-line *diffusion* fakes are still untested.
+- **Possible word-seam signal.** Grad-CAM on generated lines sometimes focuses on the joins between generated words. VATr++ writes whole lines with no seams and, once trained on, is caught 99.9% of the time, so seams are not the main signal, but whole-line *diffusion* fakes (DiffBrush) have only been tested after training on them.
 - **Photos of one line are not judged** (see the correction above).
 - **Trade-off.** The validation-chosen threshold is cautious (0.94 for the final model). It flags no real writing but lets some fakes through: 5 of 8 fakes in the author's style were caught.
-- **Test generators.** Four generator families were tested: two diffusion models that share the Stable Diffusion VAE, fonts, and VATr++ (GAN/transformer). **The shipped detector catches only 14% of VATr++ fakes.** Pen-plotter / robot-written fakes are untested.
+- **Test generators.** Four generator families were tested: two diffusion models that share the Stable Diffusion VAE, fonts, and VATr++ (GAN/transformer). **The line model (V1) catches only 14% of VATr++ fakes.** Pen-plotter / robot-written fakes are untested.
 - **Shared assembly.** CONSTANT and One-DM words were pasted into lines by the same code, so any artifact from that step is shared by both. This could inflate the CONSTANT result.
-- **Printing and scanning.** Printed and re-photographed fakes are not caught, in simulation or in a real printed test (see above).
+- **Printing and scanning.** V9 catches simulated phone photos of AI pages, but on real photos of a printed kit it caught 9 of 24 lines. Real printed pages are barely tested.
 - **Line splitting on non-note photos.** Photos of signs or huge marker text can be cut into fragments (an underline, half a letter) that the classifier scores as AI. Pages are averaged over all lines, so no whole page was flagged, but single-line flags on such photos should be ignored.
 
 ## Public demo
-**Browser demo (`demo/index.html`, GitHub Pages).** The same ONNX model and the same preprocessing, ported to JavaScript (OpenCV.js + onnxruntime-web), run entirely in the visitor's browser, so handwriting is never uploaded. On test pages its scores match the Python package to within 0.0002, with identical line splits. A Gradio version for Hugging Face Spaces is in `space/` (Gradio Spaces now need a paid plan). The generator is left out of every public demo on purpose. Licences:
+**Browser demo (`demo/index.html`, GitHub Pages).** The same ONNX models and the same preprocessing, ported to JavaScript (OpenCV.js + onnxruntime-web), run entirely in the visitor's browser, so handwriting is never uploaded. On 15 test images its line scores match the Python package to within 0.006, with identical line splits and verdicts. A Gradio version for Hugging Face Spaces is in `space/` (Gradio Spaces now need a paid plan). The generator is left out of every public demo on purpose. Licences:
 - **IAM:** non-commercial research use, so the demo is non-commercial and ships no IAM images.
 - **One-DM:** MIT.
 - **Stable Diffusion VAE:** CreativeML OpenRAIL-M.
@@ -249,4 +289,6 @@ Code: [MIT](LICENSE). Bundled detector weights: non-commercial research and educ
 - Krishnan et al., *TextStyleBrush* / IMGUR5K handwriting dataset, 2021 (CC BY-NC 4.0).
 - Dinesh K. P., *A Multi-Session Smartphone-Scanned Handwriting Corpus for Open-Set Writer Identification*, Mendeley Data, 2026, doi:10.17632/cz8xsdyt22.1 (CC BY-NC 4.0).
 - Aladdin et al., *EWCCE-DATA: English Writing Corpus Collection and Evaluation*, Mendeley Data, 2026, doi:10.17632/cd874w6g5k.1 (CC BY 4.0).
+- Dai et al., *Beyond Isolated Words: Diffusion Brush for Handwritten Text-Line Generation* (DiffBrush), ICCV 2025.
+- Pippi et al., *Zero-Shot Styled Text Image Generation, but Make It Autoregressive* (Emuru), CVPR 2025.
 - Sber AI, *School Notebooks Dataset (EN)*, Hugging Face (MIT).

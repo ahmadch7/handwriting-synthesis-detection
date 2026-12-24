@@ -41,12 +41,12 @@
             <ul class="samples" id="samples">
               <li><button data-src="samples/handwriting-font.pdf"><b>Page typed in a handwriting font</b><span>PDF made by a script. The file check finds this one.</span></button></li>
               <li><button data-src="samples/ai-line.png"><b>One line of AI handwriting</b><span>Image from a diffusion model. The stroke check finds this one.</span></button></li>
-              <li><button data-src="samples/ai-handwriting-page.pdf"><b>Full page of AI handwriting</b><span>PDF from the same model. The detector currently misses this.</span></button></li>
+              <li><button data-src="samples/ai-handwriting-page.pdf"><b>Full page of AI handwriting</b><span>PDF from the same model. The stroke check finds this one.</span></button></li>
             </ul>
           </section>
           <section>
             <h2>What gets checked</h2>
-            <p class="flush">The file comes first: is the page typed in a handwriting font, and did a program fake the wobble of a hand? If the file says nothing, a neural network scores the strokes of each line.</p>
+            <p class="flush">The file comes first: is the page typed in a handwriting font, and did a program fake the wobble of a hand? If the file says nothing, a neural network scores the strokes. It knows a few AI handwriting tools and misses most others.</p>
           </section>
         </div>
 
@@ -79,7 +79,7 @@
 
     <section class="trust">
       <h2>How far to trust the result</h2>
-      <p>Never use this as the only evidence against a person. A clean result does not prove that someone wrote the page by hand.</p>
+      <p>Never use this as the only evidence against a person. A clean result does not prove that someone wrote the page by hand: in a blind test on images picked from the internet, the page check caught 5 of 59 AI images and none made with GPT, Gemini or Qwen.</p>
       <div class="scroll"><table>
         <thead><tr><th>What you upload</th><th>AI or typed writing found</th><th>Real writing wrongly flagged</th></tr></thead>
         <tbody>
@@ -87,14 +87,15 @@
           <tr><th>PDF where a script faked the handwriting</th><td>Found when the lines have the small random tilts scripts add</td><td>0 of 4 PDFs typed the normal way (small test)</td></tr>
           <tr><th>Clean digital image of one line</th><td>95% from One-DM, 74% from unseen fonts, 6% from VATr++</td><td>0 of 200 lines</td></tr>
           <tr><th>Photo or scan of one line</th><td>Not judged</td><td>Not judged. Without this rule, 98 of 5,675 lines</td></tr>
-          <tr><th>Full page, scan or screenshot</th><td>Almost none: 0 of 800 AI lines placed on a page</td><td>0 of 1,623 pages</td></tr>
-          <tr><th>Phone photo of a printed fake</th><td>None in a real test</td><td>0 in the same test</td></tr>
+          <tr><th>Full page, tools like the ones it learned from</th><td>140 of 160 pages, 134 of 160 after a simulated phone photo</td><td>0 of 2,478 pages</td></tr>
+          <tr><th>Full page, AI images from the internet</th><td>5 of 59 (23 more got no verdict)</td><td>0 of 62 (20 got no verdict)</td></tr>
+          <tr><th>Phone photo of a printed fake</th><td>Not tested enough: 9 of 24 lines in a small test</td><td>1 of 24 lines in the same test</td></tr>
         </tbody>
       </table></div>
     </section>
   </main>
 
-  <footer>Made by Ahmad Chahoud, Electronic Systems Engineering, Conestoga College. The model is a ResNet-18 trained on IAM handwriting (non-commercial research use) against One-DM and font fakes. Code, method and technical report are on <a href="https://github.com/ahmadch7/handwriting-synthesis-detection">GitHub</a>.</footer>
+  <footer>Made by Ahmad Chahoud, Electronic Systems Engineering, Conestoga College. The models are ResNet-18s trained on public handwriting datasets (IAM, GNHK, CVL, IMGUR5K; non-commercial research use) against output from handwriting generators and fonts. Code, method and technical report are on <a href="https://github.com/ahmadch7/handwriting-synthesis-detection">GitHub</a>.</footer>
 </div>
 
 <script src="vendor/ort/ort.wasm.min.js"></script>

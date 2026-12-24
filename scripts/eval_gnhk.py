@@ -95,7 +95,7 @@ def main() -> None:
     for i, row in df.iterrows():
         img = decode(row["image"])
         region = row["filename"].split("_")[1] if row["filename"].count("_") >= 2 else "?"
-        v = det.analyze(img)
+        v = det.analyze(img, mode="binary")   # the app up to 0.4.0
         pages.append({"filename": row["filename"], "split": row["split"], "region": region,
                       "score": v.score or 0.0, "label": v.label, "n_lines_found": len(v.lines)})
         for idx, nw, ln in gt_lines(img, json.loads(row["annotations"])):
