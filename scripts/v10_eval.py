@@ -5,7 +5,8 @@ PASS RULE, committed on Dec 24, 2026 before V10 was trained.
   highest calibration page score + 0.5 in log-odds; pages with fewer than 4 lines get no verdict. V9 gets a new threshold
   the same way, because the new line finder makes it judge pages it used to skip.
   V10 replaces V9 only if ALL hold
-    (a) 0 real test pages flagged: V9's sets, the newly readable pages in them, and the new web pages
+    (a) 0 real test pages flagged: V9's sets, the newly readable pages in them, the new web pages, and 80 pages of real
+        tablet handwriting (40 clean, 40 as simulated photos; writers not in training)
     (b) more than half of the same 160 clean AI pages caught, and at least 130 of them (V9 caught 140: a small loss is
         allowed, a trade of old tools for new ones is not)
     (c) the same for their simulated phone photos (V9 134; at least 124)
@@ -30,8 +31,8 @@ from hwsd.preprocess import page_lines
 
 LOG = Path("outputs/v10"); CSV = LOG / "scores.csv"; OUT = Path("results/v10_pages.json")
 MODELS = {"v10": ("checkpoints/detector_v10.pt", "outputs/v10/metrics.json"), "v9": n.MODELS["v9"]}
-CAL, OLD, NEW = n.CAL + ["cal_web"], n.OLD + n.NEW, ["web_test"]
-GENS = {**n.GENS, "strokes_new": "data/m15_strokes/test/fake"}
+CAL, OLD, NEW = n.CAL + ["cal_web"], n.OLD + n.NEW, ["web_test", "clean_tablet_real", "photo_tablet_real"]
+GENS = {**n.GENS, "strokes_new": "data/m15_strokes/test/fake", "tablet_real": "data/m15_strokes/real_test/real"}
 AI_SETS = ("ai_google", "ai_known_tools")
 
 
@@ -47,7 +48,7 @@ def extra(add, cvl, read):
 
 
 def judge():
-    need = {"cal_imgur2": 1200, "imgur_val": 700, "lab_records2": 200, "cal_web": 100, "web_test": 200, "ai_google": 20}
+    need = {"cal_imgur2": 1200, "imgur_val": 700, "lab_records2": 200, "cal_web": 100, "web_test": 200, "clean_tablet_real": 40, "photo_tablet_real": 40, "ai_google": 20}
     e.judge(MODELS, CSV, "v10", CAL, OLD, NEW, need, report=("diffbrush", "emuru", "strokes_new"), rule=__doc__.split("PASS RULE, ")[1])      # writes OUT
     out = json.loads(OUT.read_text()); d = pd.read_csv(CSV, low_memory=False, dtype={"item": str})
     for k, r in out["models"].items():

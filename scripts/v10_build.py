@@ -4,7 +4,8 @@ python scripts/v10_build.py      (after the collectors; needs data/ai_pages, dat
 
   fake  pages from general image models (ChatGPT and others). Gemini / Nano Banana pages are NEVER trained on: they
         are the test for "a tool it has not seen". Lines from one pen-stroke generator; another one is test-only.
-  real  new pages from the web, and the kit photographed a second time.
+  real  new pages from the web, the kit photographed a second time, and real tablet handwriting (pen coordinates of real
+        writers) drawn by the same renderer as the pen-stroke fakes, so that clean digital ink is not "AI" by itself.
   both  "recaptures": the same page at the size, blur and JPEG quality of a picture sent by chat. Without them small
         soft pages would be mostly AI and the model would learn size instead of writing. And lines cut by the new
         rescue path (faint, tilted, crowded pages), from both classes.
@@ -195,6 +196,8 @@ def main():
                         cv2.imwrite(str(OUT / split / m.label / f"kitb{m.page:02d}{m.row:02d}_{j}_d{d}.png"), ln)
         st = sorted(Path("data/m15_strokes/train/fake").glob("*.png")); random.Random("v10-st").shuffle(st); c = int(0.9 * len(st))
         b.via_pages(st[:c] if tr else st[c:], fake, "stroke", f"v10-stroke-{split}")
+        ink = sorted(Path("data/m15_strokes/real_train/real").glob("*.png")); ws = sorted({writer(p) for p in ink}); random.Random("v10-ink").shuffle(ws); vw = set(ws[:max(1, len(ws) // 10)])
+        b.via_pages([p for p in ink if (writer(p) in vw) != tr], real, "ink", f"v10-ink-{split}")
         # Faint, crowded, tilted pages for the rescue path, the same recipe for both classes.
         for lab, src in (("real", [f"data/m5_mix/{split}/real"]), ("fake", [f"data/m5_mix/{split}/fake", f"data/m6_vatr/{split}/fake", f"data/m13_diffbrush/{split}/fake"])):
             fs = [p for d in src for p in sorted(Path(d).glob("*.png"))]; random.Random("v10-hard").shuffle(fs); hard(fs[:2000 if tr else 200], OUT / split / lab, f"v10-hard-{split}-{lab}")
@@ -255,11 +258,17 @@ def tight(ims, r):
     return page
 
 
+def writer(p):
+    """<dataset>_w<id>_...png -> dataset and writer."""
+    return "_".join(p.name.split("_w")[0:1]) + "_w" + p.name.split("_w", 1)[1].split("_")[0]
+
+
 def strokes():
-    """Pen-stroke lines at the 64 px height every other generator folder has: data/m15_strokes/{train,test}/fake."""
-    for s in ("train", "test"):
-        out = Path(f"data/m15_strokes/{s}/fake"); shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True); n = 0
-        for p in sorted((STROKES / s).rglob("*.png")):
+    """Pen-stroke lines at the 64 px height every other generator folder has: data/m15_strokes/{train,test}/fake (AI) and
+    data/m15_strokes/{real_train,real_test}/real (real people on tablets, same renderer)."""
+    for s, src, lab, least in (("train", "train", "fake", 1000), ("test", "test", "fake", 400), ("real_train", "real_ink/train", "real", 800), ("real_test", "real_ink/test", "real", 400)):
+        out = Path(f"data/m15_strokes/{s}/{lab}"); shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True); n = 0
+        for p in sorted((STROKES / src).rglob("*.png")):
             g = grey(p)
             if g is None:
                 continue
@@ -269,7 +278,8 @@ def strokes():
             g = g[max(ys.min() - 4, 0):ys.max() + 5, max(xs.min() - 4, 0):xs.max() + 5]; g = cv2.resize(g, (max(1, round(g.shape[1] * 64 / g.shape[0])), 64), interpolation=cv2.INTER_AREA)
             if g.shape[1] >= 128:
                 cv2.imwrite(str(out / f"{p.parent.name}_{p.stem}.png"), g); n += 1
-        print("strokes", s, n, flush=True); assert n >= (1000 if s == "train" else 400), "too few pen-stroke lines"
+        print("strokes", s, n, flush=True); assert n >= least, "too few pen-stroke lines"
+    a, c = ({writer(p) for p in Path(f"data/m15_strokes/real_{s}/real").iterdir()} for s in ("train", "test")); assert not a & c, "a tablet writer is in training and test"
 
 
 if __name__ == "__main__":
