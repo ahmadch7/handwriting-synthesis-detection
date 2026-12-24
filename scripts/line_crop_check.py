@@ -62,9 +62,8 @@ def main():
         for p in some(sorted(Path(d).glob("*.png")), 300):
             put(s, p.name, cv2.imread(str(p), 0))
     for s, items in sets.items():
-        r = random.Random(s)
         with ThreadPoolExecutor(3) as ex:
-            for item, crops in ex.map(lambda it: (it[0], raw_line_crops(it[1](), 4, r)), items):
+            for item, crops in ex.map(lambda it: (it[0], raw_line_crops(it[1](), 4, random.Random(f"{s}/{it[0]}"))), items):
                 for c in crops:
                     put(s, item, c)
         print(s, len(rows), flush=True)
