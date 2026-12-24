@@ -25,7 +25,14 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--count", type=int, default=420); ap.add_argument("--repo", default="third_party/Emuru"); a = ap.parse_args()
     sys.path.insert(0, a.repo)
     from models.emuru import Emuru
-    model = Emuru.from_pretrained("blowing-up-groundhogs/emuru").cuda().eval()
+    from huggingface_hub import snapshot_download
+    from safetensors import safe_open
+    local = snapshot_download("blowing-up-groundhogs/emuru", allow_patterns=["*.safetensors", "*.json"])
+    # One scalar is stored with shape [1] but declared as []: newer transformers skip it, so it is copied by hand.
+    model = Emuru.from_pretrained(local, ignore_mismatched_sizes=True)
+    with safe_open(f"{local}/model.safetensors", "pt") as f:
+        model.padding_token_threshold.data = f.get_tensor("padding_token_threshold").reshape(())
+    model = model.cuda().eval()
     text_of = {r["filename"]: r["text"] for r in csv.DictReader(open("data/iam/test/labels.csv", encoding="utf-8"))}
     rows = [json.loads(x) for x in open("data/m3/test/fake.jsonl", encoding="utf-8")][:a.count]
     out = Path("data/m14_emuru/test/fake"); out.mkdir(parents=True, exist_ok=True); log = open(out.parent / "fake.jsonl", "a", encoding="utf-8"); t0 = time.time()
