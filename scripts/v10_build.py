@@ -269,10 +269,13 @@ def writer(p):
 def strokes():
     """Pen-stroke lines at the 64 px height every other generator folder has: data/m15_strokes/{train,test}/fake (AI) and
     data/m15_strokes/{real_train,real_test}/real (real people on tablets, same renderer)."""
+    m = pd.read_csv(STROKES / "manifest.csv", keep_default_na=False, dtype=str); held_w = {p.stem.split("_w")[1].split("_")[0] for p in (STROKES / "real_ink/test").rglob("*.png")}
+    # text2ink lines without smoothing have stair steps no pen makes; others copy a tablet writer who is in the test
+    skip = {f for f, t in zip(m.file, m["style"]) if "own_smooth=0" in t or ("brush:" in t and t.split("brush:")[1].split(";")[0] in held_w)}; print("  AI strokes skipped", sum(f.startswith("train2/") for f in skip))
     for s, src, lab, least in (("train", "train2", "fake", 1000), ("test", "train/sjvasquez", "fake", 400), ("real_train", "real_ink/train", "real", 800), ("real_test", "real_ink/test", "real", 400)):
         out = Path(f"data/m15_strokes/{s}/{lab}"); shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True); n = 0
         for p in sorted((STROKES / src).rglob("*.png")):
-            g = grey(p)
+            g = None if p.relative_to(STROKES).as_posix() in skip else grey(p)
             if g is None:
                 continue
             ys, xs = np.where(g < 200)
