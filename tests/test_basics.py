@@ -89,3 +89,14 @@ def test_rescue_finds_nothing_on_grain_and_blank_paper():
     grain = np.clip(200 + r.normal(0, 14, (900, 1200)), 0, 255).astype(np.uint8)
     assert len(page_lines(grain, rescue=True)) < 4
     assert page_lines(np.full((900, 1200), 240, np.uint8), rescue=True) == []
+
+
+def test_rescue_survives_two_strips_of_very_different_height(monkeypatch):
+    """Crashed on a real page while building V10's data."""
+    from hwsd.preprocess import pipeline
+    page = np.full((800, 1400), 245, np.uint8)
+    for y, h in ((100, 14), (300, 245)):
+        for x in range(120, 1260, 40):
+            cv2.line(page, (x, y), (x + 14, y + h), 20, 4)
+    monkeypatch.setattr(pipeline, "_valley_spans", lambda rows: ([(60, 200), (220, 740)], 0.9))
+    assert isinstance(pipeline.rescue_lines(page), list)

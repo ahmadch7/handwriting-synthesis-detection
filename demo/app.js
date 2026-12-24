@@ -254,8 +254,8 @@ function rescueLines(cv, gray0) {
         }
         lab.delete(); st.delete(); ce.delete();
       }
+      if (cand.length) { const med = median(cand.map(q => q.h)); cand = cand.filter(q => 0.5 * med <= q.h && q.h <= 1.8 * med); }
       if (cand.length) {
-        const med = median(cand.map(q => q.h)); cand = cand.filter(q => 0.5 * med <= q.h && q.h <= 1.8 * med);
         const hist = new Uint32Array(256), d = ink2.data, f = f8.data; let nd = 0; for (const q of cand) for (let y = q.y; y < q.y + q.h; y++) for (let x = q.x; x < q.x + q.w; x++) if (d[y*W + x]) { hist[f[y*W + x]]++; nd++; }
         const kth = i => { let s2 = 0; for (let v = 0; v < 256; v++) { s2 += hist[v]; if (s2 > i) return v; } return 255; }, p10 = (nd - 1) * 0.1, i10 = Math.floor(p10), dark = kth(i10) + (kth(Math.min(i10 + 1, nd - 1)) - kth(i10)) * (p10 - i10);
         const span = Math.max(...cand.map(q => q.y + q.h)) - Math.min(...cand.map(q => q.y)), overlap = cand.reduce((s2, q) => s2 + q.h, 0) > 1.6 * span, inside = Math.min(cand.reduce((s2, q) => s2 + q.on, 0) / Math.max(all, 1), 1);

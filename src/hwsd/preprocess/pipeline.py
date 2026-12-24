@@ -342,6 +342,8 @@ def rescue_lines(gray: np.ndarray, max_side: int = 2200) -> list[tuple[np.ndarra
                 continue
             med = float(np.median([q[0] for q in cand]))
             cand = [q for q in cand if 0.5 * med <= q[0] <= 1.8 * med]
+            if not cand:                     # two strips of very different height: neither is near the median
+                continue
             # half of the rows must be writing, or it is a picture that happens to have a few stripes
             inside = sum(int(ink2[b[1]:b[1] + b[3], b[0]:b[0] + b[2]].sum()) for _, b, _ in cand) / max(int(ink2.sum()), 1)
             dark = np.concatenate([f8[b[1]:b[1] + b[3], b[0]:b[0] + b[2]][ink2[b[1]:b[1] + b[3], b[0]:b[0] + b[2]] > 0] for _, b, _ in cand])
