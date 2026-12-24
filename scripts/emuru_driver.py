@@ -37,10 +37,12 @@ def main():
     assert not res.unexpected_keys and all("embed_tokens" in k or "lm_head" in k for k in res.missing_keys), res
     model = model.cuda().eval()
     text_of = {r["filename"]: r["text"] for r in csv.DictReader(open("data/iam/test/labels.csv", encoding="utf-8"))}
-    rows = [json.loads(x) for x in open("data/m3/test/fake.jsonl", encoding="utf-8")][:a.count]
+    rows = [json.loads(x) for x in open("data/m3/test/fake.jsonl", encoding="utf-8")]
     out = Path("data/m14_emuru/test/fake"); out.mkdir(parents=True, exist_ok=True); log = open(out.parent / "fake.jsonl", "a", encoding="utf-8"); t0 = time.time()
     for n, r in enumerate(rows, 1):
         f = out / f"{r['id']}.png"; src = Path(r["style_src"]).name
+        if len(list(out.glob("*.png"))) >= a.count:
+            break
         if f.exists():
             continue
         im = cv2.imread(f"data/iam/test/{src}", 0); im = cv2.resize(im, (round(im.shape[1] * 64 / im.shape[0]), 64), interpolation=cv2.INTER_AREA)
@@ -55,7 +57,7 @@ def main():
         cv2.imwrite(str(f), whiten_background(g[:, max(xs[0] - 6, 0):xs[-1] + 7]))
         log.write(json.dumps({"id": r["id"], "style_src": src, "text": r["text"], "generator": "emuru", "synthetic": True}) + "\n"); log.flush()
         if n % 40 == 0:
-            print(f"{n}/{len(rows)}  {(time.time() - t0) / n:.1f} s/line", flush=True)
+            print(f"{n} tried  {(time.time() - t0) / n:.1f} s/line", flush=True)
     print("EMURU_DONE", len(list(out.glob("*.png"))), flush=True)
 
 
