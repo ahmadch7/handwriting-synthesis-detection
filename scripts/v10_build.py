@@ -3,7 +3,8 @@
 python scripts/v10_build.py      (after the collectors; needs data/ai_pages, data/ai_strokes, data/real_web, data/v6_photo_b)
 
   fake  pages from general image models (ChatGPT and others). Gemini / Nano Banana pages are NEVER trained on: they
-        are the test for "a tool it has not seen". Lines from one pen-stroke generator; another one is test-only.
+        are the test for "a tool it has not seen". Lines from two pen-stroke generators (text2ink, a stroke diffusion
+        model); a third one (the Graves RNN of sjvasquez) is test-only.
   real  new pages from the web, the kit photographed a second time, and real tablet handwriting (pen coordinates of real
         writers) drawn by the same renderer as the pen-stroke fakes, so that clean digital ink is not "AI" by itself.
   both  "recaptures": the same page at the size, blur and JPEG quality of a picture sent by chat. Without them small
@@ -30,6 +31,7 @@ from hwsd.preprocess import page_lines
 OUT, LOG = Path("data/v10"), Path("outputs/v10")
 AI, WEB, STROKES, KITB = Path("data/ai_pages"), Path("data/real_web"), Path("data/ai_strokes"), Path("data/v6_photo_b")
 HELD_OUT = ("gemini", "nano", "banana", "imagen", "imagefx", "whisk", "google", "notebooklm")      # Google's image models: test only
+CAP = 45      # training pages per tool
 UNKNOWN = ("", "unknown", "other", "mixed", "ai", "various")      # could be Google's: neither trained on nor tested
 CAL_ONLY = ("notes_bank", "humynlabs")      # real pages whose rights are unclear: they may help set the threshold but are not trained on
 EXT = {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".tif", ".tiff"}
@@ -112,7 +114,7 @@ def ai_pages():
     with open(AI / "web/manifest.csv", encoding="utf-8-sig", newline="") as f:
         for r in csv.DictReader(f):
             p = AI / "web" / r["file"].replace("\\", "/")
-            if p.exists():
+            if p.exists() and "DOUBT" not in r["why_ai"]:                  # the collector was not sure these are AI
                 out.append((r["tool"].strip().lower(), p))
     return out
 
@@ -153,8 +155,8 @@ def split_lists():
         by.setdefault(tool[str(p)], []).append(p)
     L = {"ai_train": [], "ai_val": [], "ai_test_seen": []}      # per tool 75% train, 10% val, 15% test. Pages of one source sit on both sides, so ai_test_seen is optimistic
     for t, ps in sorted(by.items()):
-        r.shuffle(ps); n = len(ps); a, c = round(0.75 * n), round(0.85 * n)
-        L["ai_train"] += ps[:a]; L["ai_val"] += ps[a:c]; L["ai_test_seen"] += ps[c:]
+        r.shuffle(ps); n = len(ps); a, c = round(0.75 * n), round(0.85 * n); a0 = min(a, CAP)      # half of the web pages are Flux: no tool may dominate
+        L["ai_train"] += ps[:a0]; L["ai_val"] += ps[a:c]; L["ai_test_seen"] += ps[c:]
     who = {str(p): f"{q}|{w}" if w.strip() else str(p) for p, q, w in zip(man.p, man.source, man.writer if "writer" in man else [""] * len(man))}      # one writer, one role
     groups = sorted({who[str(p)] for p in web["train"]}); r.shuffle(groups); n = len(groups); role = {g: "web_train" if i < 0.5 * n else "web_val" if i < 0.57 * n else "web_cal" for i, g in enumerate(groups)}
     L.update(web_train=[], web_val=[], web_cal=[], web_test=web["test"], ai_test_new=google)
@@ -267,7 +269,7 @@ def writer(p):
 def strokes():
     """Pen-stroke lines at the 64 px height every other generator folder has: data/m15_strokes/{train,test}/fake (AI) and
     data/m15_strokes/{real_train,real_test}/real (real people on tablets, same renderer)."""
-    for s, src, lab, least in (("train", "train", "fake", 1000), ("test", "test", "fake", 400), ("real_train", "real_ink/train", "real", 800), ("real_test", "real_ink/test", "real", 400)):
+    for s, src, lab, least in (("train", "train2", "fake", 1000), ("test", "train/sjvasquez", "fake", 400), ("real_train", "real_ink/train", "real", 800), ("real_test", "real_ink/test", "real", 400)):
         out = Path(f"data/m15_strokes/{s}/{lab}"); shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True); n = 0
         for p in sorted((STROKES / src).rglob("*.png")):
             g = grey(p)
