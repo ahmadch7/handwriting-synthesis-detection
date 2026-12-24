@@ -51,13 +51,13 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--split", default="train"); ap.add_argument("--count", type=int, default=1500)
     ap.add_argument("--batch", type=int, default=6); ap.add_argument("--steps", type=int, default=50)
     ap.add_argument("--repo", default="third_party/DiffBrush"); ap.add_argument("--weights", default="third_party/DiffBrush/model_zoo/diffbrush.pt")
-    ap.add_argument("--vae", default="third_party/One-DM/model_zoo/stable-diffusion-v1-5"); a = ap.parse_args()
+    ap.add_argument("--vae", default="stable-diffusion-v1-5/stable-diffusion-v1-5"); a = ap.parse_args()
     from diffusers import AutoencoderKL
 
     from hwsd.generator.base import whiten_background
     root = Path.cwd(); out = root / "data/m13_diffbrush" / a.split / "fake"; out.mkdir(parents=True, exist_ok=True)
     todo = [j for j in jobs({"val": "validation"}.get(a.split, a.split), a.count) if not (out / f"{j['id']}.png").exists()]
-    weights, vae_dir = Path(a.weights).resolve(), Path(a.vae).resolve()
+    weights = Path(a.weights).resolve(); vae_dir = str(Path(a.vae).resolve()) if Path(a.vae).exists() else a.vae
     sys.path.insert(0, str(Path(a.repo).resolve())); os.chdir(a.repo)
     # Its constructor downloads ImageNet weights that the checkpoint then overwrites: build plain networks instead.
     import torchvision.models as tvm
@@ -73,7 +73,7 @@ def main():
                     channel_mult=(1, 1), num_heads=4, context_dim=512, nb_classes=496)
     if a.weights != "random":
         net.load_state_dict(torch.load(weights, map_location="cpu", weights_only=True))
-    net = net.to(dev).eval(); vae = AutoencoderKL.from_pretrained(str(vae_dir), subfolder="vae").to(dev).eval(); dif = Diffusion(device=dev)
+    net = net.to(dev).eval(); vae = AutoencoderKL.from_pretrained(vae_dir, subfolder="vae").to(dev).eval(); dif = Diffusion(device=dev)
     os.chdir(root); log = open(out.parent / "fake.jsonl", "a", encoding="utf-8"); t0 = time.time(); made = 0
     todo.sort(key=lambda j: len(j["text"]))                                   # lines of equal length share a batch, so no padding
     i = 0
