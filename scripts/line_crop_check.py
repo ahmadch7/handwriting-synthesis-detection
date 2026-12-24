@@ -16,7 +16,7 @@ import numpy as np
 import pandas as pd
 
 from hwsd.detector.infer import Detector
-from hwsd.detector.lines import normalize_text_height
+from hwsd.detector.lines import normalize_text_height, on_white_paper
 from hwsd.preprocess.pipeline import binarize, estimate_skew_deg
 from v8_eval import folder, gnhk
 
@@ -56,7 +56,7 @@ def main():
     D = Detector(); rows = []
 
     def put(s, item, ln):
-        p, q = quality(ln); rows.append({"set": s, "item": item, "score": D.score_line(ln).score, "paper": p, "sharp": q})
+        p, q = quality(ln); rows.append({"set": s, "item": item, "score": D.score_line(ln).score, "paper": p, "sharp": q, "judged": on_white_paper(ln)})
     for s, d in {"ai_val_mix": "data/m5_mix/val/fake", "ai_val_vatr": "data/m6_vatr/val/fake", "ai_onedm": "data/m5_mix/test/fake", "ai_fonts_unseen": "data/m5_fontB/test/fake",
                  "ai_constant": "data/m5_constant/test/fake", "iam_test": "data/m5_mix/test/real"}.items():
         for p in some(sorted(Path(d).glob("*.png")), 300):
@@ -72,7 +72,9 @@ def main():
     d = pd.DataFrame(rows)
     for s, g in d.groupby("set", sort=False):
         f = g[g.score >= D.threshold]
-        print(f"{s:18s} lines {len(g):5d}  flagged {len(f):4d} ({100 * len(f) / len(g):.1f}%)  paper p5/p50 {g.paper.quantile(.05):.0f}/{g.paper.median():.0f}  sharp p5/p50/p95 {g.sharp.quantile(.05):.2f}/{g.sharp.median():.2f}/{g.sharp.quantile(.95):.2f}")
+        print(f"{s:18s} lines {len(g):5d}  flagged {len(f):4d} ({100 * len(f) / len(g):.1f}%)  after the white-paper check {int(f.judged.sum())}  paper p5/p50 {g.paper.quantile(.05):.0f}/{g.paper.median():.0f}  sharp p5/p50/p95 {g.sharp.quantile(.05):.2f}/{g.sharp.median():.2f}/{g.sharp.quantile(.95):.2f}")
+    t = d[d.set.isin(["gnhk_test", "imgur_test", "cvl_test", "lab_records", "exam_essays", "school_notebooks"])]; f = t[t.score >= D.threshold]
+    print(f"TEST {len(t)} real lines, flagged {len(f)}, after the check {int(f.judged.sum())}")
 
 
 if __name__ == "__main__":
