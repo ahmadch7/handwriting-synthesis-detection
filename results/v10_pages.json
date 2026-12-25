@@ -1,0 +1,451 @@
+{
+ "rule": "committed on Dec 24, 2026 before V10 was trained.\n  Pages are read with the new line finder (page_lines with rescue=True) for both models. Threshold as for V8 and V9:\n  highest calibration page score + 0.5 in log-odds; pages with fewer than 4 lines get no verdict. V9 gets a new threshold\n  the same way, because the new line finder makes it judge pages it used to skip.\n  V10 replaces V9 only if ALL hold\n    (a) 0 real test pages flagged: V9's sets, the newly readable pages in them, the new web pages, and 80 pages of real\n        tablet handwriting (40 clean, 40 as simulated photos; writers not in training)\n    (b) more than half of the same 160 clean AI pages caught, and at least 130 of them (V9 caught 140: a small loss is\n        allowed, a trade of old tools for new ones is not)\n    (c) the same for their simulated phone photos (V9 134; at least 124)\n    (d) it catches more Google image-model pages (Gemini, Nano Banana: never trained on) than V9\n  GOAL, reported either way: more than half of those Google pages caught.\n  Reported, not part of the rule: new pages from image models it knows (optimistic: other pages of the same collections\n  were trained on), pen strokes from a generator it never saw, Emuru,\n  DiffBrush, and the printed kit photographed twice (pages 17-20).\nThe blind internet sets are not touched here. A separate agent runs them after this rule is decided.",
+ "unreadable": {},
+ "models": {
+  "v10": {
+   "page_threshold": 0.6741068535166647,
+   "calibration_page_max": 0.5564629068598151,
+   "calibration_pages": 3234,
+   "line_threshold": 0.9544126987457275,
+   "real_pages": {
+    "cal_gnhk": {
+     "judged": 243,
+     "of": 258,
+     "flagged": 0,
+     "max": 0.408
+    },
+    "cal_imgur": {
+     "judged": 1000,
+     "of": 1461,
+     "flagged": 0,
+     "max": 0.556
+    },
+    "cal_cvl": {
+     "judged": 351,
+     "of": 360,
+     "flagged": 0,
+     "max": 0.377
+    },
+    "cal_imgur2": {
+     "judged": 952,
+     "of": 1377,
+     "flagged": 0,
+     "max": 0.539
+    },
+    "cal_web": {
+     "judged": 688,
+     "of": 697,
+     "flagged": 0,
+     "max": 0.496
+    },
+    "web_test": {
+     "judged": 793,
+     "of": 799,
+     "flagged": 0,
+     "max": 0.4
+    },
+    "clean_tablet_real": {
+     "judged": 40,
+     "of": 40,
+     "flagged": 0,
+     "max": 0.326
+    },
+    "photo_tablet_real": {
+     "judged": 40,
+     "of": 40,
+     "flagged": 0,
+     "max": 0.352
+    },
+    "gnhk_test": {
+     "judged": 166,
+     "of": 172,
+     "flagged": 0,
+     "max": 0.533
+    },
+    "imgur_test": {
+     "judged": 590,
+     "of": 819,
+     "flagged": 0,
+     "max": 0.451
+    },
+    "cvl_test": {
+     "judged": 706,
+     "of": 722,
+     "flagged": 0,
+     "max": 0.376
+    },
+    "friends": {
+     "judged": 12,
+     "of": 12,
+     "flagged": 0,
+     "max": 0.37
+    },
+    "ahmad": {
+     "judged": 31,
+     "of": 34,
+     "flagged": 0,
+     "max": 0.149
+    },
+    "lab_records": {
+     "judged": 203,
+     "of": 238,
+     "flagged": 0,
+     "max": 0.46
+    },
+    "exam_essays": {
+     "judged": 199,
+     "of": 200,
+     "flagged": 0,
+     "max": 0.532
+    },
+    "school_notebooks": {
+     "judged": 90,
+     "of": 90,
+     "flagged": 0,
+     "max": 0.228
+    },
+    "imgur_val": {
+     "judged": 530,
+     "of": 775,
+     "flagged": 0,
+     "max": 0.415
+    },
+    "lab_records2": {
+     "judged": 241,
+     "of": 285,
+     "flagged": 0,
+     "max": 0.589
+    },
+    "clean_iam_real": {
+     "judged": 40,
+     "of": 40,
+     "flagged": 0,
+     "max": 0.261
+    },
+    "photo_iam_real": {
+     "judged": 40,
+     "of": 40,
+     "flagged": 0,
+     "max": 0.564
+    }
+   },
+   "real_lines": {
+    "cal_gnhk": "3/2811",
+    "cal_imgur": "14/9812",
+    "cal_cvl": "0/2778",
+    "cal_imgur2": "14/9062",
+    "cal_web": "3/10030",
+    "web_test": "7/12598",
+    "clean_tablet_real": "1/398",
+    "photo_tablet_real": "1/359",
+    "gnhk_test": "3/1902",
+    "imgur_test": "7/5488",
+    "cvl_test": "0/5553",
+    "friends": "2/246",
+    "ahmad": "1/364",
+    "lab_records": "0/3623",
+    "exam_essays": "1/3151",
+    "school_notebooks": "0/1806",
+    "imgur_val": "5/4998",
+    "lab_records2": "3/4481",
+    "clean_iam_real": "1/387",
+    "photo_iam_real": "3/354"
+   },
+   "ai_pages": {
+    "onedm": {
+     "clean": "40/40",
+     "photo": "40/40"
+    },
+    "fonts_unseen": {
+     "clean": "36/40",
+     "photo": "32/40"
+    },
+    "constant": {
+     "clean": "18/40",
+     "photo": "15/40"
+    },
+    "vatr": {
+     "clean": "40/40",
+     "photo": "40/40"
+    },
+    "diffbrush": {
+     "clean": "40/40",
+     "photo": "40/40"
+    },
+    "emuru": {
+     "clean": "1/40",
+     "photo": "8/40"
+    },
+    "strokes_new": {
+     "clean": "11/40",
+     "photo": "20/40"
+    }
+   },
+   "page_rule": {
+    "real_flagged": {
+     "new": 0,
+     "old": 0
+    },
+    "real_judged": {
+     "new": 873,
+     "old": 2768
+    },
+    "ai_clean": "134/160",
+    "ai_photo": "127/160",
+    "passes": true
+   },
+   "line_rule": {
+    "real_pages_flagged": 0,
+    "real_lines_flagged": "31/44967",
+    "kit_fakes": "9/24",
+    "kit_real": "1/24",
+    "passes": false
+   },
+   "ai_sets": {
+    "ai_google": {
+     "pages": 38,
+     "judged": 24,
+     "caught": 1
+    },
+    "ai_known_tools": {
+     "pages": 19,
+     "judged": 14,
+     "caught": 5
+    }
+   },
+   "kit_second_photos": {
+    "fake": "5/24",
+    "real": "0/24"
+   }
+  },
+  "v9": {
+   "page_threshold": 0.7331694132873401,
+   "calibration_page_max": 0.6249852868226858,
+   "calibration_pages": 3234,
+   "line_threshold": 0.9105587005615234,
+   "real_pages": {
+    "cal_gnhk": {
+     "judged": 243,
+     "of": 258,
+     "flagged": 0,
+     "max": 0.325
+    },
+    "cal_imgur": {
+     "judged": 1000,
+     "of": 1461,
+     "flagged": 0,
+     "max": 0.459
+    },
+    "cal_cvl": {
+     "judged": 351,
+     "of": 360,
+     "flagged": 0,
+     "max": 0.416
+    },
+    "cal_imgur2": {
+     "judged": 952,
+     "of": 1377,
+     "flagged": 0,
+     "max": 0.556
+    },
+    "cal_web": {
+     "judged": 688,
+     "of": 697,
+     "flagged": 0,
+     "max": 0.625
+    },
+    "web_test": {
+     "judged": 793,
+     "of": 799,
+     "flagged": 0,
+     "max": 0.452
+    },
+    "clean_tablet_real": {
+     "judged": 40,
+     "of": 40,
+     "flagged": 0,
+     "max": 0.238
+    },
+    "photo_tablet_real": {
+     "judged": 40,
+     "of": 40,
+     "flagged": 0,
+     "max": 0.333
+    },
+    "gnhk_test": {
+     "judged": 166,
+     "of": 172,
+     "flagged": 0,
+     "max": 0.267
+    },
+    "imgur_test": {
+     "judged": 590,
+     "of": 819,
+     "flagged": 0,
+     "max": 0.501
+    },
+    "cvl_test": {
+     "judged": 706,
+     "of": 722,
+     "flagged": 0,
+     "max": 0.265
+    },
+    "friends": {
+     "judged": 12,
+     "of": 12,
+     "flagged": 0,
+     "max": 0.297
+    },
+    "ahmad": {
+     "judged": 31,
+     "of": 34,
+     "flagged": 0,
+     "max": 0.164
+    },
+    "lab_records": {
+     "judged": 203,
+     "of": 238,
+     "flagged": 0,
+     "max": 0.376
+    },
+    "exam_essays": {
+     "judged": 199,
+     "of": 200,
+     "flagged": 0,
+     "max": 0.37
+    },
+    "school_notebooks": {
+     "judged": 90,
+     "of": 90,
+     "flagged": 0,
+     "max": 0.142
+    },
+    "imgur_val": {
+     "judged": 530,
+     "of": 775,
+     "flagged": 0,
+     "max": 0.312
+    },
+    "lab_records2": {
+     "judged": 241,
+     "of": 285,
+     "flagged": 0,
+     "max": 0.631
+    },
+    "clean_iam_real": {
+     "judged": 40,
+     "of": 40,
+     "flagged": 0,
+     "max": 0.174
+    },
+    "photo_iam_real": {
+     "judged": 40,
+     "of": 40,
+     "flagged": 0,
+     "max": 0.376
+    }
+   },
+   "real_lines": {
+    "cal_gnhk": "2/2811",
+    "cal_imgur": "7/9812",
+    "cal_cvl": "0/2778",
+    "cal_imgur2": "4/9062",
+    "cal_web": "4/10030",
+    "web_test": "1/12598",
+    "clean_tablet_real": "1/398",
+    "photo_tablet_real": "2/359",
+    "gnhk_test": "0/1902",
+    "imgur_test": "4/5488",
+    "cvl_test": "0/5553",
+    "friends": "1/246",
+    "ahmad": "0/364",
+    "lab_records": "6/3623",
+    "exam_essays": "0/3151",
+    "school_notebooks": "0/1806",
+    "imgur_val": "1/4998",
+    "lab_records2": "17/4481",
+    "clean_iam_real": "0/387",
+    "photo_iam_real": "1/354"
+   },
+   "ai_pages": {
+    "onedm": {
+     "clean": "40/40",
+     "photo": "40/40"
+    },
+    "fonts_unseen": {
+     "clean": "29/40",
+     "photo": "31/40"
+    },
+    "constant": {
+     "clean": "20/40",
+     "photo": "12/40"
+    },
+    "vatr": {
+     "clean": "39/40",
+     "photo": "40/40"
+    },
+    "diffbrush": {
+     "clean": "40/40",
+     "photo": "40/40"
+    },
+    "emuru": {
+     "clean": "0/40",
+     "photo": "2/40"
+    },
+    "strokes_new": {
+     "clean": "0/40",
+     "photo": "0/40"
+    }
+   },
+   "page_rule": {
+    "real_flagged": {
+     "new": 0,
+     "old": 0
+    },
+    "real_judged": {
+     "new": 873,
+     "old": 2768
+    },
+    "ai_clean": "128/160",
+    "ai_photo": "123/160",
+    "passes": true
+   },
+   "line_rule": {
+    "real_pages_flagged": 0,
+    "real_lines_flagged": "33/44967",
+    "kit_fakes": "9/24",
+    "kit_real": "1/24",
+    "passes": false
+   },
+   "ai_sets": {
+    "ai_google": {
+     "pages": 38,
+     "judged": 24,
+     "caught": 0
+    },
+    "ai_known_tools": {
+     "pages": 19,
+     "judged": 14,
+     "caught": 0
+    }
+   },
+   "kit_second_photos": {
+    "fake": "6/24",
+    "real": "0/24"
+   }
+  }
+ },
+ "result": "V10 rule: PASS. Goal (half of the Google pages): no.",
+ "v10_rule": {
+  "a_real_flagged": 0,
+  "b_clean": 134,
+  "c_photo": 127,
+  "d_google_v10_v9_of": [
+   1,
+   0,
+   38
+  ],
+  "passes": true,
+  "goal_half_of_google": false
+ }
+}

@@ -650,7 +650,7 @@ function showScores(name, pages, pdf, job, notes = []) {
   const top = pages.reduce((a, p) => p.score > a.score ? p : a), lv = levelOf(top.score), single = kind === "line";
   headline(name, { ai: "Likely AI-generated", mid: "Unclear", "": single ? "No AI signs found" : "No evidence either way" }[lv], lv,
     { ai: "The strokes look like the ones AI handwriting models produce.", mid: "Some strokes look generated, but not enough to flag it.",
-      "": single ? "The strokes in this line look like real ink to the model. Some AI models still get past it." : "This does not mean a person wrote it. In a blind test on 59 AI images from the internet, the detector caught 5, and none made with GPT or Gemini." }[lv],
+      "": single ? "The strokes in this line look like real ink to the model. Some AI models still get past it." : "This does not mean a person wrote it. In two blind tests on 148 AI images from the internet, the detector caught 5, and none made with ChatGPT or Gemini." }[lv],
     lv === "ai" ? "Treat this as a reason to talk to the writer, not as proof." : single ? "Compare it with other writing by the same person." : pdf ? "Compare it with other writing by the same person." : "If it was sent as a PDF, check the original PDF. Otherwise compare it with other writing by the same person.");
   $("meter").hidden = false; reasons(notes, true); $("meter").style.setProperty("--h", (single ? threshold * 50 : threshold * 100) + "%"); $("meter").style.setProperty("--t", threshold * 100 + "%"); $("vmark").style.left = `clamp(2px, ${top.score * 100}%, calc(100% - 2px))`;
   const rows = [["Score", `${top.score.toFixed(3)} (flagged from ${threshold.toFixed(3)})`], ["Lines checked", pages.reduce((a, p) => a + p.results.length, 0)]];

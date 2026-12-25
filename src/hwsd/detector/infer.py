@@ -3,7 +3,7 @@
 Two models, one job each (since 0.5.0):
   - a page or photo: page_lines() cuts grey lines, the page model (V9) scores them, the page score is the
     mean. It needs at least 4 lines. This is the first model that passed the pre-set rule for pages:
-    0 of 2,478 real test pages flagged. In a blind internet test it caught only 5 of 59 AI images.
+    0 of 2,478 real test pages flagged. In two blind internet tests it caught only 5 of 148 AI images.
   - one clean digital line: the line model (V1), as before.
 Every line: text-height normalisation -> 256-px windows with 50% overlap -> P(synthetic) per window -> mean.
 A custom checkpoint, or mode="binary", keeps the old behaviour (V1 on black-and-white pages).
@@ -84,7 +84,7 @@ class Verdict:
     def note(self) -> str:
         if self.path == "page":
             return ("Scored as a full page. 0 of 2,478 real test pages were flagged. The model knows only some AI "
-                    "tools: it caught 5 of 59 AI images in a blind internet test and none made with GPT or Gemini "
+                    "tools: it caught 5 of 148 AI images in two blind internet tests and none made with ChatGPT or Gemini "
                     "image models, so a low score says nothing about who wrote it.")
         if self.path == "page-short":
             return "A page needs at least 4 lines of handwriting for a verdict."
@@ -240,7 +240,7 @@ class Detector:
         if int(gray.max()) - int(gray.min()) < 25:   # blank paper
             return Verdict(None, self.threshold, [], path)
         if path == "page":
-            model, meta = self.page_model(); lines = page_lines(gray)
+            model, meta = self.page_model(); lines = page_lines(gray, rescue=meta.get("rescue", False))
             res = [model.score_line(ln) for ln in lines]
             if len(res) < meta["min_lines"]:
                 return Verdict(None, model.threshold, res, "page-short" if res else path)

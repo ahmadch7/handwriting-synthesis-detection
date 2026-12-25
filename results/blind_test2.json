@@ -1,0 +1,367 @@
+{
+ "key_sha256": "06761dfd9435840bbecf15398440eaecf5bc0f66e5d8e93e10864990e03d6feb",
+ "verdicts_sha256": "0438dc78e7d2287e743ca31f5d8e4899a31d3f6aa0f4d647ce35164cbc37f7be",
+ "images": {
+  "real": 92,
+  "ai": 89
+ },
+ "tools": {
+  "live": {
+   "ai": {
+    "none": 52,
+    "no verdict": 37
+   },
+   "real": {
+    "none": 79,
+    "no verdict": 13
+   },
+   "auc_scored": 0.538,
+   "highest_real": 0.259
+  },
+  "v10": {
+   "ai": {
+    "none": 55,
+    "no verdict": 29,
+    "ai": 5
+   },
+   "real": {
+    "none": 84,
+    "no verdict": 8
+   },
+   "auc_scored": 0.864,
+   "highest_real": 0.33
+  }
+ },
+ "by_tool": {
+  "live": {
+   "ai: ChatGPT Images 2.0": {
+    "none": 1
+   },
+   "ai: DALL-E 3 (HF dataset)": {
+    "no verdict": 1
+   },
+   "ai: FLUX handwriting LoRAs (Muapi)": {
+    "none": 1
+   },
+   "ai: FLUX.1-dev handwriting LoRA (fofr)": {
+    "no verdict": 4,
+    "none": 1
+   },
+   "ai: FLUX.2-klein-4B (HF dataset)": {
+    "no verdict": 7,
+    "none": 2
+   },
+   "ai: GAN line generation (herobd)": {
+    "none": 1
+   },
+   "ai: GPT Image 2 (carat.im gallery)": {
+    "none": 1
+   },
+   "ai: GPT-image (ChatGPT Images)": {
+    "none": 7,
+    "no verdict": 3
+   },
+   "ai: GPT-image (oomol gallery)": {
+    "none": 1
+   },
+   "ai: GitHub tool ArvindAROO/typeToHandwriting": {
+    "none": 1
+   },
+   "ai: GitHub tool Grzego/handwriting-generation": {
+    "no verdict": 1
+   },
+   "ai: GitHub tool OCEANOFANYTHING/text-to-handwriting": {
+    "none": 1
+   },
+   "ai: GitHub tool SaiTeja69/Digital_Text_To_Handwriting": {
+    "no verdict": 1
+   },
+   "ai: GitHub tool alias-rahil/handwritten.js": {
+    "none": 1
+   },
+   "ai: GitHub tool dovbyk/DeepScript": {
+    "none": 1
+   },
+   "ai: GitHub tool sarveshh/handwriter": {
+    "none": 3,
+    "no verdict": 1
+   },
+   "ai: GitHub tool saurabhdaware/text-to-handwriting": {
+    "none": 1
+   },
+   "ai: GitHub tool theSage21/handwritten": {
+    "none": 1
+   },
+   "ai: Google Nano Banana 2 via Easy-Peasy.AI": {
+    "no verdict": 6,
+    "none": 6
+   },
+   "ai: Google Nano Banana Pro via Easy-Peasy.AI": {
+    "none": 1,
+    "no verdict": 1
+   },
+   "ai: Handwriting-font form generator (HyperAPI)": {
+    "none": 6
+   },
+   "ai: Ideogram 4.0 (Runware docs)": {
+    "none": 1
+   },
+   "ai: Kling IMAGE 4.0 (Runware docs)": {
+    "none": 1
+   },
+   "ai: Magica AI handwriting generator (model not named)": {
+    "no verdict": 2,
+    "none": 1
+   },
+   "ai: Midjourney v6 (HF dataset)": {
+    "no verdict": 2
+   },
+   "ai: PenGPT": {
+    "none": 1
+   },
+   "ai: Qwen-Image 2.1 (HF dataset)": {
+    "none": 2,
+    "no verdict": 1
+   },
+   "ai: Seedream 5.0 Lite (fal guide)": {
+    "none": 1
+   },
+   "ai: Seedream 5.0 Pro (BudgetPixel handwriting generator)": {
+    "none": 3,
+    "no verdict": 3
+   },
+   "ai: Seedream 5.0 Pro (BudgetPixel old letter generator)": {
+    "no verdict": 4,
+    "none": 2
+   },
+   "ai: getimg.ai AI stock generator": {
+    "none": 1
+   },
+   "ai: text2ink stroke transformer": {
+    "none": 2
+   },
+   "real: asap": {
+    "none": 11,
+    "no verdict": 1
+   },
+   "real: csafe": {
+    "none": 7,
+    "no verdict": 5
+   },
+   "real: ghnotes": {
+    "none": 11
+   },
+   "real: greene": {
+    "none": 3,
+    "no verdict": 3
+   },
+   "real: hwscans": {
+    "none": 2
+   },
+   "real: loose": {
+    "none": 7
+   },
+   "real: mendeley_exam": {
+    "none": 11,
+    "no verdict": 1
+   },
+   "real: notesbank": {
+    "none": 12
+   },
+   "real: revcity": {
+    "no verdict": 3,
+    "none": 3
+   },
+   "real: scads": {
+    "none": 12
+   }
+  },
+  "v10": {
+   "ai: ChatGPT Images 2.0": {
+    "none": 1
+   },
+   "ai: DALL-E 3 (HF dataset)": {
+    "no verdict": 1
+   },
+   "ai: FLUX handwriting LoRAs (Muapi)": {
+    "none": 1
+   },
+   "ai: FLUX.1-dev handwriting LoRA (fofr)": {
+    "no verdict": 4,
+    "none": 1
+   },
+   "ai: FLUX.2-klein-4B (HF dataset)": {
+    "no verdict": 6,
+    "none": 3
+   },
+   "ai: GAN line generation (herobd)": {
+    "none": 1
+   },
+   "ai: GPT Image 2 (carat.im gallery)": {
+    "none": 1
+   },
+   "ai: GPT-image (ChatGPT Images)": {
+    "none": 6,
+    "ai": 3,
+    "no verdict": 1
+   },
+   "ai: GPT-image (oomol gallery)": {
+    "none": 1
+   },
+   "ai: GitHub tool ArvindAROO/typeToHandwriting": {
+    "none": 1
+   },
+   "ai: GitHub tool Grzego/handwriting-generation": {
+    "no verdict": 1
+   },
+   "ai: GitHub tool OCEANOFANYTHING/text-to-handwriting": {
+    "none": 1
+   },
+   "ai: GitHub tool SaiTeja69/Digital_Text_To_Handwriting": {
+    "no verdict": 1
+   },
+   "ai: GitHub tool alias-rahil/handwritten.js": {
+    "none": 1
+   },
+   "ai: GitHub tool dovbyk/DeepScript": {
+    "none": 1
+   },
+   "ai: GitHub tool sarveshh/handwriter": {
+    "none": 4
+   },
+   "ai: GitHub tool saurabhdaware/text-to-handwriting": {
+    "none": 1
+   },
+   "ai: GitHub tool theSage21/handwritten": {
+    "none": 1
+   },
+   "ai: Google Nano Banana 2 via Easy-Peasy.AI": {
+    "no verdict": 5,
+    "none": 5,
+    "ai": 2
+   },
+   "ai: Google Nano Banana Pro via Easy-Peasy.AI": {
+    "none": 1,
+    "no verdict": 1
+   },
+   "ai: Handwriting-font form generator (HyperAPI)": {
+    "none": 6
+   },
+   "ai: Ideogram 4.0 (Runware docs)": {
+    "none": 1
+   },
+   "ai: Kling IMAGE 4.0 (Runware docs)": {
+    "none": 1
+   },
+   "ai: Magica AI handwriting generator (model not named)": {
+    "none": 3
+   },
+   "ai: Midjourney v6 (HF dataset)": {
+    "no verdict": 2
+   },
+   "ai: PenGPT": {
+    "none": 1
+   },
+   "ai: Qwen-Image 2.1 (HF dataset)": {
+    "none": 2,
+    "no verdict": 1
+   },
+   "ai: Seedream 5.0 Lite (fal guide)": {
+    "none": 1
+   },
+   "ai: Seedream 5.0 Pro (BudgetPixel handwriting generator)": {
+    "none": 4,
+    "no verdict": 2
+   },
+   "ai: Seedream 5.0 Pro (BudgetPixel old letter generator)": {
+    "no verdict": 4,
+    "none": 2
+   },
+   "ai: getimg.ai AI stock generator": {
+    "none": 1
+   },
+   "ai: text2ink stroke transformer": {
+    "none": 2
+   },
+   "real: asap": {
+    "none": 12
+   },
+   "real: csafe": {
+    "none": 7,
+    "no verdict": 5
+   },
+   "real: ghnotes": {
+    "none": 11
+   },
+   "real: greene": {
+    "none": 5,
+    "no verdict": 1
+   },
+   "real: hwscans": {
+    "none": 2
+   },
+   "real: loose": {
+    "none": 7
+   },
+   "real: mendeley_exam": {
+    "none": 11,
+    "no verdict": 1
+   },
+   "real: notesbank": {
+    "none": 12
+   },
+   "real: revcity": {
+    "none": 5,
+    "no verdict": 1
+   },
+   "real: scads": {
+    "none": 12
+   }
+  }
+ },
+ "separation_auc_95ci": {
+  "all pages both could read": {
+   "real": 79,
+   "ai": 51,
+   "live": [
+    0.545,
+    [
+     0.43,
+     0.65
+    ]
+   ],
+   "v10": [
+    0.877,
+    [
+     0.81,
+     0.93
+    ]
+   ]
+  },
+  "only sources with no link to training": {
+   "real": 53,
+   "ai": 26,
+   "live": [
+    0.663,
+    [
+     0.53,
+     0.8
+    ]
+   ],
+   "v10": [
+    0.865,
+    [
+     0.79,
+     0.93
+    ]
+   ]
+  }
+ },
+ "eye_40": {
+  "ai_right": 19,
+  "ai": 20,
+  "real_right": 20,
+  "real": 20
+ },
+ "note": "Several sources in the blind set also gave V10 training or calibration pages (other pictures; look-alikes were removed). The second group leaves those sources out."
+}

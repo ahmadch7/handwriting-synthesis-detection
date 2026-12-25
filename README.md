@@ -16,10 +16,10 @@ The generator exists to give the detector a realistic adversary to train against
 | What you give it | AI caught | Real writing flagged |
 |---|---|---|
 | Full page, AI tools like the ones it learned from (V9) | 140 / 160 pages | 0 / 2,478 pages |
-| Full page, **blind test on images from the internet** (V9) | **5 / 59** | 0 / 62 |
+| Full page, **two blind tests on images from the internet** (V9) | **5 / 148** | 0 / 154 |
 | One clean digital line (V1) | 95% One-DM, 74% unseen fonts, 6% VATr++ | 0 / 200 lines |
 
-Twelve detectors were trained; two are in use and nine failed the rules written before their tests. The sections below tell that story in order, so "the shipped detector" in the older ones means V1.
+Thirteen detectors were trained; two are in use, nine failed the rules written before their tests, one was the first version, and V10 passed its rule but was held back. The sections below tell that story in order, so "the shipped detector" in the older ones means V1.
 
 ## Results
 
@@ -162,12 +162,43 @@ One agent collected 121 images from the internet and wrote down the answers; a s
 
 This is the number to remember. V9 recognises the kinds of generators it was trained on. It caught **none** of the images made with GPT, Gemini (Nano Banana) or Qwen image models and none from pen-stroke models such as OpenHand-Synth. For 43 of the 121 images it gave no verdict: 20 show a single line, which the page model does not judge, and on 23 pages or blocks it found fewer than 4 lines. It ships because it is better than V1 on pages and accused nobody, and the demo shows these numbers next to every result.
 
-### Next: V10
-1. **More kinds of AI.** Train on current image models and pen-stroke models, and hold one of each back for testing.
-2. **Find lines on real-world pages.** On 23 of 100 multi-line internet images it found fewer than 4 lines: faint, sideways, dense or ruled pages.
-3. **A second phone.** Printed fakes have been photographed with one phone only.
-4. **More margin** between the highest real page (0.631) and the threshold (0.673).
-5. **A fresh blind set**, collected the same way. The first one is used up and may not be trained on.
+### V10: passed its rule, and still not shipped
+V10 was built from the weak points of the blind test. Rule, data split and the test scripts were committed before training (`scripts/v10_eval.py`).
+
+- **Line finder.** Pages with fewer than 4 lines, or tilted more than 10 degrees, get a second try that handles faint pencil, crowded lines and tilted sheets. On 57 calibration pages of notes that V9 could not read, it reads 53. Pages that already worked are read exactly as before.
+- **New AI data.** 72 pages from image models (Flux, GPT-image, Seedream, Qwen-Image) and lines from two pen-stroke generators. Google's image models were kept for testing only.
+- **New real data.** 498 more pages, and tablet handwriting of 118 real writers drawn by the same renderer as the pen-stroke fakes, so that clean digital ink is not a sign of AI.
+
+| Same pages, same calibration for both | V9 | **V10** |
+|---|---|---|
+| Real pages flagged | 0 / 3,641 | **0 / 3,641** |
+| Highest real page / threshold | 0.631 / 0.733 | 0.589 / 0.674 |
+| AI pages caught, clean | 128 / 160 | **134 / 160** |
+| AI pages caught, simulated phone photo | 123 / 160 | **127 / 160** |
+| Pen strokes from an unseen generator, clean / photo | 0 / 0 of 40 | **11 / 20 of 40** |
+| Google image-model pages (never trained on) | 0 / 38 | **1 / 38** |
+
+It passes the rule, but the goal of catching half of the Google pages was missed by far. V9's AI counts are lower than in its own section because the larger calibration set raises its threshold.
+
+**Why V9 stays online.** After V10 had passed, I checked something the rule does not cover: ordinary printed pages. V10 calls **12 of 50** common computer fonts "AI handwriting", V9 calls none of them that (`scripts/printed_text_check.py`, `results/printed_text.json`). A teacher who scans a typed worksheet would get a wrong answer, and the gain below is too small to pay for that. The next rule includes printed pages. Results: `results/v10_pages.json`.
+
+### Second blind internet test
+New images, a new collector, a different tester, key fingerprint committed before training ([log](docs/blind_test.md)).
+
+| 92 real and 89 AI images | V9 (online) | **V10** |
+|---|---|---|
+| AI images flagged | 0 / 89 | **5 / 89** |
+| Real images flagged | 0 / 92 | **0 / 92** |
+| How well scores separate the two (AUC, 0.5 = chance) | 0.55 | **0.88** |
+| The same, only sources with no link to V10's training | 0.66 | **0.87** |
+
+**All 5 catches come from websites that also gave V10 training or calibration pages. On the unlinked sources it caught 0 of 29.** V10 sees a difference between real and AI pages it never saw before, but the threshold that keeps every real writer safe is still too high to act on it. For comparison, an AI agent judging 40 of the images by eye got 39 right.
+
+### Next: V11
+1. **More image-model pages.** 72 is far too few; several hundred from many tools and many writers' styles.
+2. **Printed text as "not AI"** in training, and printed pages in the rule.
+3. **Lower the threshold safely.** The highest calibration pages are signs and calligraphy from the web. Recognising "this is not a page of notes" first would let the threshold drop.
+4. **A third blind set.** The first two are used up.
 
 ### Correction: photos of a single real line were wrongly flagged
 The table at the top says 0% of real lines are flagged. That holds for clean digital lines. A code review on Dec 24 asked what happens when someone photographs a page and crops out one line. Such an image skips the black-and-white cleanup, and the shipped detector flagged **98 of 5,675** lines cropped that way from real pages (44 of 798 from exam essays; some of those crops are printed question text). The model learned lines on pure white paper, and every flagged photo but two had grey paper. The demo, the package and the Claude skill now give no verdict on a single line unless its paper is pure white. That leaves 2 of 5,675 and loses none of the AI test lines (`scripts/line_crop_check.py`; the crops are drawn at random, and a second draw gave 100 before and 2 after).
@@ -208,7 +239,7 @@ The table at the top says 0% of real lines are flagged. That holds for clean dig
 **Second generator (`scripts/build_font_fakes.py`).** 13 handwriting fonts from Google Fonts (OFL/Apache licences), each rendered to look scanned: grey ink, blur, rotation, uneven baselines and random gaps. They're split into a training group (7) and a test-only group (6).
 
 ## Limitations
-- **Most AI handwriting on the internet is missed:** 5 of 59 images caught in the blind test, none from GPT, Gemini or Qwen image models. A low score means nothing.
+- **Almost all AI handwriting on the internet is missed:** 5 of 148 images caught in two blind tests, none from ChatGPT, Gemini or Qwen image models. A low score means nothing.
 - **Generator quality.** One-DM misspells some words and garbles long ones (e.g. "handwriting"), and the copied style is only a moderate likeness of the writer.
 - **Possible word-seam signal.** Grad-CAM on generated lines sometimes focuses on the joins between generated words. VATr++ writes whole lines with no seams and, once trained on, is caught 99.9% of the time, so seams are not the main signal, but whole-line *diffusion* fakes (DiffBrush) have only been tested after training on them.
 - **Photos of one line are not judged** (see the correction above).
@@ -278,6 +309,7 @@ docs/PLAN.md           original milestone plan
 Code: [MIT](LICENSE). Bundled detector weights: non-commercial research and educational use only, following the IAM database terms. See [MODEL_LICENSE.md](MODEL_LICENSE.md).
 
 ## References
+- Kotani, Tellex & Tompkin, *Generating Handwriting via Decoupled Style Descriptors* (BRUSH dataset), ECCV 2020.
 - Dai et al., *One-DM: One-Shot Diffusion Mimicker for Handwritten Text Generation*, ECCV 2024.
 - Le, Pham, Vo, Mai & Tran, *CONSTANT: Towards High-Quality One-Shot Handwriting Generation with Patch Contrastive Enhancement and Style-Aware Quantization*, WACV 2026. Code: github.com/duylebkHCM/CONSTANT.
 - Carrière et al., *Beyond Human Forgeries: An Investigation into Detecting Diffusion-Generated Handwriting*, ICDAR 2023 Workshops.

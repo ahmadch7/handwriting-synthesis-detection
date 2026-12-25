@@ -32,3 +32,18 @@ Same protocol, new images, a different collector. The first set is not used agai
 
 - Dec 24, 2026: 181 images collected (92 real, 89 AI, from 41 sources). SHA-256 of `key.csv`, recorded before V10 was trained and before any scoring: `06761dfd9435840bbecf15398440eaecf5bc0f66e5d8e93e10864990e03d6feb`. The collector never saw the training folders; the training side knows only these counts. Training pages that look like a blind image are removed by a script that prints only how many.
 - Known limit, from the collector: many AI items are staged desk photos and most real items are plain scans, so the scene could give the answer away. The detector sees only cut-out lines, not the scene.
+
+- Dec 24, 2026, result. V10 had passed its own rule before the test. The tester ran the frozen models without the key; verdicts locked with SHA-256 `0438dc78e7d2287e743ca31f5d8e4899a31d3f6aa0f4d647ce35164cbc37f7be`, then joined once. `results/blind_test2.json` has the counts per tool and source.
+
+| | V9, online | V10 |
+|---|---|---|
+| AI images flagged | 0 of 89 (52 missed, 37 no verdict) | 5 of 89 (55 missed, 29 no verdict) |
+| Real images flagged | 0 of 92 (13 no verdict) | 0 of 92 (8 no verdict) |
+| AUC, 130 pages both could read | 0.55 (95% interval 0.43 to 0.65) | 0.88 (0.81 to 0.93) |
+| AUC, 79 pages from unlinked sources | 0.66 (0.53 to 0.80) | 0.87 (0.79 to 0.93) |
+
+V10 caught 3 of 10 images from ChatGPT's own pages and 2 of 12 from one Nano Banana site. **Not independent:** the collectors worked separately, so several sources ended up on both sides (other pictures; look-alikes were removed from training by script). All 5 catches are from such sources. From unlinked sources V10 caught 0 of 29 AI images and flagged 0 of 58 real ones. The tester also judged 40 images by eye before scoring: 19 of 20 AI and 20 of 20 real correct.
+
+V10 is not online: a later check showed that it calls 12 of 50 printed computer fonts AI handwriting.
+
+**This set is now used up too.**

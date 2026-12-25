@@ -11,7 +11,7 @@ Runs the open-source HWSD detector (github.com/ahmadch7/handwriting-synthesis-de
 - **Architecture:** two ResNet-18 models on 64 px line images: one for full pages (V9), one for a single clean digital line (V1).
 - **Training data:** human handwriting (IAM; pages also GNHK, CVL, IMGUR5K) vs. output from handwriting generators (One-DM and fonts; pages also VATr++ and DiffBrush).
 - **Full pages, known kinds of tools:** 140 of 160 AI pages caught, 0 of 2,478 real pages flagged. A page needs at least 4 lines.
-- **Full pages, blind internet test:** only **5 of 59** AI images caught, none made with GPT, Gemini or Qwen image models; 0 of 62 real images flagged. So a low score says nothing about who wrote the page.
+- **Full pages, two blind internet tests:** only **5 of 148** AI images caught, none made with ChatGPT, Gemini or Qwen image models; 0 of 154 real images flagged. So a low score says nothing about who wrote the page.
 - **One clean line:** 95% of One-DM, 74% of unseen fonts, 71.5% of CONSTANT and 6% of VATr++ lines caught, 0 of 200 real lines flagged.
 - **Printed and photographed fakes:** not tested enough (9 of 24 lines in a small test).
 - **Not tested:** non-English scripts.

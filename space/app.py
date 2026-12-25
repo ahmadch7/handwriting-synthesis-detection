@@ -16,8 +16,8 @@ INTRO = f"""# Is this handwriting AI-generated?
 Upload a photo or scan of handwriting. The model splits it into lines, scores each one,
 gives a verdict, and shows a heatmap of the strokes that pushed the score toward "AI".
 
-**This is a statistical signal, not proof.** In a blind test on images from the internet it caught
-5 of 59 AI images and flagged 0 of 62 real ones, so a low score means nothing. Never use it as the only evidence against a person. Results, method, limitations and the paper: [{REPO}]({REPO})."""
+**This is a statistical signal, not proof.** In two blind tests on images from the internet it caught
+5 of 148 AI images and flagged 0 of 154 real ones, so a low score means nothing. Never use it as the only evidence against a person. Results, method, limitations and the paper: [{REPO}]({REPO})."""
 
 
 def analyze(img):
