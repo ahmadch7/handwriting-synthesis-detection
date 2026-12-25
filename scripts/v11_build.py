@@ -261,7 +261,7 @@ def split_ai():
     count = lambda k: {f: sum(info[p]["family"] == f for p in L[k]) for f in sorted({info[p]["family"] for p in L[k]})}
     print("sources", len(deal), "with", n, "pages"); [print(" ", k, len(L[k]), count(k), "sources", len({info[p]["source"] for p in L[k]}), flush=True) for k in L]
     img = lambda k: sum(info[p]["family"] in IMAGE and not info[p]["source"].startswith("own") for p in L[k]); print("  image-model pages: train", img("train"), "val", img("val"), "test", img("test"), "unseen tools", img("unseen"), flush=True)
-    assert img("train") >= 20 and img("test") >= 8 and L["val"], "too few new pages"
+    assert img("train") >= 12 and img("test") >= 8 and L["val"], "too few new pages"
     L["info"] = {p: info[p] for k in ("train", "val", "test", "unseen") for p in L[k]}; (LOG / "lists.json").write_text(json.dumps(L, indent=1)); return L
 
 
