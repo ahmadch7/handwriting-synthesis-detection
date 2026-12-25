@@ -189,7 +189,7 @@ def split_ai():
     for i in range(len(ps)):                                             # no picture twice
         if not keep or (H[keep] @ H[i]).max() <= 0.8:
             keep.append(i)
-    ps = [ps[i] for i in keep]; print("  different and readable", len(ps), flush=True)
+    ps = [ps[i] for i in keep]; print("  different and readable", len(ps), flush=True); own = [Path(q["path"]) for q in new if q["source"].startswith("own")]; ps = [p for p in ps if p not in own]
     seen_before = [Path(p) for k in ("ai_test_new", "ai_test_seen", "ai_train", "ai_val") for p in old[k]] + files(AI / "gemini") + files(AI / "chatgpt")
     for why, others in [(f"in {k}", v) for k, v in blind.items()] + [("already in V10's lists or Ahmad's own pages", seen_before), ("in the real web pages", [Path(p) for k in ("web_train", "web_val", "web_cal", "web_test") for p in old[k]])]:
         bad = look_alikes(ps, others) if others else set(); print(f"  dropped {len(bad)} of {len(ps)}: {why}", flush=True); ps = [p for p in ps if p not in bad]
@@ -207,6 +207,8 @@ def split_ai():
             f = info[p]["family"]
             if tools.get(f, 0) < CAP_TOOL:
                 tools[f] = tools.get(f, 0) + 1; L["train"].append(p)
+    for p in own:                                                        # Ahmad's own pages: his manifest says which train and which test
+        L["test" if info[p.as_posix()]["source"].endswith("test") else "train"].append(p.as_posix())
     count = lambda k: {f: sum(info[p]["family"] == f for p in L[k]) for f in sorted({info[p]["family"] for p in L[k]})}
     print("sources", n, "pages from", len(order)); [print(" ", k, len(L[k]), count(k), "sources", len({info[p]["source"] for p in L[k]}), flush=True) for k in L]
     L["info"] = {p: info[p] for k in ("train", "val", "test", "unseen") for p in L[k]}; (LOG / "lists.json").write_text(json.dumps(L, indent=1)); return L
