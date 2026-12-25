@@ -1,6 +1,7 @@
 """Cut the calibration and test pages into lines ONCE, so that a model is scored on all of them in minutes.
 
 python scripts/v11_cache.py            the sets V9 and V10 were judged on -> outputs/v11/cache_base.{bin,csv}
+python scripts/v11_cache.py tail1|tail2   the last of those sets, cut in separate processes; then "rebuild" closes cache_base
 python scripts/v11_cache.py new        V11's new sets: printed pages, computer fonts, new image-model pages -> cache_new
 
 The sets are defined where they always were (v8_eval, v9_eval, v10_eval). A stand-in for the model keeps every line it is
@@ -78,37 +79,64 @@ def windows_fonts():
             print("   font skipped", f.name, str(err)[:50], flush=True)
 
 
-def new():
-    """cache_new: calibration and test pages that V10 never had."""
-    from v11_build import font_pages, printed
-    from v10_build import grey
-    cv2.setNumThreads(1); L = json.loads((LOG / "lists.json").read_text()); store = Store(LOG / "cache_new.bin"); rows = []
-    ai = lambda keep: [(p, lambda p=p: grey(p)) for k in ("test", "unseen") for p in L[k] if keep(k, L["info"][p])]; own = lambda q: q["source"].startswith("own")
-    sets = {"cal_printed": [(n, lambda p=p: grey(p)) for n, p in printed("cal")], "printed_test": [(n, lambda p=p: grey(p)) for n, p in printed("test")],
-            "cal_fonts": ((n, lambda g=g: g) for n, g in font_pages("cal")), "fonts_test": ((n, lambda g=g: g) for n, g in font_pages("test")), "fonts_windows": ((n, lambda g=g: g) for n, g in windows_fonts()),
-            "ai_new": ai(lambda k, q: k == "test" and not own(q)), "ai_unseen": ai(lambda k, q: k == "unseen"), "ai_own": ai(lambda k, q: k == "test" and own(q))}
-    for name, items in sets.items():
+def cut_sets(name, sets, threads=12, at_once=48):
+    """sets: {set name: [(item, loader)]} -> outputs/v11/cache_<name>.{bin,csv}"""
+    cv2.setNumThreads(1); LOG.mkdir(parents=True, exist_ok=True); store = Store(LOG / f"cache_{name}.bin"); rows = []
+    for s, items in sets.items():
         def work(it):
             try:
                 g = it[1](); return it[0], None if g is None else page_lines(g, rescue=True)
             except cv2.error as err:
-                print("OpenCV error in", name, str(err)[:80], flush=True); return it[0], None
+                print("OpenCV error in", s, str(err)[:80], flush=True); return it[0], None
         n, todo = 0, iter(items)
-        with ThreadPoolExecutor(12) as ex:
-            while batch := [x for _, x in zip(range(48), todo)]:
+        with ThreadPoolExecutor(threads) as ex:
+            while batch := [x for _, x in zip(range(at_once), todo)]:
                 for item, ls in ex.map(work, batch):
                     n += 1
                     if not ls:
-                        rows.append({"set": name, "item": item, "line": -2 if ls is None else -1}); continue
+                        rows.append({"set": s, "item": item, "line": -2 if ls is None else -1}); continue
                     for i, ln in enumerate(ls):
-                        rows.append({"set": name, "item": item, "line": i, "w": ln.shape[1], "idx": store.score_line(ln).score})
-        print(f"{name}: {n} pages", flush=True)
-    pd.DataFrame(rows).to_csv(LOG / "cache_new.csv", index=False); finish(store, LOG / "cache_new.csv"); (LOG / "cache_new.done").write_text("ok")
+                        rows.append({"set": s, "item": item, "line": i, "w": ln.shape[1], "idx": store.score_line(ln).score})
+        print(f"{s}: {n} pages", flush=True)
+    csv = LOG / f"cache_{name}.csv"; pd.DataFrame(rows).to_csv(csv, index=False); finish(store, csv); (LOG / f"cache_{name}.done").write_text("ok")
+
+
+def new():
+    """Calibration and test pages that V10 never had."""
+    from v11_build import font_pages, printed
+    from v10_build import grey
+    L = json.loads((LOG / "lists.json").read_text()); own = lambda q: q["source"].startswith("own")
+    ai = lambda keep: [(p, lambda p=p: grey(p)) for k in ("test", "unseen") for p in L[k] if keep(k, L["info"][p])]; real = lambda k: [(n, lambda p=p: grey(p)) for n, p in printed(k)]; drawn = lambda it: ((n, lambda g=g: g) for n, g in it)
+    cut_sets("new", {"cal_printed": real("cal"), "printed_test": real("test"), "cal_fonts": drawn(font_pages("cal")), "fonts_test": drawn(font_pages("test")), "fonts_windows": drawn(windows_fonts()),
+                     "ai_new": ai(lambda k, q: k == "test" and not own(q)), "ai_unseen": ai(lambda k, q: k == "unseen"), "ai_own": ai(lambda k, q: k == "test" and own(q))})
+
+
+TAIL = {"tail1": ("cal_imgur", "cal_gnhk", "gnhk_test"), "tail2": ("imgur_test", "cal_cvl", "cvl_test", "lab_records", "exam_essays", "school_notebooks", "ahmad", "friends")}
+
+
+def tail(name):
+    """The sets v8_eval.score() reads last, in a process of their own: Python cuts pages on about 3 cores per process."""
+    read = lambda f: set((e.LOG / f).read_text().split("\n")); half = set(Path("outputs/m11/calib_pages.txt").read_text().split("\n")); assert len(half) == 258
+    cvl = lambda ws: [(p.name, lambda p=p: cv2.imread(str(p), 0)) for w in sorted(ws) for p in sorted(e.CVL.glob(f"{w}-*.tif"))]; cal = read("imgur_calib.txt")
+    sets = {"cal_gnhk": lambda: e.gnhk("train-*.parquet", half), "gnhk_test": lambda: e.gnhk("test-*.parquet"), "cal_imgur": lambda: [x for x in e.folder("data/imgur5k/images_train") if x[0] in cal], "cal_cvl": lambda: cvl(read("cvl_calib.txt")),
+            "cvl_test": lambda: cvl(read("cvl_test.txt")), "imgur_test": lambda: e.folder("data/imgur5k/images"), "lab_records": lambda: e.folder("data/labrecords/pages"), "exam_essays": lambda: e.folder("data/ewcce/pages"),
+            "school_notebooks": lambda: e.folder("data/school_en/images"), "ahmad": lambda: e.folder("data/raw_photos"), "friends": lambda: [(f"f{i}", x[1]) for i, x in enumerate(x for x in e.folder("data/friends") if "pages" in Path(x[0]).parts)]}
+    cut_sets(name, {s: sets[s]() for s in TAIL[name]}, threads=6, at_once=16)
+
+
+def rebuild(name="base"):
+    """cache_base after its process was stopped: v8_eval saves the table after every set, and each PNG in the file starts with the same 8 bytes."""
+    raw = (LOG / f"cache_{name}.bin").read_bytes(); at, i = [], raw.find(b"\x89PNG\r\n\x1a\n")
+    while i >= 0:
+        at.append(i); i = raw.find(b"\x89PNG\r\n\x1a\n", i + 8)
+    d = pd.read_csv(LOG / f"cache_{name}.csv", low_memory=False, dtype={"item": str}); d = d[~d.set.isin(sum(TAIL.values(), ()))]
+    d = d[~(d.set.isin(["kit_fake", "kit_real"]) & (d.line != -1) & d.w.isna())]; ok = d.line >= 0; n = d[ok].idx.astype(int).to_numpy(); assert len(n) and n.max() + 1 < len(at) and (n[1:] - n[:-1] == 1).all()
+    d.loc[ok, "pos"] = [at[k] for k in n]; d.loc[ok, "len"] = [at[k + 1] - at[k] for k in n]; d.drop(columns="idx").to_csv(LOG / f"cache_{name}.csv", index=False); print("rebuilt", len(n), "lines,", d.set.nunique(), "sets"); (LOG / f"cache_{name}.done").write_text("ok")
 
 
 def main():
-    if "new" in sys.argv:
-        return new()
+    if len(sys.argv) > 1:
+        return {"new": new, "rebuild": rebuild}.get(sys.argv[1], lambda: tail(sys.argv[1]))()
 
     def extra(add, cvl, read):
         kit(add); t.extra(add, cvl, read)

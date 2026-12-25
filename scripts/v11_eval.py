@@ -37,7 +37,7 @@ NO_HAND, AI_SETS = ("fonts_test", "fonts_windows", "printed_test"), ("ai_google"
 def table(models=None):
     """All cached lines with one score column per model. Scores are kept per model, so a new model does not cost the old ones again."""
     parts = []
-    for c in ("base", "new"):
+    for c in ("base", "tail1", "tail2", "new"):
         d = None
         for k, f in (models or MODELS).items():
             csv = LOG / f"s_{c}_{k}.csv"
@@ -46,7 +46,7 @@ def table(models=None):
                 score(c, {k: f}).to_csv(csv, index=False)
             q = pd.read_csv(csv, low_memory=False, dtype={"item": str}); d = q if d is None else d.assign(**{k: q[k]})
         parts.append(d)
-    d = pd.concat(parts, ignore_index=True)
+    d = pd.concat(parts, ignore_index=True); assert not d.duplicated(["set", "item", "line"]).any(), "a page was cached twice"
     drop = json.loads((LOG / "not_handwriting.json").read_text())                  # {set: {file: category}} from the three sorters
     for s, fs in drop.items():
         d.loc[(d.set == s) & d.item.isin(list(fs)), "set"] = "not_handwriting_" + s
