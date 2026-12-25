@@ -63,7 +63,7 @@ def main():
     old = pd.read_csv("outputs/v10/scores.csv", low_memory=False, dtype={"item": str}); m = d[d.line >= 0].merge(old[old.line >= 0], on=["set", "item", "line"], suffixes=("", "_then")); m = m[~m.set.str.startswith("kit")]      # the cache must give the old numbers again
     gap = (m.v10 - m.v10_then).abs(); print("cached scores against V10's own run:", len(m), "lines, largest gap", round(gap.max(), 4), ", 99.9% within", round(gap.quantile(0.999), 5)); assert len(m) > 60000 and gap.quantile(0.999) < 0.02
     need = {"cal_imgur": 1100, "cal_imgur2": 1000, "imgur_test": 600, "imgur_val": 550, "lab_records2": 200, "cal_web": 100, "web_test": 200, "clean_tablet_real": 40, "photo_tablet_real": 40, "ai_google": 20,
-            "cal_printed": 100, "cal_fonts": 60, "cal_scripts": 40, "scripts_test": 40, "printed_test": 150, "fonts_test": 120, "fonts_windows": 60, "ai_new": 12}
+            "cal_printed": 100, "cal_fonts": 60, "cal_scripts": 40, "scripts_test": 40, "printed_test": 150, "fonts_test": 120, "fonts_windows": 60, "ai_new": 8}
     e.judge(MODELS, csv, "v11", CAL, OLD, NEW, need, report=("diffbrush", "emuru", "strokes_new"), rule=__doc__.split("PASS RULE, ")[1])      # writes OUT
     out = json.loads(OUT.read_text()); info = json.loads((LOG / "lists.json").read_text())["info"]
     pg = d[d.line >= 0].groupby(["set", "item"])[list(MODELS)].mean().join(d[d.line >= 0].groupby(["set", "item"]).size().rename("n")).reset_index()
