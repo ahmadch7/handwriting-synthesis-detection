@@ -6,6 +6,7 @@ python scripts/v11_cache.py new        V11's new sets: printed pages, computer f
 
 The sets are defined where they always were (v8_eval, v9_eval, v10_eval). A stand-in for the model keeps every line it is
 shown instead of scoring it. scripts/v11_score.py reads the cache; it must give V10's old scores again."""
+import csv
 import json
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -86,8 +87,8 @@ def cut_sets(name, sets, threads=12, at_once=48):
         def work(it):
             try:
                 g = it[1](); return it[0], None if g is None else page_lines(g, rescue=True)
-            except cv2.error as err:
-                print("OpenCV error in", s, str(err)[:80], flush=True); return it[0], None
+            except Exception as err:                                     # counted as unreadable, does not stop the run
+                print("error in", s, type(err).__name__, str(err)[:80], flush=True); return it[0], None
         n, todo = 0, iter(items)
         with ThreadPoolExecutor(threads) as ex:
             while batch := [x for _, x in zip(range(at_once), todo)]:
@@ -103,12 +104,15 @@ def cut_sets(name, sets, threads=12, at_once=48):
 
 def new():
     """Calibration and test pages that V10 never had."""
-    from v11_build import font_pages, printed
+    from v11_build import IMAGE, font_pages, printed
     from v10_build import grey
     L = json.loads((LOG / "lists.json").read_text()); own = lambda q: q["source"].startswith("own")
     ai = lambda keep: [(p, lambda p=p: grey(p)) for k in ("test", "unseen") for p in L[k] if keep(k, L["info"][p])]; real = lambda k: [(n, lambda p=p: grey(p)) for n, p in printed(k)]; drawn = lambda it: ((n, lambda g=g: g) for n, g in it)
-    cut_sets("new", {"cal_printed": real("cal"), "printed_test": real("test"), "cal_fonts": drawn(font_pages("cal")), "fonts_test": drawn(font_pages("test")), "fonts_windows": drawn(windows_fonts()),
-                     "ai_new": ai(lambda k, q: k == "test" and not own(q)), "ai_unseen": ai(lambda k, q: k == "unseen"), "ai_own": ai(lambda k, q: k == "test" and own(q))})
+    with open("data/real_scripts/manifest.csv", encoding="utf-8-sig", newline="") as f:      # real handwriting in Arabic, Chinese, Russian, Hindi, ...
+        hand = [q for q in csv.DictReader(f)]
+    other = lambda k: [(q["file"], lambda q=q: grey(Path("data/real_scripts") / q["file"].replace("\\", "/"))) for q in hand if q["split"] == k]
+    cut_sets("new", {"cal_scripts": other("cal"), "scripts_test": other("test"), "cal_printed": real("cal"), "printed_test": real("test"), "cal_fonts": drawn(font_pages("cal")), "fonts_test": drawn(font_pages("test")), "fonts_windows": drawn(windows_fonts()),
+                     "ai_new": ai(lambda k, q: k == "test" and not own(q) and q["family"] in IMAGE), "ai_script": ai(lambda k, q: k == "test" and not own(q) and q["family"] not in IMAGE), "ai_unseen": ai(lambda k, q: k == "unseen"), "ai_own": ai(lambda k, q: k == "test" and own(q))})
 
 
 TAIL = {"tail1": ("cal_imgur", "cal_gnhk", "gnhk_test"), "tail2": ("imgur_test", "cal_cvl", "cvl_test", "lab_records", "exam_essays", "school_notebooks", "ahmad", "friends")}

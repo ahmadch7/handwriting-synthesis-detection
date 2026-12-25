@@ -6,8 +6,12 @@ python scripts/v11_build.py           build data/v11 (needs data/v10, data/ai_pa
 Why: V10 called 12 of 50 ordinary computer fonts "AI", and it had learned image models from only 72 pages.
   real  (means "not AI handwriting" from now on) + pages rendered in computer fonts and real printed or odd pages
         (scans, receipts, forms, screenshots, sheet music, charts).
-  fake  + new pages from image models, Google's included. The 38 Google pages that tested V10 and Ahmad's own Gemini
-        pages stay test pages. A few tools are never trained on (UNSEEN), so "a tool it does not know" can still be tested.
+  fake  + new pages from image models, Google's included, and from "text to handwriting" tools. The 38 Google pages that
+        tested V10 (Ahmad's first 5 Gemini pages among them) stay test pages. Of his 10 newest ChatGPT and Gemini pages 6
+        train and 4 test. A few tools are never trained on (UNSEEN), so "a tool it does not know" can still be tested.
+Left out: pictures of boards (white on black) and AI pages in Arabic, Chinese, Japanese and other non-Latin scripts. There is
+no real handwriting in those scripts in the training data, so the model would learn "Arabic = AI". Real pages in other
+scripts are in the calibration and the test instead (data/real_scripts).
 Who goes where: by source. A data set, repository or website gives pages to training or to the test, not to both.
 Nothing that looks like a picture in a blind set or in a test set may be trained on; only counts are printed."""
 import csv
@@ -32,7 +36,9 @@ OUT, LOG = Path("data/v11"), Path("outputs/v11")
 WEB3, PRINTED, GF = AI / "web3", Path("data/printed"), Path("third_party/gfonts")
 FAMILY = (("openai", ("gpt", "openai", "chatgpt", "dall")), ("google", ("gemini", "nano", "banana", "imagen", "google", "whisk")), ("flux", ("flux", "kontext")),
           ("seedream", ("seedream", "seededit", "jimeng", "doubao")), ("qwen", ("qwen",)), ("zimage", ("z-image", "zimage", "z_image")), ("midjourney", ("midjourney",)),
-          ("ideogram", ("ideogram",)), ("recraft", ("recraft",)), ("grok", ("grok", "aurora")), ("firefly", ("firefly", "adobe")), ("hunyuan", ("hunyuan",)))
+          ("sd", ("sdxl", "stable diffusion", "sd3", "sd 3", "lora")), ("ideogram", ("ideogram",)), ("recraft", ("recraft",)), ("grok", ("grok", "aurora")), ("firefly", ("firefly", "adobe")), ("hunyuan", ("hunyuan",)),
+          ("other-image", ("hidream", "glm-image", "kolors", "reve", "kling", "luma", "minimax", "muse image", "mai-image", "fibo", "krea", "magic hour", "carat", "ovis", "longcat", "leonardo", "kandinsky", "playground", "dreamina", "chroma")))
+IMAGE = {f for f, _ in FAMILY}      # everything else is a "text to handwriting" tool: a script, a font or a pen-stroke model
 UNSEEN = ("midjourney", "ideogram", "recraft", "grok", "firefly", "hunyuan")      # tested, never trained on
 CAP_TOOL, CAP_SOURCE = 90, 45      # training pages
 NOT_IN_TRAINING = ("liberation", "dejavu", "carlito", "gelasio", "caladea", "opensans", "arimo", "tinos", "cousine", "roboto", "lato", "notosans", "notoserif", "couriernew", "courierprime")      # fonts of the old check, their twins, and very common ones: test only
@@ -87,11 +93,24 @@ def fonts():
     return {k: [str(GF / f) for f in v] for k, v in json.loads((LOG / "fonts.json").read_text()).items()}
 
 
+def design(files):
+    """First word of the family's name without digits, so all widths and scripts of a design stay together (Cascadia Mono and Cascadia Code)."""
+    t = (Path(files[0]).parent / "METADATA.pb").read_text(encoding="utf-8"); return re.sub(r"\d+$", "", re.search(r'^name: "([^"]+)"', t, re.M).group(1).split()[0].lower())
+
+
 def font_split():
-    """train / cal / test by family (60 / 15 / 25 %); the well-known families are always test."""
-    out = {"train": {}, "cal": {}, "test": {}}
+    """train / cal / test by design (60 / 15 / 25 %); the well-known designs are always test. Noto's 200 script versions share their Latin letters: only three are kept."""
+    out = {"train": {}, "cal": {}, "test": {}}; same = {}
     for k, v in fonts().items():
-        u = zlib.crc32(f"v11-{k}".encode()) / 2**32; s = "test" if any(k.startswith(n) for n in NOT_IN_TRAINING) or u >= 0.75 else "train" if u < 0.6 else "cal"; out[s][k] = v
+        g = design(v)
+        if g == "noto" and k not in ("notosans", "notoserif", "notosansmono"):
+            continue
+        known = g == "noto" or any(k.startswith(n) for n in NOT_IN_TRAINING); u = zlib.crc32(f"v11-{g}".encode()) / 2**32
+        s = "test" if known or u >= 0.75 else "train" if u < 0.6 else "cal"; out[s][k] = v; same.setdefault(g, set()).add(s)
+    for g in [g for g, s in same.items() if len(s) > 1]:                 # "roboto" is known, "roboto slab" too; anything still mixed goes to the test
+        for s in ("train", "cal"):
+            for k in [k for k, v in out[s].items() if design(v) == g]:
+                out["test"][k] = out[s].pop(k)
     return out
 
 
@@ -205,7 +224,13 @@ def split_ai():
         print("using the split that is already written down", flush=True); return json.loads((LOG / "lists.json").read_text())
     old = json.loads(Path("outputs/v10/lists.json").read_text()); files = lambda d: sorted(p for p in Path(d).rglob("*") if p.suffix.lower() in EXT)
     blind = {d: files(f"data/{d}/items") for d in ("blind", "blind2", "blind3")}; assert len(blind["blind"]) + len(blind["blind2"]) > 280, "blind sets missing"
-    new = new_ai(); print("new AI pages listed", len(new), flush=True); ps, H = prints(Path(q["path"]) for q in new); info = {q["path"]: q for q in new}; keep = []
+    if len(blind["blind3"]) < 50:
+        print("  blind set 3 is not finished: its maker compares it with our pages before freezing it, and blind_check() looks again", flush=True)
+    new = new_ai(); print("new AI pages listed", len(new), flush=True); f = LOG / "ai_drop.json"      # {path: why}, made by looking at every page before the split
+    drop = json.loads(f.read_text()); print("  taken out by eye:", {w: sum(v == w for v in drop.values()) for w in sorted(set(drop.values()))}); new = [q for q in new if q["path"] not in drop]
+    with ThreadPoolExecutor(6) as ex:                                    # chalkboards and dark scenes: the app reads dark ink on light paper
+        light = list(ex.map(lambda q: (g := grey(Path(q["path"]))) is not None and np.median(g) >= 90, new))
+    print("  dark pictures left out", light.count(False), flush=True); new = [q for q, ok in zip(new, light) if ok]; ps, H = prints(Path(q["path"]) for q in new); info = {q["path"]: q for q in new}; keep = []
     for i in range(len(ps)):                                             # no picture twice
         if not keep or (H[keep] @ H[i]).max() <= 0.8:
             keep.append(i)
@@ -217,9 +242,13 @@ def split_ai():
     for p in ps:
         q = info[p.as_posix()]
         L["unseen"].append(p.as_posix()) if q["family"] in UNSEEN else groups.setdefault(q["source"], []).append(p.as_posix())
-    r = random.Random("v11-split"); order = sorted(groups); r.shuffle(order); order.sort(key=lambda s: -len(groups[s])); n = sum(map(len, groups.values())); tools = {}
-    for i, s in enumerate(order):                                        # every fourth source is a test source; big ones are dealt out first
-        role = "test" if i % 4 == 2 else "train"; pages = groups[s]; r.shuffle(pages)
+    with open(AI / "web/manifest.csv", encoding="utf-8-sig", newline="") as f:
+        where = {(AI / "web" / q["file"].replace("\\", "/")).as_posix(): q["source"].strip().lower() for q in csv.DictReader(f)}
+    google = {where[p] for p in old["ai_test_new"] if p in where}; r = random.Random("v11-split"); n = sum(map(len, groups.values())); tools, deal = {}, []
+    for image in (True, False):                                          # image models and "text to handwriting" tools are dealt out separately, big sources first
+        order = sorted(s for s in groups if (sum(info[p]["family"] in IMAGE for p in groups[s]) * 2 >= len(groups[s])) == image); r.shuffle(order); order.sort(key=lambda s: -len(groups[s])); deal += [(s, i % 4 == 2) for i, s in enumerate(order)]
+    for s, test in deal:                                                 # every fourth source is a test source, and so is every source of the old Google test pages
+        role = "test" if test or s in google else "train"; pages = groups[s]; r.shuffle(pages)
         if role == "test":
             L["test"] += pages; continue
         c = max(1, len(pages) // 12) if len(pages) >= 6 else 0; L["val"] += pages[:c]
@@ -230,7 +259,9 @@ def split_ai():
     for p in own:                                                        # Ahmad's own pages: his manifest says which train and which test
         L["test" if info[p.as_posix()]["source"].endswith("test") else "train"].append(p.as_posix())
     count = lambda k: {f: sum(info[p]["family"] == f for p in L[k]) for f in sorted({info[p]["family"] for p in L[k]})}
-    print("sources", n, "pages from", len(order)); [print(" ", k, len(L[k]), count(k), "sources", len({info[p]["source"] for p in L[k]}), flush=True) for k in L]
+    print("sources", len(deal), "with", n, "pages"); [print(" ", k, len(L[k]), count(k), "sources", len({info[p]["source"] for p in L[k]}), flush=True) for k in L]
+    img = lambda k: sum(info[p]["family"] in IMAGE and not info[p]["source"].startswith("own") for p in L[k]); print("  image-model pages: train", img("train"), "val", img("val"), "test", img("test"), "unseen tools", img("unseen"), flush=True)
+    assert img("train") >= 40 and img("test") >= 12 and L["val"], "too few new pages"
     L["info"] = {p: info[p] for k in ("train", "val", "test", "unseen") for p in L[k]}; (LOG / "lists.json").write_text(json.dumps(L, indent=1)); return L
 
 
@@ -239,6 +270,20 @@ def printed(split):
     with open(PRINTED / "manifest.csv", encoding="utf-8-sig", newline="") as f:
         rows = [q for q in csv.DictReader(f) if q["split"] == split]
     return [(Path(q["file"].replace("\\", "/")).stem, PRINTED / q["file"].replace("\\", "/")) for q in rows if (PRINTED / q["file"].replace("\\", "/")).exists()]
+
+
+def printed_train():
+    """Printed training pages that do not look like a calibration, test or blind picture."""
+    pics = lambda d: [p for p in Path(d).rglob("*") if p.suffix.lower() in EXT]; pr = printed("train")
+    bad = look_alikes([p for _, p in pr], [p for d in ("blind", "blind2", "blind3") for p in pics(f"data/{d}/items")] + [p for s in ("cal", "test") for _, p in printed(s)])
+    print("  printed training pages dropped as look-alikes:", len(bad), flush=True); return [q for q in pr if q[1] not in bad]
+
+
+def blind_check():
+    """After blind set 3 is frozen: how many of its pictures look like something V11 trained on? Prints numbers and writes the names for the tester to leave out."""
+    L = json.loads((LOG / "lists.json").read_text()); items = sorted(p for p in Path("data/blind3/items").iterdir() if p.is_file()); old = json.loads(Path("outputs/v10/lists.json").read_text())
+    seen = [Path(p) for p in L["train"] + L["val"] + old["ai_train"] + old["ai_val"] + old["web_train"] + old["web_val"]] + [p for _, p in printed("train")]
+    bad = sorted(p.name for p in look_alikes(items, seen)); Path("data/blind3/look_alikes.json").write_text(json.dumps(bad)); print("blind set 3:", len(items), "pictures,", len(bad), "look like a training picture")
 
 
 def lines_of(items, out, tag, per_page, copies, seed):
@@ -251,8 +296,8 @@ def lines_of(items, out, tag, per_page, copies, seed):
                 ls = cut(recapture(g, r) if v else g)
                 for j, ln in r.sample(list(enumerate(ls)), min(per_page, len(ls))):
                     cv2.imwrite(str(out / f"{tag}_{n}_{v}_{j:02d}.png"), ln); k += 1
-        except cv2.error as e:
-            print("   OpenCV error on one page:", str(e)[:70], flush=True)
+        except Exception as e:                                           # one odd file must not stop the build
+            print("   error on one page:", type(e).__name__, str(e)[:70], flush=True)
         return k
     with ThreadPoolExecutor(12) as ex:
         got = list(ex.map(work, items))
@@ -270,8 +315,8 @@ def main():
     print("lines from V10", len(old), flush=True)
     for split in ("train", "val"):
         print(split, flush=True); real, fake, tr = OUT / split / "real", OUT / split / "fake", split == "train"
-        lines_of(num(split), fake, "img11", 12, 3 if tr else 2, f"v11-img-{split}")
-        pr = printed("train"); random.Random("v11-pr").shuffle(pr); c = max(12, len(pr) // 12); lines_of(pr[c:] if tr else pr[:c], real, "prn", 5, 2 if tr else 1, f"v11-prn-{split}")
+        lines_of(num(split), fake, "img11", 12, 4 if tr else 2, f"v11-img-{split}")
+        pr = printed_train(); random.Random("v11-pr").shuffle(pr); c = max(12, len(pr) // 12); lines_of(pr[c:] if tr else pr[:c], real, "prn", 5, 2 if tr else 1, f"v11-prn-{split}")
         fp = list(font_pages("train", 1)); random.Random("v11-fp").shuffle(fp); c = len(fp) // 12; lines_of(fp[c:] if tr else fp[:c], real, "font", 7, 1, f"v11-font-{split}")
         n = {k: len(list((OUT / split / k).iterdir())) for k in ("real", "fake")}; print("  before balancing", n, flush=True); short = abs(n["real"] - n["fake"])
         if n["real"] > n["fake"]:
@@ -279,7 +324,7 @@ def main():
             if short > 40:
                 b.via_pages(random.Random("v11-t").sample(fs, min(short, len(fs))), fake, "t11", f"v11-top-{split}")
         elif short > 40:                                                 # too few real lines: V10's own real pages once more, as sent by chat
-            q = [(p.stem, p) for p in (Path(x) for x in json.loads(Path("outputs/v10/lists.json").read_text())["web_train" if tr else "web_val"])]; lines_of(q, real, "web11", min(14, max(2, short // max(1, len(q)) + 1)), 2, f"v11-web-{split}")
+            q = [(p.stem, p) for p in (Path(x) for x in json.loads(Path("outputs/v10/lists.json").read_text())["web_train" if tr else "web_val"])]; lines_of(q, real, "web11", min(14, short // (2 * max(1, len(q))) + 1), 2, f"v11-web-{split}")
     for s in ("train", "val", "test"):
         print(s, {lab: len(list((OUT / s / lab).iterdir())) for lab in ("real", "fake")}, flush=True)
     a = set(L["train"]) | set(L["val"]); assert not a & (set(L["test"]) | set(L["unseen"])), "an AI page is in training and in the test"
@@ -290,5 +335,7 @@ if __name__ == "__main__":
         s = font_split(); [words(k) for k in BOOKS]; print({k: len(v) for k, v in s.items()}, "font families")
     elif "split" in sys.argv:
         split_ai()
+    elif "blind_check" in sys.argv:
+        blind_check()
     else:
         main()

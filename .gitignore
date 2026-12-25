@@ -79,6 +79,7 @@ data/blind2_key/
 
 # V11: more collected pages, printed pages, third blind test (all private)
 data/printed/
+data/real_scripts/
 data/v11/
 data/blind3/
 data/blind3_key/

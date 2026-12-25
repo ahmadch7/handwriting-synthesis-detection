@@ -104,10 +104,9 @@ def train(cfg: TrainConfig) -> dict:
     train_dl = DataLoader(HandwritingDataset(train_s, train=True, res_aug=cfg.res_aug, photo_aug=cfg.photo_aug, photo_grey_aug=cfg.photo_grey_aug), cfg.batch_size,
                           shuffle=True, num_workers=cfg.num_workers, pin_memory=device == "cuda", worker_init_fn=_one_thread,
                           persistent_workers=cfg.num_workers > 0)
-    val_dl = DataLoader(HandwritingDataset(val_s, train=False), cfg.batch_size,
-                        num_workers=cfg.num_workers)
-    test_dl = DataLoader(HandwritingDataset(test_s, train=False), cfg.batch_size,
-                         num_workers=cfg.num_workers)
+    few = min(2, cfg.num_workers)      # the training workers stay alive meanwhile; memory is short on a 16 GB machine
+    val_dl = DataLoader(HandwritingDataset(val_s, train=False), cfg.batch_size, num_workers=few, worker_init_fn=_one_thread)
+    test_dl = DataLoader(HandwritingDataset(test_s, train=False), cfg.batch_size, num_workers=few, worker_init_fn=_one_thread)
 
     model = build_detector(pretrained=not cfg.init).to(device)
     if cfg.init:
