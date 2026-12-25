@@ -30,7 +30,7 @@ import pandas as pd
 import v8_eval as e
 import v10_eval as t
 
-LOG = Path("outputs/v11"); OUT = Path("results/v11_pages.json")
+LOG = Path("outputs/v11")
 MODELS = {"v11": "checkpoints/detector_v11.pt", "v10": "checkpoints/detector_v10.pt", "v9": "checkpoints/detector_v9.pt"}
 CAL, OLD, NEW = t.CAL + ["cal_printed", "cal_fonts", "cal_scripts"], t.OLD, t.NEW + ["scripts_test"]
 NO_HAND, AI_SETS = ("fonts_test", "fonts_windows", "printed_test", "not_handwriting_imgur_test", "not_handwriting_imgur_val"), ("ai_google", "ai_new", "ai_unseen", "ai_known_tools", "ai_own", "ai_script")
@@ -58,13 +58,14 @@ def table(models=None):
     return pd.concat([d[~kit], one], ignore_index=True)
 
 
-def main():
-    d = table(); csv = LOG / "scores.csv"; d.to_csv(csv, index=False)
+def main(name="v11"):
+    """name: the model that is judged; it must be in MODELS."""
+    OUT = Path(f"results/{name}_pages.json"); d = table(MODELS); csv = LOG / f"scores_{name}.csv"; d.to_csv(csv, index=False)
     old = pd.read_csv("outputs/v10/scores.csv", low_memory=False, dtype={"item": str}); m = d[d.line >= 0].merge(old[old.line >= 0], on=["set", "item", "line"], suffixes=("", "_then")); m = m[~m.set.str.startswith("kit")]      # the cache must give the old numbers again
     gap = (m.v10 - m.v10_then).abs(); print("cached scores against V10's own run:", len(m), "lines, largest gap", round(gap.max(), 4), ", 99.9% within", round(gap.quantile(0.999), 5)); assert len(m) > 60000 and gap.quantile(0.999) < 0.02
     need = {"cal_imgur": 1100, "cal_imgur2": 1000, "imgur_test": 600, "imgur_val": 550, "lab_records2": 200, "cal_web": 100, "web_test": 200, "clean_tablet_real": 40, "photo_tablet_real": 40, "ai_google": 20,
             "cal_printed": 100, "cal_fonts": 60, "cal_scripts": 40, "scripts_test": 40, "printed_test": 150, "fonts_test": 120, "fonts_windows": 60, "ai_new": 5}
-    e.judge(MODELS, csv, "v11", CAL, OLD, NEW, need, report=("diffbrush", "emuru", "strokes_new"), rule=__doc__.split("PASS RULE, ")[1])      # writes OUT
+    e.judge(MODELS, csv, name, CAL, OLD, NEW, need, report=("diffbrush", "emuru", "strokes_new"), rule=__doc__.split("PASS RULE, ")[1])      # writes OUT
     out = json.loads(OUT.read_text()); info = json.loads((LOG / "lists.json").read_text())["info"]
     pg = d[d.line >= 0].groupby(["set", "item"])[list(MODELS)].mean().join(d[d.line >= 0].groupby(["set", "item"]).size().rename("n")).reset_index()
     for k, r in out["models"].items():
@@ -75,15 +76,15 @@ def main():
         fam = big[big.set.isin(["ai_new", "ai_unseen", "ai_own", "ai_script"])]; fam = fam.assign(f=[info.get(i, {}).get("family", "?") for i in fam.item]); r["by_tool"] = {f: f"{int((q[k] >= thr).sum())}/{len(q)}" for f, q in fam.groupby("f")}
         if r["line_threshold"]:
             q = pg[pg.set.isin(["kitb_fake", "kitb_real"])]; r["kit_second_photos"] = {lab: f"{int((q[q.set == f'kitb_{lab}'][k] >= r['line_threshold']).sum())}/{d[d.set == f'kitb_{lab}'].item.nunique()}" for lab in ("fake", "real")}
-    a, v9 = out["models"]["v11"], out["models"]["v9"]; tot = lambda r, g, what: sum(x[what] for s, x in r[g].items() if g != "image_models" or s in RULE_AI)
+    a, v9 = out["models"][name], out["models"]["v9"]; tot = lambda r, g, what: sum(x[what] for s, x in r[g].items() if g != "image_models" or s in RULE_AI)
     real = sum(a["page_rule"]["real_flagged"].values()); c = {m: int(a["page_rule"][m].split("/")[0]) for m in ("ai_clean", "ai_photo")}
     no, no_n, ai, ai9, ai_n = tot(a, "no_handwriting", "flagged"), tot(a, "no_handwriting", "judged"), tot(a, "image_models", "flagged"), tot(v9, "image_models", "flagged"), tot(a, "image_models", "pages")
     ok = {"a": real == 0, "b": no <= no_n / 200, "c": c["ai_clean"] >= 130 and c["ai_photo"] >= 124, "d": ai >= 0.2 * ai_n and ai > ai9}
-    out["v11_rule"] = {"a_real_flagged": real, "b_no_handwriting_flagged": f"{no}/{no_n}", "c_clean_photo": [c["ai_clean"], c["ai_photo"]], "d_image_models_v11_v9_of": [ai, ai9, ai_n], "holds": ok, "a_to_d": all(ok.values()), "e_blind_test_3": "not run yet"}
-    out["result"] = f"V11 rule (a) to (d): {'PASS' if all(ok.values()) else 'FAIL'}"; OUT.write_text(json.dumps(out, indent=1))
+    out[f"{name}_rule"] = {"a_real_flagged": real, "b_no_handwriting_flagged": f"{no}/{no_n}", "c_clean_photo": [c["ai_clean"], c["ai_photo"]], f"d_image_models_{name}_v9_of": [ai, ai9, ai_n], "holds": ok, "a_to_d": all(ok.values()), "e_blind_test_3": "not run yet"}
+    out["result"] = f"{name.upper()} rule (a) to (d): {'PASS' if all(ok.values()) else 'FAIL'}"; OUT.write_text(json.dumps(out, indent=1))
     for k, r in out["models"].items():
         print(k, "threshold", round(r["page_threshold"], 3), "calibration max", round(r["calibration_page_max"], 3), "| no handwriting", {s: f"{x['flagged']}/{x['judged']}" for s, x in r["no_handwriting"].items()}, "| image models", {s: f"{x['flagged']}/{x['pages']}" for s, x in r["image_models"].items()}, r["by_tool"], "| clean/photo", r["page_rule"]["ai_clean"], r["page_rule"]["ai_photo"], "| real", r["page_rule"]["real_flagged"], r["page_rule"]["real_judged"])
-    print(json.dumps(out["v11_rule"], indent=1)); print(out["result"])
+    print(json.dumps(out[f"{name}_rule"], indent=1)); print(out["result"])
 
 
 if __name__ == "__main__":
