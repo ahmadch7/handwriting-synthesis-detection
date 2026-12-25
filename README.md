@@ -19,7 +19,7 @@ The generator exists to give the detector a realistic adversary to train against
 | Full page, **two blind tests on images from the internet** (V9) | **5 / 148** | 0 / 154 |
 | One clean digital line (V1) | 95% One-DM, 74% unseen fonts, 6% VATr++ | 0 / 200 lines |
 
-Thirteen detectors were trained; two are in use, nine failed the rules written before their tests, one was the first version, and V10 passed its rule but was held back. The sections below tell that story in order, so "the shipped detector" in the older ones means V1.
+Fourteen detectors were trained and one more was blended from two of them; two are in use, eleven failed the rules written before their tests, one was the first version, and V10 passed its rule but was held back. The sections below tell that story in order, so "the shipped detector" in the older ones means V1.
 
 ## Results
 
@@ -194,11 +194,29 @@ New images, a new collector, a different tester, key fingerprint committed befor
 
 **All 5 catches come from websites that also gave V10 training or calibration pages. On the unlinked sources it caught 0 of 29.** V10 sees a difference between real and AI pages it never saw before, but the threshold that keeps every real writer safe is still too high to act on it. For comparison, an AI agent judging 40 of the images by eye got 39 right.
 
-### Next: V11
-1. **More image-model pages.** 72 is far too few; several hundred from many tools and many writers' styles.
-2. **Printed text as "not AI"** in training, and printed pages in the rule.
-3. **Lower the threshold safely.** The highest calibration pages are signs and calligraphy from the web. Recognising "this is not a page of notes" first would let the threshold drop.
-4. **A third blind set.** The first two are used up.
+### V11 and V12: printed text solved, still not shipped
+V11 starts from V10 and learns two new things: printed text is "not AI handwriting" (339 pages in computer fonts, 332 real printed or odd pages), and what more AI tools look like (113 new pages, only 45 of them from image models such as ChatGPT and Gemini). The rule now also asks for printed pages and for real handwriting in Arabic, Russian and Bengali. It was committed before training, after a code review by a separate agent found, among other things, the same font design in training and test. (`scripts/v11_build.py`, `scripts/v11_eval.py`)
+
+V11 failed: it became suspicious of neat, clean student writing. V10 has the opposite fault, so V12 averages the weights of the two (60% V11). The mix was chosen on calibration and validation pages only, by a recipe committed beforehand (`scripts/v12_mix.py`).
+
+| Same pages, same calibration for all | V9 (online) | V10 | V11 | **V12** | Rule |
+|---|---|---|---|---|---|
+| Real handwritten pages flagged, of 3,727 | 0 | 0 | 1 | **1** | 0 |
+| Printed and odd pages flagged, of 602 | 1 | 0 | 0 | **0** | at most 3 |
+| AI pages caught, clean, of 160 | 71 | 56 | 73 | **113** | 130 |
+| AI pages caught, simulated phone photo, of 160 | 71 | 56 | 70 | **107** | 124 |
+| Image-model pages from sources not in training, of 44 | 0 | 0 | 1 | **2** | 9 |
+
+**V12 fails and V9 stays online.** The flagged page is a German student's page in clean black pen (0.746, limit 0.744). A near miss on that page changes nothing, because the last three rows fail too. No further mix was tried: picking one until the same test passes would only fit the test.
+
+The counts of V9 and V10 are low here because each model's threshold comes from its own highest calibration page, and for both that page is now a computer font. At the threshold it is online with, V9 flags 3 of 369 pages in computer fonts (Orbitron, Sulphur Point, Manjari), 0 of 490 real printed pages and 0 of 182 real pages in other scripts.
+
+What is worth keeping: a model that no longer confuses print with handwriting, and signs that image models can be told apart. On 30 ChatGPT and Google pages the AUC is 0.95 for V12 and 0.44 for V9. Of 4 pages made with the same prompt as six training pages, V12 catches 3. Results: `results/v11_pages.json`, `results/v12_pages.json`, `results/v12_choice.json`.
+
+### Next: V13
+1. **Neat, clean real writing** in the training data. That is what V11 and V12 get wrong.
+2. **More pages from ChatGPT and Gemini.** Of about 440 collected pictures most were chalkboards, drawings or in scripts the real training pages do not cover; only 45 image-model pages were usable.
+3. **The third blind test.** It was started but judged nothing, so it is still fresh for the next model that passes a rule.
 
 ### Correction: photos of a single real line were wrongly flagged
 The table at the top says 0% of real lines are flagged. That holds for clean digital lines. A code review on Dec 24 asked what happens when someone photographs a page and crops out one line. Such an image skips the black-and-white cleanup, and the shipped detector flagged **98 of 5,675** lines cropped that way from real pages (44 of 798 from exam essays; some of those crops are printed question text). The model learned lines on pure white paper, and every flagged photo but two had grey paper. The demo, the package and the Claude skill now give no verdict on a single line unless its paper is pure white. That leaves 2 of 5,675 and loses none of the AI test lines (`scripts/line_crop_check.py`; the crops are drawn at random, and a second draw gave 100 before and 2 after).

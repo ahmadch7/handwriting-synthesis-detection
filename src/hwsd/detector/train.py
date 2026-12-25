@@ -30,6 +30,8 @@ class TrainConfig:
     metrics_out: str = "outputs/m4/metrics.json"
     num_workers: int = 2
     seed: int = 0
+    init: str = ""       # start from these weights instead of ImageNet's
+    ema: float = 0.0     # > 0: keep a running average of the weights (e.g. 0.999) and use that as the model
 
 
 def tpr_at_fpr(y_true: np.ndarray, scores: np.ndarray, target_fpr: float = 0.01) -> float:
@@ -75,6 +77,12 @@ def evaluate(model, loader, device) -> dict:
     return out
 
 
+def _one_thread(_):
+    """In a loader worker. OpenCV would otherwise start a thread per core in every worker."""
+    import cv2
+    cv2.setNumThreads(1)
+
+
 def train(cfg: TrainConfig) -> dict:
     torch.manual_seed(cfg.seed)
     device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -94,13 +102,17 @@ def train(cfg: TrainConfig) -> dict:
     print(f"train {len(train_s)} | val {len(val_s)} | test {len(test_s)} | device {device}")
 
     train_dl = DataLoader(HandwritingDataset(train_s, train=True, res_aug=cfg.res_aug, photo_aug=cfg.photo_aug, photo_grey_aug=cfg.photo_grey_aug), cfg.batch_size,
-                          shuffle=True, num_workers=cfg.num_workers, pin_memory=device == "cuda")
-    val_dl = DataLoader(HandwritingDataset(val_s, train=False), cfg.batch_size,
-                        num_workers=cfg.num_workers)
-    test_dl = DataLoader(HandwritingDataset(test_s, train=False), cfg.batch_size,
-                         num_workers=cfg.num_workers)
+                          shuffle=True, num_workers=cfg.num_workers, pin_memory=device == "cuda", worker_init_fn=_one_thread,
+                          persistent_workers=cfg.num_workers > 0)
+    few = min(2, cfg.num_workers)      # the training workers stay alive meanwhile; memory is short on a 16 GB machine
+    val_dl = DataLoader(HandwritingDataset(val_s, train=False), cfg.batch_size, num_workers=few, worker_init_fn=_one_thread)
+    test_dl = DataLoader(HandwritingDataset(test_s, train=False), cfg.batch_size, num_workers=few, worker_init_fn=_one_thread)
 
-    model = build_detector().to(device)
+    model = build_detector(pretrained=not cfg.init).to(device)
+    if cfg.init:
+        model.load_state_dict(torch.load(cfg.init, map_location=device, weights_only=True)); print("starting from", cfg.init)
+    avg = torch.optim.swa_utils.AveragedModel(model, multi_avg_fn=torch.optim.swa_utils.get_ema_multi_avg_fn(cfg.ema), use_buffers=True) if cfg.ema else None
+    best = avg.module if avg else model      # the network that is evaluated and saved
     opt = torch.optim.AdamW(model.parameters(), lr=cfg.lr, weight_decay=cfg.weight_decay)
     # Cosine decay: big steps early to adapt ImageNet features, small steps late
     # to settle. No manual LR schedule tuning needed for a baseline.
@@ -121,14 +133,16 @@ def train(cfg: TrainConfig) -> dict:
             scaler.scale(loss).backward()
             scaler.step(opt)
             scaler.update()
+            if avg:
+                avg.update_parameters(model)
         sched.step()
 
-        metrics = evaluate(model, val_dl, device)
+        metrics = evaluate(best, val_dl, device)
         print(f"epoch {epoch + 1} val: {metrics}", flush=True)
         if metrics.get("auc", metrics["acc"]) > best_auc:
             best_auc = metrics.get("auc", metrics["acc"])
             Path(cfg.out).parent.mkdir(parents=True, exist_ok=True)
-            torch.save(model.state_dict(), cfg.out)
+            torch.save(best.state_dict(), cfg.out)
 
     # Final, single evaluation of the best checkpoint on the held-out test writers.
     model.load_state_dict(torch.load(cfg.out, map_location=device, weights_only=True))
