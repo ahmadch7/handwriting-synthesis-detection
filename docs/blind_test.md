@@ -47,3 +47,6 @@ V10 caught 3 of 10 images from ChatGPT's own pages and 2 of 12 from one Nano Ban
 V10 is not online: a later check showed that it calls 12 of 50 printed computer fonts AI handwriting.
 
 **This set is now used up too.**
+
+# Third blind internet test (not run yet)
+Same protocol, plus a group of pages without handwriting. Collection started on Dec 24, 2026 for V11 and is not finished; no key has been frozen and no model has scored it. V11 and V12 failed their own rules first, so the set is kept for the next model that passes one (`scripts/blind_test3.py`).

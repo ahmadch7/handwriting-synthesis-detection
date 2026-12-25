@@ -1,0 +1,1054 @@
+{
+ "rule": "committed on Dec 24, 2026 before V11 was trained.\n  Same line finder and same threshold recipe as V10: highest calibration page score + 0.5 in log-odds; pages with fewer than\n  4 lines get no verdict. Two things change, both decided before V11 existed:\n    1. \"Not AI\" now includes printed text. Printed pages and computer fonts join the calibration and the test.\n    2. IMGUR5K contains pictures that are not handwriting (a desktop screenshot in a gothic font, metal letters, pen nibs).\n       Three agents sorted all its calibration and test pictures by eye, without seeing any score. What is not handwriting\n       is taken out of the calibration and of the test, and is reported on its own line.\n  V11 goes online in place of V9 only if ALL hold\n    (a) 0 real handwriting test pages flagged (all real sets of V10's rule, plus real pages in Arabic, Chinese, Russian and\n        other scripts, which nobody tested before)\n    (b) at most 1 in 200 pages without handwriting flagged: computer fonts, real printed pages, odd pages, and the test pictures\n        taken out of IMGUR5K, counted together; none of these font designs or sources is in training\n    (c) at least 130 of the same 160 clean AI pages and at least 124 of their 160 simulated phone photos\n    (d) at least 20% of the image-model test pages from sources that V11 did not train on caught (the 38 Google pages of V10's\n        test, new pages, and pages of tools never trained on if any were found), and more than V9 catches\n    (e) third blind test, made by one agent and run by another after (a) to (d) are decided: no real page flagged, at most\n        1 page without handwriting flagged, and more AI pages caught than V9\n  Reported, not part of the rule: Ahmad's own ChatGPT and Gemini pages (same prompt as six training pages, so optimistic),\n  V10's test pages from tools and collections it trained on (optimistic too), \"text to handwriting\" tools, pen strokes from an unseen generator, Emuru, DiffBrush, and the printed kit photographed twice\n  (same iPhone, different light).",
+ "unreadable": {},
+ "models": {
+  "v11": {
+   "page_threshold": 0.8642213403353165,
+   "calibration_page_max": 0.7942608549044683,
+   "calibration_pages": 3552,
+   "line_threshold": 0.9742034673690796,
+   "real_pages": {
+    "cal_gnhk": {
+     "judged": 243,
+     "of": 258,
+     "flagged": 0,
+     "max": 0.477
+    },
+    "cal_imgur": {
+     "judged": 981,
+     "of": 1423,
+     "flagged": 0,
+     "max": 0.794
+    },
+    "cal_cvl": {
+     "judged": 351,
+     "of": 360,
+     "flagged": 0,
+     "max": 0.371
+    },
+    "cal_imgur2": {
+     "judged": 936,
+     "of": 1346,
+     "flagged": 0,
+     "max": 0.683
+    },
+    "cal_web": {
+     "judged": 688,
+     "of": 697,
+     "flagged": 0,
+     "max": 0.563
+    },
+    "cal_printed": {
+     "judged": 197,
+     "of": 214,
+     "flagged": 0,
+     "max": 0.388
+    },
+    "cal_fonts": {
+     "judged": 79,
+     "of": 82,
+     "flagged": 0,
+     "max": 0.356
+    },
+    "cal_scripts": {
+     "judged": 77,
+     "of": 80,
+     "flagged": 0,
+     "max": 0.383
+    },
+    "web_test": {
+     "judged": 793,
+     "of": 799,
+     "flagged": 1,
+     "max": 0.98
+    },
+    "clean_tablet_real": {
+     "judged": 40,
+     "of": 40,
+     "flagged": 0,
+     "max": 0.35
+    },
+    "photo_tablet_real": {
+     "judged": 40,
+     "of": 40,
+     "flagged": 0,
+     "max": 0.347
+    },
+    "scripts_test": {
+     "judged": 105,
+     "of": 154,
+     "flagged": 0,
+     "max": 0.528
+    },
+    "gnhk_test": {
+     "judged": 166,
+     "of": 172,
+     "flagged": 0,
+     "max": 0.612
+    },
+    "imgur_test": {
+     "judged": 580,
+     "of": 806,
+     "flagged": 0,
+     "max": 0.531
+    },
+    "cvl_test": {
+     "judged": 706,
+     "of": 722,
+     "flagged": 0,
+     "max": 0.426
+    },
+    "friends": {
+     "judged": 12,
+     "of": 12,
+     "flagged": 0,
+     "max": 0.432
+    },
+    "ahmad": {
+     "judged": 31,
+     "of": 34,
+     "flagged": 0,
+     "max": 0.223
+    },
+    "lab_records": {
+     "judged": 203,
+     "of": 238,
+     "flagged": 0,
+     "max": 0.47
+    },
+    "exam_essays": {
+     "judged": 199,
+     "of": 200,
+     "flagged": 0,
+     "max": 0.644
+    },
+    "school_notebooks": {
+     "judged": 90,
+     "of": 90,
+     "flagged": 0,
+     "max": 0.275
+    },
+    "imgur_val": {
+     "judged": 521,
+     "of": 750,
+     "flagged": 0,
+     "max": 0.566
+    },
+    "lab_records2": {
+     "judged": 241,
+     "of": 285,
+     "flagged": 0,
+     "max": 0.651
+    },
+    "clean_iam_real": {
+     "judged": 40,
+     "of": 40,
+     "flagged": 0,
+     "max": 0.256
+    },
+    "photo_iam_real": {
+     "judged": 40,
+     "of": 40,
+     "flagged": 0,
+     "max": 0.582
+    }
+   },
+   "real_lines": {
+    "cal_gnhk": "3/2811",
+    "cal_imgur": "18/9634",
+    "cal_cvl": "0/2778",
+    "cal_imgur2": "12/8893",
+    "cal_web": "5/10030",
+    "cal_printed": "3/4929",
+    "cal_fonts": "0/1816",
+    "cal_scripts": "0/926",
+    "web_test": "6/12598",
+    "clean_tablet_real": "1/398",
+    "photo_tablet_real": "1/359",
+    "scripts_test": "1/1800",
+    "gnhk_test": "0/1902",
+    "imgur_test": "9/5406",
+    "cvl_test": "0/5553",
+    "friends": "2/246",
+    "ahmad": "1/364",
+    "lab_records": "2/3623",
+    "exam_essays": "0/3151",
+    "school_notebooks": "1/1806",
+    "imgur_val": "8/4910",
+    "lab_records2": "4/4481",
+    "clean_iam_real": "0/387",
+    "photo_iam_real": "1/354"
+   },
+   "ai_pages": {
+    "onedm": {
+     "clean": "39/40",
+     "photo": "39/40"
+    },
+    "fonts_unseen": {
+     "clean": "3/40",
+     "photo": "1/40"
+    },
+    "constant": {
+     "clean": "0/40",
+     "photo": "0/40"
+    },
+    "vatr": {
+     "clean": "31/40",
+     "photo": "30/40"
+    },
+    "diffbrush": {
+     "clean": "40/40",
+     "photo": "33/40"
+    },
+    "emuru": {
+     "clean": "0/40",
+     "photo": "0/40"
+    },
+    "strokes_new": {
+     "clean": "1/40",
+     "photo": "1/40"
+    }
+   },
+   "page_rule": {
+    "real_flagged": {
+     "new": 1,
+     "old": 0
+    },
+    "real_judged": {
+     "new": 978,
+     "old": 2749
+    },
+    "ai_clean": "73/160",
+    "ai_photo": "70/160",
+    "passes": false
+   },
+   "line_rule": {
+    "real_pages_flagged": 3,
+    "real_lines_flagged": "36/46597",
+    "kit_fakes": "7/24",
+    "kit_real": "0/24",
+    "passes": false
+   },
+   "no_handwriting": {
+    "fonts_test": {
+     "pages": 177,
+     "judged": 169,
+     "flagged": 0,
+     "max": 0.422
+    },
+    "fonts_windows": {
+     "pages": 121,
+     "judged": 121,
+     "flagged": 0,
+     "max": 0.255
+    },
+    "printed_test": {
+     "pages": 310,
+     "judged": 293,
+     "flagged": 0,
+     "max": 0.402
+    },
+    "not_handwriting_imgur_test": {
+     "pages": 13,
+     "judged": 10,
+     "flagged": 0,
+     "max": 0.369
+    },
+    "not_handwriting_imgur_val": {
+     "pages": 25,
+     "judged": 9,
+     "flagged": 0,
+     "max": 0.237
+    }
+   },
+   "image_models": {
+    "ai_google": {
+     "pages": 38,
+     "judged": 24,
+     "flagged": 1,
+     "max": 0.994
+    },
+    "ai_new": {
+     "pages": 6,
+     "judged": 6,
+     "flagged": 0,
+     "max": 0.68
+    },
+    "ai_unseen": {
+     "pages": 0,
+     "judged": 0,
+     "flagged": 0,
+     "max": null
+    },
+    "ai_known_tools": {
+     "pages": 19,
+     "judged": 14,
+     "flagged": 1,
+     "max": 0.905
+    },
+    "ai_own": {
+     "pages": 4,
+     "judged": 4,
+     "flagged": 3,
+     "max": 0.96
+    },
+    "ai_script": {
+     "pages": 16,
+     "judged": 16,
+     "flagged": 3,
+     "max": 0.993
+    }
+   },
+   "imgur_not_handwriting": {
+    "cal_imgur": {
+     "pages": 38,
+     "judged": 19,
+     "flagged": 0,
+     "max": 0.514
+    },
+    "cal_imgur2": {
+     "pages": 31,
+     "judged": 16,
+     "flagged": 0,
+     "max": 0.601
+    },
+    "imgur_val": {
+     "pages": 25,
+     "judged": 9,
+     "flagged": 0,
+     "max": 0.237
+    },
+    "imgur_test": {
+     "pages": 13,
+     "judged": 10,
+     "flagged": 0,
+     "max": 0.369
+    }
+   },
+   "by_tool": {
+    "google": "2/8",
+    "handwriting-formatting-pipeline": "0/2",
+    "iam-handwriting-synthesis-manyakaistha": "0/1",
+    "inkcadence": "0/1",
+    "md2ink": "0/2",
+    "naac-neurofont": "1/1",
+    "openai": "1/2",
+    "simply-noted-handwriting-robot": "0/1",
+    "text-to-handwriting-samuelscheit": "0/1",
+    "text-to-handwriting-saurabhdaware": "2/5",
+    "text-to-handwriting-ultimate": "0/1",
+    "writebot": "0/1"
+   },
+   "kit_second_photos": {
+    "fake": "6/24",
+    "real": "0/24"
+   }
+  },
+  "v10": {
+   "page_threshold": 0.9214061992162416,
+   "calibration_page_max": 0.876706886291504,
+   "calibration_pages": 3552,
+   "line_threshold": 0.9844372272491455,
+   "real_pages": {
+    "cal_gnhk": {
+     "judged": 243,
+     "of": 258,
+     "flagged": 0,
+     "max": 0.408
+    },
+    "cal_imgur": {
+     "judged": 981,
+     "of": 1423,
+     "flagged": 0,
+     "max": 0.556
+    },
+    "cal_cvl": {
+     "judged": 351,
+     "of": 360,
+     "flagged": 0,
+     "max": 0.377
+    },
+    "cal_imgur2": {
+     "judged": 936,
+     "of": 1346,
+     "flagged": 0,
+     "max": 0.539
+    },
+    "cal_web": {
+     "judged": 688,
+     "of": 697,
+     "flagged": 0,
+     "max": 0.496
+    },
+    "cal_printed": {
+     "judged": 197,
+     "of": 214,
+     "flagged": 0,
+     "max": 0.554
+    },
+    "cal_fonts": {
+     "judged": 79,
+     "of": 82,
+     "flagged": 0,
+     "max": 0.877
+    },
+    "cal_scripts": {
+     "judged": 77,
+     "of": 80,
+     "flagged": 0,
+     "max": 0.185
+    },
+    "web_test": {
+     "judged": 793,
+     "of": 799,
+     "flagged": 0,
+     "max": 0.4
+    },
+    "clean_tablet_real": {
+     "judged": 40,
+     "of": 40,
+     "flagged": 0,
+     "max": 0.326
+    },
+    "photo_tablet_real": {
+     "judged": 40,
+     "of": 40,
+     "flagged": 0,
+     "max": 0.352
+    },
+    "scripts_test": {
+     "judged": 105,
+     "of": 154,
+     "flagged": 0,
+     "max": 0.184
+    },
+    "gnhk_test": {
+     "judged": 166,
+     "of": 172,
+     "flagged": 0,
+     "max": 0.533
+    },
+    "imgur_test": {
+     "judged": 580,
+     "of": 806,
+     "flagged": 0,
+     "max": 0.451
+    },
+    "cvl_test": {
+     "judged": 706,
+     "of": 722,
+     "flagged": 0,
+     "max": 0.376
+    },
+    "friends": {
+     "judged": 12,
+     "of": 12,
+     "flagged": 0,
+     "max": 0.37
+    },
+    "ahmad": {
+     "judged": 31,
+     "of": 34,
+     "flagged": 0,
+     "max": 0.149
+    },
+    "lab_records": {
+     "judged": 203,
+     "of": 238,
+     "flagged": 0,
+     "max": 0.46
+    },
+    "exam_essays": {
+     "judged": 199,
+     "of": 200,
+     "flagged": 0,
+     "max": 0.532
+    },
+    "school_notebooks": {
+     "judged": 90,
+     "of": 90,
+     "flagged": 0,
+     "max": 0.228
+    },
+    "imgur_val": {
+     "judged": 521,
+     "of": 750,
+     "flagged": 0,
+     "max": 0.415
+    },
+    "lab_records2": {
+     "judged": 241,
+     "of": 285,
+     "flagged": 0,
+     "max": 0.589
+    },
+    "clean_iam_real": {
+     "judged": 40,
+     "of": 40,
+     "flagged": 0,
+     "max": 0.261
+    },
+    "photo_iam_real": {
+     "judged": 40,
+     "of": 40,
+     "flagged": 0,
+     "max": 0.564
+    }
+   },
+   "real_lines": {
+    "cal_gnhk": "1/2811",
+    "cal_imgur": "7/9634",
+    "cal_cvl": "0/2778",
+    "cal_imgur2": "8/8893",
+    "cal_web": "1/10030",
+    "cal_printed": "7/4929",
+    "cal_fonts": "17/1816",
+    "cal_scripts": "0/926",
+    "web_test": "2/12598",
+    "clean_tablet_real": "0/398",
+    "photo_tablet_real": "0/359",
+    "scripts_test": "0/1800",
+    "gnhk_test": "1/1902",
+    "imgur_test": "2/5406",
+    "cvl_test": "0/5553",
+    "friends": "1/246",
+    "ahmad": "1/364",
+    "lab_records": "0/3623",
+    "exam_essays": "0/3151",
+    "school_notebooks": "0/1806",
+    "imgur_val": "3/4910",
+    "lab_records2": "1/4481",
+    "clean_iam_real": "0/387",
+    "photo_iam_real": "1/354"
+   },
+   "ai_pages": {
+    "onedm": {
+     "clean": "39/40",
+     "photo": "39/40"
+    },
+    "fonts_unseen": {
+     "clean": "0/40",
+     "photo": "1/40"
+    },
+    "constant": {
+     "clean": "0/40",
+     "photo": "0/40"
+    },
+    "vatr": {
+     "clean": "17/40",
+     "photo": "16/40"
+    },
+    "diffbrush": {
+     "clean": "32/40",
+     "photo": "20/40"
+    },
+    "emuru": {
+     "clean": "0/40",
+     "photo": "0/40"
+    },
+    "strokes_new": {
+     "clean": "0/40",
+     "photo": "0/40"
+    }
+   },
+   "page_rule": {
+    "real_flagged": {
+     "new": 0,
+     "old": 0
+    },
+    "real_judged": {
+     "new": 978,
+     "old": 2749
+    },
+    "ai_clean": "56/160",
+    "ai_photo": "56/160",
+    "passes": false
+   },
+   "line_rule": {
+    "real_pages_flagged": 0,
+    "real_lines_flagged": "11/46597",
+    "kit_fakes": "6/24",
+    "kit_real": "0/24",
+    "passes": false
+   },
+   "no_handwriting": {
+    "fonts_test": {
+     "pages": 177,
+     "judged": 169,
+     "flagged": 0,
+     "max": 0.898
+    },
+    "fonts_windows": {
+     "pages": 121,
+     "judged": 121,
+     "flagged": 0,
+     "max": 0.76
+    },
+    "printed_test": {
+     "pages": 310,
+     "judged": 293,
+     "flagged": 0,
+     "max": 0.797
+    },
+    "not_handwriting_imgur_test": {
+     "pages": 13,
+     "judged": 10,
+     "flagged": 0,
+     "max": 0.351
+    },
+    "not_handwriting_imgur_val": {
+     "pages": 25,
+     "judged": 9,
+     "flagged": 0,
+     "max": 0.239
+    }
+   },
+   "image_models": {
+    "ai_google": {
+     "pages": 38,
+     "judged": 24,
+     "flagged": 0,
+     "max": 0.884
+    },
+    "ai_new": {
+     "pages": 6,
+     "judged": 6,
+     "flagged": 0,
+     "max": 0.546
+    },
+    "ai_unseen": {
+     "pages": 0,
+     "judged": 0,
+     "flagged": 0,
+     "max": null
+    },
+    "ai_known_tools": {
+     "pages": 19,
+     "judged": 14,
+     "flagged": 0,
+     "max": 0.889
+    },
+    "ai_own": {
+     "pages": 4,
+     "judged": 4,
+     "flagged": 0,
+     "max": 0.756
+    },
+    "ai_script": {
+     "pages": 16,
+     "judged": 16,
+     "flagged": 0,
+     "max": 0.755
+    }
+   },
+   "imgur_not_handwriting": {
+    "cal_imgur": {
+     "pages": 38,
+     "judged": 19,
+     "flagged": 0,
+     "max": 0.473
+    },
+    "cal_imgur2": {
+     "pages": 31,
+     "judged": 16,
+     "flagged": 0,
+     "max": 0.276
+    },
+    "imgur_val": {
+     "pages": 25,
+     "judged": 9,
+     "flagged": 0,
+     "max": 0.239
+    },
+    "imgur_test": {
+     "pages": 13,
+     "judged": 10,
+     "flagged": 0,
+     "max": 0.351
+    }
+   },
+   "by_tool": {
+    "google": "0/8",
+    "handwriting-formatting-pipeline": "0/2",
+    "iam-handwriting-synthesis-manyakaistha": "0/1",
+    "inkcadence": "0/1",
+    "md2ink": "0/2",
+    "naac-neurofont": "0/1",
+    "openai": "0/2",
+    "simply-noted-handwriting-robot": "0/1",
+    "text-to-handwriting-samuelscheit": "0/1",
+    "text-to-handwriting-saurabhdaware": "0/5",
+    "text-to-handwriting-ultimate": "0/1",
+    "writebot": "0/1"
+   },
+   "kit_second_photos": {
+    "fake": "5/24",
+    "real": "0/24"
+   }
+  },
+  "v9": {
+   "page_threshold": 0.9037855745019742,
+   "calibration_page_max": 0.8506886959075928,
+   "calibration_pages": 3552,
+   "line_threshold": 0.9101951718330383,
+   "real_pages": {
+    "cal_gnhk": {
+     "judged": 243,
+     "of": 258,
+     "flagged": 0,
+     "max": 0.325
+    },
+    "cal_imgur": {
+     "judged": 981,
+     "of": 1423,
+     "flagged": 0,
+     "max": 0.459
+    },
+    "cal_cvl": {
+     "judged": 351,
+     "of": 360,
+     "flagged": 0,
+     "max": 0.416
+    },
+    "cal_imgur2": {
+     "judged": 936,
+     "of": 1346,
+     "flagged": 0,
+     "max": 0.556
+    },
+    "cal_web": {
+     "judged": 688,
+     "of": 697,
+     "flagged": 0,
+     "max": 0.625
+    },
+    "cal_printed": {
+     "judged": 197,
+     "of": 214,
+     "flagged": 0,
+     "max": 0.225
+    },
+    "cal_fonts": {
+     "judged": 79,
+     "of": 82,
+     "flagged": 0,
+     "max": 0.851
+    },
+    "cal_scripts": {
+     "judged": 77,
+     "of": 80,
+     "flagged": 0,
+     "max": 0.208
+    },
+    "web_test": {
+     "judged": 793,
+     "of": 799,
+     "flagged": 0,
+     "max": 0.452
+    },
+    "clean_tablet_real": {
+     "judged": 40,
+     "of": 40,
+     "flagged": 0,
+     "max": 0.238
+    },
+    "photo_tablet_real": {
+     "judged": 40,
+     "of": 40,
+     "flagged": 0,
+     "max": 0.333
+    },
+    "scripts_test": {
+     "judged": 105,
+     "of": 154,
+     "flagged": 0,
+     "max": 0.108
+    },
+    "gnhk_test": {
+     "judged": 166,
+     "of": 172,
+     "flagged": 0,
+     "max": 0.267
+    },
+    "imgur_test": {
+     "judged": 580,
+     "of": 806,
+     "flagged": 0,
+     "max": 0.501
+    },
+    "cvl_test": {
+     "judged": 706,
+     "of": 722,
+     "flagged": 0,
+     "max": 0.265
+    },
+    "friends": {
+     "judged": 12,
+     "of": 12,
+     "flagged": 0,
+     "max": 0.297
+    },
+    "ahmad": {
+     "judged": 31,
+     "of": 34,
+     "flagged": 0,
+     "max": 0.164
+    },
+    "lab_records": {
+     "judged": 203,
+     "of": 238,
+     "flagged": 0,
+     "max": 0.376
+    },
+    "exam_essays": {
+     "judged": 199,
+     "of": 200,
+     "flagged": 0,
+     "max": 0.37
+    },
+    "school_notebooks": {
+     "judged": 90,
+     "of": 90,
+     "flagged": 0,
+     "max": 0.142
+    },
+    "imgur_val": {
+     "judged": 521,
+     "of": 750,
+     "flagged": 0,
+     "max": 0.312
+    },
+    "lab_records2": {
+     "judged": 241,
+     "of": 285,
+     "flagged": 0,
+     "max": 0.631
+    },
+    "clean_iam_real": {
+     "judged": 40,
+     "of": 40,
+     "flagged": 0,
+     "max": 0.174
+    },
+    "photo_iam_real": {
+     "judged": 40,
+     "of": 40,
+     "flagged": 0,
+     "max": 0.376
+    }
+   },
+   "real_lines": {
+    "cal_gnhk": "2/2811",
+    "cal_imgur": "7/9634",
+    "cal_cvl": "0/2778",
+    "cal_imgur2": "4/8893",
+    "cal_web": "4/10030",
+    "cal_printed": "0/4929",
+    "cal_fonts": "8/1816",
+    "cal_scripts": "0/926",
+    "web_test": "1/12598",
+    "clean_tablet_real": "1/398",
+    "photo_tablet_real": "2/359",
+    "scripts_test": "0/1800",
+    "gnhk_test": "0/1902",
+    "imgur_test": "4/5406",
+    "cvl_test": "0/5553",
+    "friends": "1/246",
+    "ahmad": "0/364",
+    "lab_records": "6/3623",
+    "exam_essays": "0/3151",
+    "school_notebooks": "0/1806",
+    "imgur_val": "1/4910",
+    "lab_records2": "17/4481",
+    "clean_iam_real": "0/387",
+    "photo_iam_real": "1/354"
+   },
+   "ai_pages": {
+    "onedm": {
+     "clean": "39/40",
+     "photo": "39/40"
+    },
+    "fonts_unseen": {
+     "clean": "2/40",
+     "photo": "5/40"
+    },
+    "constant": {
+     "clean": "2/40",
+     "photo": "1/40"
+    },
+    "vatr": {
+     "clean": "28/40",
+     "photo": "26/40"
+    },
+    "diffbrush": {
+     "clean": "38/40",
+     "photo": "26/40"
+    },
+    "emuru": {
+     "clean": "0/40",
+     "photo": "0/40"
+    },
+    "strokes_new": {
+     "clean": "0/40",
+     "photo": "0/40"
+    }
+   },
+   "page_rule": {
+    "real_flagged": {
+     "new": 0,
+     "old": 0
+    },
+    "real_judged": {
+     "new": 978,
+     "old": 2749
+    },
+    "ai_clean": "71/160",
+    "ai_photo": "71/160",
+    "passes": false
+   },
+   "line_rule": {
+    "real_pages_flagged": 0,
+    "real_lines_flagged": "33/46597",
+    "kit_fakes": "9/24",
+    "kit_real": "1/24",
+    "passes": false
+   },
+   "no_handwriting": {
+    "fonts_test": {
+     "pages": 177,
+     "judged": 169,
+     "flagged": 1,
+     "max": 0.972
+    },
+    "fonts_windows": {
+     "pages": 121,
+     "judged": 121,
+     "flagged": 0,
+     "max": 0.486
+    },
+    "printed_test": {
+     "pages": 310,
+     "judged": 293,
+     "flagged": 0,
+     "max": 0.295
+    },
+    "not_handwriting_imgur_test": {
+     "pages": 13,
+     "judged": 10,
+     "flagged": 0,
+     "max": 0.034
+    },
+    "not_handwriting_imgur_val": {
+     "pages": 25,
+     "judged": 9,
+     "flagged": 0,
+     "max": 0.029
+    }
+   },
+   "image_models": {
+    "ai_google": {
+     "pages": 38,
+     "judged": 24,
+     "flagged": 0,
+     "max": 0.44
+    },
+    "ai_new": {
+     "pages": 6,
+     "judged": 6,
+     "flagged": 0,
+     "max": 0.151
+    },
+    "ai_unseen": {
+     "pages": 0,
+     "judged": 0,
+     "flagged": 0,
+     "max": null
+    },
+    "ai_known_tools": {
+     "pages": 19,
+     "judged": 14,
+     "flagged": 0,
+     "max": 0.248
+    },
+    "ai_own": {
+     "pages": 4,
+     "judged": 4,
+     "flagged": 0,
+     "max": 0.065
+    },
+    "ai_script": {
+     "pages": 16,
+     "judged": 16,
+     "flagged": 0,
+     "max": 0.538
+    }
+   },
+   "imgur_not_handwriting": {
+    "cal_imgur": {
+     "pages": 38,
+     "judged": 19,
+     "flagged": 0,
+     "max": 0.117
+    },
+    "cal_imgur2": {
+     "pages": 31,
+     "judged": 16,
+     "flagged": 0,
+     "max": 0.024
+    },
+    "imgur_val": {
+     "pages": 25,
+     "judged": 9,
+     "flagged": 0,
+     "max": 0.029
+    },
+    "imgur_test": {
+     "pages": 13,
+     "judged": 10,
+     "flagged": 0,
+     "max": 0.034
+    }
+   },
+   "by_tool": {
+    "google": "0/8",
+    "handwriting-formatting-pipeline": "0/2",
+    "iam-handwriting-synthesis-manyakaistha": "0/1",
+    "inkcadence": "0/1",
+    "md2ink": "0/2",
+    "naac-neurofont": "0/1",
+    "openai": "0/2",
+    "simply-noted-handwriting-robot": "0/1",
+    "text-to-handwriting-samuelscheit": "0/1",
+    "text-to-handwriting-saurabhdaware": "0/5",
+    "text-to-handwriting-ultimate": "0/1",
+    "writebot": "0/1"
+   },
+   "kit_second_photos": {
+    "fake": "6/24",
+    "real": "0/24"
+   }
+  }
+ },
+ "result": "V11 rule (a) to (d): FAIL",
+ "v11_rule": {
+  "a_real_flagged": 1,
+  "b_no_handwriting_flagged": "0/602",
+  "c_clean_photo": [
+   73,
+   70
+  ],
+  "d_image_models_v11_v9_of": [
+   1,
+   0,
+   44
+  ],
+  "holds": {
+   "a": false,
+   "b": true,
+   "c": false,
+   "d": false
+  },
+  "a_to_d": false,
+  "e_blind_test_3": "not run yet"
+ }
+}
