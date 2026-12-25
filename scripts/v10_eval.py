@@ -18,6 +18,7 @@ PASS RULE, committed on Dec 24, 2026 before V10 was trained.
 The blind internet sets are not touched here. A separate agent runs them after this rule is decided."""
 import json
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import cv2
@@ -67,6 +68,7 @@ def judge():
 
 if __name__ == "__main__":
     e.page_lines = lambda img: page_lines(img, rescue=True)
+    e.ThreadPoolExecutor = lambda n: ThreadPoolExecutor(10)      # only speed: more pages cut at the same time
     if "judge" not in sys.argv:
         e.score(MODELS, CSV, extra, GENS)
     judge()
