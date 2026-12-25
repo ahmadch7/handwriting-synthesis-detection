@@ -76,3 +76,9 @@ data/real_web/
 data/v10/
 data/blind2/
 data/blind2_key/
+
+# V11: more collected pages, printed pages, third blind test (all private)
+data/printed/
+data/v11/
+data/blind3/
+data/blind3_key/
