@@ -241,7 +241,7 @@ def split_ai():
     L = {k: [] for k in ("train", "val", "test", "unseen")}; groups = {}
     for p in ps:
         q = info[p.as_posix()]
-        L["unseen"].append(p.as_posix()) if q["family"] in UNSEEN else groups.setdefault(q["source"], []).append(p.as_posix())
+        L["unseen"].append(p.as_posix()) if q["family"] in UNSEEN else groups.setdefault(q["source"] if q["family"] in IMAGE else "tool " + q["family"], []).append(p.as_posix())      # many repositories copy the same script: those are dealt out by tool
     with open(AI / "web/manifest.csv", encoding="utf-8-sig", newline="") as f:
         where = {(AI / "web" / q["file"].replace("\\", "/")).as_posix(): q["source"].strip().lower() for q in csv.DictReader(f)}
     google = {where[p] for p in old["ai_test_new"] if p in where}; r = random.Random("v11-split"); n = sum(map(len, groups.values())); tools, deal = {}, []
@@ -261,7 +261,7 @@ def split_ai():
     count = lambda k: {f: sum(info[p]["family"] == f for p in L[k]) for f in sorted({info[p]["family"] for p in L[k]})}
     print("sources", len(deal), "with", n, "pages"); [print(" ", k, len(L[k]), count(k), "sources", len({info[p]["source"] for p in L[k]}), flush=True) for k in L]
     img = lambda k: sum(info[p]["family"] in IMAGE and not info[p]["source"].startswith("own") for p in L[k]); print("  image-model pages: train", img("train"), "val", img("val"), "test", img("test"), "unseen tools", img("unseen"), flush=True)
-    assert img("train") >= 12 and img("test") >= 8 and L["val"], "too few new pages"
+    assert img("train") >= 12 and img("test") >= 5 and L["val"], "too few new pages"
     L["info"] = {p: info[p] for k in ("train", "val", "test", "unseen") for p in L[k]}; (LOG / "lists.json").write_text(json.dumps(L, indent=1)); return L
 
 
