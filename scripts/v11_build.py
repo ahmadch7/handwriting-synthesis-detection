@@ -44,26 +44,46 @@ def family(tool):
 
 # ---- computer fonts ---------------------------------------------------------------------------
 
+def fetch(names, threads=24):
+    """Files of the google/fonts repository, over plain HTTPS: a partial clone would fetch them one by one."""
+    import requests
+    ses = requests.Session()
+
+    def one(n):
+        f = GF / n
+        if f.exists() and f.stat().st_size:
+            return True
+        for _ in range(3):
+            try:
+                r = ses.get("https://raw.githubusercontent.com/google/fonts/main/" + requests.utils.quote(n), timeout=30)
+                if r.ok:
+                    f.parent.mkdir(parents=True, exist_ok=True); f.write_bytes(r.content); return True
+            except requests.RequestException:
+                pass
+        return False
+    with ThreadPoolExecutor(threads) as ex:
+        got = list(ex.map(one, names))
+    print(f"  fonts: {sum(got)} of {len(names)} files here", flush=True); return {n for n, g in zip(names, got) if g}
+
+
 def fonts():
-    """{family: [files]} of the serif, sans-serif and monospaced families, fetched once from the clone."""
-    git = lambda *a, **k: subprocess.run(["git", "-C", str(GF), *a], check=True, capture_output=True, text=True, encoding="utf-8", **k).stdout
+    """{family: [files]} of the serif, sans-serif and monospaced families of google/fonts."""
     if not (LOG / "fonts.json").exists():
-        names = git("ls-tree", "-r", "--name-only", "HEAD").split("\n"); metas = [n for n in names if n.endswith("/METADATA.pb") and n.split("/")[0] in ("ofl", "apache", "ufl")]
-        git("checkout", "HEAD", "--pathspec-from-file=-", input="\n".join(metas)); by = {}
+        names = subprocess.run(["git", "-C", str(GF), "ls-tree", "-r", "--name-only", "HEAD"], check=True, capture_output=True, text=True, encoding="utf-8").stdout.split("\n")
+        metas = sorted(fetch([n for n in names if n.endswith("/METADATA.pb") and n.split("/")[0] in ("ofl", "apache", "ufl")])); by, fams = {}, {}
         for n in names:
             if n.lower().endswith(".ttf"):
                 by.setdefault(n.rsplit("/", 1)[0], []).append(n)
-        fams = {}
         for m in metas:
             t = (GF / m).read_text(encoding="utf-8"); cat = set(re.findall(r'^category: "(\w+)"', t, re.M)); d = m.rsplit("/", 1)[0]
-            if not cat <= {"SANS_SERIF", "SERIF", "MONOSPACE"} or 'subsets: "latin"' not in t or "handwrit" in t.lower() or d not in by:
+            if not cat or not cat <= {"SANS_SERIF", "SERIF", "MONOSPACE"} or 'subsets: "latin"' not in t or "handwrit" in t.lower() or d not in by:
                 continue
             reg = [f for f in by[d] if "Italic" not in f and ("Regular" in f or "[" in f)]; it = [f for f in by[d] if "Italic" in f]; bold = [f for f in by[d] if f.endswith("-Bold.ttf")]
             if reg:
                 fams[d.split("/")[1]] = reg[:1] + it[:1] + bold[:1]
         r = random.Random("v11-fonts"); keep = sorted(fams); r.shuffle(keep); keep = sorted(set(keep[:760]) | {f for f in fams if any(f.startswith(n) for n in NOT_IN_TRAINING)})
-        git("checkout", "HEAD", "--pathspec-from-file=-", input="\n".join(f for k in keep for f in fams[k]))
-        LOG.mkdir(parents=True, exist_ok=True); (LOG / "fonts.json").write_text(json.dumps({k: fams[k] for k in keep}, indent=0))
+        ok = fetch([f for k in keep for f in fams[k]]); LOG.mkdir(parents=True, exist_ok=True)
+        (LOG / "fonts.json").write_text(json.dumps({k: [f for f in fams[k] if f in ok] for k in keep if fams[k][0] in ok}, indent=0))
     return {k: [str(GF / f) for f in v] for k, v in json.loads((LOG / "fonts.json").read_text()).items()}
 
 
