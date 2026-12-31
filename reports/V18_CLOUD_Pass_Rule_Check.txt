@@ -36,7 +36,7 @@ WHICH POINTS DECIDE, by the reading fixed before the count (5 points more passes
                               flags print (+11 points), c against one that forgets older tools, like V12 (+11), h with m against one that loses pasted letters (+11).
   d  old image-model pages    Adds nothing (0.4) next to i and l. All three together matter.
   g  new real pages           Adds nothing (0.2) as long as a, j and k are there.
-  m  pasted letters, V9       ADDS NOTHING if it is judged on the pages of h: h already asks for more than V9. In 110,000 made-up tests m never failed where h
+  m  pasted letters, V9       ADDS NOTHING if it is judged on the pages of h: h already asks for more than V9. In 80,000 made-up tests m never failed where h
                               passed. Judge it on OTHER pages, for example the 100 squared-paper ones, or drop it.
   n  browser = Python         Software, not quality. See below.
 
