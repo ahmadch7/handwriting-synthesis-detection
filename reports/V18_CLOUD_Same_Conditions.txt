@@ -1,0 +1,41 @@
+V18 CLOUD, TASK G: THE SAME PICTURE CONDITIONS FOR REAL AND AI PAGES
+December 31, 2026 (Toronto). Cloud Claude. Anonymous. Branch claude/tender-archimedes-6dpync.
+Code: scripts/v18_degrade.py. Rules: docs/v18_degrade_plan.md, committed before the evaluation (e05907b). Numbers: results/v18_degrade.json.
+
+RESULT: ALL 5 RULES PASSED.
+175 people, human pages only. Each page once as a 300 dpi scan and once in the size of an AI picture (1,024 pixels). Can a simple model
+tell the two apart on people it has not seen? 50% is a coin flip.
+                              before          after degrade()
+  page look                     99%               52%
+  writing shape                 86%               49%
+  line texture                  98%               58%
+  everything                    98%               57%
+  1. Seen before, at least 95%:                 98%.                                          PASS
+  2. Hidden after, at most 60%:                 57%. Not perfect: a little is left in the line texture.   PASS
+  3. At most 50 ms on 95% of scans:             34 ms (typical 24, slowest 44).               PASS
+  4. 95% of pages still give 4 lines:           99% with the V18 line options.                PASS
+  5. Readable at the strongest setting:         I could read the first line of 12 of 12 random pages; one person's tiny
+                                                writing was hard to read.                     PASS
+
+HOW TO USE IT
+  from v18_degrade import degrade
+  out = degrade(gray, np.random.default_rng(seed))         uint8 grey page in, uint8 grey page out
+- Order: degrade() the PAGE first, then cut lines with page_lines(out, rescue=True, level=True, real_holes=True). With today's V9 options
+  only 54% of the degraded pages give 4 lines. That is the most likely way to lose half of the training data without noticing.
+- Give it the ORIGINAL page. Pages under 1,024 pixels on the long side keep a trace of their size: leave them out, on both sides.
+- Take the seed from the page's id and the round, never from its class or folder. Use several seeds per page, the same number for both classes.
+- The function cannot be told the class. A test checks that what it draws does not depend on the picture.
+
+WHAT IT DRAWS, SAME ODDS FOR EVERY PAGE
+  detail cut to that of an 800 to 1,024 pixel picture; blur 0 to 3 pixels, or shake up to 9 pixels in about a quarter of the pages (pixels of a
+  300 dpi page); output 1,000 to 2,000 pixels; uneven light, a shadow in about a fifth; contrast; noise; JPEG 40 to 95.
+  15% of the pages get only size and JPEG. colour=True adds a phone's tint for anything that reads colour.
+
+WHY THE DETAIL IS CUT: a 300 dpi scan holds three times the detail of an AI picture. No blur or JPEG setting hides that. The price is
+that V18 never sees finer strokes than an AI picture has. I think that is right: such detail would only say "scan".
+
+LIMITS
+- The "AI size" pages are shrunken human pages, not AI pages. The check that counts is yours: run the source test again on degraded real and
+  AI pages. Page look should drop to about a coin flip. If it does not, something other than size, blur and JPEG gives them away.
+- It does not add a desk, folds or perspective. Real phone photos are still needed on the real side.
+- Phone brands sharpen and smooth pictures in their own way. That is not simulated.

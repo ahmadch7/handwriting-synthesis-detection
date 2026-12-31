@@ -1,0 +1,31 @@
+V18 CLOUD, TASK F: A PAGE CLEANUP THAT REMOVES HOLES AND KEEPS THE LETTERS
+December 31, 2026 (Toronto). Cloud Claude. Anonymous. Branch claude/tender-archimedes-6dpync. OFF BY DEFAULT, V9 is unchanged.
+Rules: docs/v18_holes_plan.md, committed before the evaluation (5ae917b). Numbers: results/v18_holes.json. Tests: tests/test_holes.py.
+
+RESULT: ALL 5 RULES PASSED.
+  1. 200 full pages without holes, no page may lose more than 0.5% ink:   0.0% on every page.                PASS
+  2. 600 pages with drawn holes, 95% may lose at most 0.5% of the writing: 0.1% at the 95% point, most 0.9%.  PASS
+  3. 95% of spiral and slot holes removed:                                7,806 of 7,949 (98%).              PASS
+  4. 70% of ring binder holes removed:                                    292 of 342 (85%).                  PASS
+  5. Not more pages under 4 lines than with the old rule:                 5 and 5 of 200.                    PASS
+
+OLD AND NEW                              drop_binding_holes (V9)        drop_real_holes (V18)
+  Ink deleted on a page without holes     typical 13%, at most 27%       0%
+  Spiral and slot holes left behind       711 of 7,949                   143 of 7,949
+  Ring binder holes left behind           290 of 342                     50 of 342
+  Time                                    -                              typical 0.04 s, with holes 0.1 s
+
+HOW IT TELLS THEM APART
+Holes made by a machine are solid, of one size, on one straight line and evenly spaced. The first and last letters of a page are not.
+A hole that touches a letter is cut out of it, the letter stays.
+
+HOW TO USE IT FOR V18
+  page_lines(gray, rescue=True, level=True, real_holes=True)
+Cut REAL AND AI pages with the same options, and use the same options when V18 is used later. Never switch it on for V9: V9 was tested with
+the old rule, and its rows would become longer at both ends. The browser demo has only the old rule so far; it needs a port before V18 goes there.
+
+LIMITS
+- All holes are drawn. Metal wire, shadows inside the holes and photos at an angle were not tested. Please try it on real notebook photos:
+      python scripts/v18_holes_study.py --folder DIR      (pages WITHOUT holes: how much ink each version deletes, counts only)
+- About half of the four-hole pages had holes that the cleanup does not see as ink at all (large and medium grey). They are not counted.
+- Holes on white backing are not looked for.

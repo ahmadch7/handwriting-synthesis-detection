@@ -1,0 +1,40 @@
+{
+ "people": 175,
+ "pages_measured": {
+  "before": 338,
+  "after": 336
+ },
+ "origin_told_apart": {
+  "page look": {
+   "before": 0.988,
+   "after": 0.515
+  },
+  "writing shape": {
+   "before": 0.858,
+   "after": 0.485
+  },
+  "line texture": {
+   "before": 0.976,
+   "after": 0.58
+  },
+  "everything": {
+   "before": 0.982,
+   "after": 0.574
+  }
+ },
+ "pages_with_4_lines": {
+  "plain": 0.543,
+  "v18": 0.991
+ },
+ "ms_scan_50_95_max": [
+  23.6,
+  34.1,
+  44.1
+ ],
+ "rule": {
+  "1 origin told apart before (at least 95%), so the test can see it": true,
+  "2 after it at most 60% (coin flip 50%)": true,
+  "3 at most 50 ms on 95% of scans, one free core": true,
+  "4 at least 95% of the pages still give 4 lines with the V18 line options": true
+ }
+}

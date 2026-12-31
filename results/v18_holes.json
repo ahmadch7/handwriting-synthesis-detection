@@ -1,0 +1,169 @@
+{
+ "no holes": {
+  "pages": 200,
+  "ink_lost_new_50_95_max": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ink_lost_old_50_95_max": [
+   0.1276,
+   0.1975,
+   0.2695
+  ],
+  "ms_50_95_max": [
+   37,
+   57,
+   81
+  ],
+  "lines_old": 1712,
+  "lines_new": 1712,
+  "pages_under_4_lines_old": 5,
+  "pages_under_4_lines_new": 5
+ },
+ "round spiral": {
+  "pages": 100,
+  "ink_lost_new_50_95_max": [
+   0.0,
+   0.0008,
+   0.0087
+  ],
+  "ink_lost_old_50_95_max": [
+   0.1286,
+   0.1963,
+   0.2298
+  ],
+  "ms_50_95_max": [
+   97,
+   109,
+   122
+  ],
+  "holes": 2056,
+  "holes_kept_new": 78,
+  "holes_kept_old": 236,
+  "pages_with_all_gone_new": 90,
+  "pages_with_all_gone_old": 77
+ },
+ "square spiral": {
+  "pages": 100,
+  "ink_lost_new_50_95_max": [
+   0.0,
+   0.0002,
+   0.0072
+  ],
+  "ink_lost_old_50_95_max": [
+   0.1316,
+   0.1962,
+   0.2381
+  ],
+  "ms_50_95_max": [
+   95,
+   107,
+   114
+  ],
+  "holes": 1878,
+  "holes_kept_new": 2,
+  "holes_kept_old": 149,
+  "pages_with_all_gone_new": 83,
+  "pages_with_all_gone_old": 74
+ },
+ "slots": {
+  "pages": 100,
+  "ink_lost_new_50_95_max": [
+   0.0,
+   0.0009,
+   0.005
+  ],
+  "ink_lost_old_50_95_max": [
+   0.1313,
+   0.1954,
+   0.2319
+  ],
+  "ms_50_95_max": [
+   97,
+   105,
+   135
+  ],
+  "holes": 2261,
+  "holes_kept_new": 1,
+  "holes_kept_old": 30,
+  "pages_with_all_gone_new": 89,
+  "pages_with_all_gone_old": 83
+ },
+ "two holes": {
+  "pages": 100,
+  "ink_lost_new_50_95_max": [
+   0.0,
+   0.0,
+   0.0012
+  ],
+  "ink_lost_old_50_95_max": [
+   0.1306,
+   0.1954,
+   0.2335
+  ],
+  "ms_50_95_max": [
+   94,
+   99,
+   108
+  ],
+  "holes": 170,
+  "holes_kept_new": 24,
+  "holes_kept_old": 144,
+  "pages_with_all_gone_new": 73,
+  "pages_with_all_gone_old": 9
+ },
+ "four holes": {
+  "pages": 100,
+  "ink_lost_new_50_95_max": [
+   0.0,
+   0.0,
+   0.0012
+  ],
+  "ink_lost_old_50_95_max": [
+   0.1306,
+   0.1954,
+   0.2335
+  ],
+  "ms_50_95_max": [
+   94,
+   100,
+   133
+  ],
+  "holes": 172,
+  "holes_kept_new": 26,
+  "holes_kept_old": 146,
+  "pages_with_all_gone_new": 71,
+  "pages_with_all_gone_old": 9
+ },
+ "torn spiral": {
+  "pages": 100,
+  "ink_lost_new_50_95_max": [
+   0.0,
+   0.0008,
+   0.0087
+  ],
+  "ink_lost_old_50_95_max": [
+   0.1286,
+   0.1963,
+   0.2298
+  ],
+  "ms_50_95_max": [
+   98,
+   119,
+   134
+  ],
+  "holes": 1754,
+  "holes_kept_new": 62,
+  "holes_kept_old": 296,
+  "pages_with_all_gone_new": 89,
+  "pages_with_all_gone_old": 72
+ },
+ "rule": {
+  "1 full pages without holes: no page loses more than 0.5% of its ink": true,
+  "2 pages with holes: at most 0.5% of the writing lost on 95% of pages": true,
+  "3 at least 95% of spiral and slot holes removed": true,
+  "4 at least 70% of ring binder holes removed": true,
+  "5 no more pages under 4 lines than with the old rule": true
+ }
+}
