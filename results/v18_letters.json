@@ -1,0 +1,452 @@
+{
+ "limit": 0.1,
+ "people": 100,
+ "people_flagged": 0,
+ "human_pages": {
+  "s01_pLND_r01 as is": {
+   "flagged": 0,
+   "not_measured": 0,
+   "pages": 100
+  },
+  "s01_pLND_r01 blur": {
+   "flagged": 0,
+   "not_measured": 0,
+   "pages": 100
+  },
+  "s01_pLND_r01 faded": {
+   "flagged": 0,
+   "not_measured": 0,
+   "pages": 100
+  },
+  "s01_pLND_r01 half size": {
+   "flagged": 0,
+   "not_measured": 0,
+   "pages": 100
+  },
+  "s01_pLND_r01 phone 1": {
+   "flagged": 0,
+   "not_measured": 0,
+   "pages": 100
+  },
+  "s01_pLND_r01 phone 2": {
+   "flagged": 0,
+   "not_measured": 0,
+   "pages": 100
+  },
+  "s01_pLND_r01 scan noise": {
+   "flagged": 0,
+   "not_measured": 0,
+   "pages": 100
+  },
+  "s01_pLND_r01 small": {
+   "flagged": 0,
+   "not_measured": 0,
+   "pages": 100
+  },
+  "s02_pWOZ_r01 as is": {
+   "flagged": 0,
+   "not_measured": 5,
+   "pages": 100
+  },
+  "s03_pPHR_r01 as is": {
+   "flagged": 0,
+   "not_measured": 76,
+   "pages": 100
+  }
+ },
+ "lowest_human_values": [
+  0.133,
+  0.135,
+  0.138,
+  0.143,
+  0.146,
+  0.147,
+  0.147,
+  0.148,
+  0.148,
+  0.151,
+  0.151,
+  0.153
+ ],
+ "artificial": {
+  "font": {
+   "as is": {
+    "flagged": 16,
+    "not_measured": 0,
+    "pages": 16
+   },
+   "scan noise": {
+    "flagged": 16,
+    "not_measured": 0,
+    "pages": 16
+   },
+   "blur": {
+    "flagged": 16,
+    "not_measured": 0,
+    "pages": 16
+   },
+   "half size": {
+    "flagged": 16,
+    "not_measured": 0,
+    "pages": 16
+   },
+   "small": {
+    "flagged": 15,
+    "not_measured": 0,
+    "pages": 16
+   },
+   "phone 1": {
+    "flagged": 16,
+    "not_measured": 0,
+    "pages": 16
+   },
+   "phone 2": {
+    "flagged": 16,
+    "not_measured": 0,
+    "pages": 16
+   },
+   "faded": {
+    "flagged": 16,
+    "not_measured": 0,
+    "pages": 16
+   }
+  },
+  "joined font": {
+   "as is": {
+    "flagged": 7,
+    "not_measured": 1,
+    "pages": 8
+   },
+   "scan noise": {
+    "flagged": 7,
+    "not_measured": 1,
+    "pages": 8
+   },
+   "blur": {
+    "flagged": 8,
+    "not_measured": 0,
+    "pages": 8
+   },
+   "half size": {
+    "flagged": 7,
+    "not_measured": 1,
+    "pages": 8
+   },
+   "small": {
+    "flagged": 6,
+    "not_measured": 0,
+    "pages": 8
+   },
+   "phone 1": {
+    "flagged": 7,
+    "not_measured": 1,
+    "pages": 8
+   },
+   "phone 2": {
+    "flagged": 7,
+    "not_measured": 1,
+    "pages": 8
+   },
+   "faded": {
+    "flagged": 7,
+    "not_measured": 1,
+    "pages": 8
+   }
+  },
+  "pasted": {
+   "as is": {
+    "flagged": 20,
+    "not_measured": 0,
+    "pages": 20
+   },
+   "scan noise": {
+    "flagged": 20,
+    "not_measured": 0,
+    "pages": 20
+   },
+   "blur": {
+    "flagged": 20,
+    "not_measured": 0,
+    "pages": 20
+   },
+   "half size": {
+    "flagged": 20,
+    "not_measured": 0,
+    "pages": 20
+   },
+   "small": {
+    "flagged": 20,
+    "not_measured": 0,
+    "pages": 20
+   },
+   "phone 1": {
+    "flagged": 20,
+    "not_measured": 0,
+    "pages": 20
+   },
+   "phone 2": {
+    "flagged": 20,
+    "not_measured": 0,
+    "pages": 20
+   },
+   "faded": {
+    "flagged": 20,
+    "not_measured": 0,
+    "pages": 20
+   }
+  },
+  "pasted scan": {
+   "as is": {
+    "flagged": 30,
+    "not_measured": 0,
+    "pages": 30
+   },
+   "scan noise": {
+    "flagged": 30,
+    "not_measured": 0,
+    "pages": 30
+   },
+   "blur": {
+    "flagged": 30,
+    "not_measured": 0,
+    "pages": 30
+   },
+   "half size": {
+    "flagged": 30,
+    "not_measured": 0,
+    "pages": 30
+   },
+   "small": {
+    "flagged": 14,
+    "not_measured": 0,
+    "pages": 30
+   },
+   "phone 1": {
+    "flagged": 30,
+    "not_measured": 0,
+    "pages": 30
+   },
+   "phone 2": {
+    "flagged": 30,
+    "not_measured": 0,
+    "pages": 30
+   },
+   "faded": {
+    "flagged": 30,
+    "not_measured": 0,
+    "pages": 30
+   }
+  }
+ },
+ "highest_font_or_pasted_value": 0.28,
+ "median_change_by_capture": {
+  "scan noise": {
+   "closest_quarter": -0.017,
+   "closest": -0.017,
+   "shape_var": -0.012,
+   "height_var": 0.001,
+   "width_var": 0.002,
+   "slant_var": 0.002
+  },
+  "blur": {
+   "closest_quarter": -0.051,
+   "closest": -0.051,
+   "shape_var": -0.029,
+   "height_var": -0.0,
+   "width_var": 0.001,
+   "slant_var": 0.007
+  },
+  "half size": {
+   "closest_quarter": -0.044,
+   "closest": -0.046,
+   "shape_var": -0.023,
+   "height_var": 0.007,
+   "width_var": 0.011,
+   "slant_var": 0.013
+  },
+  "small": {
+   "closest_quarter": -0.077,
+   "closest": -0.092,
+   "shape_var": -0.044,
+   "height_var": 0.02,
+   "width_var": 0.036,
+   "slant_var": 0.042
+  },
+  "phone 1": {
+   "closest_quarter": -0.056,
+   "closest": -0.057,
+   "shape_var": -0.033,
+   "height_var": 0.001,
+   "width_var": 0.003,
+   "slant_var": 0.008
+  },
+  "phone 2": {
+   "closest_quarter": -0.037,
+   "closest": -0.038,
+   "shape_var": -0.022,
+   "height_var": -0.001,
+   "width_var": 0.001,
+   "slant_var": 0.003
+  },
+  "faded": {
+   "closest_quarter": -0.002,
+   "closest": -0.001,
+   "shape_var": -0.001,
+   "height_var": 0.001,
+   "width_var": -0.0,
+   "slant_var": 0.0
+  }
+ },
+ "matched_pairs_same_letter": "12980/16039",
+ "seconds_per_page": {
+  "median": 0.48,
+  "max": 3.05
+ },
+ "human_habits": {
+  "base_wander": {
+   "people": 100,
+   "above_zero": 95,
+   "median": 0.213,
+   "p_two_sided": 1.3e-22
+  },
+  "nearby_alike": {
+   "people": 94,
+   "above_zero": 58,
+   "median": 0.016,
+   "p_two_sided": 0.03
+  },
+  "neighbour_effect": {
+   "people": 52,
+   "above_zero": 21,
+   "median": -0.006,
+   "p_two_sided": 0.21
+  },
+  "size_drift": {
+   "people": 94,
+   "above_zero": 49,
+   "median": 0.003,
+   "p_two_sided": 0.76
+  },
+  "slant_drift": {
+   "people": 94,
+   "above_zero": 52,
+   "median": 0.016,
+   "p_two_sided": 0.35
+  }
+ },
+ "human_5_50_95": {
+  "pieces": [
+   69.7,
+   177.0,
+   269.3
+  ],
+  "rows": [
+   6.0,
+   9.0,
+   14.0
+  ],
+  "matched": [
+   0.201,
+   0.676,
+   0.915
+  ],
+  "closest": [
+   0.286,
+   0.46,
+   0.657
+  ],
+  "closest_tenth": [
+   0.18,
+   0.273,
+   0.462
+  ],
+  "closest_quarter": [
+   0.22,
+   0.339,
+   0.582
+  ],
+  "pairs": [
+   10.0,
+   184.0,
+   453.2
+  ],
+  "height_var": [
+   0.086,
+   0.129,
+   0.172
+  ],
+  "width_var": [
+   0.102,
+   0.145,
+   0.197
+  ],
+  "slant_var": [
+   0.08,
+   0.123,
+   0.185
+  ],
+  "shape_var": [
+   0.313,
+   0.413,
+   0.48
+  ],
+  "nearby_alike": [
+   -0.129,
+   0.016,
+   0.154
+  ],
+  "size_drift": [
+   -0.27,
+   0.007,
+   0.2
+  ],
+  "slant_drift": [
+   -0.176,
+   0.016,
+   0.279
+  ],
+  "neighbour_effect": [
+   -0.073,
+   -0.008,
+   0.073
+  ],
+  "base_wobble": [
+   0.082,
+   0.117,
+   0.148
+  ],
+  "base_wander": [
+   -0.011,
+   0.226,
+   0.426
+  ],
+  "row_tilt_sd": [
+   0.39,
+   0.839,
+   1.696
+  ],
+  "left_edge_sd": [
+   0.208,
+   3.293,
+   16.716
+  ],
+  "letter_gap_sd": [
+   0.128,
+   0.197,
+   0.43
+  ],
+  "word_gap_cv": [
+   0.214,
+   0.327,
+   0.511
+  ]
+ },
+ "rule": {
+  "1 no person flagged, any page, any capture": true,
+  "2 at least 95% of font and pasted pages flagged, every kind and capture": false,
+  "3 at least 90% of long pages measured": true,
+  "4 closest_quarter moves at most 0.05 (small images aside)": false,
+  "5 at least 75% of matched pairs are the same letter": true,
+  "6 at most 3 seconds a page": false
+ }
+}

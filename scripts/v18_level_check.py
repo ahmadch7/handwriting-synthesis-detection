@@ -20,15 +20,17 @@ DET = None
 def work(j):
     global DET
     cv2.setNumThreads(1); path, sim, seed = j
-    if DET is None: DET = Detector(str(Path(__file__).resolve().parent.parent / "src/hwsd/weights/detector_pages.onnx"), threshold=0.6733651922293105)
+    if DET is None:
+        DET = Detector(str(Path(__file__).resolve().parent.parent / "src/hwsd/weights/detector_pages.onnx"), threshold=0.6733651922293105); import onnxruntime as ort; q = ort.SessionOptions(); q.intra_op_num_threads = 1; DET.backend.sess = ort.InferenceSession(DET.ckpt, q, providers=["CPUExecutionProvider"])   # one core per worker
     img = cv2.imdecode(np.fromfile(path, np.uint8), cv2.IMREAD_COLOR)
     if img is None: return j, None
     g = to_gray(as_uint8(img))
     if sim.startswith("faded"): g = np.clip(255 - (255. - g) * int(sim[6:8]) / 100 + np.random.default_rng(seed).normal(0, 3, g.shape), 0, 255).astype(np.uint8)
     elif sim != "as is": from v18_letters_make import capture; g = capture(g, sim, seed)
-    out, seen = {}, {}
-    for k, o in WAYS.items():
-        ln = page_lines(g, **o); key = tuple(x.shape + (int(x.sum()),) for x in ln)
+    out, seen, lines = {}, {}, {k: page_lines(g, **o) for k, o in WAYS.items() if len(o) < 2}
+    lines["level, then second try"] = lines["level"] if len(lines["online"]) < 4 <= len(lines["level"]) else lines["second try"]          # what page_lines does with both on
+    for k, ln in lines.items():
+        key = hash(b"".join(x.tobytes() for x in ln))
         if key not in seen: seen[key] = float(np.mean([DET.score_line(x).score for x in ln])) if len(ln) >= 4 else None
         out[k] = seen[key]
     return j, out

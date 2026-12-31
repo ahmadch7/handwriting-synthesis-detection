@@ -45,6 +45,7 @@ def main():
         if part == "eval": J += [("font", f, b, c) for f in SEPARATE for b in (0, 3)] + [("joined font", f, b, c) for f in JOINED for b in (0, 3)] + [("pasted", w, i, c) for i, w in enumerate(tst)] + [("pasted scan", w, i, c) for i, w in enumerate(ws[:30])]
     J += [("human", w, p, "as is") for w in ws for p in ("s02_pWOZ_r01", "s03_pPHR_r01")]
     with ProcessPoolExecutor(4) as ex: R = {j: (r, t) for j, r, t in ex.map(work, J, chunksize=8)}
+    Path("outputs/v18").mkdir(parents=True, exist_ok=True); Path(f"outputs/v18/letters_{part}_raw.json").write_text(json.dumps([[*j, r] for j, (r, _) in R.items()]))      # stays on this machine
     human = {j: r for j, (r, _) in R.items() if j[0] == "human"}; low = sorted((r["closest_quarter"], j[1], j[2], j[3]) for j, r in human.items() if r)[:12]; print("lowest human pages", [(round(v, 3), *x) for v, *x in low])
     if part == "cal":
         limit = min(L.LIMIT, round(.8 * low[0][0], 3)); out.write_text(json.dumps({"writers": len(ws), "pages": len(human), "lowest_human": round(low[0][0], 4), "limit": limit}, indent=1) + "\n"); print("limit", limit); return
@@ -70,7 +71,7 @@ def main():
     res = {"limit": L.LIMIT, "people": len(ws), "people_flagged": len(bad), "human_pages": {f"{p} {c}": show([flag[j] for j in human if j[2] == p and j[3] == c]) for p, c in sorted({(j[2], j[3]) for j in human})},
            "lowest_human_values": [round(v[0], 3) for v in low], "artificial": fake, "highest_font_or_pasted_value": round(max(r["closest_quarter"] for j, (r, _) in R.items() if r and j[0] in ("font", "pasted", "pasted scan")), 3),
            "median_change_by_capture": shift, "matched_pairs_same_letter": f"{k}/{m}", "seconds_per_page": {"median": round(float(np.median(sec)), 2), "max": round(max(sec), 2)}, "human_habits": habits, "human_5_50_95": stat, "rule": {a: bool(b) for a, b in rule.items()}}
-    out.write_text(json.dumps(res, indent=1) + "\n"); print(json.dumps(res, indent=1))
+    text = json.dumps(res, indent=1, default=lambda v: v.item()); out.write_text(text + "\n"); print(text)
 
 
 if __name__ == "__main__":

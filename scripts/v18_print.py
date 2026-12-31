@@ -1,0 +1,113 @@
+"""Task D: find the printed text of a page, so that letters are compared only inside the handwriting (docs/v18_print_plan.md).
+
+    from v18_print import page_numbers, kind
+    n = page_numbers(gray)      as in v18_letters.py, with printed text left out; also letter_px, printed_share
+    kind(n)                     "copied" | "varies" | None (cannot be judged)
+
+Printed letters are near-exact copies, like pasted ones. What tells them apart is the rest of the page: on a form or worksheet
+some REGIONS are copies and the others are not; on a pasted page everything is. So copies are only taken out when what is left
+looks like a hand by itself. When too little is left the answer is None, never "copied"."""
+import sys
+from pathlib import Path
+
+import cv2
+import numpy as np
+
+sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parent.parent / "src")]
+import v18_letters as L  # noqa: E402
+from hwsd.preprocess.pipeline import INK_THRESHOLD, binarize, drop_junk_components, estimate_skew_deg, flatten_illumination, remove_rules  # noqa: E402
+
+TWIN, REGION, HAND, LEAST, MAX_MARKS = L.LIMIT, .35, .15, 10, 1400
+
+
+def marks(g):
+    """Every mark of a levelled page, print of any size included, in runs of neighbours along a row."""
+    # binarize() without its step against punched holes, which also deletes the first and last letters of dense rows
+    ink = drop_junk_components(remove_rules((flatten_illumination(cv2.medianBlur(g, 3)) < INK_THRESHOLD).astype(np.uint8))); n, lab, st, _ = cv2.connectedComponentsWithStats(ink, connectivity=8); h = st[:, 3]
+    ids = [i for i in range(1, n) if h[i] >= 9 and h[i] < .12 * g.shape[0] and st[i, 2] < 2.6 * h[i]]
+    if len(ids) > MAX_MARKS: ids = sorted(ids, key=lambda i: -h[i])[:MAX_MARKS]
+    return lab, st, np.array(ids, int)
+
+
+def twins(g, lab, st, ids):
+    """For every mark: is there a near-identical one somewhere on the page?  -1 = cannot be compared (l, dots, joined words)"""
+    ink = 1 - g.astype(np.float32) / 255; V, S, at = [], [], []
+    for k, i in enumerate(ids):
+        x, y, w, h = st[i, :4]
+        if w < .2 * h or w > 2.2 * h: continue
+        x0, y0 = max(x - 2, 0), max(y - 2, 0); q = lab[y0:y + h + 2, x0:x + w + 2]; m = cv2.dilate((q == i).astype(np.uint8), np.ones((3, 3))) * ~((q > 0) & (q != i))
+        c = L.canon(ink[y0:y + h + 2, x0:x + w + 2], m.astype(np.float32))
+        if c is not None: V.append(c[0]); S.append(c[1:]); at.append(k)
+    out = np.full(len(ids), -1)
+    if len(at) > 1: out[at] = L.distances(np.stack(V), np.array(S)).min(1) < TWIN
+    return out
+
+
+def regions(st, ids, t):
+    """Marks inside printed regions: neighbours along the row, of about the same size, vote."""
+    x, y, w, h = st[ids, :4].T.astype(float); cy = y + h / 2; printed = np.zeros(len(ids), bool); rate = np.zeros(len(ids))
+    for k in range(len(ids)):
+        near = (abs(cy - cy[k]) < .9 * max(h[k], 1)) & (abs(x + w / 2 - x[k] - w[k] / 2) < 14 * h[k]) & (h > .45 * h[k]) & (h < 2.2 * h[k]) & (t >= 0)
+        if near.sum() < 4:                                                    # short rows ask the rows above and below too
+            near = (abs(cy - cy[k]) < 3.2 * h[k]) & (abs(x + w / 2 - x[k] - w[k] / 2) < 14 * h[k]) & (h > .45 * h[k]) & (h < 2.2 * h[k]) & (t >= 0)
+        rate[k] = t[near].mean() if near.sum() >= 4 else 0; printed[k] = near.sum() >= 4 and rate[k] >= REGION and t[near].sum() >= 3
+    core = np.where(printed)[0]                                                # the ends of a printed row hold few twins: grow along the row, a short way, on the same base line
+    for k in core[np.argsort(x[core])]:
+        H = h[k]; reach = [(x[k], x[k] + w[k])]
+        for _ in range(12):
+            a, b = min(q[0] for q in reach), max(q[1] for q in reach)
+            j = np.where(~printed & (abs(y + h - y[k] - h[k]) < .35 * H) & (h > .5 * H) & (h < 1.9 * H) & (x + w > a - 1.6 * H) & (x < b + 1.6 * H) & (abs(x - x[k]) < 14 * H))[0]
+            if not len(j): break
+            printed[j] = True; reach += [(x[q], x[q] + w[q]) for q in j]
+    return printed, rate
+
+
+def boxes(st, ids, printed):
+    """One box per printed run, so that its dots, bars and joined letters go too."""
+    left, out = set(np.where(printed)[0]), []
+    x, y, w, h = st[ids, :4].T.astype(float)
+    while left:
+        run, todo = [], [left.pop()]
+        while todo:
+            k = todo.pop(); run.append(k); H = h[k]
+            for j in [j for j in left if abs(y[j] + h[j] / 2 - y[k] - h[k] / 2) < .9 * max(H, h[j]) and max(x[j] - x[k] - w[k], x[k] - x[j] - w[j]) < 2.5 * max(H, h[j])]: left.discard(j); todo.append(j)
+        H = np.median(h[run]); out.append((x[run].min() - H, y[run].min() - .3 * H, (x + w)[run].max() + H, (y + h)[run].max() + .3 * H))
+    return out
+
+
+def split_print(gray):
+    """(levelled page, the same page without its printed text or None, facts)"""
+    g = L.even_ink(gray)
+    if g is None: return None, None, {}
+    a = estimate_skew_deg(binarize(g))
+    if abs(a) >= .3: h, w = g.shape; g = cv2.warpAffine(g, cv2.getRotationMatrix2D((w / 2, h / 2), a, 1), (w, h), borderValue=255)
+    lab, st, ids = marks(g)
+    if len(ids) < LEAST: return g, None, {"printed_share": 0.}
+    t = twins(g, lab, st, ids); printed, _ = regions(st, ids, t)
+    if not printed.any(): return g, None, {"printed_share": 0.}
+    box = boxes(st, ids, printed); inside = np.zeros(len(st), bool)
+    for x0, y0, x1, y1 in box:
+        ox = np.minimum(st[:, 0] + st[:, 2], x1) - np.maximum(st[:, 0], x0); oy = np.minimum(st[:, 1] + st[:, 3], y1) - np.maximum(st[:, 1], y0)
+        inside |= (ox > .7 * st[:, 2]) & (oy > .7 * st[:, 3])
+    inside[0] = False; out = inside[ids] | printed; rest = ~out & (t >= 0); facts = {"printed_share": float(out.mean()), "rest": int(rest.sum()), "rest_twins": float((t[rest] == 1).mean()) if rest.any() else 0.}
+    inside[ids[printed]] = True; clean = g.copy(); clean[cv2.dilate(inside[lab].astype(np.uint8), np.ones((5, 5))) > 0] = 255
+    return g, clean, facts
+
+
+def page_numbers(gray, detail=False):
+    g, clean, f = split_print(gray)
+    if g is None: return None
+    whole = clean is None
+    if not whole and (f["rest"] < LEAST or f["rest_twins"] > HAND): whole = True                # copies everywhere: nothing here is a hand, so nothing is taken out
+    n = L.page_numbers(gray if whole else clean, detail)
+    if n is None: return None
+    d = n[0] if detail else n; p = L.pieces(gray if whole else clean); d.update(printed_share=0. if whole else f["printed_share"], letter_px=p["H"], whole_page=bool(whole))
+    return n
+
+
+def kind(n):
+    """"varies" is NOT evidence of a human writer. "copied" also covers a page that is printed or typed from top to bottom."""
+    return None if n is None else "copied" if n["closest_quarter"] < L.LIMIT else "varies"
+
+
+looks_copied = lambda n: None if n is None else kind(n) == "copied"  # noqa: E731  same name as in v18_letters.py

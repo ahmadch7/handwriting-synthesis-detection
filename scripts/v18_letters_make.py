@@ -109,3 +109,30 @@ def scan_pasted_page(gray, detail, letter_of, text, variants=3, jitter=.04, seed
             if y0 < 0 or x0 + w >= page.shape[1] or y0 + h >= page.shape[0]: continue
             np.maximum(page[y0:y0 + h, x0:x0 + w], q, out=page[y0:y0 + h, x0:x0 + w]); x += w + r.normal(.18, .05) * H; used += 1
     return (255 - page[:, :int((x if len(rows) == 1 else page.shape[1]))]).clip(0, 255).astype(np.uint8) if used > 80 else None
+
+
+PRINT = ["Name of the student and date of the test, please write clearly", "Copy the text below in your normal handwriting. Do not use capital letters only.", "Question 2. Explain in your own words what the author means, and give one example from the text.",
+         "This form is part of a study. Your answers are stored without your name and are used for research only.", "School of Languages and Sciences, Department of Education", "Write between the lines and stay inside the box. Thank you for taking part in the test."]
+
+
+def print_block(ttf, rows, size, width):
+    from PIL import Image, ImageDraw, ImageFont
+    f = ImageFont.truetype(str(ttf), size); im = Image.new("L", (width, int(size * 1.5 * len(rows)) + size), 255); d = ImageDraw.Draw(im)
+    for i, t in enumerate(rows): d.text((int(.06 * width), size // 2 + int(i * size * 1.5)), t, 35, font=f)
+    return np.array(im)
+
+
+def with_print(gray, ttf, layout, size=44, seed=0):
+    """Printed text added to a page the way forms and worksheets have it; the page's own ink is not changed."""
+    r = np.random.default_rng(seed); w = gray.shape[1]; pick = lambda n: [PRINT[i] for i in r.permutation(len(PRINT))[:n]]; block = lambda n: print_block(ttf, pick(n), size, w)
+    if layout == "header": out = [block(4), gray]
+    elif layout == "header and footer": out = [block(3), gray, block(2)]
+    elif layout == "worksheet":                                              # questions between the written rows, at the emptiest places
+        ink = (gray < 150).sum(1).astype(float); ink = np.convolve(ink, np.ones(9) / 9, "same"); rows = np.where(ink > 0)[0]; a, b = rows[0], rows[-1]; cuts = [c0 + int(np.argmin(ink[c0:c0 + (b - a) // 6])) for c0 in (a + (b - a) // 4, a + (b - a) // 2)]
+        out = [block(1), gray[:cuts[0]], block(1), gray[cuts[0]:cuts[1]], block(2), gray[cuts[1]:]]
+    elif layout == "label": lab = print_block(ttf, ["Answer:", "(use the", "back page", "if needed)", "Points:", "Teacher:"], size, 420); left = np.full((gray.shape[0], 420), 255, np.uint8); k = min(len(left), len(lab)); left[:k] = lab[:k]; return np.hstack([left, gray])
+    else: raise ValueError(layout)
+    return np.vstack(out)
+
+
+LAYOUTS = ["header", "header and footer", "worksheet", "label"]
