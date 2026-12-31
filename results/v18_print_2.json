@@ -1,0 +1,358 @@
+{
+ "people": 100,
+ "people_flagged": 0,
+ "groups": {
+  "human | no print | as is": {
+   "pages": 100,
+   "copied": 0,
+   "varies": 100,
+   "not_judged": 0,
+   "print_taken_out": 0,
+   "same_answer": 100,
+   "change_50_95_max": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "human | header | as is": {
+   "pages": 100,
+   "copied": 0,
+   "varies": 98,
+   "not_judged": 2,
+   "print_taken_out": 98,
+   "same_answer": 98,
+   "change_50_95_max": [
+    0.005,
+    0.024,
+    0.42
+   ]
+  },
+  "human | header and footer | as is": {
+   "pages": 100,
+   "copied": 0,
+   "varies": 98,
+   "not_judged": 2,
+   "print_taken_out": 98,
+   "same_answer": 98,
+   "change_50_95_max": [
+    0.005,
+    0.027,
+    0.42
+   ]
+  },
+  "human | worksheet | as is": {
+   "pages": 100,
+   "copied": 0,
+   "varies": 98,
+   "not_judged": 2,
+   "print_taken_out": 98,
+   "same_answer": 98,
+   "change_50_95_max": [
+    0.005,
+    0.054,
+    0.42
+   ]
+  },
+  "human | label | as is": {
+   "pages": 100,
+   "copied": 0,
+   "varies": 100,
+   "not_judged": 0,
+   "print_taken_out": 100,
+   "same_answer": 100,
+   "change_50_95_max": [
+    0.007,
+    0.027,
+    0.03
+   ]
+  },
+  "human | header | scan noise": {
+   "pages": 100,
+   "copied": 0,
+   "varies": 98,
+   "not_judged": 2,
+   "print_taken_out": 98,
+   "same_answer": 98,
+   "change_50_95_max": [
+    0.018,
+    0.042,
+    0.564
+   ]
+  },
+  "human | header | half size": {
+   "pages": 100,
+   "copied": 0,
+   "varies": 100,
+   "not_judged": 0,
+   "print_taken_out": 99,
+   "same_answer": 100,
+   "change_50_95_max": [
+    0.043,
+    0.143,
+    0.243
+   ]
+  },
+  "human | header | phone 1": {
+   "pages": 100,
+   "copied": 0,
+   "varies": 99,
+   "not_judged": 1,
+   "print_taken_out": 99,
+   "same_answer": 99,
+   "change_50_95_max": [
+    0.067,
+    0.119,
+    0.395
+   ]
+  },
+  "human | header | small": {
+   "pages": 100,
+   "copied": 0,
+   "varies": 100,
+   "not_judged": 0,
+   "print_taken_out": 60,
+   "same_answer": 100,
+   "change_50_95_max": [
+    0.101,
+    0.383,
+    0.44
+   ]
+  },
+  "human | worksheet | scan noise": {
+   "pages": 100,
+   "copied": 0,
+   "varies": 97,
+   "not_judged": 3,
+   "print_taken_out": 97,
+   "same_answer": 97,
+   "change_50_95_max": [
+    0.019,
+    0.046,
+    0.614
+   ]
+  },
+  "human | worksheet | half size": {
+   "pages": 100,
+   "copied": 0,
+   "varies": 100,
+   "not_judged": 0,
+   "print_taken_out": 100,
+   "same_answer": 100,
+   "change_50_95_max": [
+    0.043,
+    0.102,
+    0.152
+   ]
+  },
+  "human | worksheet | phone 1": {
+   "pages": 100,
+   "copied": 0,
+   "varies": 100,
+   "not_judged": 0,
+   "print_taken_out": 100,
+   "same_answer": 100,
+   "change_50_95_max": [
+    0.066,
+    0.123,
+    0.181
+   ]
+  },
+  "human | worksheet | small": {
+   "pages": 100,
+   "copied": 0,
+   "varies": 99,
+   "not_judged": 1,
+   "print_taken_out": 61,
+   "same_answer": 99,
+   "change_50_95_max": [
+    0.103,
+    0.381,
+    0.414
+   ]
+  },
+  "human short | header | as is": {
+   "pages": 100,
+   "copied": 0,
+   "varies": 24,
+   "not_judged": 76,
+   "print_taken_out": 24,
+   "same_answer": 0,
+   "change_50_95_max": null
+  },
+  "font | no print | as is": {
+   "pages": 16,
+   "copied": 16,
+   "varies": 0,
+   "not_judged": 0,
+   "print_taken_out": 0,
+   "same_answer": 0,
+   "change_50_95_max": null
+  },
+  "pasted | no print | as is": {
+   "pages": 20,
+   "copied": 20,
+   "varies": 0,
+   "not_judged": 0,
+   "print_taken_out": 0,
+   "same_answer": 0,
+   "change_50_95_max": null
+  },
+  "pasted scan | no print | as is": {
+   "pages": 30,
+   "copied": 30,
+   "varies": 0,
+   "not_judged": 0,
+   "print_taken_out": 0,
+   "same_answer": 0,
+   "change_50_95_max": null
+  },
+  "font | no print | half size": {
+   "pages": 16,
+   "copied": 16,
+   "varies": 0,
+   "not_judged": 0,
+   "print_taken_out": 0,
+   "same_answer": 0,
+   "change_50_95_max": null
+  },
+  "pasted | no print | half size": {
+   "pages": 20,
+   "copied": 20,
+   "varies": 0,
+   "not_judged": 0,
+   "print_taken_out": 0,
+   "same_answer": 0,
+   "change_50_95_max": null
+  },
+  "pasted scan | no print | half size": {
+   "pages": 30,
+   "copied": 30,
+   "varies": 0,
+   "not_judged": 0,
+   "print_taken_out": 0,
+   "same_answer": 0,
+   "change_50_95_max": null
+  },
+  "font | no print | phone 1": {
+   "pages": 16,
+   "copied": 16,
+   "varies": 0,
+   "not_judged": 0,
+   "print_taken_out": 0,
+   "same_answer": 0,
+   "change_50_95_max": null
+  },
+  "pasted | no print | phone 1": {
+   "pages": 20,
+   "copied": 20,
+   "varies": 0,
+   "not_judged": 0,
+   "print_taken_out": 0,
+   "same_answer": 0,
+   "change_50_95_max": null
+  },
+  "pasted scan | no print | phone 1": {
+   "pages": 30,
+   "copied": 29,
+   "varies": 1,
+   "not_judged": 0,
+   "print_taken_out": 1,
+   "same_answer": 0,
+   "change_50_95_max": null
+  },
+  "font | header | as is": {
+   "pages": 16,
+   "copied": 16,
+   "varies": 0,
+   "not_judged": 0,
+   "print_taken_out": 0,
+   "same_answer": 0,
+   "change_50_95_max": null
+  },
+  "pasted | header | as is": {
+   "pages": 20,
+   "copied": 20,
+   "varies": 0,
+   "not_judged": 0,
+   "print_taken_out": 0,
+   "same_answer": 0,
+   "change_50_95_max": null
+  },
+  "pasted scan | header | as is": {
+   "pages": 30,
+   "copied": 30,
+   "varies": 0,
+   "not_judged": 0,
+   "print_taken_out": 0,
+   "same_answer": 0,
+   "change_50_95_max": null
+  },
+  "font | header | half size": {
+   "pages": 16,
+   "copied": 14,
+   "varies": 0,
+   "not_judged": 2,
+   "print_taken_out": 0,
+   "same_answer": 0,
+   "change_50_95_max": null
+  },
+  "pasted | header | half size": {
+   "pages": 20,
+   "copied": 19,
+   "varies": 1,
+   "not_judged": 0,
+   "print_taken_out": 1,
+   "same_answer": 0,
+   "change_50_95_max": null
+  },
+  "pasted scan | header | half size": {
+   "pages": 30,
+   "copied": 24,
+   "varies": 1,
+   "not_judged": 5,
+   "print_taken_out": 1,
+   "same_answer": 0,
+   "change_50_95_max": null
+  },
+  "font | header | phone 1": {
+   "pages": 16,
+   "copied": 15,
+   "varies": 1,
+   "not_judged": 0,
+   "print_taken_out": 1,
+   "same_answer": 0,
+   "change_50_95_max": null
+  },
+  "pasted | header | phone 1": {
+   "pages": 20,
+   "copied": 20,
+   "varies": 0,
+   "not_judged": 0,
+   "print_taken_out": 0,
+   "same_answer": 0,
+   "change_50_95_max": null
+  },
+  "pasted scan | header | phone 1": {
+   "pages": 30,
+   "copied": 27,
+   "varies": 0,
+   "not_judged": 3,
+   "print_taken_out": 0,
+   "same_answer": 0,
+   "change_50_95_max": null
+  }
+ },
+ "seconds_one_core": {
+  "median": 2.32,
+  "max": 3.24
+ },
+ "rule": {
+  "1 no person flagged in any layout or capture": true,
+  "2 same answer with and without print on 98% of pages, every layout": true,
+  "3 closest_quarter changes by at most 0.03 on 95% of pages, every layout": false,
+  "4 at least 95% of fonts and pasted pages flagged, with and without a printed header, every capture": false,
+  "5 print taken out of at most 2% of pages without print": true,
+  "6 at most 3 seconds a page": false
+ }
+}
