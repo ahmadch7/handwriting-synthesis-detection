@@ -1,0 +1,181 @@
+{
+ "raw": {
+  "people read": {
+   "train": 77,
+   "test": 58
+  },
+  "trained on sharp human pages": {
+   "copies against human pages blurred by 0.0 px": {
+    "mean auc": 0.922,
+    "nearest": 0.931,
+    "transposed": 0.884,
+    "shuffle": 0.896,
+    "bilinear": 0.976
+   },
+   "copies against human pages blurred by 0.4 px": {
+    "mean auc": 0.895,
+    "nearest": 0.91,
+    "transposed": 0.843,
+    "shuffle": 0.857,
+    "bilinear": 0.969
+   },
+   "copies against human pages blurred by 0.7 px": {
+    "mean auc": 0.64,
+    "nearest": 0.665,
+    "transposed": 0.516,
+    "shuffle": 0.529,
+    "bilinear": 0.851
+   },
+   "copies against human pages blurred by 1.0 px": {
+    "mean auc": 0.415,
+    "nearest": 0.41,
+    "transposed": 0.286,
+    "shuffle": 0.294,
+    "bilinear": 0.668
+   },
+   "flagged when 5% of sharp human pages are": {
+    "human, blurred 0.0 px": 0.034,
+    "human, blurred 0.4 px": 0.06,
+    "human, blurred 0.7 px": 0.216,
+    "human, blurred 1.0 px": 0.552,
+    "copy, nearest": 0.345,
+    "copy, transposed": 0.207,
+    "copy, shuffle": 0.216,
+    "copy, bilinear": 0.724
+   },
+   "worst mean auc over the blurs": 0.415
+  },
+  "trained on blurred human pages too": {
+   "copies against human pages blurred by 0.0 px": {
+    "mean auc": 0.875,
+    "nearest": 0.87,
+    "transposed": 0.853,
+    "shuffle": 0.822,
+    "bilinear": 0.953
+   },
+   "copies against human pages blurred by 0.4 px": {
+    "mean auc": 0.917,
+    "nearest": 0.914,
+    "transposed": 0.898,
+    "shuffle": 0.885,
+    "bilinear": 0.971
+   },
+   "copies against human pages blurred by 0.7 px": {
+    "mean auc": 0.971,
+    "nearest": 0.971,
+    "transposed": 0.961,
+    "shuffle": 0.958,
+    "bilinear": 0.993
+   },
+   "copies against human pages blurred by 1.0 px": {
+    "mean auc": 0.969,
+    "nearest": 0.969,
+    "transposed": 0.957,
+    "shuffle": 0.954,
+    "bilinear": 0.996
+   },
+   "flagged when 5% of sharp human pages are": {
+    "human, blurred 0.0 px": 0.034,
+    "human, blurred 0.4 px": 0.026,
+    "human, blurred 0.7 px": 0.009,
+    "human, blurred 1.0 px": 0.0,
+    "copy, nearest": 0.069,
+    "copy, transposed": 0.112,
+    "copy, shuffle": 0.06,
+    "copy, bilinear": 0.612
+   },
+   "worst mean auc over the blurs": 0.875
+  }
+ },
+ "recapture": {
+  "people read": {
+   "train": 54,
+   "test": 54
+  },
+  "trained on sharp human pages": {
+   "copies against human pages blurred by 0.0 px": {
+    "mean auc": 0.762,
+    "nearest": 0.768,
+    "transposed": 0.706,
+    "shuffle": 0.704,
+    "bilinear": 0.871
+   },
+   "copies against human pages blurred by 0.4 px": {
+    "mean auc": 0.738,
+    "nearest": 0.74,
+    "transposed": 0.68,
+    "shuffle": 0.675,
+    "bilinear": 0.856
+   },
+   "copies against human pages blurred by 0.7 px": {
+    "mean auc": 0.584,
+    "nearest": 0.587,
+    "transposed": 0.509,
+    "shuffle": 0.504,
+    "bilinear": 0.737
+   },
+   "copies against human pages blurred by 1.0 px": {
+    "mean auc": 0.43,
+    "nearest": 0.424,
+    "transposed": 0.351,
+    "shuffle": 0.348,
+    "bilinear": 0.596
+   },
+   "flagged when 5% of sharp human pages are": {
+    "human, blurred 0.0 px": 0.037,
+    "human, blurred 0.4 px": 0.074,
+    "human, blurred 0.7 px": 0.139,
+    "human, blurred 1.0 px": 0.259,
+    "copy, nearest": 0.167,
+    "copy, transposed": 0.12,
+    "copy, shuffle": 0.111,
+    "copy, bilinear": 0.343
+   },
+   "worst mean auc over the blurs": 0.43
+  },
+  "trained on blurred human pages too": {
+   "copies against human pages blurred by 0.0 px": {
+    "mean auc": 0.822,
+    "nearest": 0.826,
+    "transposed": 0.78,
+    "shuffle": 0.746,
+    "bilinear": 0.937
+   },
+   "copies against human pages blurred by 0.4 px": {
+    "mean auc": 0.849,
+    "nearest": 0.854,
+    "transposed": 0.814,
+    "shuffle": 0.779,
+    "bilinear": 0.948
+   },
+   "copies against human pages blurred by 0.7 px": {
+    "mean auc": 0.905,
+    "nearest": 0.908,
+    "transposed": 0.888,
+    "shuffle": 0.867,
+    "bilinear": 0.956
+   },
+   "copies against human pages blurred by 1.0 px": {
+    "mean auc": 0.895,
+    "nearest": 0.895,
+    "transposed": 0.884,
+    "shuffle": 0.87,
+    "bilinear": 0.931
+   },
+   "flagged when 5% of sharp human pages are": {
+    "human, blurred 0.0 px": 0.037,
+    "human, blurred 0.4 px": 0.046,
+    "human, blurred 0.7 px": 0.046,
+    "human, blurred 1.0 px": 0.074,
+    "copy, nearest": 0.213,
+    "copy, transposed": 0.148,
+    "copy, shuffle": 0.13,
+    "copy, bilinear": 0.63
+   },
+   "worst mean auc over the blurs": 0.822
+  }
+ },
+ "reading": {
+  "more than softness is left as sent by chat (at least 0.70 against every blur)": true
+ }
+}

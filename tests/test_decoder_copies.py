@@ -39,7 +39,7 @@ def test_other_settings_and_forbidden_pages_are_refused(folder, tmp_path):
 
 def test_pairs_have_the_same_lines_and_the_same_treatment():
     pytest.importorskip("pandas"); g = page(bent=.1); same = C.line_pairs(g, g, "s"); assert len(same) >= 12 and all(np.array_equal(a, b) for _, a, b in same) and {v for v, *_ in same} == {0, 1, 2}
-    soft = C.line_pairs(g, cv2.GaussianBlur(g, (0, 0), .8), "s"); assert soft and all(a.shape == b.shape for _, a, b in soft) and any(not np.array_equal(a, b) for _, a, b in soft)
+    soft = C.line_pairs(g, cv2.GaussianBlur(g, (0, 0), .8), "s"); assert len(soft) == len(same) and all(a.shape == b.shape for _, a, b in soft) and any(not np.array_equal(a, b) for _, a, b in soft)
 
 
 @pytest.mark.parametrize("which", ["flux1", "flux2", "qwen"])
@@ -54,3 +54,18 @@ def test_the_real_classes_run_with_and_without_tiles(which):
 
 def test_settings_name_the_weights(tmp_path):
     (tmp_path / "config.json").write_text("{}"); (tmp_path / "w.safetensors").write_bytes(b"12"); o = type("O", (), {"decoder": "flux1", "tile": 512, "weights": str(tmp_path)}); a = json.dumps(C.settings(o)); (tmp_path / "w.safetensors").write_bytes(b"13"); assert json.dumps(C.settings(o)) != a
+
+
+@pytest.mark.parametrize("tilt", [0, 4, 25])
+def test_pairs_are_the_same_places_whatever_the_decoder_does(tilt):
+    """A decoder that softens and moves the page by two pixels: every line has its partner, of the same size, and a partner is what a cut at that place gives. Tilt 25: the second try."""
+    pytest.importorskip("pandas"); from hwsd.preprocess.pipeline import page_lines
+    g = cv2.copyMakeBorder(page(bent=.1), 300, 300, 60, 60, cv2.BORDER_CONSTANT, value=255); h, w = g.shape; g = cv2.warpAffine(g, cv2.getRotationMatrix2D((w / 2, h / 2), tilt, .8), (w, h), borderValue=255)
+    moved = cv2.GaussianBlur(cv2.warpAffine(g, np.float32([[1, 0, 2], [0, 1, 1]]), (w, h), borderValue=255), (0, 0), .8); n = {}; P = C.line_pairs(g, moved, "s", per=99, count=n); assert len(P) >= 12 and n["views without a line"] == 0 and n["pairs of different size"] == 0 and all(a.shape == b.shape for _, a, b in P)
+    assert np.mean([np.corrcoef(a.ravel(), b.ravel())[0, 1] for _, a, b in P]) > .7          # the same words
+    at = {}; L = page_lines(g, rescue=True, twin=g, twins=at); alone = page_lines(g, rescue=True); assert L and all(np.array_equal(l, at[id(l)]) for l in L) and all(np.array_equal(a, b) for a, b in zip(L, alone)) and len(L) == len(alone)          # its own twin; and a twin changes no line
+
+
+def test_soft_touches_only_the_human_side():
+    pytest.importorskip("pandas"); g = page(bent=.1); a, b = C.line_pairs(g, g, "s1", per=99), C.line_pairs(g, g, "s1", per=99, soft=1.2); assert b and any(not np.array_equal(x, y) for _, x, y in b)
+    one = [(p, q) for v, p, q in b if v == 0]; plain = [q for v, _, q in a if v == 0]; sharp = lambda z: np.abs(np.diff(z.astype(int), axis=1)).mean(); assert np.mean([sharp(p) for p, _ in one]) < np.mean([sharp(q) for _, q in one]) and abs(np.mean([sharp(q) for _, q in one]) - np.mean([sharp(q) for q in plain])) < .6

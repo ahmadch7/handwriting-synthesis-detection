@@ -1,7 +1,7 @@
 """Task Q: copies of human pages through the decoder of an image tool. Nothing new is drawn: same text, same pen, same paper.
 
 python scripts/v18_decoder_copies.py copies PAGES OUT DECODER [--weights DIR] [--tile 512] [--device cuda]      PAGES: a folder, or a text file with one path a line
-python scripts/v18_decoder_copies.py lines  OUT DECODER LINES [--copies 3] [--per 8]                            pairs of lines: the same line of the page and of its copy
+python scripts/v18_decoder_copies.py lines  OUT DECODER LINES [--copies 3] [--per 8] [--soft 1.2]               pairs of lines: the same line of the page and of its copy
 python scripts/v18_decoder_copies.py seams  PAGES DECODER --weights DIR                                         does cutting into tiles leave seams? (three pages, slow, on the processor)
 
 DECODER: none | flux1 | flux2 | qwen | sd      --weights: the "vae" folder of the tool, on disk. FLUX.1 and Z-Image share one decoder.
@@ -108,25 +108,25 @@ def views(g, seed, k):
     return [g] + [recapture(g, random.Random(f"{seed}-{v}")) for v in range(1, k)]
 
 
-def line_pairs(a, b, seed, k=3, per=8):
-    """[(view, line of the page, line of its copy)]. Only views in which both give the same lines: number and length of lines then say nothing."""
+def line_pairs(a, b, seed, k=3, per=8, soft=0., count=None):
+    """[(view, line of the page, line of its copy)], cut at exactly the same places, so that number, place and size of the lines say nothing and nothing is resized
+    on one side only. The places are looked for on the page or on the copy, by the toss of a coin: neither side always gets the better fitting cut.
+    soft: the HUMAN page is first blurred by 0 to soft pixels, at random. Without it a reader of copies becomes a blur meter (docs/v18_trace_plan.md)."""
     from hwsd.preprocess.pipeline import page_lines
-    out = []
+    out, n = [], count if count is not None else {}; s = random.Random(f"{seed}-soft").uniform(0, soft); a = cv2.GaussianBlur(a, (0, 0), s) if s > .05 else a; add = lambda what, m=1: n.__setitem__(what, n.get(what, 0) + m)
     for v, (x, y) in enumerate(zip(views(a, seed, k), views(b, seed, k))):
-        A, B = page_lines(x, rescue=True), page_lines(y, rescue=True)
-        if len(A) != len(B) or not A: continue
-        same = [(p, cv2.resize(q, p.shape[::-1], interpolation=cv2.INTER_AREA) if p.shape != q.shape else q) for p, q in zip(A, B) if abs(p.shape[1] - q.shape[1]) <= 2]
-        out += [(v, *z) for z in random.Random(f"{seed}-{v}-lines").sample(same, min(per, len(same)))]
+        r = random.Random(f"{seed}-{v}-lines"); on_copy = r.random() < .5; at = {}; L = page_lines(y if on_copy else x, rescue=True, twin=x if on_copy else y, twins=at); P = [(at[id(l)], l) if on_copy else (l, at[id(l)]) for l in L]
+        add("views"); add("views without a line", not P); add("pairs", len(P)); add("pairs of different size", sum(p.shape != q.shape for p, q in P)); out += [(v, *z) for z in r.sample(P, min(per, len(P)))]
     return out
 
 
 def lines(o):
-    sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parent.parent / "src")]; out, src = Path(o.lines), Path(o.out); n = [0, 0]
+    sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parent.parent / "src")]; out, src, n = Path(o.lines), Path(o.out), {"pages": 0, "pairs written": 0}
     for f in sorted((src / o.decoder).glob("*.png")):
         if not (src / "human" / f.name).exists(): continue
-        L = line_pairs(cv2.imread(str(src / "human" / f.name), 0), cv2.imread(str(f), 0), f.stem, o.copies, o.per); n[0] += 1; n[1] += len(L)
-        for j, (v, a, b) in enumerate(L): save(out / "human" / f"{f.stem}_{v}_{j:02d}.png", a); save(out / o.decoder / f"{f.stem}_{v}_{j:02d}.png", b)
-    print(f"{n[0]} pages, {n[1]} pairs of lines"); return n
+        L = line_pairs(cv2.imread(str(src / "human" / f.name), 0), cv2.imread(str(f), 0), f.stem, o.copies, o.per, o.soft, n); n["pages"] += 1; n["pairs written"] += len(L)
+        for j, (v, a, b) in enumerate(L): save(out / f"human for {o.decoder}" / f"{f.stem}_{v}_{j:02d}.png", a); save(out / o.decoder / f"{f.stem}_{v}_{j:02d}.png", b)          # which pairs are left depends on the decoder
+    (out / f"{o.decoder}.json").write_text(json.dumps(n | {"soft": o.soft}, indent=1)) if n["pages"] else None; print(json.dumps(n)); return n
 
 
 def seams(o):
@@ -143,7 +143,7 @@ def main(argv=None):
         if w != "lines": q.add_argument("pages")
         if w != "seams": q.add_argument("out")
         q.add_argument("decoder", choices=["none", *CLASS] if w != "lines" else None)
-        if w == "lines": q.add_argument("lines"); q.add_argument("--copies", type=int, default=3); q.add_argument("--per", type=int, default=8)
+        if w == "lines": q.add_argument("lines"); q.add_argument("--copies", type=int, default=3); q.add_argument("--per", type=int, default=8); q.add_argument("--soft", type=float, default=1.2, help="blur of the human side, 0 to this many pixels; 0 = off")
         else: q.add_argument("--weights"); q.add_argument("--tile", type=int, default=512); q.add_argument("--device", default="cuda")
     o = ap.parse_args(argv)
     if o.what != "lines" and o.decoder != "none" and not o.weights: ap.error("--weights: the vae folder of the tool")

@@ -380,7 +380,8 @@ def level_ink(gray: np.ndarray) -> np.ndarray | None:
 
 
 def page_lines(img: np.ndarray, min_w: int = 96, rescue: bool = False, level: bool = False,
-               real_holes: bool = False, paper: bool = False, where: dict | None = None) -> list[np.ndarray]:
+               real_holes: bool = False, paper: bool = False, where: dict | None = None, twin: np.ndarray | None = None,
+               twins: dict | None = None) -> list[np.ndarray]:
     """Lines of a page for the page model: grey pixels, without slivers and tiny fragments.
 
     rescue=True (V10) tries again with rescue_lines() when fewer than 4 lines are found, or when the page is tilted
@@ -394,13 +395,19 @@ def page_lines(img: np.ndarray, min_w: int = 96, rescue: bool = False, level: bo
 
     paper=True (V18, off by default): look for lines on the sheet of paper only, see only_paper().
 
-    where: an empty dict to be told where each line lies: where[id(line)] = (x, y, width, height) on the levelled page."""
+    where: an empty dict to be told where each line lies: where[id(line)] = (x, y, width, height) on the levelled page.
+
+    twin, twins: a second picture of the same page and an empty dict. twins[id(line)] = the same place cut from the twin, the same
+    size. The lines are looked for on img only. For training on a page against its own copy; not with level or paper."""
+    if twin is not None:
+        if level or paper or twins is None or twin.shape != to_gray(img).shape:
+            raise ValueError("twin needs a dict for twins, a grey page of the same size, and neither level nor paper")
     if paper:
         img = only_paper(to_gray(img))
-    lines, angle = _grey_lines(img, drop_slivers=True, real_holes=real_holes, where=where)
+    lines, angle = _grey_lines(img, drop_slivers=True, real_holes=real_holes, where=where, twin=twin, twins=twins)
     lines = [ln for ln in lines if ln.shape[1] >= min_w]
     if rescue and (len(lines) < MIN_LINES or abs(angle) >= 9.5):
-        found = [(ln, box) for ln, box in rescue_lines(to_gray(img), real_holes=real_holes) if ln.shape[1] >= min_w]
+        found = [(ln, box) for ln, box in rescue_lines(to_gray(img), real_holes=real_holes, twin=twin, twins=twins) if ln.shape[1] >= min_w]
         more = [ln for ln, _ in found]
         if where is not None:
             where.update({id(ln): box[:4] for ln, box in found})
@@ -476,7 +483,7 @@ def _pen_marks(line: np.ndarray) -> bool:
     return _texty(ink, st[:, 3][lab])
 
 
-def rescue_lines(gray: np.ndarray, max_side: int = 2200, real_holes: bool = False) -> list[tuple[np.ndarray, tuple]]:
+def rescue_lines(gray: np.ndarray, max_side: int = 2200, real_holes: bool = False, twin: np.ndarray | None = None, twins: dict | None = None) -> list[tuple[np.ndarray, tuple]]:
     """Second try for pages the normal path cannot read: faint pencil, crowded or tilted lines, strong ruling.
 
     Tries three ink cuts and two directions (about level, about sideways). For each: find the tilt, level the
@@ -486,12 +493,15 @@ def rescue_lines(gray: np.ndarray, max_side: int = 2200, real_holes: bool = Fals
     from ..generator.base import whiten_background
     k = max_side / max(gray.shape)
     if k < 1:
-        gray = cv2.resize(gray, (max(1, round(gray.shape[1] * k)), max(1, round(gray.shape[0] * k))), interpolation=cv2.INTER_AREA)
+        size = (max(1, round(gray.shape[1] * k)), max(1, round(gray.shape[0] * k)))
+        gray = cv2.resize(gray, size, interpolation=cv2.INTER_AREA)
+        twin = None if twin is None else cv2.resize(twin, size, interpolation=cv2.INTER_AREA)
     h, w = gray.shape
     if min(h, w) < 60:
         return []
     blur = cv2.medianBlur(gray, 3)
     flat = (flatten_illumination(blur) * 255).astype(np.uint8)
+    other = None if twin is None else (flatten_illumination(cv2.medianBlur(twin, 3)) * 255).astype(np.uint8)
     # The sheet is the bright part: tables, keyboards and shadows outside it are not read.
     light = cv2.GaussianBlur(cv2.morphologyEx(cv2.resize(gray, (200, 200), interpolation=cv2.INTER_AREA),
                                               cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8)), (0, 0), 3)
@@ -543,6 +553,9 @@ def rescue_lines(gray: np.ndarray, max_side: int = 2200, real_holes: bool = Fals
             score = depth ** 2 * min(inside, 1.0) * prior if len(cand) >= 0.5 * len(spans) and pen and not overlap else 0.0
             if score > max(MIN_RESCUE, best_score * (1.0 if cut == 0.6 else 1.15)):      # a looser ink cut must earn its place
                 best, best_score, sideways = [(whiten_background(normalize_height(im)), (*box, a, f8.shape, score)) for _, box, im in cand], score, lo > 0
+                if other is not None:
+                    o8 = cv2.warpAffine(other, m, (W, H), flags=cv2.INTER_LINEAR, borderValue=255)
+                    twins.update({id(ln): whiten_background(normalize_height(o8[b[1]:b[1] + b[3], b[0]:b[0] + b[2]])) for ln, b in best})
     # Text running up or down the picture: which way is up is unknown, and the model never saw upside-down lines.
     return [] if sideways else best
 
@@ -566,7 +579,7 @@ def preprocess_photo_grey(img: np.ndarray, drop_slivers: bool = False) -> list[n
 
 
 def _grey_lines(img: np.ndarray, drop_slivers: bool = False, real_holes: bool = False,
-                where: dict | None = None) -> tuple[list[np.ndarray], float]:
+                where: dict | None = None, twin: np.ndarray | None = None, twins: dict | None = None) -> tuple[list[np.ndarray], float]:
     """preprocess_photo_grey, plus the angle the page was levelled by."""
     from ..generator.base import whiten_background  # lazy: avoid import cycles
     gray = to_gray(img)
@@ -574,8 +587,11 @@ def _grey_lines(img: np.ndarray, drop_slivers: bool = False, real_holes: bool = 
     angle = estimate_skew_deg(binary)
     h, w = gray.shape
     flat = (flatten_illumination(cv2.medianBlur(gray, 3)) * 255).astype(np.uint8)
+    other = None if twin is None else (flatten_illumination(cv2.medianBlur(twin, 3)) * 255).astype(np.uint8)
     if abs(angle) >= 0.3:
         m = cv2.getRotationMatrix2D((w / 2, h / 2), angle, 1.0)
+        if other is not None:
+            other = cv2.warpAffine(other, m, (w, h), flags=cv2.INTER_LINEAR, borderValue=255)
         binary = cv2.warpAffine(binary, m, (w, h), flags=cv2.INTER_NEAREST, borderValue=255)
         flat = cv2.warpAffine(flat, m, (w, h), flags=cv2.INTER_LINEAR, borderValue=255)
     is_text = (binary < 128).sum(axis=1) > max(1, int(0.01 * w))
@@ -604,6 +620,8 @@ def _grey_lines(img: np.ndarray, drop_slivers: bool = False, real_holes: bool = 
         heights.append(y1 - y0)
         if where is not None:
             where[id(out[-1])] = (int(x0), int(y0), int(x1 - x0), int(y1 - y0))
+        if other is not None:
+            twins[id(out[-1])] = whiten_background(normalize_height(other[y0:y1, x0:x1]))
     # Unlike split_lines, strips much shorter than the median line are kept by default: the grey-mode
     # numbers up to V7 were measured that way. V8 drops them (rule fragments, underlines, page numbers).
     if drop_slivers and out:

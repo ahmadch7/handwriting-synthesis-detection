@@ -1,0 +1,58 @@
+{
+ "nearest, soft 0.0": {
+  "views": 120,
+  "views without a line": 5,
+  "pairs": 1015,
+  "pairs of different size": 0,
+  "pairs written": 865
+ },
+ "nearest, soft 1.2": {
+  "views": 120,
+  "views without a line": 7,
+  "pairs": 1012,
+  "pairs of different size": 0,
+  "pairs written": 857
+ },
+ "transposed, soft 0.0": {
+  "views": 120,
+  "views without a line": 4,
+  "pairs": 1016,
+  "pairs of different size": 0,
+  "pairs written": 870
+ },
+ "transposed, soft 1.2": {
+  "views": 120,
+  "views without a line": 6,
+  "pairs": 1013,
+  "pairs of different size": 0,
+  "pairs written": 862
+ },
+ "shuffle, soft 0.0": {
+  "views": 120,
+  "views without a line": 5,
+  "pairs": 1001,
+  "pairs of different size": 0,
+  "pairs written": 858
+ },
+ "shuffle, soft 1.2": {
+  "views": 120,
+  "views without a line": 7,
+  "pairs": 998,
+  "pairs of different size": 0,
+  "pairs written": 850
+ },
+ "bilinear, soft 0.0": {
+  "views": 120,
+  "views without a line": 3,
+  "pairs": 1039,
+  "pairs of different size": 0,
+  "pairs written": 884
+ },
+ "bilinear, soft 1.2": {
+  "views": 120,
+  "views without a line": 5,
+  "pairs": 1036,
+  "pairs of different size": 0,
+  "pairs written": 876
+ }
+}
