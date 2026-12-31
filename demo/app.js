@@ -76,7 +76,7 @@ function dropBindingHoles(cv, ink, minCount = 12) {
   lab.delete(); st.delete(); ce.delete();
 }
 
-function binarize(cv, gray) {                 // returns CV_8U: ink 0, paper 255
+function binarize(cv, gray, realHoles = false) {  // returns CV_8U: ink 0, paper 255
   const g = new cv.Mat(); cv.medianBlur(gray, g, 3);
   const k = Math.max(31, Math.floor(Math.min(g.rows, g.cols) / 40) | 1);
   const bg = new cv.Mat(), kk = rect(cv, k, k);
@@ -84,7 +84,7 @@ function binarize(cv, gray) {                 // returns CV_8U: ink 0, paper 255
   const ink = new cv.Mat(g.rows, g.cols, cv.CV_8U), gd = g.data, bd = bg.data, id = ink.data;
   for (let i = 0; i < gd.length; i++) id[i] = (Math.fround(gd[i]) / Math.max(bd[i], 1)) < INK_THRESHOLD ? 1 : 0;
   g.delete(); bg.delete();
-  removeRules(cv, ink); dropJunk(cv, ink); dropBindingHoles(cv, ink);
+  removeRules(cv, ink); dropJunk(cv, ink); (realHoles ? dropRealHoles : dropBindingHoles)(cv, ink);
   const out = new cv.Mat(ink.rows, ink.cols, cv.CV_8U), od = out.data, now = ink.data;   // read ink.data again: OpenCV may have moved its memory
   for (let i = 0; i < now.length; i++) od[i] = now[i] ? 0 : 255;
   ink.delete(); return out;
@@ -161,8 +161,8 @@ function whiten(cv, m) {                      // generator.base.whiten_backgroun
   for (let i = 0; i < d.length; i++) d[i] = Math.min(Math.fround(d[i] * f), 255);
   return m;
 }
-function pageLines(cv, gray, minW = 96) {
-  const [bin, angle] = deskew(cv, binarize(cv, gray)); let flat = flatten(cv, gray); const w = bin.cols, h = bin.rows, d = bin.data;
+function greyLines(cv, gray, realHoles) {     // pipeline._grey_lines with drop_slivers: { lines, angle }
+  const [bin, angle] = deskew(cv, binarize(cv, gray, realHoles)); let flat = flatten(cv, gray); const w = bin.cols, h = bin.rows, d = bin.data;
   if (angle) {
     const M = cv.getRotationMatrix2D(new cv.Point(w / 2, h / 2), angle, 1), o = new cv.Mat();
     cv.warpAffine(flat, o, M, new cv.Size(w, h), cv.INTER_LINEAR, cv.BORDER_CONSTANT, new cv.Scalar(255)); M.delete(); flat.delete(); flat = o;
@@ -178,10 +178,20 @@ function pageLines(cv, gray, minW = 96) {
   }
   bin.delete(); flat.delete();
   const hs = [...heights].sort((p, q) => p - q), n = hs.length, med = n % 2 ? hs[(n - 1) / 2] : (hs[n/2 - 1] + hs[n/2]) / 2;
-  const lines = out.filter((l, i) => { const ok = heights[i] >= 0.5 * med && l.cols / l.rows < 60 && l.cols >= minW; if (!ok) l.delete(); return ok; });
-  if (!MODELS.page.rescue || (lines.length >= MIN_LINES && Math.abs(angle) < 9.5)) return lines;
-  const more = rescueLines(cv, gray).filter(l => { const ok = l.cols >= minW; if (!ok) l.delete(); return ok; });
-  const [use, drop] = more.length >= MIN_LINES ? [more, lines] : [lines, more]; drop.forEach(l => l.delete()); return use;
+  const lines = out.filter((l, i) => { const ok = heights[i] >= 0.5 * med && l.cols / l.rows < 60; if (!ok) l.delete(); return ok; });
+  return { lines, angle };
+}
+function pageLines(cv, page, minW = 96, opt = MODELS.page) {
+  const only = opt.paper ? onlyPaper(cv, page) : null, gray = only || page, { rescue, level, realHoles } = opt, wide = ls => ls.filter(l => { const ok = l.cols >= minW; if (!ok) l.delete(); return ok; });
+  try {
+    const first = greyLines(cv, gray, realHoles), lines = wide(first.lines), instead = more => { lines.forEach(l => l.delete()); return more; };
+    if (rescue && (lines.length < MIN_LINES || Math.abs(first.angle) >= 9.5)) { const more = wide(rescueLines(cv, gray, realHoles)); if (more.length >= MIN_LINES) return instead(more); more.forEach(l => l.delete()); }
+    if (level && lines.length < MIN_LINES) {
+      const even = levelInk(cv, gray);
+      if (even) { const { lines: found, angle } = greyLines(cv, even, realHoles), n = found.length, more = found.filter(l => { const ok = l.cols >= minW && penMarks(cv, l); if (!ok) l.delete(); return ok; }); even.delete(); if (more.length >= Math.max(MIN_LINES, 0.7 * n) && Math.abs(angle) < 9.5) return instead(more); more.forEach(l => l.delete()); }
+    }
+    return lines;
+  } finally { only?.delete(); }
 }
 
 // ---- Second try for faint, crowded or tilted pages: pipeline.rescue_lines ------------------
@@ -215,7 +225,7 @@ function valleySpans(cv, rows) {              // pipeline._valley_spans
   const half = Math.floor(0.75 * pitch), E = [Math.max(0, peaks[0] - half), ...cuts, Math.min(n, peaks.at(-1) + half)];
   return [peaks.map((y, i) => [Math.max(E[i], y - pitch), Math.min(E[i + 1], y + pitch)]), median(deep)];
 }
-function rescueLines(cv, gray0) {
+function rescueLines(cv, gray0, realHoles = false) {
   const k = 2200 / Math.max(gray0.rows, gray0.cols), scale = k < 1 ? k : 1, gray = new cv.Mat();
   if (k < 1) cv.resize(gray0, gray, new cv.Size(Math.max(1, pyRound(gray0.cols * k)), Math.max(1, pyRound(gray0.rows * k))), 0, 0, cv.INTER_AREA); else gray0.copyTo(gray);
   if (Math.min(gray.rows, gray.cols) < 60) { gray.delete(); return []; }
@@ -236,7 +246,7 @@ function rescueLines(cv, gray0) {
       const M = cv.getRotationMatrix2D(new cv.Point(w / 2, h / 2), a, 1), c = Math.abs(M.data64F[0]), n = Math.abs(M.data64F[1]), W = Math.floor(h * n + w * c), H = Math.floor(h * c + w * n);
       M.data64F[2] += W / 2 - w / 2; M.data64F[5] += H / 2 - h / 2; const f8 = new cv.Mat(), on = new cv.Mat(), size = new cv.Size(W, H);
       cv.warpAffine(flat, f8, M, size, cv.INTER_LINEAR, cv.BORDER_CONSTANT, new cv.Scalar(255)); cv.warpAffine(sheet, on, M, size, cv.INTER_NEAREST, cv.BORDER_CONSTANT, new cv.Scalar(0)); M.delete();
-      const ink2 = inkOf(f8, on, cut); on.delete(); dropBindingHoles(cv, ink2);
+      const ink2 = inkOf(f8, on, cut); on.delete(); (realHoles ? dropRealHoles : dropBindingHoles)(cv, ink2);
       const rows = new Float64Array(H); let all = 0; for (let y = 0, d = ink2.data; y < H; y++) { let q = 0; for (let x = 0; x < W; x++) q += d[y*W + x]; rows[y] = q; all += q; }
       const [spans, depth] = valleySpans(cv, rows); let cand = [];
       if (depth >= 0.4) {
@@ -273,6 +283,105 @@ function rescueLines(cv, gray0) {
     small.delete();
   }
   flat.delete(); sheet.delete(); if (sideways) { best.forEach(l => l.delete()); return []; } return best;
+}
+
+// ---- Line steps for V18, all off unless detector_pages.json asks for them: real_holes, level, paper ----------------
+// Ports of pipeline.find_holes, drop_real_holes, level_ink, _pen_marks, find_paper and only_paper. Keep both sides equal: tests/browser/lines_check.mjs
+function findHoles(cv, ink, minCount = 8) {
+  const h = ink.rows, w = ink.cols, lab = new cv.Mat(), st = new cv.Mat(), ce = new cv.Mat(), n = cv.connectedComponentsWithStats(ink, lab, st, ce, 8, cv.CV_32S), s = st.data32S, c = ce.data64F, L = lab.data32S;
+  const bw = i => s[i*5+2], bh = i => s[i*5+3], cx = i => c[i*2], cy = i => c[i*2+1], cand = [], circle = {}, tall = [];
+  for (let i = 1; i < n; i++) {
+    if (bh(i) >= 8) tall.push(bh(i));
+    const x = cx(i); if (!(x < 0.15*w || x > 0.85*w) || bw(i) < 6 || bh(i) < 6 || !(bw(i) < 0.06*w && bh(i) < 0.06*h && bw(i) < 3.2*bh(i) && bh(i) < 3.2*bw(i))) continue;
+    const x0 = s[i*5], y0 = s[i*5+1], m = new cv.Mat(bh(i), bw(i), cv.CV_8U), d = m.data; for (let y = 0; y < bh(i); y++) for (let a = 0; a < bw(i); a++) d[y*bw(i) + a] = L[(y0 + y)*w + x0 + a] === i ? 1 : 0;
+    const cs = new cv.MatVector(), hi = new cv.Mat(); cv.findContours(m, cs, hi, cv.RETR_EXTERNAL, cv.CHAIN_APPROX_NONE); let best = null; for (let k = 0; k < cs.size(); k++) { const q = cs.get(k); if (!best || q.rows > best.rows) { if (best) best.delete(); best = q; } else q.delete(); }
+    const hull = new cv.Mat(); cv.convexHull(best, hull); const solid = s[i*5+4] / Math.max(cv.contourArea(hull) + best.rows / 2, 1); circle[i] = s[i*5+4] / (Math.PI / 4 * bw(i) * bh(i));
+    [m, cs, hi, hull, best].forEach(q => q.delete()); if (solid > 0.78) cand.push(i);
+  }
+  const letters = n >= 3 && tall.length ? median(tall) : 0, out = [];
+  if (n >= 3) for (const side of [cand.filter(i => cx(i) < 0.5*w), cand.filter(i => cx(i) >= 0.5*w)]) {
+    let left = side;
+    while (left.length >= 2) {
+      let best = [];
+      for (const i of left) {
+        const same = left.filter(j => Math.abs(bw(j) - bw(i)) <= 0.25*bw(i) + 1 && Math.abs(bh(j) - bh(i)) <= 0.25*bh(i) + 1); if (same.length <= best.length || same.length < 2) continue;
+        for (const j of same) if (Math.abs(cy(j) - cy(i)) > 0.1*h) { const k = (cx(j) - cx(i)) / (cy(j) - cy(i)); if (Math.abs(k) < 0.2) { const on = same.filter(q => Math.abs(cx(q) - cx(i) - k*(cy(q) - cy(i))) < 0.2*bw(i) + 1); if (on.length > best.length) best = on; } }
+      }
+      if (best.length < 2) break;
+      const y = best.map(cy).sort((a, b) => a - b), gap = y.slice(1).map((v, i) => v - y[i]), pitch = median(gap), steps = gap.map(g => g / pitch), span = y.at(-1) - y[0], N = best.length;
+      const even = steps.filter(v => Math.abs(v - Math.max(pyRound(v), 1)) < 0.12).length / steps.length, mw = median(best.map(bw)), mh = median(best.map(bh)), big = mh > 1.25*letters && median(best.map(i => circle[i])) > 0.85 && Math.abs(median(best.map(i => bw(i) / bh(i))) - 1) < 0.2;
+      if ((N >= minCount && span > 0.3*h && even >= 0.8) || (N <= 7 && big && span > 0.2*h)) {
+        const my = best.reduce((a, i) => a + cy(i), 0) / N, mx = best.reduce((a, i) => a + cx(i), 0) / N, k = best.reduce((a, i) => a + (cy(i) - my)*(cx(i) - mx), 0) / best.reduce((a, i) => a + (cy(i) - my)**2, 0), a0 = mx - k*my, rx = 0.7*mw + 2, ry = 0.7*mh + 2, ys = best.map(cy);
+        if (N >= minCount) { gap.forEach((g, i) => { for (let q = 1; q < pyRound(steps[i]); q++) ys.push(y[i] + q*g / pyRound(steps[i])); }); ys.push(y[0] - pitch, y.at(-1) + pitch); }
+        for (const v of ys) out.push([a0 + k*v - rx, v - ry, a0 + k*v + rx, v + ry]);
+      }
+      left = left.filter(i => !best.includes(i));
+    }
+  }
+  return { box: out, n, lab, st, ce };
+}
+function dropRealHoles(cv, ink) {
+  const { box, n, lab, st, ce } = findHoles(cv, ink), s = st.data32S, L = lab.data32S, a = ink.data, W = ink.cols, H0 = ink.rows, drop = new Uint8Array(n);
+  if (box.length) {
+    for (let i = 1; i < n; i++) { const x = s[i*5], y = s[i*5+1], w = s[i*5+2], h = s[i*5+3]; if (box.some(([x0, y0, x1, y1]) => Math.min(x + w, x1) - Math.max(x, x0) >= 0.8*w && Math.min(y + h, y1) - Math.max(y, y0) >= 0.8*h)) drop[i] = 1; }
+    for (let i = 0; i < a.length; i++) if (drop[L[i]]) a[i] = 0;
+    for (const [x0, y0, x1, y1] of box) {       // a hole that touches the writing: take out only its solid area
+      const X = (x0 + x1) / 2, Y = (y0 + y1) / 2, rx = (x1 - x0) / 2.8, ry = (y1 - y0) / 2.8, l = Math.max(Math.trunc(X - rx), 0), r = Math.trunc(X + rx) + 1, t = Math.max(Math.trunc(Y - ry), 0), b = Math.trunc(Y + ry) + 1; let sum = 0, cnt = 0;
+      for (let y = t; y < Math.min(b, H0); y++) for (let x = l; x < Math.min(r, W); x++) { sum += a[y*W + x]; cnt++; }
+      if (cnt && sum / cnt > 0.6) for (let y = Math.max(t - 3, 0); y < Math.min(b + 3, H0); y++) for (let x = Math.max(l - 3, 0); x < Math.min(r + 3, W); x++) a[y*W + x] = 0;
+    }
+  }
+  lab.delete(); st.delete(); ce.delete();
+}
+function levelInk(cv, gray) {                 // null: almost no ink, or strokes too close to the paper
+  const g = new cv.Mat(); cv.medianBlur(gray, g, 3); const k = Math.max(31, Math.floor(Math.min(g.rows, g.cols) / 40) | 1), bg = new cv.Mat(), kk = rect(cv, k, k);
+  cv.morphologyEx(g, bg, cv.MORPH_CLOSE, kk); kk.delete(); cv.medianBlur(bg, bg, 21); const gd = g.data, bd = bg.data, f = new Float32Array(gd.length); let m = 0;
+  for (let i = 0; i < f.length; i++) { f[i] = Math.min(Math.fround(gd[i] / Math.max(bd[i], 1)), 1); if (f[i] < Math.fround(0.93)) m++; }
+  bg.delete(); if (m < 500) { g.delete(); return null; }
+  const ink = new Float32Array(m); for (let i = 0, j = 0; i < f.length; i++) if (f[i] < Math.fround(0.93)) ink[j++] = f[i];
+  const dark = percentile(ink.sort(), 10); if (dark > 0.88) { g.delete(); return null; }
+  const d0 = Math.fround(dark), d1 = Math.fround(1 - dark); for (let i = 0; i < f.length; i++) gd[i] = Math.fround(Math.min(Math.max(Math.fround(Math.fround(f[i] - d0) / d1), 0), 1) * 255);
+  return g;
+}
+function penMarks(cv, line) {                 // pipeline._pen_marks and _texty
+  const h = line.rows, w = line.cols, ink = new cv.Mat(h, w, cv.CV_8U), d = ink.data, a = line.data; let on = 0; for (let i = 0; i < a.length; i++) { d[i] = a[i] < 150 ? 1 : 0; on += d[i]; }
+  const cover = on / a.length, lab = new cv.Mat(), st = new cv.Mat(), ce = new cv.Mat(); cv.connectedComponentsWithStats(ink, lab, st, ce, 8, cv.CV_32S); let tall = 0, huge = 0; const L = lab.data32S, s = st.data32S, dd = ink.data;
+  for (let i = 0; i < dd.length; i++) if (dd[i]) { const q = s[L[i]*5 + 3]; if (q >= 0.25*h) tall++; if (q > 2.5*h) huge++; }
+  [ink, lab, st, ce].forEach(q => q.delete()); return h >= 12 && w / h >= 2.5 && w / h < 60 && cover >= 0.02 && cover <= 0.4 && tall / on > 0.6 && huge / on < 0.35;
+}
+function findPaper(cv, gray) {                // null, or a small 0/1 mask of the sheet
+  const k = 320 / Math.max(gray.rows, gray.cols), small = new cv.Mat(), flat = new cv.Mat(); cv.resize(gray, small, new cv.Size(0, 0), k, k, cv.INTER_AREA); const h = small.rows, w = small.cols;
+  let e = rect(cv, 9, 9); cv.morphologyEx(small, flat, cv.MORPH_CLOSE, e); e.delete(); cv.medianBlur(flat, flat, 5); small.delete(); let sheet = null;
+  for (const step of [4, 3, 2, 1]) {
+    let best = null, most = -1;
+    for (const [y, x] of [[0.5, 0.5], [0.35, 0.5], [0.65, 0.5], [0.5, 0.35], [0.5, 0.65]]) {
+      const m = cv.Mat.zeros(h + 2, w + 2, cv.CV_8U), im = flat.clone(), v = cv.Scalar.all(step); cv.floodFill(im, m, new cv.Point(Math.trunc(x*w), Math.trunc(y*h)), new cv.Scalar(0), new cv.Rect(0, 0, 0, 0), v, v, 4 | (1 << 8) | cv.FLOODFILL_MASK_ONLY); im.delete();
+      let sum = 0; for (const q of m.data) sum += q; if (sum > most) { if (best) best.delete(); best = m; most = sum; } else m.delete();
+    }
+    const roi = best.roi(new cv.Rect(1, 1, w, h)), m = roi.clone(); roi.delete(); best.delete(); e = rect(cv, 5, 5); cv.morphologyEx(m, m, cv.MORPH_OPEN, e); e.delete(); e = rect(cv, 15, 15); cv.morphologyEx(m, m, cv.MORPH_CLOSE, e); e.delete();
+    const cs = new cv.MatVector(), hi = new cv.Mat(); cv.findContours(m, cs, hi, cv.RETR_EXTERNAL, cv.CHAIN_APPROX_NONE); m.delete(); hi.delete(); let c = null, own = -1; for (let i = 0; i < cs.size(); i++) { const q = cs.get(i), a = cv.contourArea(q); if (a > own) { if (c) c.delete(); c = q; own = a; } else q.delete(); }
+    cs.delete(); if (!c) continue;
+    const hull = new cv.Mat(); cv.convexHull(c, hull); c.delete(); const area = cv.contourArea(hull);
+    if (area > 0.42*h*w && area < 0.97*h*w && own > 0.93*area) { const s = cv.Mat.zeros(h, w, cv.CV_8U); cv.fillConvexPoly(s, hull, new cv.Scalar(1)); if (sheetEdge(cv, flat, s)) sheet = s; else s.delete(); }
+    hull.delete(); if (sheet || area <= 0.42*h*w) break;
+  }
+  flat.delete(); return sheet;
+}
+function sheetEdge(cv, flat, sheet) {         // a real edge all around, not a shadow on one side
+  const h = sheet.rows, w = sheet.cols, inn = new cv.Mat(), grey = new cv.Mat(); let e = rect(cv, 3, 3); cv.erode(sheet, inn, e, new cv.Point(-1, -1), 1, cv.BORDER_CONSTANT, new cv.Scalar(0)); e.delete(); e = rect(cv, 7, 7); cv.morphologyEx(flat, grey, cv.MORPH_GRADIENT, e); e.delete();
+  let ring = 0, inside = 0, edge = 0; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y*w + x; if (sheet.data[i] && !inn.data[i]) { ring++; if (y >= 4 && y < h - 4 && x >= 4 && x < w - 4) { inside++; if (grey.data[i] > 12) edge++; } } }
+  inn.delete(); grey.delete(); return inside >= 0.6*ring && edge / inside > 0.8;
+}
+function onlyPaper(cv, gray) {                // a new page with empty paper around the sheet, or null when nothing changes
+  const m = findPaper(cv, gray); if (!m) return null;
+  const h = m.rows, w = m.cols, size = new cv.Size(gray.cols, gray.rows), inside = new cv.Mat(), small = new cv.Mat(); let e = rect(cv, 5, 5); cv.erode(m, inside, e, new cv.Point(-1, -1), 1, cv.BORDER_CONSTANT, new cv.Scalar(1)); e.delete(); m.delete();
+  cv.resize(gray, small, new cv.Size(w, h), 0, 0, cv.INTER_AREA); e = rect(cv, 9, 9); cv.morphologyEx(small, small, cv.MORPH_CLOSE, e); e.delete();
+  const near = new cv.Mat(h, w, cv.CV_32F), weight = new cv.Mat(h, w, cv.CV_32F), fill = cv.Mat.zeros(h, w, cv.CV_32F), have = new Uint8Array(h*w), on = []; for (let i = 0; i < have.length; i++) { const q = inside.data[i]; near.data32F[i] = q ? small.data[i] : 0; weight.data32F[i] = q; if (q) on.push(small.data[i]); }
+  for (const s of [3, 10, 40, 160]) { const a = new cv.Mat(), b = new cv.Mat(); cv.GaussianBlur(near, a, new cv.Size(0, 0), s); cv.GaussianBlur(weight, b, new cv.Size(0, 0), s); for (let i = 0; i < have.length; i++) if (!have[i] && b.data32F[i] > Math.fround(0.02)) { fill.data32F[i] = a.data32F[i] / b.data32F[i]; have[i] = 1; } a.delete(); b.delete(); }
+  if (have.includes(0)) { const v = median(on); for (let i = 0; i < have.length; i++) if (!have[i]) fill.data32F[i] = v; }
+  const big = new cv.Mat(), keep = new cv.Mat(); cv.GaussianBlur(fill, fill, new cv.Size(0, 0), 2); cv.resize(fill, big, size, 0, 0, cv.INTER_LINEAR); cv.resize(inside, keep, size, 0, 0, cv.INTER_NEAREST);
+  const out = gray.clone(), o = out.data, kd = keep.data, bd = big.data32F; for (let i = 0; i < o.length; i++) if (!kd[i]) o[i] = Math.min(Math.max(bd[i], 0), 255);
+  [inside, small, near, weight, fill, big, keep].forEach(q => q.delete()); return out;
 }
 
 function normalizeTextHeight(cv, arr, pad = 4) { // lines.normalize_text_height
@@ -487,7 +596,7 @@ function load(which) {
   (async () => {
     ort.env.wasm.numThreads = 1; ort.env.wasm.wasmPaths = new URL("vendor/ort/", document.baseURI).href;
     const [meta, bytes] = await Promise.all([fetch(WEIGHTS + m.file + ".json").then(r => r.json()), download(WEIGHTS + m.file + ".onnx", m.dl), getCv()]);
-    m.threshold = meta.page_threshold ?? meta.threshold_1pct_fpr_from_val; m.lineMark = meta.line_mark ?? m.threshold; m.rescue = !!meta.rescue; m.minSharp = meta.min_sharpness ?? 0;
+    m.threshold = meta.page_threshold ?? meta.threshold_1pct_fpr_from_val; m.lineMark = meta.line_mark ?? m.threshold; m.rescue = !!meta.rescue; m.minSharp = meta.min_sharpness ?? 0; m.level = !!meta.level; m.realHoles = !!meta.real_holes; m.paper = !!meta.paper;
     m.session = await ort.InferenceSession.create(bytes, { executionProviders: ["wasm"] });
   })().catch(e => { m.error = e; m.loading = false; console.error(e); });
 }
