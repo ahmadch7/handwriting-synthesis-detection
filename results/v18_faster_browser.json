@@ -1,0 +1,346 @@
+{
+ "plan": "docs/v18_faster_browser_plan.md",
+ "pages": "168 evaluation pages, scans seed 1000, pages seed 1",
+ "same_bytes_old_new_four_tabs": {
+  "pages": 168,
+  "untouched": 168,
+  "tabs": 4,
+  "runs": 1,
+  "ways": {
+   "v9": {
+    "byte_for_byte": 168,
+    "old_ms_50_95_max": [
+     11725,
+     20304,
+     29579
+    ],
+    "new_ms_50_95_max": [
+     1372,
+     2895,
+     3241
+    ],
+    "median_ratio": 0.117,
+    "slowest_ratio": 0.11,
+    "worst_page_ratio": 0.542
+   },
+   "rescue": {
+    "byte_for_byte": 168,
+    "old_ms_50_95_max": [
+     11870,
+     24292,
+     27917
+    ],
+    "new_ms_50_95_max": [
+     1422,
+     5304,
+     8226
+    ],
+    "median_ratio": 0.12,
+    "slowest_ratio": 0.295,
+    "worst_page_ratio": 0.621
+   },
+   "level": {
+    "byte_for_byte": 168,
+    "old_ms_50_95_max": [
+     11685,
+     31336,
+     39596
+    ],
+    "new_ms_50_95_max": [
+     1361,
+     3837,
+     5509
+    ],
+    "median_ratio": 0.116,
+    "slowest_ratio": 0.139,
+    "worst_page_ratio": 0.535
+   },
+   "holes": {
+    "byte_for_byte": 168,
+    "old_ms_50_95_max": [
+     11719,
+     20503,
+     25343
+    ],
+    "new_ms_50_95_max": [
+     1165,
+     2742,
+     3173
+    ],
+    "median_ratio": 0.099,
+    "slowest_ratio": 0.125,
+    "worst_page_ratio": 0.497
+   },
+   "paper": {
+    "byte_for_byte": 168,
+    "old_ms_50_95_max": [
+     11831,
+     19898,
+     24958
+    ],
+    "new_ms_50_95_max": [
+     1373,
+     2503,
+     3069
+    ],
+    "median_ratio": 0.116,
+    "slowest_ratio": 0.123,
+    "worst_page_ratio": 0.76
+   },
+   "v18": {
+    "byte_for_byte": 168,
+    "old_ms_50_95_max": [
+     12037,
+     38244,
+     49810
+    ],
+    "new_ms_50_95_max": [
+     1470,
+     6432,
+     8898
+    ],
+    "median_ratio": 0.122,
+    "slowest_ratio": 0.179,
+    "worst_page_ratio": 0.691
+   }
+  },
+  "by_kind": {
+   "scan": {
+    "setting": "v18",
+    "old_ms_50_max": [
+     12917,
+     26939
+    ],
+    "new_ms_50_max": [
+     1470,
+     4539
+    ]
+   },
+   "degrade": {
+    "setting": "v18",
+    "old_ms_50_max": [
+     3866,
+     13367
+    ],
+    "new_ms_50_max": [
+     869,
+     3169
+    ]
+   },
+   "photo": {
+    "setting": "v18",
+    "old_ms_50_max": [
+     3945,
+     19546
+    ],
+    "new_ms_50_max": [
+     1604,
+     4232
+    ]
+   },
+   "squared": {
+    "setting": "v18",
+    "old_ms_50_max": [
+     12077,
+     21392
+    ],
+    "new_ms_50_max": [
+     1467,
+     4504
+    ]
+   },
+   "faint": {
+    "setting": "v18",
+    "old_ms_50_max": [
+     35052,
+     49810
+    ],
+    "new_ms_50_max": [
+     5454,
+     8898
+    ]
+   },
+   "holes": {
+    "setting": "v18",
+    "old_ms_50_max": [
+     14507,
+     22971
+    ],
+    "new_ms_50_max": [
+     1445,
+     7393
+    ]
+   },
+   "empty_photo": {
+    "setting": "v18",
+    "old_ms_50_max": [
+     5829,
+     17125
+    ],
+    "new_ms_50_max": [
+     998,
+     7578
+    ]
+   }
+  }
+ },
+ "browser_against_python": {
+  "pages": 168,
+  "ways": {
+   "v9": {
+    "same_number_of_lines": 168,
+    "off_by_more_than_one": 0,
+    "grey_levels_apart_50_95_99_max": [
+     0.039,
+     0.136,
+     0.278,
+     0.401
+    ],
+    "width_apart_95": 0,
+    "ms_50_95": [
+     1146,
+     2509.4
+    ]
+   },
+   "rescue": {
+    "same_number_of_lines": 167,
+    "off_by_more_than_one": 0,
+    "grey_levels_apart_50_95_99_max": [
+     0.038,
+     0.14,
+     0.849,
+     4.24
+    ],
+    "width_apart_95": 0,
+    "ms_50_95": [
+     1390.3,
+     4746.5
+    ]
+   },
+   "level": {
+    "same_number_of_lines": 168,
+    "off_by_more_than_one": 0,
+    "grey_levels_apart_50_95_99_max": [
+     0.041,
+     0.15,
+     0.267,
+     5.953
+    ],
+    "width_apart_95": 0,
+    "ms_50_95": [
+     1314.1,
+     3633
+    ]
+   },
+   "holes": {
+    "same_number_of_lines": 168,
+    "off_by_more_than_one": 0,
+    "grey_levels_apart_50_95_99_max": [
+     0.038,
+     0.129,
+     0.271,
+     0.829
+    ],
+    "width_apart_95": 0,
+    "ms_50_95": [
+     1234.4,
+     1985.7
+    ]
+   },
+   "paper": {
+    "same_number_of_lines": 168,
+    "off_by_more_than_one": 0,
+    "grey_levels_apart_50_95_99_max": [
+     0.038,
+     0.134,
+     0.285,
+     0.342
+    ],
+    "width_apart_95": 0,
+    "ms_50_95": [
+     1369.3,
+     2167.9
+    ]
+   },
+   "v18": {
+    "same_number_of_lines": 168,
+    "off_by_more_than_one": 0,
+    "grey_levels_apart_50_95_99_max": [
+     0.037,
+     0.133,
+     1.034,
+     4.738
+    ],
+    "width_apart_95": 0.001,
+    "ms_50_95": [
+     1423.3,
+     5585.1
+    ]
+   }
+  },
+  "by_form": {
+   "scan": {
+    "v9": "24/24",
+    "rescue": "24/24",
+    "level": "24/24",
+    "holes": "24/24",
+    "paper": "24/24",
+    "v18": "24/24"
+   },
+   "degrade": {
+    "v9": "24/24",
+    "rescue": "24/24",
+    "level": "24/24",
+    "holes": "24/24",
+    "paper": "24/24",
+    "v18": "24/24"
+   },
+   "photo": {
+    "v9": "24/24",
+    "rescue": "23/24",
+    "level": "24/24",
+    "holes": "24/24",
+    "paper": "24/24",
+    "v18": "24/24"
+   },
+   "squared": {
+    "v9": "24/24",
+    "rescue": "24/24",
+    "level": "24/24",
+    "holes": "24/24",
+    "paper": "24/24",
+    "v18": "24/24"
+   },
+   "faint": {
+    "v9": "24/24",
+    "rescue": "24/24",
+    "level": "24/24",
+    "holes": "24/24",
+    "paper": "24/24",
+    "v18": "24/24"
+   },
+   "holes": {
+    "v9": "24/24",
+    "rescue": "24/24",
+    "level": "24/24",
+    "holes": "24/24",
+    "paper": "24/24",
+    "v18": "24/24"
+   },
+   "empty_photo": {
+    "v9": "24/24",
+    "rescue": "24/24",
+    "level": "24/24",
+    "holes": "24/24",
+    "paper": "24/24",
+    "v18": "24/24"
+   }
+  },
+  "v9_lines_byte_for_byte_as_before": "168/168",
+  "rule": {
+   "1 same number of lines on 98% of pages": true,
+   "2 lines at most 3 grey levels apart, 95% of lines": true,
+   "3 V9's lines unchanged on every page": true
+  }
+ }
+}
