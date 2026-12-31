@@ -1,0 +1,29 @@
+V18 CLOUD, TASK L: THE BROWSER DEMO CUTS THE SAME LINES AS PYTHON
+December 31, 2026 (Toronto). Cloud Claude. Anonymous. Branch claude/tender-archimedes-6dpync. OFF by default, V9 unchanged, not on the live site.
+Rules: docs/v18_browser_lines_plan.md, committed before the comparison (a52293c). Numbers: results/v18_browser_lines.json.
+
+RESULT: ALL 3 RULES PASSED.
+168 pages, 24 of each kind: scan, degrade, photo, ruled or squared paper, faint ink, drawn holes, empty paper on a desk.
+  1. Same number of lines on 98% of pages, all four steps on:      166 of 168 (98.8%).                       PASS
+  2. Lines at most 3 grey levels of 255 apart, 95% of lines:       0.1 at the 95% point, 0.5 at 99%, most 4.3.   PASS
+  3. V9's lines are byte for byte those of the old app.js:         168 of 168 pages.                         PASS
+Each step alone: levelling, real holes and sheet finder 168 of 168; second try 167 of 168.
+
+THE TWO PAGES THAT DIFFER
+  one degraded page   7 lines in Python, 6 in the browser
+  one photo          16 lines in Python, 8 in the browser
+Not a mistake in the port: I changed the two pages by at most one grey level a pixel and Python itself then went back and forth between the same answers (6 or 7;
+8, 16 or 17). Both pages are read by the second try, which chooses the best of several cuts, and two of them are nearly equal there.
+SO THE SECOND TRY IS UNSTABLE ON A FEW POOR PHOTOS, in Python and in the browser. It has always been so; V9 on the live site uses it too. For V18: a page near the limit
+can change its answer when it is saved again. Worth a check when the limit is set.
+
+HOW TO SWITCH IT ON, later and only for V18: in the model's settings file (detector_pages.json) set
+      "rescue": true, "level": true, "real_holes": true, "paper": true
+Python and browser read the same four words. V9's file has none of the three new ones.
+
+TIME: not a fair measurement, the machine was busy with other work. Typical page 7.2 s with all steps against 6.1 s for V9; the slowest pages 33 s against 13 s,
+because three searches are tried one after the other. On a user's computer this should be measured before V18 goes online.
+
+HOW TO REPEAT
+      python tests/browser/lines_make.py DIR results/v18_letters_writers.json eval 24 1
+      node tests/browser/lines_check.mjs DIR OLD_APP_JS          (OLD_APP_JS: demo/app.js of an earlier commit; "-" to leave it out)

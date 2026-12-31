@@ -1,0 +1,159 @@
+{
+ "pages": 168,
+ "ways": {
+  "v9": {
+   "same_number_of_lines": 168,
+   "off_by_more_than_one": 0,
+   "grey_levels_apart_50_95_99_max": [
+    0.047,
+    0.109,
+    0.221,
+    4.15
+   ],
+   "width_apart_95": 0,
+   "ms_50_95": [
+    6082.3,
+    12949.3
+   ]
+  },
+  "rescue": {
+   "same_number_of_lines": 167,
+   "off_by_more_than_one": 0,
+   "grey_levels_apart_50_95_99_max": [
+    0.044,
+    0.11,
+    1.236,
+    10.202
+   ],
+   "width_apart_95": 0.001,
+   "ms_50_95": [
+    7091.9,
+    20860.5
+   ]
+  },
+  "level": {
+   "same_number_of_lines": 168,
+   "off_by_more_than_one": 0,
+   "grey_levels_apart_50_95_99_max": [
+    0.05,
+    0.134,
+    0.221,
+    4.285
+   ],
+   "width_apart_95": 0,
+   "ms_50_95": [
+    6958.5,
+    24926.7
+   ]
+  },
+  "holes": {
+   "same_number_of_lines": 168,
+   "off_by_more_than_one": 0,
+   "grey_levels_apart_50_95_99_max": [
+    0.043,
+    0.112,
+    0.23,
+    0.851
+   ],
+   "width_apart_95": 0,
+   "ms_50_95": [
+    6383.7,
+    12969.4
+   ]
+  },
+  "paper": {
+   "same_number_of_lines": 168,
+   "off_by_more_than_one": 0,
+   "grey_levels_apart_50_95_99_max": [
+    0.047,
+    0.106,
+    0.221,
+    4.15
+   ],
+   "width_apart_95": 0,
+   "ms_50_95": [
+    6562.3,
+    13509.7
+   ]
+  },
+  "v18": {
+   "same_number_of_lines": 166,
+   "off_by_more_than_one": 1,
+   "grey_levels_apart_50_95_99_max": [
+    0.042,
+    0.104,
+    0.489,
+    4.285
+   ],
+   "width_apart_95": 0.001,
+   "ms_50_95": [
+    7207,
+    33302.4
+   ]
+  }
+ },
+ "by_form": {
+  "scan": {
+   "v9": "24/24",
+   "rescue": "24/24",
+   "level": "24/24",
+   "holes": "24/24",
+   "paper": "24/24",
+   "v18": "24/24"
+  },
+  "degrade": {
+   "v9": "24/24",
+   "rescue": "23/24",
+   "level": "24/24",
+   "holes": "24/24",
+   "paper": "24/24",
+   "v18": "23/24"
+  },
+  "photo": {
+   "v9": "24/24",
+   "rescue": "24/24",
+   "level": "24/24",
+   "holes": "24/24",
+   "paper": "24/24",
+   "v18": "23/24"
+  },
+  "squared": {
+   "v9": "24/24",
+   "rescue": "24/24",
+   "level": "24/24",
+   "holes": "24/24",
+   "paper": "24/24",
+   "v18": "24/24"
+  },
+  "faint": {
+   "v9": "24/24",
+   "rescue": "24/24",
+   "level": "24/24",
+   "holes": "24/24",
+   "paper": "24/24",
+   "v18": "24/24"
+  },
+  "holes": {
+   "v9": "24/24",
+   "rescue": "24/24",
+   "level": "24/24",
+   "holes": "24/24",
+   "paper": "24/24",
+   "v18": "24/24"
+  },
+  "empty_photo": {
+   "v9": "24/24",
+   "rescue": "24/24",
+   "level": "24/24",
+   "holes": "24/24",
+   "paper": "24/24",
+   "v18": "24/24"
+  }
+ },
+ "v9_lines_byte_for_byte_as_before": "168/168",
+ "rule": {
+  "1 same number of lines on 98% of pages": true,
+  "2 lines at most 3 grey levels apart, 95% of lines": true,
+  "3 V9's lines unchanged on every page": true
+ }
+}
