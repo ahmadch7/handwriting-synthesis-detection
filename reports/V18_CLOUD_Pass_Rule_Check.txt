@@ -1,0 +1,91 @@
+V18 CLOUD 2, TASK V: CAN A BAD DETECTOR PASS THE V18 RULE BY LUCK?
+December 31, 2026 (Toronto). Second cloud helper. Anonymous. Branch claude/optimistic-planck-2jcjjy.
+Plan and assumptions: docs/v18_pass_rule_plan.md, committed before the count. Script: scripts/v18_pass_rule.py. Numbers: results/v18_pass_rule.json.
+Simulation only: 10,000 made-up tests per detector. No page, no model score and no sealed file was used.
+
+RESULT
+YES, ONE KIND CAN. Accusing real people is caught well. Being WEAK ON NEW TOOLS is not, because point l asks only one tool.
+  A detector that catches 25% on a typical new tool passes the sealed test in 26 of 100 cases. One at V17's level (11%) in 9 of 100. Wanted: under 5.
+  A good detector (60% on a typical new tool, 1 in 1,000 people flagged) fails the sealed test in 39 of 100 cases, and the whole rule in 89 of 100.
+WHAT I WOULD CHANGE, nothing lowered: a second never-seen tool; 150 people instead of 100, every person with a scan AND own phone photos; two gaps in the text closed.
+
+HOW OFTEN EACH DETECTOR PASSES THE WHOLE RULE, in percent
+  "Fresh": every point counts as new evidence. "Worn": a to d, g and i are given away, because versions were changed until they passed. The truth is between.
+                                                       fresh    worn
+  bad: accuses 3% of people                              0.0     1.0
+  bad: accuses 5% of people with phone photos            0.4     2.3
+  bad: flags blurred pages (as V9 does today)            0.0     0.0
+  bad: blind to new tools (11%, V17)                     0.1     9.1     TOO OFTEN
+  bad: weak on new tools (25%)                           1.6    26.0     TOO OFTEN
+  V9 trained again                                       0.0     0.0
+  good (60% on new tools)                               10.6    60.6
+  very good (75%, 3 in 10,000 people)                   42.3    82.9
+  With 50% or 95% of a score belonging to the person instead of 80%, these change by at most 2.5 points. The spread between tools matters more: the weak
+  one passes 17 to 30% (worn), the blind one 2 to 16%.
+
+WHICH POINTS DECIDE, by the reading fixed before the count (5 points more passes without it; under 1 = adds nothing)
+  k  blurred pages            DECIDES. Without it the blur reader passes 78% (worn).
+  l  one unseen tool          DECIDES. Without it the blind one passes 83% (worn). It is also the weakest: a good detector fails it 27%, because the tool
+                              happens to be a hard one, not because of 80 prompts.
+  j  sealed people            Alone it adds nothing, because k uses the same people and pages. Together they decide: without both, a detector that accuses people
+                              passes 87% (worn). Keep both. They are one test, not two.
+  a  old real pages           Just under "decides" (4.0 points). Strong if fresh: about 1,900 people. Also the hardest for a good detector: one that flags 1 in 1,000
+                              people fails it 70%. V9 to V17 were judged on these pages, so its true weight is lower.
+  i  six pages with Claude    Just under (4.1). One person, one tool, so close to ONE observation: the blind one passes 13%, a good one fails 32%. Do not quote it.
+  b, c, h                     Add nothing against the first six bad detectors. That list forgot three faults, so I added them after the count and say so: b decides against one that
+                              flags print (+11 points), c against one that forgets older tools, like V12 (+11), h with m against one that loses pasted letters (+11).
+  d  old image-model pages    Adds nothing (0.4) next to i and l. All three together matter.
+  g  new real pages           Adds nothing (0.2) as long as a, j and k are there.
+  m  pasted letters, V9       ADDS NOTHING if it is judged on the pages of h: h already asks for more than V9. In 110,000 made-up tests m never failed where h
+                              passed. Judge it on OTHER pages, for example the 100 squared-paper ones, or drop it.
+  n  browser = Python         Software, not quality. See below.
+
+PEOPLE NEEDED so that a bad detector passes "0 people flagged" in fewer than 1 of 20 tests (point j alone)
+  it really flags      people needed, each found singly      a good detector (1 in 1,000) fails with that many people
+  5% of people                 59                                     6%
+  3%                           99                                     9%
+  2%                          149                                    14%
+  1%                          299                                    26%
+  PEOPLE FROM ONE GROUP (one class, one phone, one paper) are alike. In groups of ten, 100 people let the 3% detector pass 12% of the time, not 5%. 150 people: 4%.
+  PHONE PHOTOS: "half of 100" is 50 phone people. A detector that accuses 5% of them passes 7.5%. If all 100 bring both kinds: 1.7%.
+  MORE PAGES PER PERSON help little: if 2% of single pages are flagged, 3 pages of a person catch 4.0% of people and 10 pages 7.2%, not 6 and 20.
+  RECOMMENDED: 150 people, at most 10 from one source, each one scan and two photos with their own phone = 450 pages. 100 people is the floor. Below 100, no release.
+  Nobody should go to 300 without thinking: the zero in point j then fails a good detector in 1 of 4 tests.
+
+WHAT CAN HONESTLY BE SAID (95% sure, people like those tested)
+  0 of 20 people flagged      up to 14% could be flagged, 1 in 7.       Say "tried on 20 people", no rate, no release.
+  0 of 50                     up to 5.8%, 1 in 17.                      Finds only gross faults.
+  0 of 100                    up to 3.0%, 1 in 34.                      1 of 100 flagged: up to 4.7%.
+  0 of 150 / 300 / 1,500      up to 2.0% / 1.0% / 0.2%.
+  The range counts PEOPLE, never pages. "0 of 300 pages" from 100 people is still 3%. If people come in groups, the true range is wider.
+  32 of 80 caught on tool F6: at least 31% on THIS tool with such prompts. It says almost nothing about the next tool.
+
+ADDITIONS I PROPOSE (a to n stay as they are)
+  o. A SECOND NEVER-SEEN TOOL F7, other maker, other decoder, same 80 prompts, also at least 40%. Passes, in percent:
+                                          blind 11%     weak 25%     good 60%     very good 75%
+         one tool (point l today)            11            32           73            86
+         two tools, both 40%                  1            10           53            75
+         two tools, average 40%               6            28           83            95        gives back what the second tool wins, do not use
+         three tools, all 40%                 0             3           39            65
+     Two tools stop the V17 level. They do NOT stop the weak one under 1 in 20. To do that and still pass a good one 9 times in 10 takes about 12 tools. So the
+     site must name the tools tested and never say "AI images in general".
+  p. Every sealed person gives a scan AND phone photos. j and k are reported for both kinds.
+  q. 150 people, at most 10 from one source.
+  r. ORDER: a to i, m and n first. Only a version that passes them opens the sealed test, once. Three tries at a rule with 5% luck are 14%.
+
+GAPS IN THE TEXT, PLEASE CLOSE BEFORE TRAINING
+  1. POINTS e AND f ARE MISSING from the list, although "nothing from V17 is lowered". In V11's rule, point e was the third blind test. I cannot see V17's rule. If e and f were in it,
+     they must come back.
+  2. "MORE THAN V9" NEEDS A NUMBER. V9 catches 140 / 134 of 160 with its online limit, 71 / 71 with the limit of the V12 test. With the first, V9 trained again passes c 25% of the time.
+     With the second 99%, and "more than V9" means nothing. My choice: 140 / 134, V9 as it is online. Write it into the commit, also for d, h and i.
+     A lead of one page is luck: V9 trained again beats V9 on the clean pages in 46% of cases. Print the paired difference with its range next to it.
+  3. POINT n CAN FAIL BY ACCIDENT. The browser cut 2 of 168 pages differently (Task L). If 1 such page in 100 changes its answer, 500 test files fail n in 6% of cases, 5,000 files in 45%.
+     Run n before the sealed test is opened; then a software fault costs nothing.
+
+ASSUMPTIONS THAT CARRY THE RESULT, AND WHAT I DID NOT CHECK
+  - "Bad" is my word: 3% of people, 11 or 25% on new tools. Other numbers give other people counts; the table above covers 1 to 5%.
+  - Tools spread as 29, 39, 78 and 87% did. Four values, two of them from one family. This is the weakest assumption and it decides point l.
+  - 80% of a page's score belongs to the person: taken from handwriting measurements of 60 people, not from V9's scores. The person pages were not reachable from here.
+  - Guesses: number of people behind the old pages (1,900), sources of point d (8), V9 on pasted letters (35%), 1 in 500 for point b, blur moves a score little in a good detector.
+    The lists are on the PC. If the old pages come from far fewer people, point a is weaker than shown.
+  - Sampling error of the simulation: at most 1 point.

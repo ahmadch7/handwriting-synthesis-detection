@@ -26,6 +26,12 @@ DET = {
     "very good":                 (.0003, .0003, None, OLD_C, .75, .75),
 }
 BAD = [d for d in DET if d.startswith("bad")] + ["V9 trained again"]
+# Added after the first count: three faults that the first list forgot, so that points b, c and h get a fair hearing
+EXTRA = {
+    "bad: forgets older tools (V12)": (.001, .001, None, [(1, .65, .20, .975), (1, .55, .15, .975)], .60, .60),
+    "bad: loses pasted letters":      (.001, .001, None, OLD_C, .60, .30),
+    "bad: flags print":               (.001, .001, None, OLD_C, .60, .60),
+}
 logit = lambda p: math.log(p / (1 - p))
 sig = lambda x: 1 / (1 + np.exp(-x))
 grid = (np.arange(4000) + .5) / 4000
@@ -70,10 +76,10 @@ def tools(rng, typical, tau, trials, n=1):
 
 
 def points(rng, d, rho=.8, tau=1.35, people=100, prompts=80, v9=(140, 134), both=False, trials=T):
-    q, qp, qb, old, new, paste = DET[d]
+    q, qp, qb, old, new, paste = {**DET, **EXTRA}[d]
     t, tp = limit(q, rho), limit(qp, rho); r = {}
     r["a"] = real(rng, limit(q, rho), rho, OLD_REAL, trials) == 0
-    r["b"] = real(rng, limit(.002, rho, 1), rho, [2] * 301, trials) <= 3      # a guess: 1 in 500 for every detector, nobody is bad here
+    r["b"] = real(rng, limit(.02 if d == "bad: flags print" else .002, rho, 1), rho, [2] * 301, trials) <= 3      # a guess: 1 in 500 for every detector, nobody is bad here
     r["g"] = real(rng, t, rho, [3] * 250, trials) <= 1
     # c: 4 tools x 40 pages; a page that is hard is hard in both forms
     hard = rng.standard_normal((trials, 4, 40)); got = []
@@ -169,6 +175,21 @@ def main():
     R["several_tries"] = {str(p): {str(k): round(1 - (1 - p) ** k, 3) for k in (1, 2, 3, 5, 10)} for p in (.05, .1, .2)}
     # n: files that Python and browser cut differently (2 of 168), times the chance that this moves the answer across the limit
     R["point_n_fails"] = {f"{n} files": {str(c): round(1 - (1 - 2 / 168 * c) ** n, 3) for c in (.001, .01, .05)} for n in (500, 5000)}
+    # Added after the first count (see the plan): forgotten faults, groups of points, the sealed test alone, more tools, more people
+    x = {**base, **{d: points(rng, d) for d in EXTRA}}
+    R["added"] = {"each_point": {d: {p: round(float(x[d][p].mean()), 4) for p in POINTS} for d in EXTRA},
+                  "whole_rule": {d: {"fresh": overall(x[d], 0), "worn": overall(x[d], 1)} for d in EXTRA},
+                  "fresh_without": {w: {d: round(overall(x[d], 0, w), 4) for d in x} for w in ("", *POINTS, "jk", "hm", "ag", "dil")},
+                  "worn_without": {w: {d: round(overall(x[d], 1, w), 4) for d in x} for w in ("", "j", "k", "jk", "l", "hm")}}
+    R["added"]["sealed_only"] = {}
+    for n in (50, 100, 150, 200, 300):
+        y = {d: points(rng, d, people=n, both=True, trials=4000) for d in ("bad: accuses people", "bad: accuses phone photos", "bad: flags blurred pages", "bad: blind to new tools", "bad: weak on new tools", "good", "very good")}
+        R["added"]["sealed_only"][str(n)] = {d: {"j": round(float(v["j"].mean()), 3), "j and k": round(float((v["j"] & v["k"]).mean()), 3), "l": round(float(v["l"].mean()), 3)} for d, v in y.items()}
+    R["added"]["share_of_tools_at_40"] = {}
+    for n in (1, 2, 3, 4, 5, 6, 8, 10, 12, 16):              # smallest number of tools at 40% that keeps the 25% detector under 1 in 20
+        c = {p: (rng.binomial(80, tools(rng, p, 1.35, 100000, n)) >= 32).sum(1) for p in (.11, .25, .60, .75)}
+        need = next((i for i in range(1, n + 1) if (c[.25] >= i).mean() < .05), None)
+        R["added"]["share_of_tools_at_40"][str(n)] = {"tools needed": need, **({str(p): round(float((v >= need).mean()), 3) for p, v in c.items()} if need else {})}
     OUT.write_text(json.dumps(R, indent=1) + "\n")
     print(json.dumps(R, indent=1))
 

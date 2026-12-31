@@ -1,0 +1,1981 @@
+{
+ "trials": 10000,
+ "old_real_people": 1917,
+ "each_point": {
+  "bad: accuses people": {
+   "a": 0.0,
+   "b": 0.9482,
+   "c": 0.9992,
+   "d": 1.0,
+   "g": 0.0022,
+   "h": 1.0,
+   "i": 0.8193,
+   "j": 0.0484,
+   "k": 0.0151,
+   "l": 0.8694,
+   "m": 1.0
+  },
+  "bad: accuses phone photos": {
+   "a": 0.2906,
+   "b": 0.9444,
+   "c": 0.9996,
+   "d": 1.0,
+   "g": 0.9315,
+   "h": 1.0,
+   "i": 0.8192,
+   "j": 0.0753,
+   "k": 0.0315,
+   "l": 0.8591,
+   "m": 1.0
+  },
+  "bad: flags blurred pages": {
+   "a": 0.2921,
+   "b": 0.9453,
+   "c": 0.999,
+   "d": 1.0,
+   "g": 0.9367,
+   "h": 1.0,
+   "i": 0.815,
+   "j": 0.9011,
+   "k": 0.0004,
+   "l": 0.8651,
+   "m": 1.0
+  },
+  "bad: blind to new tools": {
+   "a": 0.2898,
+   "b": 0.944,
+   "c": 0.9997,
+   "d": 0.247,
+   "g": 0.9349,
+   "h": 0.9723,
+   "i": 0.13,
+   "j": 0.9049,
+   "k": 0.8622,
+   "l": 0.1099,
+   "m": 0.9999
+  },
+  "bad: weak on new tools": {
+   "a": 0.3021,
+   "b": 0.9468,
+   "c": 0.9995,
+   "d": 0.8147,
+   "g": 0.9382,
+   "h": 0.9718,
+   "i": 0.3069,
+   "j": 0.9053,
+   "k": 0.868,
+   "l": 0.308,
+   "m": 0.9999
+  },
+  "V9 trained again": {
+   "a": 0.2894,
+   "b": 0.942,
+   "c": 0.2501,
+   "d": 0.0025,
+   "g": 0.9404,
+   "h": 0.0039,
+   "i": 0.0223,
+   "j": 0.9056,
+   "k": 0.0011,
+   "l": 0.0151,
+   "m": 0.5446
+  },
+  "good": {
+   "a": 0.2978,
+   "b": 0.9485,
+   "c": 0.9994,
+   "d": 0.9996,
+   "g": 0.9389,
+   "h": 0.9731,
+   "i": 0.6813,
+   "j": 0.9038,
+   "k": 0.8651,
+   "l": 0.7311,
+   "m": 1.0
+  },
+  "very good": {
+   "a": 0.6733,
+   "b": 0.9462,
+   "c": 0.9994,
+   "d": 1.0,
+   "g": 0.9847,
+   "h": 1.0,
+   "i": 0.8137,
+   "j": 0.9704,
+   "k": 0.9558,
+   "l": 0.8708,
+   "m": 1.0
+  }
+ },
+ "whole_rule": {
+  "bad: accuses people": {
+   "fresh": 0.0,
+   "worn": 0.01
+  },
+  "bad: accuses phone photos": {
+   "fresh": 0.0038,
+   "worn": 0.0228
+  },
+  "bad: flags blurred pages": {
+   "fresh": 0.0,
+   "worn": 0.0004
+  },
+  "bad: blind to new tools": {
+   "fresh": 0.0009,
+   "worn": 0.0912
+  },
+  "bad: weak on new tools": {
+   "fresh": 0.016,
+   "worn": 0.2597
+  },
+  "V9 trained again": {
+   "fresh": 0.0,
+   "worn": 0.0
+  },
+  "good": {
+   "fresh": 0.1061,
+   "worn": 0.6061
+  },
+  "very good": {
+   "fresh": 0.4233,
+   "worn": 0.8286
+  }
+ },
+ "gain_without_point": {
+  "a": {
+   "bad: accuses people": {
+    "fresh": 0.0,
+    "worn": 0.0
+   },
+   "bad: accuses phone photos": {
+    "fresh": 0.0125,
+    "worn": 0.0
+   },
+   "bad: flags blurred pages": {
+    "fresh": 0.0002,
+    "worn": 0.0
+   },
+   "bad: blind to new tools": {
+    "fresh": 0.0022,
+    "worn": 0.0
+   },
+   "bad: weak on new tools": {
+    "fresh": 0.0397,
+    "worn": 0.0
+   },
+   "V9 trained again": {
+    "fresh": 0.0,
+    "worn": 0.0
+   }
+  },
+  "b": {
+   "bad: accuses people": {
+    "fresh": 0.0,
+    "worn": 0.0
+   },
+   "bad: accuses phone photos": {
+    "fresh": 0.0003,
+    "worn": 0.0
+   },
+   "bad: flags blurred pages": {
+    "fresh": 0.0,
+    "worn": 0.0
+   },
+   "bad: blind to new tools": {
+    "fresh": 0.0,
+    "worn": 0.0
+   },
+   "bad: weak on new tools": {
+    "fresh": 0.0013,
+    "worn": 0.0
+   },
+   "V9 trained again": {
+    "fresh": 0.0,
+    "worn": 0.0
+   }
+  },
+  "c": {
+   "bad: accuses people": {
+    "fresh": 0.0,
+    "worn": 0.0
+   },
+   "bad: accuses phone photos": {
+    "fresh": 0.0,
+    "worn": 0.0
+   },
+   "bad: flags blurred pages": {
+    "fresh": 0.0,
+    "worn": 0.0
+   },
+   "bad: blind to new tools": {
+    "fresh": 0.0,
+    "worn": 0.0
+   },
+   "bad: weak on new tools": {
+    "fresh": 0.0,
+    "worn": 0.0
+   },
+   "V9 trained again": {
+    "fresh": 0.0,
+    "worn": 0.0
+   }
+  },
+  "d": {
+   "bad: accuses people": {
+    "fresh": 0.0,
+    "worn": 0.0
+   },
+   "bad: accuses phone photos": {
+    "fresh": 0.0,
+    "worn": 0.0
+   },
+   "bad: flags blurred pages": {
+    "fresh": 0.0,
+    "worn": 0.0
+   },
+   "bad: blind to new tools": {
+    "fresh": 0.0031,
+    "worn": 0.0
+   },
+   "bad: weak on new tools": {
+    "fresh": 0.0043,
+    "worn": 0.0
+   },
+   "V9 trained again": {
+    "fresh": 0.0,
+    "worn": 0.0
+   }
+  },
+  "g": {
+   "bad: accuses people": {
+    "fresh": 0.0,
+    "worn": 0.0
+   },
+   "bad: accuses phone photos": {
+    "fresh": 0.0,
+    "worn": 0.0
+   },
+   "bad: flags blurred pages": {
+    "fresh": 0.0001,
+    "worn": 0.0
+   },
+   "bad: blind to new tools": {
+    "fresh": 0.0001,
+    "worn": 0.0
+   },
+   "bad: weak on new tools": {
+    "fresh": 0.0014,
+    "worn": 0.0
+   },
+   "V9 trained again": {
+    "fresh": 0.0,
+    "worn": 0.0
+   }
+  },
+  "h": {
+   "bad: accuses people": {
+    "fresh": 0.0,
+    "worn": 0.0
+   },
+   "bad: accuses phone photos": {
+    "fresh": 0.0,
+    "worn": 0.0
+   },
+   "bad: flags blurred pages": {
+    "fresh": 0.0,
+    "worn": 0.0
+   },
+   "bad: blind to new tools": {
+    "fresh": 0.0,
+    "worn": 0.0018
+   },
+   "bad: weak on new tools": {
+    "fresh": 0.001,
+    "worn": 0.008
+   },
+   "V9 trained again": {
+    "fresh": 0.0,
+    "worn": 0.0
+   }
+  },
+  "i": {
+   "bad: accuses people": {
+    "fresh": 0.0,
+    "worn": 0.0
+   },
+   "bad: accuses phone photos": {
+    "fresh": 0.001,
+    "worn": 0.0
+   },
+   "bad: flags blurred pages": {
+    "fresh": 0.0,
+    "worn": 0.0
+   },
+   "bad: blind to new tools": {
+    "fresh": 0.0051,
+    "worn": 0.0
+   },
+   "bad: weak on new tools": {
+    "fresh": 0.0406,
+    "worn": 0.0
+   },
+   "V9 trained again": {
+    "fresh": 0.0,
+    "worn": 0.0
+   }
+  },
+  "j": {
+   "bad: accuses people": {
+    "fresh": 0.0,
+    "worn": 0.0025
+   },
+   "bad: accuses phone photos": {
+    "fresh": 0.0007,
+    "worn": 0.0037
+   },
+   "bad: flags blurred pages": {
+    "fresh": 0.0,
+    "worn": 0.0
+   },
+   "bad: blind to new tools": {
+    "fresh": 0.0,
+    "worn": 0.0012
+   },
+   "bad: weak on new tools": {
+    "fresh": 0.0003,
+    "worn": 0.0025
+   },
+   "V9 trained again": {
+    "fresh": 0.0,
+    "worn": 0.0
+   }
+  },
+  "k": {
+   "bad: accuses people": {
+    "fresh": 0.0,
+    "worn": 0.0316
+   },
+   "bad: accuses phone photos": {
+    "fresh": 0.0096,
+    "worn": 0.042
+   },
+   "bad: flags blurred pages": {
+    "fresh": 0.1624,
+    "worn": 0.7774
+   },
+   "bad: blind to new tools": {
+    "fresh": 0.0,
+    "worn": 0.0062
+   },
+   "bad: weak on new tools": {
+    "fresh": 0.0007,
+    "worn": 0.014
+   },
+   "V9 trained again": {
+    "fresh": 0.0,
+    "worn": 0.0
+   }
+  },
+  "l": {
+   "bad: accuses people": {
+    "fresh": 0.0,
+    "worn": 0.0022
+   },
+   "bad: accuses phone photos": {
+    "fresh": 0.0007,
+    "worn": 0.0044
+   },
+   "bad: flags blurred pages": {
+    "fresh": 0.0,
+    "worn": 0.0
+   },
+   "bad: blind to new tools": {
+    "fresh": 0.0075,
+    "worn": 0.7373
+   },
+   "bad: weak on new tools": {
+    "fresh": 0.0378,
+    "worn": 0.5727
+   },
+   "V9 trained again": {
+    "fresh": 0.0,
+    "worn": 0.0
+   }
+  },
+  "m": {
+   "bad: accuses people": {
+    "fresh": 0.0,
+    "worn": 0.0
+   },
+   "bad: accuses phone photos": {
+    "fresh": 0.0,
+    "worn": 0.0
+   },
+   "bad: flags blurred pages": {
+    "fresh": 0.0,
+    "worn": 0.0
+   },
+   "bad: blind to new tools": {
+    "fresh": 0.0,
+    "worn": 0.0
+   },
+   "bad: weak on new tools": {
+    "fresh": 0.0,
+    "worn": 0.0
+   },
+   "V9 trained again": {
+    "fresh": 0.0,
+    "worn": 0.0
+   }
+  }
+ },
+ "m_fails_although_h_passes": 0,
+ "sensitivity": {
+  "person part 50%": {
+   "bad: accuses people": {
+    "fresh": 0.0,
+    "worn": 0.0132,
+    "c": 1.0,
+    "j": 0.05,
+    "k": 0.019,
+    "l": 0.868
+   },
+   "bad: accuses phone photos": {
+    "fresh": 0.0059,
+    "worn": 0.0209,
+    "c": 1.0,
+    "j": 0.071,
+    "k": 0.031,
+    "l": 0.863
+   },
+   "bad: flags blurred pages": {
+    "fresh": 0.0001,
+    "worn": 0.0003,
+    "c": 0.999,
+    "j": 0.905,
+    "k": 0.0,
+    "l": 0.861
+   },
+   "bad: blind to new tools": {
+    "fresh": 0.0006,
+    "worn": 0.0972,
+    "c": 0.999,
+    "j": 0.905,
+    "k": 0.865,
+    "l": 0.117
+   },
+   "bad: weak on new tools": {
+    "fresh": 0.0166,
+    "worn": 0.2592,
+    "c": 1.0,
+    "j": 0.906,
+    "k": 0.865,
+    "l": 0.309
+   },
+   "V9 trained again": {
+    "fresh": 0.0,
+    "worn": 0.0,
+    "c": 0.253,
+    "j": 0.908,
+    "k": 0.001,
+    "l": 0.013
+   },
+   "good": {
+    "fresh": 0.1071,
+    "worn": 0.6038,
+    "c": 1.0,
+    "j": 0.901,
+    "k": 0.862,
+    "l": 0.729
+   },
+   "very good": {
+    "fresh": 0.4413,
+    "worn": 0.8254,
+    "c": 0.999,
+    "j": 0.969,
+    "k": 0.955,
+    "l": 0.869
+   }
+  },
+  "person part 95%": {
+   "bad: accuses people": {
+    "fresh": 0.0,
+    "worn": 0.0103,
+    "c": 0.999,
+    "j": 0.049,
+    "k": 0.013,
+    "l": 0.866
+   },
+   "bad: accuses phone photos": {
+    "fresh": 0.0027,
+    "worn": 0.0179,
+    "c": 1.0,
+    "j": 0.066,
+    "k": 0.022,
+    "l": 0.869
+   },
+   "bad: flags blurred pages": {
+    "fresh": 0.0001,
+    "worn": 0.0006,
+    "c": 1.0,
+    "j": 0.901,
+    "k": 0.001,
+    "l": 0.872
+   },
+   "bad: blind to new tools": {
+    "fresh": 0.0005,
+    "worn": 0.0961,
+    "c": 1.0,
+    "j": 0.908,
+    "k": 0.855,
+    "l": 0.114
+   },
+   "bad: weak on new tools": {
+    "fresh": 0.0122,
+    "worn": 0.2558,
+    "c": 1.0,
+    "j": 0.906,
+    "k": 0.851,
+    "l": 0.312
+   },
+   "V9 trained again": {
+    "fresh": 0.0,
+    "worn": 0.0,
+    "c": 0.256,
+    "j": 0.905,
+    "k": 0.001,
+    "l": 0.013
+   },
+   "good": {
+    "fresh": 0.0821,
+    "worn": 0.6044,
+    "c": 1.0,
+    "j": 0.907,
+    "k": 0.853,
+    "l": 0.732
+   },
+   "very good": {
+    "fresh": 0.4084,
+    "worn": 0.8223,
+    "c": 1.0,
+    "j": 0.971,
+    "k": 0.955,
+    "l": 0.864
+   }
+  },
+  "tool spread 0.8": {
+   "bad: accuses people": {
+    "fresh": 0.0,
+    "worn": 0.0113,
+    "c": 1.0,
+    "j": 0.046,
+    "k": 0.015,
+    "l": 0.969
+   },
+   "bad: accuses phone photos": {
+    "fresh": 0.0042,
+    "worn": 0.0252,
+    "c": 0.999,
+    "j": 0.071,
+    "k": 0.029,
+    "l": 0.965
+   },
+   "bad: flags blurred pages": {
+    "fresh": 0.0001,
+    "worn": 0.0006,
+    "c": 0.999,
+    "j": 0.906,
+    "k": 0.001,
+    "l": 0.967
+   },
+   "bad: blind to new tools": {
+    "fresh": 0.0,
+    "worn": 0.0175,
+    "c": 1.0,
+    "j": 0.904,
+    "k": 0.865,
+    "l": 0.02
+   },
+   "bad: weak on new tools": {
+    "fresh": 0.0089,
+    "worn": 0.1737,
+    "c": 0.999,
+    "j": 0.906,
+    "k": 0.86,
+    "l": 0.205
+   },
+   "V9 trained again": {
+    "fresh": 0.0,
+    "worn": 0.0,
+    "c": 0.258,
+    "j": 0.903,
+    "k": 0.001,
+    "l": 0.0
+   },
+   "good": {
+    "fresh": 0.1368,
+    "worn": 0.7062,
+    "c": 0.999,
+    "j": 0.905,
+    "k": 0.866,
+    "l": 0.845
+   },
+   "very good": {
+    "fresh": 0.5197,
+    "worn": 0.9164,
+    "c": 0.999,
+    "j": 0.968,
+    "k": 0.953,
+    "l": 0.966
+   }
+  },
+  "tool spread 2.0": {
+   "bad: accuses people": {
+    "fresh": 0.0,
+    "worn": 0.009,
+    "c": 0.999,
+    "j": 0.05,
+    "k": 0.016,
+    "l": 0.776
+   },
+   "bad: accuses phone photos": {
+    "fresh": 0.0039,
+    "worn": 0.0214,
+    "c": 0.999,
+    "j": 0.073,
+    "k": 0.033,
+    "l": 0.782
+   },
+   "bad: flags blurred pages": {
+    "fresh": 0.0004,
+    "worn": 0.0008,
+    "c": 1.0,
+    "j": 0.903,
+    "k": 0.001,
+    "l": 0.772
+   },
+   "bad: blind to new tools": {
+    "fresh": 0.0041,
+    "worn": 0.1648,
+    "c": 1.0,
+    "j": 0.906,
+    "k": 0.864,
+    "l": 0.199
+   },
+   "bad: weak on new tools": {
+    "fresh": 0.02,
+    "worn": 0.302,
+    "c": 0.999,
+    "j": 0.901,
+    "k": 0.864,
+    "l": 0.362
+   },
+   "V9 trained again": {
+    "fresh": 0.0,
+    "worn": 0.0,
+    "c": 0.241,
+    "j": 0.902,
+    "k": 0.001,
+    "l": 0.063
+   },
+   "good": {
+    "fresh": 0.0919,
+    "worn": 0.5524,
+    "c": 0.999,
+    "j": 0.906,
+    "k": 0.865,
+    "l": 0.663
+   },
+   "very good": {
+    "fresh": 0.3415,
+    "worn": 0.7357,
+    "c": 1.0,
+    "j": 0.965,
+    "k": 0.951,
+    "l": 0.777
+   }
+  },
+  "V9 counted 71 / 71": {
+   "bad: accuses people": {
+    "fresh": 0.0,
+    "worn": 0.012,
+    "c": 1.0,
+    "j": 0.048,
+    "k": 0.017,
+    "l": 0.863
+   },
+   "bad: accuses phone photos": {
+    "fresh": 0.0051,
+    "worn": 0.0252,
+    "c": 1.0,
+    "j": 0.075,
+    "k": 0.034,
+    "l": 0.867
+   },
+   "bad: flags blurred pages": {
+    "fresh": 0.0002,
+    "worn": 0.0004,
+    "c": 1.0,
+    "j": 0.905,
+    "k": 0.001,
+    "l": 0.868
+   },
+   "bad: blind to new tools": {
+    "fresh": 0.0005,
+    "worn": 0.0937,
+    "c": 1.0,
+    "j": 0.9,
+    "k": 0.859,
+    "l": 0.113
+   },
+   "bad: weak on new tools": {
+    "fresh": 0.0174,
+    "worn": 0.257,
+    "c": 1.0,
+    "j": 0.899,
+    "k": 0.865,
+    "l": 0.312
+   },
+   "V9 trained again": {
+    "fresh": 0.0,
+    "worn": 0.0,
+    "c": 0.994,
+    "j": 0.907,
+    "k": 0.001,
+    "l": 0.013
+   },
+   "good": {
+    "fresh": 0.1057,
+    "worn": 0.6132,
+    "c": 1.0,
+    "j": 0.902,
+    "k": 0.863,
+    "l": 0.74
+   },
+   "very good": {
+    "fresh": 0.4241,
+    "worn": 0.8254,
+    "c": 1.0,
+    "j": 0.968,
+    "k": 0.953,
+    "l": 0.87
+   }
+  },
+  "every person scan + 2 photos": {
+   "bad: accuses people": {
+    "fresh": 0.0,
+    "worn": 0.013,
+    "c": 0.999,
+    "j": 0.051,
+    "k": 0.017,
+    "l": 0.872
+   },
+   "bad: accuses phone photos": {
+    "fresh": 0.0005,
+    "worn": 0.003,
+    "c": 0.999,
+    "j": 0.017,
+    "k": 0.005,
+    "l": 0.868
+   },
+   "bad: flags blurred pages": {
+    "fresh": 0.0,
+    "worn": 0.0004,
+    "c": 1.0,
+    "j": 0.907,
+    "k": 0.0,
+    "l": 0.876
+   },
+   "bad: blind to new tools": {
+    "fresh": 0.0007,
+    "worn": 0.0918,
+    "c": 1.0,
+    "j": 0.908,
+    "k": 0.866,
+    "l": 0.112
+   },
+   "bad: weak on new tools": {
+    "fresh": 0.0161,
+    "worn": 0.2587,
+    "c": 1.0,
+    "j": 0.904,
+    "k": 0.864,
+    "l": 0.315
+   },
+   "V9 trained again": {
+    "fresh": 0.0,
+    "worn": 0.0,
+    "c": 0.249,
+    "j": 0.898,
+    "k": 0.001,
+    "l": 0.014
+   },
+   "good": {
+    "fresh": 0.1076,
+    "worn": 0.6098,
+    "c": 1.0,
+    "j": 0.905,
+    "k": 0.865,
+    "l": 0.735
+   },
+   "very good": {
+    "fresh": 0.425,
+    "worn": 0.8222,
+    "c": 0.999,
+    "j": 0.969,
+    "k": 0.956,
+    "l": 0.865
+   }
+  }
+ },
+ "zero_flagged": {
+  "0.0003": {
+   "20": {
+    "alone": 0.994
+   },
+   "50": {
+    "alone": 0.9851
+   },
+   "100": {
+    "alone": 0.9704
+   },
+   "150": {
+    "alone": 0.956
+   },
+   "200": {
+    "alone": 0.9418
+   },
+   "300": {
+    "alone": 0.9139
+   },
+   "600": {
+    "alone": 0.8352
+   },
+   "1000": {
+    "alone": 0.7408
+   }
+  },
+  "0.001": {
+   "20": {
+    "alone": 0.9802,
+    "groups of 10": 0.9861
+   },
+   "50": {
+    "alone": 0.9512,
+    "groups of 10": 0.9655
+   },
+   "100": {
+    "alone": 0.9048,
+    "groups of 10": 0.932
+   },
+   "150": {
+    "alone": 0.8606,
+    "groups of 10": 0.9001
+   },
+   "200": {
+    "alone": 0.8186,
+    "groups of 10": 0.8694
+   },
+   "300": {
+    "alone": 0.7407,
+    "groups of 10": 0.8107
+   },
+   "600": {
+    "alone": 0.5486
+   },
+   "1000": {
+    "alone": 0.3677
+   }
+  },
+  "0.002": {
+   "20": {
+    "alone": 0.9608,
+    "groups of 10": 0.9726
+   },
+   "50": {
+    "alone": 0.9047,
+    "groups of 10": 0.9326
+   },
+   "100": {
+    "alone": 0.8186,
+    "groups of 10": 0.8691
+   },
+   "150": {
+    "alone": 0.7406,
+    "groups of 10": 0.8106
+   },
+   "200": {
+    "alone": 0.6701,
+    "groups of 10": 0.7554
+   },
+   "300": {
+    "alone": 0.5485,
+    "groups of 10": 0.657
+   },
+   "600": {
+    "alone": 0.3008
+   },
+   "1000": {
+    "alone": 0.1351
+   }
+  },
+  "0.005": {
+   "20": {
+    "alone": 0.9046,
+    "groups of 10": 0.9325
+   },
+   "50": {
+    "alone": 0.7783,
+    "groups of 10": 0.8395
+   },
+   "100": {
+    "alone": 0.6058,
+    "groups of 10": 0.7043
+   },
+   "150": {
+    "alone": 0.4715,
+    "groups of 10": 0.5912
+   },
+   "200": {
+    "alone": 0.367,
+    "groups of 10": 0.4966
+   },
+   "300": {
+    "alone": 0.2223,
+    "groups of 10": 0.3498
+   },
+   "600": {
+    "alone": 0.0494
+   },
+   "1000": {
+    "alone": 0.0067
+   }
+  },
+  "0.01": {
+   "20": {
+    "alone": 0.8179,
+    "groups of 10": 0.8696
+   },
+   "50": {
+    "alone": 0.605,
+    "groups of 10": 0.7042
+   },
+   "100": {
+    "alone": 0.366,
+    "groups of 10": 0.4958
+   },
+   "150": {
+    "alone": 0.2215,
+    "groups of 10": 0.349
+   },
+   "200": {
+    "alone": 0.134,
+    "groups of 10": 0.2456
+   },
+   "300": {
+    "alone": 0.049,
+    "groups of 10": 0.1221
+   },
+   "600": {
+    "alone": 0.0024
+   },
+   "1000": {
+    "alone": 0.0
+   }
+  },
+  "0.02": {
+   "20": {
+    "alone": 0.6676,
+    "groups of 10": 0.7537
+   },
+   "50": {
+    "alone": 0.3642,
+    "groups of 10": 0.4936
+   },
+   "100": {
+    "alone": 0.1326,
+    "groups of 10": 0.2441
+   },
+   "150": {
+    "alone": 0.0483,
+    "groups of 10": 0.1203
+   },
+   "200": {
+    "alone": 0.0176,
+    "groups of 10": 0.0594
+   },
+   "300": {
+    "alone": 0.0023,
+    "groups of 10": 0.0144
+   },
+   "600": {
+    "alone": 0.0
+   },
+   "1000": {
+    "alone": 0.0
+   }
+  },
+  "0.03": {
+   "20": {
+    "alone": 0.5438,
+    "groups of 10": 0.6549
+   },
+   "50": {
+    "alone": 0.2181,
+    "groups of 10": 0.3468
+   },
+   "100": {
+    "alone": 0.0476,
+    "groups of 10": 0.1194
+   },
+   "150": {
+    "alone": 0.0104,
+    "groups of 10": 0.0411
+   },
+   "200": {
+    "alone": 0.0023,
+    "groups of 10": 0.0142
+   },
+   "300": {
+    "alone": 0.0001,
+    "groups of 10": 0.0017
+   },
+   "600": {
+    "alone": 0.0
+   },
+   "1000": {
+    "alone": 0.0
+   }
+  },
+  "0.05": {
+   "20": {
+    "alone": 0.3585,
+    "groups of 10": 0.4902
+   },
+   "50": {
+    "alone": 0.0769,
+    "groups of 10": 0.1682
+   },
+   "100": {
+    "alone": 0.0059,
+    "groups of 10": 0.0281
+   },
+   "150": {
+    "alone": 0.0005,
+    "groups of 10": 0.0047
+   },
+   "200": {
+    "alone": 0.0,
+    "groups of 10": 0.0008
+   },
+   "300": {
+    "alone": 0.0,
+    "groups of 10": 0.0
+   },
+   "600": {
+    "alone": 0.0
+   },
+   "1000": {
+    "alone": 0.0
+   }
+  }
+ },
+ "people_needed_for_5_percent": {
+  "0.005": 598,
+  "0.01": 299,
+  "0.02": 149,
+  "0.03": 99,
+  "0.05": 59,
+  "0.1": 29
+ },
+ "pages_per_person": {
+  "0.5": {
+   "1": 0.02,
+   "2": 0.0366,
+   "3": 0.051,
+   "5": 0.0751,
+   "10": 0.1198
+  },
+  "0.8": {
+   "1": 0.02,
+   "2": 0.0315,
+   "3": 0.04,
+   "5": 0.0522,
+   "10": 0.0717
+  },
+  "0.95": {
+   "1": 0.02,
+   "2": 0.026,
+   "3": 0.0297,
+   "5": 0.0345,
+   "10": 0.0411
+  }
+ },
+ "allowed_by_0_or_1_flagged": {
+  "10": [
+   0.2589,
+   0.3942
+  ],
+  "20": [
+   0.1391,
+   0.2161
+  ],
+  "25": [
+   0.1129,
+   0.1761
+  ],
+  "50": [
+   0.0582,
+   0.0914
+  ],
+  "100": [
+   0.0295,
+   0.0466
+  ],
+  "150": [
+   0.0198,
+   0.0312
+  ],
+  "200": [
+   0.0149,
+   0.0235
+  ],
+  "300": [
+   0.0099,
+   0.0157
+  ],
+  "600": [
+   0.005,
+   0.0079
+  ],
+  "1500": [
+   0.002,
+   0.0032
+  ]
+ },
+ "catch_at_least": {
+  "32 of 80": 0.308,
+  "40 of 80": 0.403,
+  "48 of 80": 0.502,
+  "64 of 160": 0.335
+ },
+ "tool_rules": {
+  "0.8": {
+   "one tool, 40%": {
+    "0.03": 0.0,
+    "0.11": 0.023,
+    "0.25": 0.21,
+    "0.4": 0.513,
+    "0.6": 0.841,
+    "0.75": 0.967
+   },
+   "two tools, both 40%": {
+    "0.03": 0.0,
+    "0.11": 0.001,
+    "0.25": 0.045,
+    "0.4": 0.263,
+    "0.6": 0.711,
+    "0.75": 0.935
+   },
+   "two tools, average 40%": {
+    "0.03": 0.0,
+    "0.11": 0.003,
+    "0.25": 0.136,
+    "0.4": 0.528,
+    "0.6": 0.926,
+    "0.75": 0.995
+   },
+   "two tools, first 40%, second 20%": {
+    "0.03": 0.0,
+    "0.11": 0.006,
+    "0.25": 0.139,
+    "0.4": 0.456,
+    "0.6": 0.831,
+    "0.75": 0.966
+   },
+   "three tools, all 40%": {
+    "0.03": 0.0,
+    "0.11": 0.0,
+    "0.25": 0.009,
+    "0.4": 0.136,
+    "0.6": 0.597,
+    "0.75": 0.906
+   },
+   "three tools, average 40% and none under 20%": {
+    "0.03": 0.0,
+    "0.11": 0.0,
+    "0.25": 0.072,
+    "0.4": 0.467,
+    "0.6": 0.928,
+    "0.75": 0.995
+   },
+   "first 40%, and two of three 40%": {
+    "0.03": 0.0,
+    "0.11": 0.001,
+    "0.25": 0.079,
+    "0.4": 0.391,
+    "0.6": 0.82,
+    "0.75": 0.968
+   }
+  },
+  "1.35": {
+   "one tool, 40%": {
+    "0.03": 0.013,
+    "0.11": 0.113,
+    "0.25": 0.318,
+    "0.4": 0.507,
+    "0.6": 0.73,
+    "0.75": 0.864
+   },
+   "two tools, both 40%": {
+    "0.03": 0.0,
+    "0.11": 0.013,
+    "0.25": 0.098,
+    "0.4": 0.259,
+    "0.6": 0.527,
+    "0.75": 0.753
+   },
+   "two tools, average 40%": {
+    "0.03": 0.001,
+    "0.11": 0.055,
+    "0.25": 0.277,
+    "0.4": 0.545,
+    "0.6": 0.827,
+    "0.75": 0.949
+   },
+   "two tools, first 40%, second 20%": {
+    "0.03": 0.001,
+    "0.11": 0.035,
+    "0.25": 0.188,
+    "0.4": 0.391,
+    "0.6": 0.662,
+    "0.75": 0.839
+   },
+   "three tools, all 40%": {
+    "0.03": 0.0,
+    "0.11": 0.001,
+    "0.25": 0.032,
+    "0.4": 0.129,
+    "0.6": 0.388,
+    "0.75": 0.654
+   },
+   "three tools, average 40% and none under 20%": {
+    "0.03": 0.0,
+    "0.11": 0.011,
+    "0.25": 0.136,
+    "0.4": 0.38,
+    "0.6": 0.716,
+    "0.75": 0.894
+   },
+   "first 40%, and two of three 40%": {
+    "0.03": 0.0,
+    "0.11": 0.025,
+    "0.25": 0.166,
+    "0.4": 0.384,
+    "0.6": 0.676,
+    "0.75": 0.854
+   }
+  },
+  "2.0": {
+   "one tool, 40%": {
+    "0.03": 0.066,
+    "0.11": 0.207,
+    "0.25": 0.373,
+    "0.4": 0.503,
+    "0.6": 0.659,
+    "0.75": 0.778
+   },
+   "two tools, both 40%": {
+    "0.03": 0.004,
+    "0.11": 0.044,
+    "0.25": 0.14,
+    "0.4": 0.255,
+    "0.6": 0.439,
+    "0.75": 0.606
+   },
+   "two tools, average 40%": {
+    "0.03": 0.031,
+    "0.11": 0.165,
+    "0.25": 0.381,
+    "0.4": 0.565,
+    "0.6": 0.769,
+    "0.75": 0.885
+   },
+   "two tools, first 40%, second 20%": {
+    "0.03": 0.01,
+    "0.11": 0.077,
+    "0.25": 0.206,
+    "0.4": 0.348,
+    "0.6": 0.538,
+    "0.75": 0.694
+   },
+   "three tools, all 40%": {
+    "0.03": 0.0,
+    "0.11": 0.008,
+    "0.25": 0.051,
+    "0.4": 0.128,
+    "0.6": 0.288,
+    "0.75": 0.469
+   },
+   "three tools, average 40% and none under 20%": {
+    "0.03": 0.001,
+    "0.11": 0.035,
+    "0.25": 0.151,
+    "0.4": 0.303,
+    "0.6": 0.524,
+    "0.75": 0.709
+   },
+   "first 40%, and two of three 40%": {
+    "0.03": 0.008,
+    "0.11": 0.077,
+    "0.25": 0.223,
+    "0.4": 0.382,
+    "0.6": 0.586,
+    "0.75": 0.736
+   }
+  }
+ },
+ "lead_over_v9_clean": {
+  "V9 trained again": {
+   "more than V9": 0.461,
+   "lead of 2 standard errors": 0.022
+  },
+  "good": {
+   "more than V9": 0.996,
+   "lead of 2 standard errors": 0.724
+  }
+ },
+ "several_tries": {
+  "0.05": {
+   "1": 0.05,
+   "2": 0.098,
+   "3": 0.143,
+   "5": 0.226,
+   "10": 0.401
+  },
+  "0.1": {
+   "1": 0.1,
+   "2": 0.19,
+   "3": 0.271,
+   "5": 0.41,
+   "10": 0.651
+  },
+  "0.2": {
+   "1": 0.2,
+   "2": 0.36,
+   "3": 0.488,
+   "5": 0.672,
+   "10": 0.893
+  }
+ },
+ "point_n_fails": {
+  "500 files": {
+   "0.001": 0.006,
+   "0.01": 0.058,
+   "0.05": 0.257
+  },
+  "5000 files": {
+   "0.001": 0.058,
+   "0.01": 0.449,
+   "0.05": 0.949
+  }
+ },
+ "added": {
+  "each_point": {
+   "bad: forgets older tools (V12)": {
+    "a": 0.2944,
+    "b": 0.9428,
+    "c": 0.0,
+    "d": 0.9994,
+    "g": 0.9355,
+    "h": 0.971,
+    "i": 0.6747,
+    "j": 0.9037,
+    "k": 0.8626,
+    "l": 0.7302,
+    "m": 1.0
+   },
+   "bad: loses pasted letters": {
+    "a": 0.2867,
+    "b": 0.9447,
+    "c": 0.9997,
+    "d": 0.9996,
+    "g": 0.9373,
+    "h": 0.0002,
+    "i": 0.6844,
+    "j": 0.9051,
+    "k": 0.8648,
+    "l": 0.7304,
+    "m": 0.2369
+   },
+   "bad: flags print": {
+    "a": 0.293,
+    "b": 0.0076,
+    "c": 0.9997,
+    "d": 0.9992,
+    "g": 0.9395,
+    "h": 0.9743,
+    "i": 0.6798,
+    "j": 0.9031,
+    "k": 0.8627,
+    "l": 0.7266,
+    "m": 1.0
+   }
+  },
+  "whole_rule": {
+   "bad: forgets older tools (V12)": {
+    "fresh": 0.0,
+    "worn": 0.6049
+   },
+   "bad: loses pasted letters": {
+    "fresh": 0.0,
+    "worn": 0.0001
+   },
+   "bad: flags print": {
+    "fresh": 0.0011,
+    "worn": 0.6024
+   }
+  },
+  "fresh_without": {
+   "": {
+    "bad: accuses people": 0.0,
+    "bad: accuses phone photos": 0.0038,
+    "bad: flags blurred pages": 0.0,
+    "bad: blind to new tools": 0.0009,
+    "bad: weak on new tools": 0.016,
+    "V9 trained again": 0.0,
+    "good": 0.1061,
+    "very good": 0.4233,
+    "bad: forgets older tools (V12)": 0.0,
+    "bad: loses pasted letters": 0.0,
+    "bad: flags print": 0.0011
+   },
+   "a": {
+    "bad: accuses people": 0.0,
+    "bad: accuses phone photos": 0.0163,
+    "bad: flags blurred pages": 0.0002,
+    "bad: blind to new tools": 0.0031,
+    "bad: weak on new tools": 0.0557,
+    "V9 trained again": 0.0,
+    "good": 0.3692,
+    "very good": 0.6296,
+    "bad: forgets older tools (V12)": 0.0,
+    "bad: loses pasted letters": 0.0001,
+    "bad: flags print": 0.0023
+   },
+   "b": {
+    "bad: accuses people": 0.0,
+    "bad: accuses phone photos": 0.0041,
+    "bad: flags blurred pages": 0.0,
+    "bad: blind to new tools": 0.0009,
+    "bad: weak on new tools": 0.0173,
+    "V9 trained again": 0.0,
+    "good": 0.1125,
+    "very good": 0.4473,
+    "bad: forgets older tools (V12)": 0.0,
+    "bad: loses pasted letters": 0.0,
+    "bad: flags print": 0.1116
+   },
+   "c": {
+    "bad: accuses people": 0.0,
+    "bad: accuses phone photos": 0.0038,
+    "bad: flags blurred pages": 0.0,
+    "bad: blind to new tools": 0.0009,
+    "bad: weak on new tools": 0.016,
+    "V9 trained again": 0.0,
+    "good": 0.1061,
+    "very good": 0.4237,
+    "bad: forgets older tools (V12)": 0.1092,
+    "bad: loses pasted letters": 0.0,
+    "bad: flags print": 0.0011
+   },
+   "d": {
+    "bad: accuses people": 0.0,
+    "bad: accuses phone photos": 0.0038,
+    "bad: flags blurred pages": 0.0,
+    "bad: blind to new tools": 0.004,
+    "bad: weak on new tools": 0.0203,
+    "V9 trained again": 0.0,
+    "good": 0.1062,
+    "very good": 0.4233,
+    "bad: forgets older tools (V12)": 0.0,
+    "bad: loses pasted letters": 0.0,
+    "bad: flags print": 0.0011
+   },
+   "g": {
+    "bad: accuses people": 0.0,
+    "bad: accuses phone photos": 0.0038,
+    "bad: flags blurred pages": 0.0001,
+    "bad: blind to new tools": 0.001,
+    "bad: weak on new tools": 0.0174,
+    "V9 trained again": 0.0,
+    "good": 0.1122,
+    "very good": 0.4295,
+    "bad: forgets older tools (V12)": 0.0,
+    "bad: loses pasted letters": 0.0,
+    "bad: flags print": 0.0013
+   },
+   "h": {
+    "bad: accuses people": 0.0,
+    "bad: accuses phone photos": 0.0038,
+    "bad: flags blurred pages": 0.0,
+    "bad: blind to new tools": 0.0009,
+    "bad: weak on new tools": 0.017,
+    "V9 trained again": 0.0,
+    "good": 0.1083,
+    "very good": 0.4233,
+    "bad: forgets older tools (V12)": 0.0,
+    "bad: loses pasted letters": 0.0267,
+    "bad: flags print": 0.0011
+   },
+   "i": {
+    "bad: accuses people": 0.0,
+    "bad: accuses phone photos": 0.0048,
+    "bad: flags blurred pages": 0.0,
+    "bad: blind to new tools": 0.006,
+    "bad: weak on new tools": 0.0566,
+    "V9 trained again": 0.0,
+    "good": 0.1573,
+    "very good": 0.5179,
+    "bad: forgets older tools (V12)": 0.0,
+    "bad: loses pasted letters": 0.0,
+    "bad: flags print": 0.0014
+   },
+   "j": {
+    "bad: accuses people": 0.0,
+    "bad: accuses phone photos": 0.0045,
+    "bad: flags blurred pages": 0.0,
+    "bad: blind to new tools": 0.0009,
+    "bad: weak on new tools": 0.0163,
+    "V9 trained again": 0.0,
+    "good": 0.107,
+    "very good": 0.4255,
+    "bad: forgets older tools (V12)": 0.0,
+    "bad: loses pasted letters": 0.0,
+    "bad: flags print": 0.0011
+   },
+   "k": {
+    "bad: accuses people": 0.0,
+    "bad: accuses phone photos": 0.0134,
+    "bad: flags blurred pages": 0.1624,
+    "bad: blind to new tools": 0.0009,
+    "bad: weak on new tools": 0.0167,
+    "V9 trained again": 0.0,
+    "good": 0.1144,
+    "very good": 0.4326,
+    "bad: forgets older tools (V12)": 0.0,
+    "bad: loses pasted letters": 0.0,
+    "bad: flags print": 0.0012
+   },
+   "l": {
+    "bad: accuses people": 0.0,
+    "bad: accuses phone photos": 0.0045,
+    "bad: flags blurred pages": 0.0,
+    "bad: blind to new tools": 0.0084,
+    "bad: weak on new tools": 0.0538,
+    "V9 trained again": 0.0,
+    "good": 0.1471,
+    "very good": 0.4854,
+    "bad: forgets older tools (V12)": 0.0,
+    "bad: loses pasted letters": 0.0,
+    "bad: flags print": 0.0017
+   },
+   "m": {
+    "bad: accuses people": 0.0,
+    "bad: accuses phone photos": 0.0038,
+    "bad: flags blurred pages": 0.0,
+    "bad: blind to new tools": 0.0009,
+    "bad: weak on new tools": 0.016,
+    "V9 trained again": 0.0,
+    "good": 0.1061,
+    "very good": 0.4233,
+    "bad: forgets older tools (V12)": 0.0,
+    "bad: loses pasted letters": 0.0,
+    "bad: flags print": 0.0011
+   },
+   "jk": {
+    "bad: accuses people": 0.0,
+    "bad: accuses phone photos": 0.1845,
+    "bad: flags blurred pages": 0.1796,
+    "bad: blind to new tools": 0.0009,
+    "bad: weak on new tools": 0.019,
+    "V9 trained again": 0.0,
+    "good": 0.1262,
+    "very good": 0.4461,
+    "bad: forgets older tools (V12)": 0.0,
+    "bad: loses pasted letters": 0.0,
+    "bad: flags print": 0.0012
+   },
+   "hm": {
+    "bad: accuses people": 0.0,
+    "bad: accuses phone photos": 0.0038,
+    "bad: flags blurred pages": 0.0,
+    "bad: blind to new tools": 0.0009,
+    "bad: weak on new tools": 0.017,
+    "V9 trained again": 0.0,
+    "good": 0.1083,
+    "very good": 0.4233,
+    "bad: forgets older tools (V12)": 0.0,
+    "bad: loses pasted letters": 0.1106,
+    "bad: flags print": 0.0011
+   },
+   "ag": {
+    "bad: accuses people": 0.0074,
+    "bad: accuses phone photos": 0.0169,
+    "bad: flags blurred pages": 0.0004,
+    "bad: blind to new tools": 0.0032,
+    "bad: weak on new tools": 0.0601,
+    "V9 trained again": 0.0,
+    "good": 0.3912,
+    "very good": 0.6389,
+    "bad: forgets older tools (V12)": 0.0,
+    "bad: loses pasted letters": 0.0001,
+    "bad: flags print": 0.0027
+   },
+   "dil": {
+    "bad: accuses people": 0.0,
+    "bad: accuses phone photos": 0.0058,
+    "bad: flags blurred pages": 0.0,
+    "bad: blind to new tools": 0.2125,
+    "bad: weak on new tools": 0.2201,
+    "V9 trained again": 0.0,
+    "good": 0.2186,
+    "very good": 0.5953,
+    "bad: forgets older tools (V12)": 0.0,
+    "bad: loses pasted letters": 0.0,
+    "bad: flags print": 0.0023
+   }
+  },
+  "worn_without": {
+   "": {
+    "bad: accuses people": 0.01,
+    "bad: accuses phone photos": 0.0228,
+    "bad: flags blurred pages": 0.0004,
+    "bad: blind to new tools": 0.0912,
+    "bad: weak on new tools": 0.2597,
+    "V9 trained again": 0.0,
+    "good": 0.6061,
+    "very good": 0.8286,
+    "bad: forgets older tools (V12)": 0.6049,
+    "bad: loses pasted letters": 0.0001,
+    "bad: flags print": 0.6024
+   },
+   "j": {
+    "bad: accuses people": 0.0125,
+    "bad: accuses phone photos": 0.0265,
+    "bad: flags blurred pages": 0.0004,
+    "bad: blind to new tools": 0.0924,
+    "bad: weak on new tools": 0.2622,
+    "V9 trained again": 0.0,
+    "good": 0.6158,
+    "very good": 0.8325,
+    "bad: forgets older tools (V12)": 0.6119,
+    "bad: loses pasted letters": 0.0001,
+    "bad: flags print": 0.6108
+   },
+   "k": {
+    "bad: accuses people": 0.0416,
+    "bad: accuses phone photos": 0.0648,
+    "bad: flags blurred pages": 0.7778,
+    "bad: blind to new tools": 0.0974,
+    "bad: weak on new tools": 0.2737,
+    "V9 trained again": 0.0,
+    "good": 0.6418,
+    "very good": 0.8455,
+    "bad: forgets older tools (V12)": 0.641,
+    "bad: loses pasted letters": 0.0001,
+    "bad: flags print": 0.642
+   },
+   "jk": {
+    "bad: accuses people": 0.8694,
+    "bad: accuses phone photos": 0.8591,
+    "bad: flags blurred pages": 0.8651,
+    "bad: blind to new tools": 0.1075,
+    "bad: weak on new tools": 0.299,
+    "V9 trained again": 0.0,
+    "good": 0.7108,
+    "very good": 0.8708,
+    "bad: forgets older tools (V12)": 0.7082,
+    "bad: loses pasted letters": 0.0001,
+    "bad: flags print": 0.7088
+   },
+   "l": {
+    "bad: accuses people": 0.0122,
+    "bad: accuses phone photos": 0.0272,
+    "bad: flags blurred pages": 0.0004,
+    "bad: blind to new tools": 0.8285,
+    "bad: weak on new tools": 0.8324,
+    "V9 trained again": 0.0,
+    "good": 0.8299,
+    "very good": 0.9512,
+    "bad: forgets older tools (V12)": 0.8283,
+    "bad: loses pasted letters": 0.0002,
+    "bad: flags print": 0.8286
+   },
+   "hm": {
+    "bad: accuses people": 0.01,
+    "bad: accuses phone photos": 0.0228,
+    "bad: flags blurred pages": 0.0004,
+    "bad: blind to new tools": 0.0931,
+    "bad: weak on new tools": 0.2678,
+    "V9 trained again": 0.0,
+    "good": 0.6234,
+    "very good": 0.8286,
+    "bad: forgets older tools (V12)": 0.6234,
+    "bad: loses pasted letters": 0.6216,
+    "bad: flags print": 0.6176
+   }
+  },
+  "sealed_only": {
+   "50": {
+    "bad: accuses people": {
+     "j": 0.208,
+     "j and k": 0.112,
+     "l": 0.863
+    },
+    "bad: accuses phone photos": {
+     "j": 0.142,
+     "j and k": 0.068,
+     "l": 0.868
+    },
+    "bad: flags blurred pages": {
+     "j": 0.949,
+     "j and k": 0.02,
+     "l": 0.863
+    },
+    "bad: blind to new tools": {
+     "j": 0.95,
+     "j and k": 0.922,
+     "l": 0.109
+    },
+    "bad: weak on new tools": {
+     "j": 0.953,
+     "j and k": 0.922,
+     "l": 0.315
+    },
+    "good": {
+     "j": 0.952,
+     "j and k": 0.927,
+     "l": 0.732
+    },
+    "very good": {
+     "j": 0.985,
+     "j and k": 0.975,
+     "l": 0.871
+    }
+   },
+   "100": {
+    "bad: accuses people": {
+     "j": 0.052,
+     "j and k": 0.016,
+     "l": 0.86
+    },
+    "bad: accuses phone photos": {
+     "j": 0.018,
+     "j and k": 0.004,
+     "l": 0.87
+    },
+    "bad: flags blurred pages": {
+     "j": 0.91,
+     "j and k": 0.001,
+     "l": 0.863
+    },
+    "bad: blind to new tools": {
+     "j": 0.903,
+     "j and k": 0.849,
+     "l": 0.117
+    },
+    "bad: weak on new tools": {
+     "j": 0.902,
+     "j and k": 0.852,
+     "l": 0.314
+    },
+    "good": {
+     "j": 0.907,
+     "j and k": 0.854,
+     "l": 0.733
+    },
+    "very good": {
+     "j": 0.974,
+     "j and k": 0.953,
+     "l": 0.867
+    }
+   },
+   "150": {
+    "bad: accuses people": {
+     "j": 0.01,
+     "j and k": 0.003,
+     "l": 0.869
+    },
+    "bad: accuses phone photos": {
+     "j": 0.002,
+     "j and k": 0.001,
+     "l": 0.865
+    },
+    "bad: flags blurred pages": {
+     "j": 0.871,
+     "j and k": 0.0,
+     "l": 0.867
+    },
+    "bad: blind to new tools": {
+     "j": 0.856,
+     "j and k": 0.776,
+     "l": 0.114
+    },
+    "bad: weak on new tools": {
+     "j": 0.86,
+     "j and k": 0.785,
+     "l": 0.302
+    },
+    "good": {
+     "j": 0.863,
+     "j and k": 0.791,
+     "l": 0.721
+    },
+    "very good": {
+     "j": 0.957,
+     "j and k": 0.934,
+     "l": 0.87
+    }
+   },
+   "200": {
+    "bad: accuses people": {
+     "j": 0.003,
+     "j and k": 0.0,
+     "l": 0.869
+    },
+    "bad: accuses phone photos": {
+     "j": 0.0,
+     "j and k": 0.0,
+     "l": 0.862
+    },
+    "bad: flags blurred pages": {
+     "j": 0.813,
+     "j and k": 0.0,
+     "l": 0.869
+    },
+    "bad: blind to new tools": {
+     "j": 0.814,
+     "j and k": 0.728,
+     "l": 0.109
+    },
+    "bad: weak on new tools": {
+     "j": 0.816,
+     "j and k": 0.727,
+     "l": 0.312
+    },
+    "good": {
+     "j": 0.808,
+     "j and k": 0.721,
+     "l": 0.73
+    },
+    "very good": {
+     "j": 0.935,
+     "j and k": 0.893,
+     "l": 0.874
+    }
+   },
+   "300": {
+    "bad: accuses people": {
+     "j": 0.0,
+     "j and k": 0.0,
+     "l": 0.863
+    },
+    "bad: accuses phone photos": {
+     "j": 0.0,
+     "j and k": 0.0,
+     "l": 0.863
+    },
+    "bad: flags blurred pages": {
+     "j": 0.748,
+     "j and k": 0.0,
+     "l": 0.865
+    },
+    "bad: blind to new tools": {
+     "j": 0.747,
+     "j and k": 0.61,
+     "l": 0.117
+    },
+    "bad: weak on new tools": {
+     "j": 0.741,
+     "j and k": 0.621,
+     "l": 0.305
+    },
+    "good": {
+     "j": 0.746,
+     "j and k": 0.618,
+     "l": 0.744
+    },
+    "very good": {
+     "j": 0.916,
+     "j and k": 0.865,
+     "l": 0.867
+    }
+   }
+  },
+  "share_of_tools_at_40": {
+   "1": {
+    "tools needed": null
+   },
+   "2": {
+    "tools needed": null
+   },
+   "3": {
+    "tools needed": 3,
+    "0.11": 0.002,
+    "0.25": 0.031,
+    "0.6": 0.39,
+    "0.75": 0.655
+   },
+   "4": {
+    "tools needed": 4,
+    "0.11": 0.0,
+    "0.25": 0.01,
+    "0.6": 0.282,
+    "0.75": 0.566
+   },
+   "5": {
+    "tools needed": 4,
+    "0.11": 0.001,
+    "0.25": 0.036,
+    "0.6": 0.591,
+    "0.75": 0.867
+   },
+   "6": {
+    "tools needed": 5,
+    "0.11": 0.0,
+    "0.25": 0.013,
+    "0.6": 0.486,
+    "0.75": 0.819
+   },
+   "8": {
+    "tools needed": 6,
+    "0.11": 0.0,
+    "0.25": 0.014,
+    "0.6": 0.627,
+    "0.75": 0.924
+   },
+   "10": {
+    "tools needed": 7,
+    "0.11": 0.0,
+    "0.25": 0.013,
+    "0.6": 0.729,
+    "0.75": 0.967
+   },
+   "12": {
+    "tools needed": 7,
+    "0.11": 0.0,
+    "0.25": 0.049,
+    "0.6": 0.924,
+    "0.75": 0.998
+   },
+   "16": {
+    "tools needed": 9,
+    "0.11": 0.0,
+    "0.25": 0.034,
+    "0.6": 0.957,
+    "0.75": 1.0
+   }
+  }
+ }
+}

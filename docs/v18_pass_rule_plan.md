@@ -31,3 +31,5 @@ Written before any count was made. Checks section 7 of `reports/V18_CLOUD_Traini
 - Tried as additions, each against bad and good: a second and a third never-seen tool, both kinds of photo from every person, a lead over V9 that is more than luck. Whatever is proposed must not lower a to i.
 
 Point n (browser = Python) is about software, not about quality. It is counted apart.
+
+**Added after the first count, and marked "added" in the numbers.** The first list of bad detectors had none that forgets older tools (V12: 113 of 160), flags printed pages or loses pasted letters. Without them points b, c and h look useless, which would be an unfair answer. The three were added, with nothing else changed. Also added: leaving out groups of points together (j and k use the same pages), the sealed test for 50 to 300 people, and how many never-seen tools it takes to tell 25% from 60%.
