@@ -1,0 +1,174 @@
+{
+ "pages": 180,
+ "not_measured": 0,
+ "scans_with_4_lines": "180/180",
+ "capture_with_4_lines": {
+  "faded": "20/45",
+  "shadow": "45/45",
+  "blur": "43/45",
+  "low_res_jpeg": "45/45",
+  "tilt": "45/45"
+ },
+ "capture_with_4_lines_v9_online": {
+  "scan": "45/45",
+  "faded": "0/45",
+  "shadow": "45/45",
+  "blur": "22/45",
+  "low_res_jpeg": "29/45",
+  "tilt": "44/45"
+ },
+ "variation_fit_writers": {
+  "pen_width": {
+   "within": 0.017,
+   "between": 0.0319,
+   "writer_share": 0.78
+  },
+  "letter_shape": {
+   "within": 0.0998,
+   "between": 0.295,
+   "writer_share": 0.9
+  },
+  "letter_shape_spread": {
+   "within": 0.1506,
+   "between": 0.3761,
+   "writer_share": 0.86
+  },
+  "letter_fill": {
+   "within": 0.0249,
+   "between": 0.0564,
+   "writer_share": 0.84
+  },
+  "height_spread": {
+   "within": 0.0675,
+   "between": 0.1827,
+   "writer_share": 0.88
+  },
+  "slant": {
+   "within": 1.6649,
+   "between": 6.7087,
+   "writer_share": 0.94
+  },
+  "slant_spread": {
+   "within": 0.3587,
+   "between": 1.1827,
+   "writer_share": 0.92
+  },
+  "loops": {
+   "within": 0.1678,
+   "between": 0.4281,
+   "writer_share": 0.87
+  },
+  "letter_gap": {
+   "within": 0.0603,
+   "between": 0.106,
+   "writer_share": 0.76
+  },
+  "word_gap": {
+   "within": 0.1945,
+   "between": 0.4771,
+   "writer_share": 0.86
+  },
+  "joined": {
+   "within": 0.0515,
+   "between": 0.1248,
+   "writer_share": 0.85
+  },
+  "flat_strokes": {
+   "within": 0.0136,
+   "between": 0.0513,
+   "writer_share": 0.93
+  }
+ },
+ "inside_human_range_eval": {
+  "scan": "33/45",
+  "faded": "33/45",
+  "shadow": "33/45",
+  "blur": "26/45",
+  "low_res_jpeg": "38/45",
+  "tilt": "36/45"
+ },
+ "same_writer_auc": 0.998,
+ "same_writer_auc_95": [
+  0.988,
+  1.0
+ ],
+ "nearest_page_is_same_writer": "44/45",
+ "median_shift_in_within_writer_sd": {
+  "faded": {
+   "pen_width": 0.0,
+   "letter_shape": 0.0,
+   "letter_shape_spread": 0.0,
+   "letter_fill": 0.0,
+   "height_spread": 0.0,
+   "slant": 0.0,
+   "slant_spread": 0.0,
+   "loops": 0.0,
+   "letter_gap": 0.0,
+   "word_gap": 0.0,
+   "joined": 0.0,
+   "flat_strokes": 0.0
+  },
+  "shadow": {
+   "pen_width": 0.0,
+   "letter_shape": 0.0,
+   "letter_shape_spread": 0.0,
+   "letter_fill": 0.0,
+   "height_spread": 0.0,
+   "slant": 0.0,
+   "slant_spread": 0.0,
+   "loops": 0.0,
+   "letter_gap": 0.0,
+   "word_gap": 0.0,
+   "joined": 0.0,
+   "flat_strokes": 0.01
+  },
+  "blur": {
+   "pen_width": 2.03,
+   "letter_shape": 0.22,
+   "letter_shape_spread": 0.22,
+   "letter_fill": 3.51,
+   "height_spread": -0.35,
+   "slant": 0.01,
+   "slant_spread": 0.74,
+   "loops": 0.3,
+   "letter_gap": -0.15,
+   "word_gap": -0.33,
+   "joined": 0.16,
+   "flat_strokes": 0.89
+  },
+  "low_res_jpeg": {
+   "pen_width": 1.48,
+   "letter_shape": -0.25,
+   "letter_shape_spread": -0.03,
+   "letter_fill": 2.07,
+   "height_spread": 0.08,
+   "slant": -0.2,
+   "slant_spread": 0.83,
+   "loops": -0.57,
+   "letter_gap": 0.41,
+   "word_gap": 0.43,
+   "joined": -0.07,
+   "flat_strokes": 0.15
+  },
+  "tilt": {
+   "pen_width": -0.04,
+   "letter_shape": -0.02,
+   "letter_shape_spread": -0.0,
+   "letter_fill": 0.08,
+   "height_spread": -0.0,
+   "slant": -0.05,
+   "slant_spread": 0.11,
+   "loops": 0.05,
+   "letter_gap": -0.03,
+   "word_gap": 0.0,
+   "joined": 0.01,
+   "flat_strokes": 0.11
+  }
+ },
+ "rule": {
+  "1 lines found on 95% of scans": true,
+  "2 at least 90% of new human pages inside the range": false,
+  "3 no capture loses more than 5 points": false,
+  "4 same-writer AUC at least 0.80": true
+ }
+}
