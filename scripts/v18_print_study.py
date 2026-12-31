@@ -1,4 +1,6 @@
-"""Task D, the evaluation. Rules: docs/v18_print_plan.md.   python scripts/v18_print_study.py UJI_FILE HAND_FONTS PRINT_FONTS -> results/v18_print.json"""
+"""Task D, the evaluation of version 2 on new people. Rules: docs/v18_print_plan.md. (Version 1: results/v18_print.json, commit b6a425f.)
+
+python scripts/v18_print_study.py UJI_FILE HAND_FONTS PRINT_FONTS -> results/v18_print_2.json"""
 import json, sys, time
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -7,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.argv = [sys.argv[0], "eval", *sys.argv[1:]]                         # v18_letters_study.make() reads argv[2] and argv[3]
 import v18_letters_make as M, v18_letters_study as A, v18_print as P  # noqa: E402
 
-OUT, LONG, SHORT = Path("results/v18_print.json"), "s01_pLND_r01", "s03_pPHR_r01"
+OUT, LONG, SHORT = Path("results/v18_print_2.json"), "s01_pLND_r01", "s03_pPHR_r01"
 FONTS = sorted(Path(sys.argv[4]).glob("*.ttf")) if len(sys.argv) > 4 else []
 
 
@@ -20,12 +22,13 @@ def work(j):
 
 def main():
     if OUT.exists(): raise SystemExit("this evaluation has been run already")
-    ws = json.loads(Path("results/v18_letters_writers.json").read_text())["split"]["eval"]; tst = sorted(w for w in M.uji(sys.argv[2]) if w.startswith("tst")); E = list(enumerate(ws))
-    J = [("human", w, LONG, lay, "as is", i) for lay in [None, *M.LAYOUTS] for i, w in E] + [("human", w, LONG, lay, c, i) for lay in ("header", "worksheet") for c in ("scan noise", "half size", "phone 1") for i, w in E]
+    ws = json.loads(Path("results/v18_print_writers.json").read_text())["split"]["print_version_2"]; tst = sorted(w for w in M.uji(sys.argv[2]) if w.startswith("tst")); E = list(enumerate(ws))
+    J = [("human", w, LONG, lay, "as is", i) for lay in [None, *M.LAYOUTS] for i, w in E] + [("human", w, LONG, lay, c, i) for lay in ("header", "worksheet") for c in ("scan noise", "half size", "phone 1", "small") for i, w in E]
     J += [("human", w, SHORT, "header", "as is", i) for i, w in E]
-    for lay in (None, "header"): J += [("font", f, b, lay, "as is", i) for i, f in enumerate(A.SEPARATE) for b in (0, 3)] + [("pasted", w, i, lay, "as is", i) for i, w in enumerate(tst)] + [("pasted scan", w, i, lay, "as is", i) for i, w in E[:30]]
+    for lay in (None, "header"):
+        for c in ("as is", "half size", "phone 1"): J += [("font", f, b, lay, c, i) for i, f in enumerate(A.SEPARATE) for b in (0, 3)] + [("pasted", w, i, lay, c, i) for i, w in enumerate(tst)] + [("pasted scan", w, i, lay, c, i) for i, w in E[:30]]
     with ProcessPoolExecutor(4) as ex: R = {j: n for j, n, _ in ex.map(work, J, chunksize=6) if n != "no page"}
-    Path("outputs/v18").mkdir(parents=True, exist_ok=True); Path("outputs/v18/print_raw.json").write_text(json.dumps([[*j, n] for j, n in R.items()]))
+    Path("outputs/v18").mkdir(parents=True, exist_ok=True); Path("outputs/v18/print_2_raw.json").write_text(json.dumps([[*j, n] for j, n in R.items()]))
     base = {j[1]: n for j, n in R.items() if j[0] == "human" and j[2] == LONG and not j[3]}; rows, flagged = {}, set()
     for j, n in R.items():
         r = rows.setdefault(" | ".join([j[0] + (" short" if j[2] == SHORT else ""), j[3] or "no print", j[4]]), {"pages": 0, "copied": 0, "varies": 0, "not_judged": 0, "print_taken_out": 0, "same_answer": 0, "change": []}); k = P.kind(n)
@@ -37,7 +40,7 @@ def main():
     free = [work(j)[2] for j in J[100:500:14]]                              # one page after the other, nothing else running
     lay = [rows[f"human | {x} | as is"] for x in M.LAYOUTS]; fake = [r for k, r in rows.items() if not k.startswith("human")]
     rule = {"1 no person flagged in any layout or capture": not flagged, "2 same answer with and without print on 98% of pages, every layout": all(r["same_answer"] >= .98 * r["pages"] for r in lay), "3 closest_quarter changes by at most 0.03 on 95% of pages, every layout": all(r["change_50_95_max"][1] <= .03 for r in lay),
-            "4 at least 95% of fonts and pasted pages flagged, with and without a printed header": all(r["copied"] >= .95 * r["pages"] for r in fake), "5 print taken out of at most 2% of pages without print": rows["human | no print | as is"]["print_taken_out"] <= .02 * len(ws), "6 at most 3 seconds a page": max(free) <= 3}
+            "4 at least 95% of fonts and pasted pages flagged, with and without a printed header, every capture": all(r["copied"] >= .95 * r["pages"] for r in fake), "5 print taken out of at most 2% of pages without print": rows["human | no print | as is"]["print_taken_out"] <= .02 * len(ws), "6 at most 3 seconds a page": max(free) <= 3}
     res = {"people": len(ws), "people_flagged": len(flagged), "groups": rows, "seconds_one_core": {"median": round(float(np.median(free)), 2), "max": round(max(free), 2)}, "rule": {k: bool(v) for k, v in rule.items()}}
     text = json.dumps(res, indent=1, default=lambda v: v.item()); OUT.write_text(text + "\n"); print(text)
 

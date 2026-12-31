@@ -32,11 +32,12 @@ def canon(ink, mask):
     return v / np.linalg.norm(v), np.log(sy), np.log(sx), k / sy
 
 
-def pieces(gray):
-    """All separate letter-like marks in reading order, or None. Columns: x, y(top), w, h, row, place in row."""
-    g = even_ink(gray)
+def pieces(gray, ready=False):
+    """All separate letter-like marks in reading order, or None. Columns: x, y(top), w, h, row, place in row.
+    ready=True: the page is levelled and straight already."""
+    g = gray if ready else even_ink(gray)
     if g is None: return None
-    b = binarize(g); ang = estimate_skew_deg(b)
+    b = binarize(g); ang = 0 if ready else estimate_skew_deg(b)
     if abs(ang) >= .3:
         h, w = b.shape; M = cv2.getRotationMatrix2D((w / 2, h / 2), ang, 1); b = cv2.warpAffine(b, M, (w, h), flags=cv2.INTER_NEAREST, borderValue=255); g = cv2.warpAffine(g, M, (w, h), borderValue=255)
     n, lab, st, _ = cv2.connectedComponentsWithStats((b < 128).astype(np.uint8), connectivity=8); st = st[1:]
@@ -79,8 +80,8 @@ def corr(a, b, least=12):
     return float(np.corrcoef(r(a), r(b))[0, 1])
 
 
-def page_numbers(gray, detail=False):
-    p = pieces(gray)
+def page_numbers(gray, detail=False, ready=False):
+    p = pieces(gray, ready)
     if p is None: return None
     H, ids = p["H"], list(p["shapes"])
     if len(ids) < MIN_PIECES: return None

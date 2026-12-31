@@ -1,0 +1,277 @@
+{
+ "pages": 200,
+ "people_or_files": 100,
+ "as is": {
+  "online": {
+   "judged": 195,
+   "flagged": 0,
+   "people_flagged": 0,
+   "highest_score": 0.268,
+   "newly_judged": 0,
+   "highest_new_score": 0
+  },
+  "level": {
+   "judged": 196,
+   "flagged": 0,
+   "people_flagged": 0,
+   "highest_score": 0.268,
+   "newly_judged": 1,
+   "highest_new_score": 0.022
+  },
+  "second try": {
+   "judged": 200,
+   "flagged": 0,
+   "people_flagged": 0,
+   "highest_score": 0.268,
+   "newly_judged": 5,
+   "highest_new_score": 0.052
+  },
+  "level, then second try": {
+   "judged": 200,
+   "flagged": 0,
+   "people_flagged": 0,
+   "highest_score": 0.268,
+   "newly_judged": 5,
+   "highest_new_score": 0.052
+  }
+ },
+ "faded 50%": {
+  "online": {
+   "judged": 6,
+   "flagged": 0,
+   "people_flagged": 0,
+   "highest_score": 0.043,
+   "newly_judged": 0,
+   "highest_new_score": 0
+  },
+  "level": {
+   "judged": 193,
+   "flagged": 0,
+   "people_flagged": 0,
+   "highest_score": 0.483,
+   "newly_judged": 187,
+   "highest_new_score": 0.483
+  },
+  "second try": {
+   "judged": 91,
+   "flagged": 0,
+   "people_flagged": 0,
+   "highest_score": 0.437,
+   "newly_judged": 85,
+   "highest_new_score": 0.437
+  },
+  "level, then second try": {
+   "judged": 197,
+   "flagged": 0,
+   "people_flagged": 0,
+   "highest_score": 0.483,
+   "newly_judged": 191,
+   "highest_new_score": 0.483
+  }
+ },
+ "faded 35%": {
+  "online": {
+   "judged": 0,
+   "flagged": 0,
+   "people_flagged": 0,
+   "highest_score": 0,
+   "newly_judged": 0,
+   "highest_new_score": 0
+  },
+  "level": {
+   "judged": 192,
+   "flagged": 0,
+   "people_flagged": 0,
+   "highest_score": 0.42,
+   "newly_judged": 192,
+   "highest_new_score": 0.42
+  },
+  "second try": {
+   "judged": 7,
+   "flagged": 0,
+   "people_flagged": 0,
+   "highest_score": 0.111,
+   "newly_judged": 7,
+   "highest_new_score": 0.111
+  },
+  "level, then second try": {
+   "judged": 194,
+   "flagged": 0,
+   "people_flagged": 0,
+   "highest_score": 0.42,
+   "newly_judged": 194,
+   "highest_new_score": 0.42
+  }
+ },
+ "blur": {
+  "online": {
+   "judged": 95,
+   "flagged": 15,
+   "people_flagged": 12,
+   "highest_score": 0.867,
+   "newly_judged": 0,
+   "highest_new_score": 0
+  },
+  "level": {
+   "judged": 193,
+   "flagged": 18,
+   "people_flagged": 15,
+   "highest_score": 0.867,
+   "newly_judged": 98,
+   "highest_new_score": 0.741
+  },
+  "second try": {
+   "judged": 198,
+   "flagged": 17,
+   "people_flagged": 13,
+   "highest_score": 0.867,
+   "newly_judged": 103,
+   "highest_new_score": 0.705
+  },
+  "level, then second try": {
+   "judged": 198,
+   "flagged": 18,
+   "people_flagged": 15,
+   "highest_score": 0.867,
+   "newly_judged": 103,
+   "highest_new_score": 0.741
+  }
+ },
+ "half size": {
+  "online": {
+   "judged": 171,
+   "flagged": 0,
+   "people_flagged": 0,
+   "highest_score": 0.506,
+   "newly_judged": 0,
+   "highest_new_score": 0
+  },
+  "level": {
+   "judged": 197,
+   "flagged": 0,
+   "people_flagged": 0,
+   "highest_score": 0.592,
+   "newly_judged": 26,
+   "highest_new_score": 0.592
+  },
+  "second try": {
+   "judged": 198,
+   "flagged": 0,
+   "people_flagged": 0,
+   "highest_score": 0.506,
+   "newly_judged": 27,
+   "highest_new_score": 0.407
+  },
+  "level, then second try": {
+   "judged": 200,
+   "flagged": 0,
+   "people_flagged": 0,
+   "highest_score": 0.592,
+   "newly_judged": 29,
+   "highest_new_score": 0.592
+  }
+ },
+ "small": {
+  "online": {
+   "judged": 57,
+   "flagged": 0,
+   "people_flagged": 0,
+   "highest_score": 0.512,
+   "newly_judged": 0,
+   "highest_new_score": 0
+  },
+  "level": {
+   "judged": 195,
+   "flagged": 0,
+   "people_flagged": 0,
+   "highest_score": 0.58,
+   "newly_judged": 138,
+   "highest_new_score": 0.58
+  },
+  "second try": {
+   "judged": 188,
+   "flagged": 0,
+   "people_flagged": 0,
+   "highest_score": 0.512,
+   "newly_judged": 131,
+   "highest_new_score": 0.252
+  },
+  "level, then second try": {
+   "judged": 200,
+   "flagged": 0,
+   "people_flagged": 0,
+   "highest_score": 0.58,
+   "newly_judged": 143,
+   "highest_new_score": 0.58
+  }
+ },
+ "phone 1": {
+  "online": {
+   "judged": 150,
+   "flagged": 0,
+   "people_flagged": 0,
+   "highest_score": 0.646,
+   "newly_judged": 0,
+   "highest_new_score": 0
+  },
+  "level": {
+   "judged": 196,
+   "flagged": 0,
+   "people_flagged": 0,
+   "highest_score": 0.646,
+   "newly_judged": 46,
+   "highest_new_score": 0.509
+  },
+  "second try": {
+   "judged": 200,
+   "flagged": 0,
+   "people_flagged": 0,
+   "highest_score": 0.646,
+   "newly_judged": 50,
+   "highest_new_score": 0.407
+  },
+  "level, then second try": {
+   "judged": 200,
+   "flagged": 0,
+   "people_flagged": 0,
+   "highest_score": 0.646,
+   "newly_judged": 50,
+   "highest_new_score": 0.509
+  }
+ },
+ "phone 2": {
+  "online": {
+   "judged": 190,
+   "flagged": 0,
+   "people_flagged": 0,
+   "highest_score": 0.47,
+   "newly_judged": 0,
+   "highest_new_score": 0
+  },
+  "level": {
+   "judged": 196,
+   "flagged": 0,
+   "people_flagged": 0,
+   "highest_score": 0.47,
+   "newly_judged": 6,
+   "highest_new_score": 0.338
+  },
+  "second try": {
+   "judged": 200,
+   "flagged": 0,
+   "people_flagged": 0,
+   "highest_score": 0.47,
+   "newly_judged": 10,
+   "highest_new_score": 0.144
+  },
+  "level, then second try": {
+   "judged": 200,
+   "flagged": 0,
+   "people_flagged": 0,
+   "highest_score": 0.47,
+   "newly_judged": 10,
+   "highest_new_score": 0.338
+  }
+ },
+ "pages_already_judged_whose_score_changed": 0
+}

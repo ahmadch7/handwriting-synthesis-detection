@@ -6,7 +6,7 @@
 
 Printed letters are near-exact copies, like pasted ones. What tells them apart is the rest of the page: on a form or worksheet
 some REGIONS are copies and the others are not; on a pasted page everything is. So copies are only taken out when what is left
-looks like a hand by itself. When too little is left the answer is None, never "copied"."""
+looks like a hand by itself, or is joined writing that cannot be compared at all. When too little is left the answer is None, never "copied"."""
 import sys
 from pathlib import Path
 
@@ -17,14 +17,14 @@ sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve
 import v18_letters as L  # noqa: E402
 from hwsd.preprocess.pipeline import INK_THRESHOLD, binarize, drop_junk_components, estimate_skew_deg, flatten_illumination, remove_rules  # noqa: E402
 
-TWIN, REGION, HAND, LEAST, MAX_MARKS = L.LIMIT, .35, .15, 10, 1400
+TWIN, REGION, HAND, LEAST, OTHER, MAX_MARKS = L.LIMIT, .35, .15, 10, .15, 1400
 
 
 def marks(g):
     """Every mark of a levelled page, print of any size included, in runs of neighbours along a row."""
     # binarize() without its step against punched holes, which also deletes the first and last letters of dense rows
     ink = drop_junk_components(remove_rules((flatten_illumination(cv2.medianBlur(g, 3)) < INK_THRESHOLD).astype(np.uint8))); n, lab, st, _ = cv2.connectedComponentsWithStats(ink, connectivity=8); h = st[:, 3]
-    ids = [i for i in range(1, n) if h[i] >= 9 and h[i] < .12 * g.shape[0] and st[i, 2] < 2.6 * h[i]]
+    ids = [i for i in range(1, n) if h[i] >= 7 and h[i] < .12 * g.shape[0] and st[i, 2] < 2.6 * h[i]]
     if len(ids) > MAX_MARKS: ids = sorted(ids, key=lambda i: -h[i])[:MAX_MARKS]
     return lab, st, np.array(ids, int)
 
@@ -75,6 +75,16 @@ def boxes(st, ids, printed):
     return out
 
 
+def without(g, lab, st, box, H, extra=()):
+    """The page without the marks in these boxes, levelled again, and how much of the ink (in width) those marks were.
+    Levelled again, because pencil next to dark print is lost when both are measured by the print. Joined words count as ink too."""
+    k = (st[:, 3] >= max(5, .4 * H)) & (np.arange(len(st)) > 0); x, y, w, h = st[:, :4].T.astype(float); q = np.zeros(len(st), bool); q[list(extra)] = True
+    for x0, y0, x1, y1 in box: q |= (np.minimum(x + w, x1) - np.maximum(x, x0) > .7 * w) & (np.minimum(y + h, y1) - np.maximum(y, y0) > .7 * h)
+    q[0] = False; clean = g.copy(); clean[cv2.dilate(q[lab].astype(np.uint8), np.ones((5, 5))) > 0] = 255; gone, again = w[q & k].sum(), L.even_ink(clean)
+    if again is None: return clean, 1., q
+    s2 = marks(again)[1]; left = s2[1:][s2[1:, 3] >= max(5, .4 * H), 2].sum(); return again, float(gone / max(gone + left, 1)), q
+
+
 def split_print(gray):
     """(levelled page, the same page without its printed text or None, facts)"""
     g = L.even_ink(gray)
@@ -82,32 +92,32 @@ def split_print(gray):
     a = estimate_skew_deg(binarize(g))
     if abs(a) >= .3: h, w = g.shape; g = cv2.warpAffine(g, cv2.getRotationMatrix2D((w / 2, h / 2), a, 1), (w, h), borderValue=255)
     lab, st, ids = marks(g)
-    if len(ids) < LEAST: return g, None, {"printed_share": 0.}
-    t = twins(g, lab, st, ids); printed, _ = regions(st, ids, t)
-    if not printed.any(): return g, None, {"printed_share": 0.}
-    box = boxes(st, ids, printed); inside = np.zeros(len(st), bool)
-    for x0, y0, x1, y1 in box:
-        ox = np.minimum(st[:, 0] + st[:, 2], x1) - np.maximum(st[:, 0], x0); oy = np.minimum(st[:, 1] + st[:, 3], y1) - np.maximum(st[:, 1], y0)
-        inside |= (ox > .7 * st[:, 2]) & (oy > .7 * st[:, 3])
-    inside[0] = False; out = inside[ids] | printed; rest = ~out & (t >= 0); facts = {"printed_share": float(out.mean()), "rest": int(rest.sum()), "rest_twins": float((t[rest] == 1).mean()) if rest.any() else 0.}
-    inside[ids[printed]] = True; clean = g.copy(); clean[cv2.dilate(inside[lab].astype(np.uint8), np.ones((5, 5))) > 0] = 255
-    return g, clean, facts
+    if len(ids) < LEAST: return g, None, {"printed_share": 0., "copied_area": 0.}
+    t = twins(g, lab, st, ids); printed, rate = regions(st, ids, t); wide = printed | (rate >= .2)
+    if not wide.any(): return g, None, {"printed_share": 0., "copied_area": 0.}
+    H = float(np.median(st[ids[wide], 3])); area = lambda: without(g, lab, st, boxes(st, ids, wide), H, ids[wide])[1]          # only needed when the answer could be "copied"
+    if not printed.any(): return g, None, {"printed_share": 0., "copied_area": area}
+    clean, share, inside = without(g, lab, st, boxes(st, ids, printed), H, ids[printed]); rest = ~inside[ids] & (t >= 0)
+    return g, clean, {"printed_share": share, "rest": int(rest.sum()), "rest_twins": float((t[rest] == 1).mean()) if rest.any() else 0., "copied_area": area, "other_ink": 1 - share}
 
 
 def page_numbers(gray, detail=False):
     g, clean, f = split_print(gray)
     if g is None: return None
     whole = clean is None
-    if not whole and (f["rest"] < LEAST or f["rest_twins"] > HAND): whole = True                # copies everywhere: nothing here is a hand, so nothing is taken out
-    n = L.page_numbers(gray if whole else clean, detail)
-    if n is None: return None
-    d = n[0] if detail else n; p = L.pieces(gray if whole else clean); d.update(printed_share=0. if whole else f["printed_share"], letter_px=p["H"], whole_page=bool(whole))
-    return n
+    if not whole and (f["rest_twins"] > HAND if f["rest"] >= LEAST else f["other_ink"] < OTHER): whole = True      # copies everywhere: nothing here is a hand, so nothing is taken out
+    r = L.page_numbers(g if whole else clean, detail=True, ready=True)
+    if r is None: return None
+    n, d = r; n.update(printed_share=0. if whole else f["printed_share"], letter_px=d["p"]["H"], whole_page=bool(whole), copied_area=float(f["copied_area"]()) if whole and n["closest_quarter"] < L.LIMIT and callable(f["copied_area"]) else 0.)
+    return (n, d) if detail else n
 
 
 def kind(n):
-    """"varies" is NOT evidence of a human writer. "copied" also covers a page that is printed or typed from top to bottom."""
-    return None if n is None else "copied" if n["closest_quarter"] < L.LIMIT else "varies"
+    """"copied" needs near-exact copies in at least 70% of the page's ink. Copies in a part of it only (a printed line that was not
+    recognised) give None. "varies" is NOT evidence of a human writer; "copied" also covers a page printed or typed throughout."""
+    if n is None: return None
+    if n["closest_quarter"] >= L.LIMIT: return "varies"
+    return "copied" if n["copied_area"] >= .7 else None
 
 
-looks_copied = lambda n: None if n is None else kind(n) == "copied"  # noqa: E731  same name as in v18_letters.py
+looks_copied = lambda n: None if kind(n) is None else kind(n) == "copied"  # noqa: E731  same name as in v18_letters.py

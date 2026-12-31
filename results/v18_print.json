@@ -1,0 +1,224 @@
+{
+ "people": 100,
+ "people_flagged": 2,
+ "groups": {
+  "human | no print | as is": {
+   "pages": 100,
+   "copied": 0,
+   "varies": 100,
+   "not_judged": 0,
+   "print_taken_out": 0,
+   "same_answer": 100,
+   "change_50_95_max": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "human | header | as is": {
+   "pages": 100,
+   "copied": 0,
+   "varies": 100,
+   "not_judged": 0,
+   "print_taken_out": 100,
+   "same_answer": 100,
+   "change_50_95_max": [
+    0.004,
+    0.016,
+    0.027
+   ]
+  },
+  "human | header and footer | as is": {
+   "pages": 100,
+   "copied": 0,
+   "varies": 100,
+   "not_judged": 0,
+   "print_taken_out": 100,
+   "same_answer": 100,
+   "change_50_95_max": [
+    0.004,
+    0.017,
+    0.045
+   ]
+  },
+  "human | worksheet | as is": {
+   "pages": 100,
+   "copied": 0,
+   "varies": 100,
+   "not_judged": 0,
+   "print_taken_out": 100,
+   "same_answer": 100,
+   "change_50_95_max": [
+    0.004,
+    0.018,
+    0.033
+   ]
+  },
+  "human | label | as is": {
+   "pages": 100,
+   "copied": 0,
+   "varies": 100,
+   "not_judged": 0,
+   "print_taken_out": 100,
+   "same_answer": 100,
+   "change_50_95_max": [
+    0.007,
+    0.021,
+    0.03
+   ]
+  },
+  "human | header | scan noise": {
+   "pages": 100,
+   "copied": 0,
+   "varies": 100,
+   "not_judged": 0,
+   "print_taken_out": 100,
+   "same_answer": 100,
+   "change_50_95_max": [
+    0.017,
+    0.04,
+    0.079
+   ]
+  },
+  "human | header | half size": {
+   "pages": 100,
+   "copied": 1,
+   "varies": 99,
+   "not_judged": 0,
+   "print_taken_out": 88,
+   "same_answer": 99,
+   "change_50_95_max": [
+    0.052,
+    0.177,
+    0.532
+   ]
+  },
+  "human | header | phone 1": {
+   "pages": 100,
+   "copied": 1,
+   "varies": 99,
+   "not_judged": 0,
+   "print_taken_out": 99,
+   "same_answer": 99,
+   "change_50_95_max": [
+    0.067,
+    0.119,
+    0.545
+   ]
+  },
+  "human | worksheet | scan noise": {
+   "pages": 100,
+   "copied": 0,
+   "varies": 99,
+   "not_judged": 1,
+   "print_taken_out": 99,
+   "same_answer": 99,
+   "change_50_95_max": [
+    0.021,
+    0.043,
+    0.05
+   ]
+  },
+  "human | worksheet | half size": {
+   "pages": 100,
+   "copied": 1,
+   "varies": 99,
+   "not_judged": 0,
+   "print_taken_out": 87,
+   "same_answer": 99,
+   "change_50_95_max": [
+    0.051,
+    0.215,
+    0.524
+   ]
+  },
+  "human | worksheet | phone 1": {
+   "pages": 100,
+   "copied": 1,
+   "varies": 98,
+   "not_judged": 1,
+   "print_taken_out": 98,
+   "same_answer": 98,
+   "change_50_95_max": [
+    0.067,
+    0.114,
+    0.54
+   ]
+  },
+  "human short | header | as is": {
+   "pages": 100,
+   "copied": 0,
+   "varies": 23,
+   "not_judged": 77,
+   "print_taken_out": 23,
+   "same_answer": 0,
+   "change_50_95_max": null
+  },
+  "font | no print | as is": {
+   "pages": 16,
+   "copied": 16,
+   "varies": 0,
+   "not_judged": 0,
+   "print_taken_out": 0,
+   "same_answer": 0,
+   "change_50_95_max": null
+  },
+  "pasted | no print | as is": {
+   "pages": 20,
+   "copied": 20,
+   "varies": 0,
+   "not_judged": 0,
+   "print_taken_out": 0,
+   "same_answer": 0,
+   "change_50_95_max": null
+  },
+  "pasted scan | no print | as is": {
+   "pages": 30,
+   "copied": 30,
+   "varies": 0,
+   "not_judged": 0,
+   "print_taken_out": 0,
+   "same_answer": 0,
+   "change_50_95_max": null
+  },
+  "font | header | as is": {
+   "pages": 16,
+   "copied": 16,
+   "varies": 0,
+   "not_judged": 0,
+   "print_taken_out": 0,
+   "same_answer": 0,
+   "change_50_95_max": null
+  },
+  "pasted | header | as is": {
+   "pages": 20,
+   "copied": 20,
+   "varies": 0,
+   "not_judged": 0,
+   "print_taken_out": 0,
+   "same_answer": 0,
+   "change_50_95_max": null
+  },
+  "pasted scan | header | as is": {
+   "pages": 30,
+   "copied": 30,
+   "varies": 0,
+   "not_judged": 0,
+   "print_taken_out": 0,
+   "same_answer": 0,
+   "change_50_95_max": null
+  }
+ },
+ "seconds_one_core": {
+  "median": 2.88,
+  "max": 3.18
+ },
+ "rule": {
+  "1 no person flagged in any layout or capture": false,
+  "2 same answer with and without print on 98% of pages, every layout": true,
+  "3 closest_quarter changes by at most 0.03 on 95% of pages, every layout": true,
+  "4 at least 95% of fonts and pasted pages flagged, with and without a printed header": true,
+  "5 print taken out of at most 2% of pages without print": true,
+  "6 at most 3 seconds a page": false
+ }
+}

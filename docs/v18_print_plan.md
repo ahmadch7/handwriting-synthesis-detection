@@ -22,3 +22,15 @@ Written before any page of the evaluation below was measured. Code: `scripts/v18
 ## Known limits
 - A page printed or typed from top to bottom is "copied" too. This check must not be the only reason to call a page AI.
 - A pasted heading over real handwriting is taken for print and left out.
+
+---
+# Version 2 (written before any page of its 100 new people was measured)
+
+**Version 1 failed** (results/v18_print.json, 4 of 6 rules): 2 of 100 people were flagged, on 4 of 1,200 pages, all in the half-size or phone captures. On full-size pages nobody was flagged and every answer was the same with and without print. It also needed up to 3.2 seconds.
+
+**Causes and changes**
+1. *Joined writing.* When a person joins all letters, the only marks that can be compared are the printed ones, so "all comparable marks are copies" was true. Now all ink counts, joined words too: "copied" needs copies in at least 70% of the page's ink, otherwise the answer is "cannot be judged".
+2. *Light pencil next to dark print.* The page was levelled by its darkest ink, the print, and the pencil vanished. Now the print is taken out first and the rest is levelled again.
+3. *Letters at the margins.* `binarize()` deletes small marks stacked near the page edge as punched holes. This step has its own mask without that rule.
+
+**New people:** 100 CSAFE writers not measured in any V18 study here (results/v18_print_writers.json). Fonts and UJI writers are the ones of version 1. **Rules 1 to 6 as above**, with the extra capture "small" in rule 1, and rule 4 now also in half size and phone captures. The four failed pages of version 1 were used to find the causes.
