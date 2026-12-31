@@ -76,7 +76,8 @@ def features():
 
 
 def load(part):
-    d = np.load(DIR / f"{part}.npz"); e = np.r_[0, np.cumsum(d["n"])]; return [{"kind": str(k), "who": str(w), "view": int(v), "F": d["F"][a:b], "S": d["S"][a:b], "G": d["G"][a:b]} for k, w, v, a, b in zip(d["kind"], d["who"], d["view"], e, e[1:])]
+    with np.load(DIR / f"{part}.npz") as z: d = {k: z[k] for k in z.files}          # once: every z[...] reads the whole table again
+    e = np.r_[0, np.cumsum(d["n"])]; return [{"kind": str(k), "who": str(w), "view": int(v), "F": d["F"][a:b], "S": d["S"][a:b], "G": d["G"][a:b]} for k, w, v, a, b in zip(d["kind"], d["who"], d["view"], e, e[1:])]
 
 
 # ---- the two rivals
