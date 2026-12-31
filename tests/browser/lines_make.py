@@ -1,5 +1,7 @@
-"""python tests/browser/lines_make.py OUT_DIR WRITERS_JSON KEY N_PER_KIND [SEED]   pages of many kinds and the lines Python cuts from them (for lines_check.mjs)"""
-import base64, json, sys
+"""python tests/browser/lines_make.py OUT_DIR WRITERS_JSON KEY N_PER_KIND [SEED]   pages of many kinds and the lines Python cuts from them (for lines_check.mjs)
+
+PAGES=DIR in the environment: take the scans DIR/*.png instead of the CSAFE pages (WRITERS_JSON and KEY are then ignored, give "-" for both)."""
+import base64, json, os, sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 import cv2, numpy as np
@@ -15,7 +17,7 @@ WAYS = {"v9": {}, "rescue": {"rescue": True}, "level": {"level": True}, "holes":
 
 
 def work(j):
-    cv2.setNumThreads(1); out, w, form, i, seed = j; r = np.random.default_rng([seed, i, FORMS.index(form)]); g = cv2.imread(f"data/csafe/{w}_s01_pLND_r01.png", 0)
+    cv2.setNumThreads(1); out, w, form, i, seed = j; r = np.random.default_rng([seed, i, FORMS.index(form)]); g = cv2.imread(w if w.endswith(".png") else f"data/csafe/{w}_s01_pLND_r01.png", 0)
     if form == "degrade": g = degrade(g, r)
     if form == "photo": g = photo(g, r)
     if form == "squared": g = M.on_paper(g, M.PAPERS[1 + i % 5], seed + i, 50)
@@ -27,6 +29,6 @@ def work(j):
 
 
 if __name__ == "__main__":
-    out, f, key, n = Path(sys.argv[1]), sys.argv[2], sys.argv[3], int(sys.argv[4]); seed = int(sys.argv[5]) if len(sys.argv) > 5 else 0; out.mkdir(parents=True, exist_ok=True); d = json.loads(Path(f).read_text()); ws = d[key] if key in d else d["split"][key]
+    out, f, key, n = Path(sys.argv[1]), sys.argv[2], sys.argv[3], int(sys.argv[4]); seed = int(sys.argv[5]) if len(sys.argv) > 5 else 0; out.mkdir(parents=True, exist_ok=True); own = os.environ.get("PAGES"); d = {key: sorted(map(str, Path(own).glob("*.png")))} if own else json.loads(Path(f).read_text()); ws = d[key] if key in d else d["split"][key]
     with ProcessPoolExecutor(4) as ex: names = list(ex.map(work, [(str(out), ws[(k * n + i) % len(ws)], form, i, seed) for k, form in enumerate(FORMS) for i in range(n)]))
     (out / "pages.json").write_text(json.dumps(names)); print(len(names), "pages")
