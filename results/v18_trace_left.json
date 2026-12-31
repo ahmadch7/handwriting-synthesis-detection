@@ -1,0 +1,127 @@
+{
+ "people": {
+  "train": 100,
+  "test": 80
+ },
+ "raw": {
+  "grey levels between page and copy, on the ink": {
+   "nearest": 13.23,
+   "transposed": 10.44,
+   "shuffle": 10.02,
+   "bilinear": 15.07
+  },
+  "auc per page, decoder known": {
+   "nearest": 0.992,
+   "transposed": 0.962,
+   "shuffle": 0.986,
+   "bilinear": 1.0
+  },
+  "caught at 5% false alarms": {
+   "nearest": 0.926,
+   "transposed": 0.741,
+   "shuffle": 0.889,
+   "bilinear": 1.0
+  },
+  "HUMAN pages called copies when blurred": {
+   "0.4 px": 0.148,
+   "0.7 px": 1.0,
+   "1.0 px": 1.0
+  },
+  "windows": [
+   736,
+   500
+  ]
+ },
+ "recapture": {
+  "grey levels between page and copy, on the ink": {
+   "nearest": 11.9,
+   "transposed": 9.3,
+   "shuffle": 8.89,
+   "bilinear": 13.79
+  },
+  "auc per page, decoder known": {
+   "nearest": 0.867,
+   "transposed": 0.793,
+   "shuffle": 0.805,
+   "bilinear": 0.93
+  },
+  "caught at 5% false alarms": {
+   "nearest": 0.188,
+   "transposed": 0.0,
+   "shuffle": 0.0,
+   "bilinear": 0.438
+  },
+  "HUMAN pages called copies when blurred": {
+   "0.4 px": 0.0,
+   "0.7 px": 0.062,
+   "1.0 px": 0.312
+  },
+  "windows": [
+   525,
+   341
+  ]
+ },
+ "jpeg75": {
+  "grey levels between page and copy, on the ink": {
+   "nearest": 13.06,
+   "transposed": 10.43,
+   "shuffle": 9.95,
+   "bilinear": 14.87
+  },
+  "auc per page, decoder known": {
+   "nearest": 0.906,
+   "transposed": 0.846,
+   "shuffle": 0.867,
+   "bilinear": 0.973
+  },
+  "caught at 5% false alarms": {
+   "nearest": 0.8,
+   "transposed": 0.6,
+   "shuffle": 0.64,
+   "bilinear": 0.88
+  },
+  "HUMAN pages called copies when blurred": {
+   "0.4 px": 0.16,
+   "0.7 px": 0.64,
+   "1.0 px": 0.84
+  },
+  "windows": [
+   674,
+   494
+  ]
+ },
+ "degrade": {
+  "grey levels between page and copy, on the ink": {
+   "nearest": 10.51,
+   "transposed": 7.69,
+   "shuffle": 7.23,
+   "bilinear": 12.93
+  },
+  "auc per page, decoder known": {
+   "nearest": 0.728,
+   "transposed": 0.651,
+   "shuffle": 0.648,
+   "bilinear": 0.883
+  },
+  "caught at 5% false alarms": {
+   "nearest": 0.222,
+   "transposed": 0.167,
+   "shuffle": 0.167,
+   "bilinear": 0.444
+  },
+  "HUMAN pages called copies when blurred": {
+   "0.4 px": 0.056,
+   "0.7 px": 0.222,
+   "1.0 px": 0.278
+  },
+  "windows": [
+   544,
+   336
+  ]
+ },
+ "reading": {
+  "trace left after recapture (mean AUC at least 0.80)": true,
+  "after degrade": false,
+  "a reader of copies is a blur meter (more than 20% of humans flagged at 0.7 px, recapture)": false
+ }
+}

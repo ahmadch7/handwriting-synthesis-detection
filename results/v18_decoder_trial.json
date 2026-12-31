@@ -1,0 +1,151 @@
+{
+ "people": {
+  "decoder": 60,
+  "train": 100,
+  "test": 80
+ },
+ "how close the copies are (mean grey levels apart)": {
+  "nearest": 1.29,
+  "transposed": 0.96,
+  "shuffle": 0.97,
+  "bilinear": 1.67
+ },
+ "clean": {
+  "auc per page": {
+   "nearest": {
+    "nearest": 0.997,
+    "transposed": 0.951,
+    "shuffle": 0.988,
+    "bilinear": 0.997,
+    "last loss": 0.41
+   },
+   "transposed": {
+    "nearest": 0.957,
+    "transposed": 0.912,
+    "shuffle": 0.918,
+    "bilinear": 0.986,
+    "last loss": 0.596
+   },
+   "shuffle": {
+    "nearest": 0.974,
+    "transposed": 0.884,
+    "shuffle": 0.974,
+    "bilinear": 0.967,
+    "last loss": 0.491
+   },
+   "bilinear": {
+    "nearest": 0.972,
+    "transposed": 0.915,
+    "shuffle": 0.93,
+    "bilinear": 0.999,
+    "last loss": 0.377
+   },
+   "transposed + shuffle + bilinear": {
+    "nearest": 0.976,
+    "transposed": 0.938,
+    "shuffle": 0.955,
+    "bilinear": 0.994,
+    "last loss": 0.536
+   },
+   "nearest + shuffle + bilinear": {
+    "nearest": 1.0,
+    "transposed": 0.969,
+    "shuffle": 0.993,
+    "bilinear": 1.0,
+    "last loss": 0.401
+   },
+   "nearest + transposed + bilinear": {
+    "nearest": 0.981,
+    "transposed": 0.947,
+    "shuffle": 0.963,
+    "bilinear": 0.995,
+    "last loss": 0.514
+   },
+   "nearest + transposed + shuffle": {
+    "nearest": 0.988,
+    "transposed": 0.94,
+    "shuffle": 0.973,
+    "bilinear": 0.993,
+    "last loss": 0.527
+   }
+  },
+  "unseen, one decoder known": 0.953,
+  "unseen, three known": 0.975,
+  "worst unseen, three known": 0.963,
+  "windows": {
+   "train": 736,
+   "test": 500
+  }
+ },
+ "degraded": {
+  "auc per page": {
+   "nearest": {
+    "nearest": 0.744,
+    "transposed": 0.669,
+    "shuffle": 0.68,
+    "bilinear": 0.872,
+    "last loss": 0.756
+   },
+   "transposed": {
+    "nearest": 0.694,
+    "transposed": 0.631,
+    "shuffle": 0.64,
+    "bilinear": 0.805,
+    "last loss": 0.726
+   },
+   "shuffle": {
+    "nearest": 0.706,
+    "transposed": 0.648,
+    "shuffle": 0.663,
+    "bilinear": 0.81,
+    "last loss": 0.727
+   },
+   "bilinear": {
+    "nearest": 0.852,
+    "transposed": 0.752,
+    "shuffle": 0.757,
+    "bilinear": 0.967,
+    "last loss": 0.683
+   },
+   "transposed + shuffle + bilinear": {
+    "nearest": 0.778,
+    "transposed": 0.712,
+    "shuffle": 0.716,
+    "bilinear": 0.926,
+    "last loss": 0.737
+   },
+   "nearest + shuffle + bilinear": {
+    "nearest": 0.785,
+    "transposed": 0.707,
+    "shuffle": 0.717,
+    "bilinear": 0.939,
+    "last loss": 0.728
+   },
+   "nearest + transposed + bilinear": {
+    "nearest": 0.784,
+    "transposed": 0.711,
+    "shuffle": 0.72,
+    "bilinear": 0.929,
+    "last loss": 0.729
+   },
+   "nearest + transposed + shuffle": {
+    "nearest": 0.724,
+    "transposed": 0.658,
+    "shuffle": 0.668,
+    "bilinear": 0.848,
+    "last loss": 0.738
+   }
+  },
+  "unseen, one decoder known": 0.74,
+  "unseen, three known": 0.763,
+  "worst unseen, three known": 0.707,
+  "windows": {
+   "train": 736,
+   "test": 500
+  }
+ },
+ "reading": {
+  "the idea survives here (worst unseen decoder at least 0.80 after degrade, three known)": false,
+  "more decoders help (at least 0.05)": false
+ }
+}
