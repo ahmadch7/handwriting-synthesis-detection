@@ -1,0 +1,34 @@
+V18 CLOUD, TASK R: A READER THAT SEES THE WHOLE PAGE
+December 31, 2026 (Toronto). Cloud Claude. Anonymous. Rules: docs/v18_page_stage_plan.md, committed before any training (b18ae41). Numbers: results/v18_page_stage.json.
+
+ANSWER: STOP. THE PLAIN AVERAGE OF THE LINES IS BETTER. All 3 requirements failed. Nothing is built for the browser and the PC needs no run.
+
+Both rivals got the same 512 numbers a line from V9, the same 500 training pages of 100 people and the same test on 80 other people. Caught at 5% false alarms, mean of two readers:
+                                        plain average     page stage     page stage without height, gaps, slant
+  KIND LEFT OUT OF TRAINING
+    decoder copies                            5%              2%              2%
+    pasted, the person's own scanned ink      8%              7%              8%
+    pasted, pen strokes                      99%             79%             77%
+    handwriting fonts                        84%             54%             51%
+  gain of the page stage: -14 points on average (90% range -19 to -9)
+  ALL KINDS KNOWN
+    decoder copies                           65%             40%             28%
+    pasted ink                               56%             49%             38%
+    pasted pen strokes                      100%             98%             98%
+    fonts                                    99%             86%             80%
+
+WHY, AS FAR AS I CAN SEE
+- With 500 pages there are 500 examples for a page stage but several thousand for a line reader. The page stage learns the training kinds by heart. It might catch up with
+  ten times as many pages. I did not try, because the rule said stop.
+- Height, gaps and slant did help the page stage by 6 to 12 points on most KNOWN kinds, and by about nothing on unseen ones. So the arrangement of the lines is one more thing that is learned
+  tool by tool. That is the opposite of what V18 needs.
+
+A SIDE RESULT THAT MATTERS MORE
+Look at the left-out rows for copies and pasted ink: 5% and 8% at 5% false alarms is pure chance. A reader that knows three kinds of artificial pages sees NOTHING of a fourth one that is made
+from real ink. When copies are in training, 65% of the copies through ANOTHER decoder are caught. So kinds do not carry over, decoders of one kind partly do.
+
+WHAT IS LEFT FROM THIS WORK
+- page_lines(..., where={}) tells where each line lies. The lines are byte for byte the same with and without it.
+- tests/test_page_stage.py: ways to prove that a page reader cannot see page size, margins or the number of lines. All pass. Use them again if a page reader is ever tried with thousands of pages.
+
+LIMITS: no page here comes from an image model. The features are V9's and were not trained further. Fonts and pen strokes are clean digital pages, so their high numbers are easy ones.

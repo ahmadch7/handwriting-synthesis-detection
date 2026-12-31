@@ -1,0 +1,171 @@
+{
+ "readings": {
+  "train": {
+   "human": 190,
+   "copy": 198,
+   "pasted ink": 167,
+   "pasted pen": 200,
+   "font": 200
+  },
+  "test": {
+   "human": 153,
+   "copy": 160,
+   "pasted ink": 133,
+   "pasted pen": 160,
+   "font": 160
+  }
+ },
+ "left out: none": {
+  "plain average": {
+   "copy": {
+    "auc": 0.922,
+    "caught at 5% false alarms": 0.65
+   },
+   "pasted ink": {
+    "auc": 0.909,
+    "caught at 5% false alarms": 0.556
+   },
+   "pasted pen": {
+    "auc": 0.999,
+    "caught at 5% false alarms": 1.0
+   },
+   "font": {
+    "auc": 0.995,
+    "caught at 5% false alarms": 0.994
+   }
+  },
+  "page stage": {
+   "copy": {
+    "auc": 0.861,
+    "caught at 5% false alarms": 0.4
+   },
+   "pasted ink": {
+    "auc": 0.865,
+    "caught at 5% false alarms": 0.492
+   },
+   "pasted pen": {
+    "auc": 0.991,
+    "caught at 5% false alarms": 0.975
+   },
+   "font": {
+    "auc": 0.957,
+    "caught at 5% false alarms": 0.863
+   }
+  },
+  "page stage, no geometry": {
+   "copy": {
+    "auc": 0.845,
+    "caught at 5% false alarms": 0.278
+   },
+   "pasted ink": {
+    "auc": 0.847,
+    "caught at 5% false alarms": 0.38
+   },
+   "pasted pen": {
+    "auc": 0.991,
+    "caught at 5% false alarms": 0.975
+   },
+   "font": {
+    "auc": 0.953,
+    "caught at 5% false alarms": 0.803
+   }
+  }
+ },
+ "left out: copy": {
+  "plain average": {
+   "copy": {
+    "auc": 0.526,
+    "caught at 5% false alarms": 0.05
+   }
+  },
+  "page stage": {
+   "copy": {
+    "auc": 0.518,
+    "caught at 5% false alarms": 0.022
+   }
+  },
+  "page stage, no geometry": {
+   "copy": {
+    "auc": 0.499,
+    "caught at 5% false alarms": 0.022
+   }
+  }
+ },
+ "left out: pasted ink": {
+  "plain average": {
+   "pasted ink": {
+    "auc": 0.474,
+    "caught at 5% false alarms": 0.083
+   }
+  },
+  "page stage": {
+   "pasted ink": {
+    "auc": 0.565,
+    "caught at 5% false alarms": 0.071
+   }
+  },
+  "page stage, no geometry": {
+   "pasted ink": {
+    "auc": 0.548,
+    "caught at 5% false alarms": 0.083
+   }
+  }
+ },
+ "left out: pasted pen": {
+  "plain average": {
+   "pasted pen": {
+    "auc": 0.993,
+    "caught at 5% false alarms": 0.994
+   }
+  },
+  "page stage": {
+   "pasted pen": {
+    "auc": 0.951,
+    "caught at 5% false alarms": 0.787
+   }
+  },
+  "page stage, no geometry": {
+   "pasted pen": {
+    "auc": 0.959,
+    "caught at 5% false alarms": 0.769
+   }
+  }
+ },
+ "left out: font": {
+  "plain average": {
+   "font": {
+    "auc": 0.954,
+    "caught at 5% false alarms": 0.838
+   }
+  },
+  "page stage": {
+   "font": {
+    "auc": 0.854,
+    "caught at 5% false alarms": 0.537
+   }
+  },
+  "page stage, no geometry": {
+   "font": {
+    "auc": 0.824,
+    "caught at 5% false alarms": 0.506
+   }
+  }
+ },
+ "gain of the page stage on kinds left out, 5% false alarms": {
+  "copy": -0.028,
+  "pasted ink": -0.011,
+  "pasted pen": -0.206,
+  "font": -0.3,
+  "average": -0.136,
+  "range_90": [
+   -0.19,
+   -0.086
+  ]
+ },
+ "reading": {
+  "1 at least 5 points on average": false,
+  "2 range above 0": false,
+  "3 no kind more than 3 points worse": false
+ },
+ "answer": "the plain average is as good: stop"
+}
