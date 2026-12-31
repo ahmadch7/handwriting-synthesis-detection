@@ -1,0 +1,37 @@
+V18 CLOUD, TASK E, VERSION 2: A BLURRED PAGE IS NEVER FLAGGED
+December 31, 2026 (Toronto). Cloud Claude. Anonymous. Branch claude/tender-archimedes-6dpync. NOT on the live site.
+Rules: docs/v18_blur_plan.md, "Version 2", committed before the evaluation (12c27ef). Numbers: results/v18_blur_2.json.
+
+RESULT: 2 OF 4 RULES PASSED, among them the main one. No answer except a flag can change any more.
+140 people, one page each, 19 simulated captures, 1,525 pages with an answer.
+  1. No person called AI, camera shake aside:        0 people. V9 today flags 56 of these pages.               PASS
+  2. Camera shake: 80% of the flags withheld:        5 of 11 (45%).                                            FAIL
+  3. Every answer other than a flag unchanged:       tests/test_blur.py.                                       PASS
+  4. Browser and Python give the same answer:        35 of 36 files.                                           FAIL
+     The one page sits on V9's threshold (0.673): Python 0.678, browser 0.670. That small difference in V9's score is older than this check.
+     The sharpness is the same in both (at most 0.002 apart on 36 files).
+
+FLAGS ON REAL PAGES                     V9 today     limit 0.24     limit 0.27 (built in)     limit 0.30
+  all captures without shake                56             0                 0                      0
+  shake, 5 / 9 / 13 / 17 pixels         0/5/5/1       0/4/4/1           0/2/3/1                0/0/2/1
+  people flagged at least once              36             5                 3                      2
+Pages that lose any other answer: none, at every limit. Thank you for the suggestion, it solves the phone photo problem of version 1.
+
+CAMERA SHAKE stays the weak spot. Strokes along the shake stay sharp and hide the blur. A measure per direction could help. I did not build it,
+because I have no people left to test it on: all 475 CSAFE writers have now been scored. New people are needed for any version 3.
+
+ONE NUMBER IS STILL MISSING, AND THE OWNER SHOULD NOT DECIDE WITHOUT IT
+  How many TRUE catches does the check withhold? On the older generators V9 catches about 140 of 160 clean pages. This project found
+  early that those pages are softer than scans. If they lie under 0.27, the check would take away most of what V9 can do.
+  On the PC, for every limit at once, counts only:
+      python scripts/v18_blur_study.py --folder DIR
+  Please run it on development or practice pages of the older generators, not on the locked test pages. Your 174 AI pages did not show this,
+  because V9 catches none of them anyway.
+
+A SIDE EFFECT TO KNOW
+"Too blurred to judge" now appears only when V9 would have said AI. Somebody who knows that could read it as an accusation. The text on the page
+says "This is not a hint in either direction", and that is what the numbers support: on blurred pages of real people V9's flags are errors.
+
+MY RECOMMENDATION: if the true catches survive, put it on the live site with 0.27. Merging this branch into main switches it on.
+
+LIMITS: simulated blur, one scanner. These 140 people were new for V9's score, but their letters had been compared in Tasks A and D.
