@@ -240,7 +240,7 @@ class Detector:
         if int(gray.max()) - int(gray.min()) < 25:   # blank paper
             return Verdict(None, self.threshold, [], path)
         if path == "page":
-            model, meta = self.page_model(); lines = page_lines(gray, rescue=meta.get("rescue", False))
+            model, meta = self.page_model(); lines = page_lines(gray, rescue=meta.get("rescue", False), level=meta.get("level", False))
             res = [model.score_line(ln) for ln in lines]
             if len(res) < meta["min_lines"]:
                 return Verdict(None, model.threshold, res, "page-short" if res else path)

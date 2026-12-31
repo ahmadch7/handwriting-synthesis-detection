@@ -216,14 +216,35 @@ MIN_LINES = 4      # a page with fewer lines gets no verdict
 MIN_RESCUE = 0.45  # set on 139 calibration pages V9 could not read: keeps 53 of 57 pages of notes, drops most signs and textures
 
 
-def page_lines(img: np.ndarray, min_w: int = 96, rescue: bool = False) -> list[np.ndarray]:
+def level_ink(gray: np.ndarray) -> np.ndarray | None:
+    """Same ink strength on every page: even out the light, then stretch until the page's darkest strokes are black.
+
+    binarize() cuts at a fixed 60% of the paper brightness, so a page in faint ink or pencil loses its writing. None for a
+    page with almost no ink or strokes too close to the paper to tell from noise."""
+    flat = flatten_illumination(cv2.medianBlur(gray, 3))
+    ink = flat[flat < 0.93]
+    if len(ink) < 500:
+        return None
+    dark = float(np.percentile(ink, 10))
+    return None if dark > 0.88 else (np.clip((flat - dark) / (1 - dark), 0, 1) * 255).astype(np.uint8)
+
+
+def page_lines(img: np.ndarray, min_w: int = 96, rescue: bool = False, level: bool = False) -> list[np.ndarray]:
     """Lines of a page for the page model: grey pixels, without slivers and tiny fragments.
 
     rescue=True (V10) tries again with rescue_lines() when fewer than 4 lines are found, or when the page is tilted
     as far as the normal path can level it (10 degrees): beyond that its "lines" are slices across several rows.
-    All other pages give exactly the same crops with and without it."""
+    All other pages give exactly the same crops with and without it.
+
+    level=True (V18, off by default) first tries level_ink() on a page with fewer than 4 lines, before rescue. Pages that
+    already had 4 lines are not touched, so their score cannot change."""
     lines, angle = _grey_lines(img, drop_slivers=True)
     lines = [ln for ln in lines if ln.shape[1] >= min_w]
+    if level and len(lines) < MIN_LINES and (even := level_ink(to_gray(img))) is not None:
+        more, tilt = _grey_lines(even, drop_slivers=True)
+        more = [ln for ln in more if ln.shape[1] >= min_w]
+        if len(more) >= MIN_LINES and abs(tilt) < 9.5:
+            return more
     if rescue and (len(lines) < MIN_LINES or abs(angle) >= 9.5):
         more = [ln for ln, _ in rescue_lines(to_gray(img)) if ln.shape[1] >= min_w]
         if len(more) >= MIN_LINES:
