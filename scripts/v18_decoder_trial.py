@@ -3,7 +3,7 @@
 python scripts/v18_decoder_trial.py train NAME     trains one small autoencoder from nothing on human pages -> outputs/v18/decoders/NAME.npz
 python scripts/v18_decoder_trial.py run            readers, judged on the decoders they never saw -> results/v18_decoder_trial.json
 Processor only (jax, optax). No outside weights. Every "fake" is a human page that went through an autoencoder: same text, paper and pen on both sides."""
-import json, sys, time
+import json, multiprocessing, sys, time
 from concurrent.futures import ProcessPoolExecutor
 from functools import partial
 from pathlib import Path
@@ -120,7 +120,7 @@ def run():
     from sklearn.metrics import roc_auc_score
     prob = jax.jit(reader)
     for form in ("clean", "degraded"):
-        with ProcessPoolExecutor(3) as ex: S = {k: list(ex.map(cut, [(p, form, 100 * i + (k == "test")) for i, p in enumerate(copies[k])])) for k in copies}
+        with ProcessPoolExecutor(3, mp_context=multiprocessing.get_context("spawn")) as ex: S = {k: list(ex.map(cut, [(p, form, 100 * i + (k == "test")) for i, p in enumerate(copies[k])])) for k in copies}
         X = np.concatenate(S["train"]); who = np.repeat(np.arange(len(S["test"])), [len(s) for s in S["test"]]); T = np.concatenate(S["test"]); res = {}
         for know in [[n] for n in names] + [[m for m in names if m != n] for n in names]:
             ks = [names.index(n) + 1 for n in know]; Z = []
