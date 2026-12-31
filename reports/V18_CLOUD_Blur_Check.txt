@@ -1,0 +1,36 @@
+V18 CLOUD, TASK E: NO VERDICT ON A BLURRED PAGE
+December 31, 2026 (Toronto). Cloud Claude. Anonymous. Branch claude/tender-archimedes-6dpync. NOT on the live site.
+Rules: docs/v18_blur_plan.md (committed before the evaluation, commit c80f0cc). Numbers: results/v18_blur.json.
+
+RESULT: IT REMOVES 78 OF 80 FALSE ACCUSATIONS, BUT BOTH MEASURED RULES FAILED NARROWLY.
+175 people never scored in a cloud study before, one page each, 17 simulated captures, 1,790 pages with a verdict.
+  1. At most 1% of sharp pages lose their verdict:   3 of 175 (1.7%).                                        FAIL
+  2. No person called AI in any capture:             2 of 175 people left, both with strong camera shake.    FAIL
+     Without the check: 36 people, 80 pages.
+  3. It never adds or changes a verdict:             tests/test_blur.py.                                     PASS
+  4. Browser demo and Python agree:                  32 of 32 files, also two PDFs; sharpness differs by
+                                                     at most 0.002.                                          PASS
+
+WHAT IT DOES
+It measures how steep the stroke edges are in the 64-pixel lines the model sees. Below the limit the answer is "Too blurred to judge" and a
+request for a sharper photo. No score, line scores or heatmap are shown, so nobody can read a hint into them. In a PDF only the blurred pages
+are left out, and the result says which.
+
+THE PRICE, AND A CHOICE FOR THE OWNER
+                                          V9 online    limit 0.27 (built in)    limit 0.24 (milder)
+  Real pages called AI (of 1,790)             80               2                        5
+  Sharp scans that lose their verdict          -           3 of 175                 1 of 175
+  Simulated phone photos that lose it          -          81 of 144                58 of 144
+  Half-size pictures that lose it              -          69 of 141                41 of 141
+0.27 was fixed before the evaluation, so I left it. Only 0.24 would have met the 1% aim, but I saw that afterwards, so it is a suggestion
+and not a passed test. My recommendation: decide after the PC has measured REAL phone photos. If about half of them lose their verdict as
+well, 0.24 is the better choice for users and still removes 75 of 80 false accusations.
+
+STILL NEEDED FROM THE PC
+  python scripts/v18_blur_study.py --folder DIR       (counts only; reports both limits)
+  - real phone photos, sharp and really out of focus
+  - AI pages. AI pictures are often soft, so V9 will catch fewer. I have no AI pages here and could not measure that. Do not decide without it.
+
+LIMITS: simulated blur, one scanner. Camera shake in one direction is the weak spot: strokes along the shake stay sharp.
+MERGING THIS BRANCH INTO main WOULD SWITCH THE CHECK ON for the website and the package. To merge without it, remove "min_sharpness" from
+src/hwsd/weights/detector_pages.json.

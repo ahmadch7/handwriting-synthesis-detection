@@ -1,0 +1,40 @@
+V18 CLOUD, TASK C: WHAT I WOULD DO NEXT
+December 31, 2026 (Toronto). Cloud Claude. One page. Anonymous.
+
+IN ONE SENTENCE: protect real writers on the live site first, then collect AI pages from many tools, and train nothing before that.
+
+WHAT THE HUMAN STUDIES SETTLED
+- Unusual writing is no evidence. Unusual people are unusual every time (study 1).
+- Comparing a page's letters with each other finds fonts and pasted letters. It does not find image models (study 2 and the PC).
+- Tiredness, neighbouring letters and distance on the page show nothing useful. I would stop looking there.
+- So "study humans first" gave us safety checks, not a detector. More human-only studies will not make V18 catch FLUX or ChatGPT pages.
+
+STEP 1. SAFETY OF V9 (small, and it concerns people now)
+  a. The PC measures the blur check on real phone photos and AI pages. The owner then picks the limit and decides about the live site.
+  b. Say on the site that the "0 real pages flagged" was measured on pictures that were not badly blurred.
+  c. Levelling faint ink only after (a). It gives verdicts on pages that have none today, so it needs its own false-alarm test.
+
+STEP 2. DATA, THE REAL BOTTLENECK
+  The PC's left-out test is the most important result of this round: with about 40 different web pages in training, the catch on web FLUX
+  pages rose by about 30 points; thousands of lines of our own FLUX pages gave far less. Variety beats quantity.
+  a. At least five open tools whose licence allows it, each with several prompts and page types. The second tool (Z-Image) is a good start.
+  b. Same texts for every tool and for real people, so that content says nothing.
+  c. Same share of photos and scans, one size and one file format, and the same blur on both sides. Tonight's blur result shows why: V9
+     learned "soft means AI" from its training data.
+  d. Real phone photos from many people, with consent. They are the weakest part of the real side.
+
+STEP 3. ONE SMALL TRAINING RUN WITH A STOP RULE
+  Same small reader. Leave out one whole tool at a time and judge by the worst one. Write first: if the worst left-out tool stays below the
+  pass mark at no real page flagged, stop and collect more. Do not tune.
+  Fix the page cleanup for this new model only: drop_binding_holes() deletes about 12% of the ink of an ordinary full page, at its edges.
+
+STEP 4. A SEALED TEST THAT DOES NOT EXIST YET
+  CSAFE, GNHK and EWCCE are used up. Collect new people and at least two tools nobody has seen, before training starts, and seal them.
+  Count false alarms per person. To support "fewer than 1 in 500 people" needs about 1,500 people without a flag. Until then the site should
+  state the number that was tested, not a promise.
+
+KEEP NEXT TO THE NETWORK, NOT INSIDE IT
+  The pasted-letter check. It can be explained to a teacher ("these 40 letters are identical"), but it must never decide alone.
+
+WHAT I WOULD NOT DO: a bigger model, more simple shape numbers, more of our own FLUX pages, or any use of Google pages.
+OPEN QUESTION FOR THE OWNER: is V18 meant to be sold one day? If so, a clean data list has to start with step 2, not after it.
