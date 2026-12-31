@@ -17,7 +17,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve
 import v18_letters as L  # noqa: E402
 from hwsd.preprocess.pipeline import INK_THRESHOLD, binarize, drop_junk_components, estimate_skew_deg, flatten_illumination, remove_rules  # noqa: E402
 
-TWIN, REGION, HAND, LEAST, OTHER, MAX_MARKS = L.LIMIT, .35, .15, 10, .15, 1400
+TWIN, REGION, HAND, LEAST, OTHER, DOUBT, MIXED, MAX_MARKS = L.LIMIT, .35, .15, 10, .15, .10, .10, 1400
 
 
 def marks(g):
@@ -85,6 +85,15 @@ def without(g, lab, st, box, H, extra=()):
     s2 = marks(again)[1]; left = s2[1:][s2[1:, 3] >= max(5, .4 * H), 2].sum(); return again, float(gone / max(gone + left, 1)), q
 
 
+def both_sides(st, gone, H):
+    """Do the marks left over have removed marks on both sides of them in their row?  The smaller of two shares: with one on the left,
+    with one on the right. Print has rows of its own, or a column on one side (0); on a pasted page both kinds are mixed in the words."""
+    k = np.where((st[:, 3] >= .4 * H) & (np.arange(len(st)) > 0))[0]; x, y, w, h = st[k, :4].T.astype(float); out, cy = gone[k], y + h / 2; left = np.where(~out)[0]
+    if not len(left) or not out.any(): return 0.
+    row = [(abs(cy - cy[i]) < .6 * max(H, h[i])) & out for i in left]
+    return float(min(np.mean([(q & (x < x[i])).any() for q, i in zip(row, left)]), np.mean([(q & (x > x[i])).any() for q, i in zip(row, left)])))
+
+
 def split_print(gray):
     """(levelled page, the same page without its printed text or None, facts)"""
     g = L.even_ink(gray)
@@ -98,26 +107,29 @@ def split_print(gray):
     H = float(np.median(st[ids[wide], 3])); area = lambda: without(g, lab, st, boxes(st, ids, wide), H, ids[wide])[1]          # only needed when the answer could be "copied"
     if not printed.any(): return g, None, {"printed_share": 0., "copied_area": area}
     clean, share, inside = without(g, lab, st, boxes(st, ids, printed), H, ids[printed]); rest = ~inside[ids] & (t >= 0)
-    return g, clean, {"printed_share": share, "rest": int(rest.sum()), "rest_twins": float((t[rest] == 1).mean()) if rest.any() else 0., "copied_area": area, "other_ink": 1 - share}
+    return g, clean, {"printed_share": share, "rest": int(rest.sum()), "rest_twins": float((t[rest] == 1).mean()) if rest.any() else 0., "copied_area": area, "other_ink": 1 - share, "both_sides": both_sides(st, inside, H)}
 
 
 def page_numbers(gray, detail=False):
     g, clean, f = split_print(gray)
     if g is None: return None
     whole = clean is None
-    if not whole and (f["rest_twins"] > HAND if f["rest"] >= LEAST else f["other_ink"] < OTHER): whole = True      # copies everywhere: nothing here is a hand, so nothing is taken out
+    twins_left = f.get("rest_twins", 0.) if f.get("rest", 0) >= LEAST else 0.                     # letters left over that still have a twin: rare in a hand
+    pasted = twins_left > HAND or (twins_left > DOUBT and f["both_sides"] > MIXED); doubt = not pasted and twins_left > DOUBT
+    if not whole and (pasted or (f["rest"] < LEAST and f["other_ink"] < OTHER)): whole = True      # copies everywhere: nothing here is a hand, so nothing is taken out
     r = L.page_numbers(g if whole else clean, detail=True, ready=True)
     if r is None: return None
-    n, d = r; n.update(printed_share=0. if whole else f["printed_share"], letter_px=d["p"]["H"], whole_page=bool(whole), copied_area=float(f["copied_area"]()) if whole and n["closest_quarter"] < L.LIMIT and callable(f["copied_area"]) else 0.)
+    n, d = r; n.update(printed_share=0. if whole else f["printed_share"], letter_px=d["p"]["H"], whole_page=bool(whole), doubt=bool(doubt), twins_left=float(twins_left), both_sides=float(f.get("both_sides", 0.)), pasted=bool(pasted), copied_area=float(f["copied_area"]()) if whole and n["closest_quarter"] < L.LIMIT and callable(f["copied_area"]) else 0.)
     return (n, d) if detail else n
 
 
 def kind(n):
-    """"copied" needs near-exact copies in at least 70% of the page's ink. Copies in a part of it only (a printed line that was not
+    """"copied" needs near-exact copies in at least 70% of the page's ink, or 60% when the letters left over have
+    twins too and stand between the copies. None also when it is unclear whether copies are print or pasted. Copies in a part of it only (a printed line that was not
     recognised) give None. "varies" is NOT evidence of a human writer; "copied" also covers a page printed or typed throughout."""
-    if n is None: return None
+    if n is None or n["doubt"]: return None
     if n["closest_quarter"] >= L.LIMIT: return "varies"
-    return "copied" if n["copied_area"] >= .7 else None
+    return "copied" if n["copied_area"] >= (.6 if n["twins_left"] > DOUBT and n["both_sides"] > MIXED else .7) else None
 
 
 looks_copied = lambda n: None if kind(n) is None else kind(n) == "copied"  # noqa: E731  same name as in v18_letters.py

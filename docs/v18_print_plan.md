@@ -34,3 +34,23 @@ Written before any page of the evaluation below was measured. Code: `scripts/v18
 3. *Letters at the margins.* `binarize()` deletes small marks stacked near the page edge as punched holes. This step has its own mask without that rule.
 
 **New people:** 100 CSAFE writers not measured in any V18 study here (results/v18_print_writers.json). Fonts and UJI writers are the ones of version 1. **Rules 1 to 6 as above**, with the extra capture "small" in rule 1, and rule 4 now also in half size and phone captures. The four failed pages of version 1 were used to find the causes.
+
+---
+# Version 3 (written before its evaluation)
+
+**Version 2** flagged nobody (0 of 100 people), passed 3 of 6 rules, and on the PC missed 17 of 100 pasted pages: 65 to 73% of the ink was taken out as print and the letters left over looked like a hand.
+
+**Reproduced here** with pasted pages on which 20 to 60% of the letters have no twin, many touch and the rows are uneven. The PC suggested asking whether removed and remaining marks are direct neighbours. That did not separate them, because a removed block takes its neighbours along. Two other signs did, on 60 development people and 60 pasted pages:
+- *Letters left over that still have a twin.* Real forms: up to 0.13. Pasted pages: 0.11 to 0.31.
+- *Removed marks on both sides of the letters left over.* Print has rows of its own or a column on one side.
+
+**Change.** More than 15% twins left, or more than 10% together with copies on both sides: nothing is taken out. Between 10 and 15% without the second sign: "cannot be judged". "Copied" still needs copies in 70% of the ink, or 60% when both signs are there. In a first try 40% was enough, and one development person was flagged at 46 to 50%.
+
+**Evaluation:** 100 CSAFE people whose letters were not measured before (they were used in Task E for sharpness only), the fonts and UJI test writers of versions 1 and 2, and 240 difficult pasted pages.
+
+1. No person is flagged in any layout or capture.
+2. The same answer with and without print on at least 90% of pages, every layout. Lower than before on purpose: when in doubt the answer is now "cannot be judged".
+3. Of the difficult pasted pages that the comparison finds when nothing is taken out, at least 90% are still found.
+4. At least 95% of the simple fonts and pasted pages are flagged, every kind, with and without header, every capture.
+5. Print is taken out of at most 2% of the pages without print.
+6. At most 3 seconds a page on one free core.

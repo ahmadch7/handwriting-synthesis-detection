@@ -36,3 +36,8 @@ def test_a_form_with_a_short_answer_is_not_judged(hand):
 
 def test_blank_page():
     assert P.page_numbers(np.full((800, 800), 255, np.uint8)) is None and P.kind(None) is None
+
+
+def test_copies_between_other_letters_are_not_taken_for_print():
+    """What version 2 got wrong on real pasted pages: letters without a twin stood between the copies."""
+    n = [P.page_numbers(page(jitter=.05, unique=.4)), P.page_numbers(page(jitter=.05, unique=.5, gap=.8, uneven=.4))]; assert all(q["printed_share"] == 0 and P.kind(q) == "copied" for q in n)

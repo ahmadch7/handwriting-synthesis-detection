@@ -53,8 +53,10 @@ def bend(strokes, r, how):
     return [s + f(s) for s in strokes]
 
 
-def pasted_page(letters, text, variants=2, jitter=0., seed=0, scale=9., bent=0.):
-    """A page put together from one person's single letters. jitter: random size, slant and height changes of every copy; bent: see bend()."""
+def pasted_page(letters, text, variants=2, jitter=0., seed=0, scale=9., bent=0., unique=0., gap=1., uneven=.15):
+    """A page put together from one person's single letters. jitter: random size, slant and height changes of every copy; bent: see bend();
+    unique: this share of the letters gets no twin (a large alphabet, rare letters), spread through the words;
+    gap: space between letters in mm, below about 0.3 many touch; uneven: how far letters jump off the line, in mm."""
     r = np.random.default_rng(seed); rows = rows_of(text, 44); page = np.zeros((300 + len(rows) * int(15 * scale), 2700), np.float32); x_h = np.median([np.ptp(np.concatenate(s)[:, 1]) for c in "aeonus" for s in letters[c]])
     k = 3.2 / x_h
     for i, t in enumerate(rows):
@@ -63,10 +65,10 @@ def pasted_page(letters, text, variants=2, jitter=0., seed=0, scale=9., bent=0.)
             if c == " ": x += r.normal(4.2, .5) * scale; continue
             s = letters.get(c) or letters.get(c.lower())
             if not s: continue
-            v = s[r.integers(min(variants, len(s)))]; v = bend(v, r, bent) if bent else v; W = k * np.array([[np.exp(r.normal(0, jitter)), r.normal(0, jitter)], [0, np.exp(r.normal(0, jitter))]]); im, o = draw(v, scale, warp=W)
-            yy, xx = int(y + o[1] + r.normal(0, .15) * scale), int(x); h, w = im.shape
+            v = s[r.integers(min(variants, len(s)))]; v = bend(v, r, .15) if unique and r.random() < unique else bend(v, r, bent) if bent else v; W = k * np.array([[np.exp(r.normal(0, jitter)), r.normal(0, jitter)], [0, np.exp(r.normal(0, jitter))]]); im, o = draw(v, scale, warp=W)
+            yy, xx = int(y + o[1] + r.normal(0, uneven) * scale), int(x); h, w = im.shape
             if yy < 0 or yy + h > page.shape[0] or xx + w > page.shape[1]: continue
-            np.maximum(page[yy:yy + h, xx:xx + w], im, out=page[yy:yy + h, xx:xx + w]); x += w - 24 + r.normal(1., .25) * scale
+            np.maximum(page[yy:yy + h, xx:xx + w], im, out=page[yy:yy + h, xx:xx + w]); x += w - 24 + r.normal(gap, .25) * scale
     return (255 - 215 * page).astype(np.uint8)
 
 
