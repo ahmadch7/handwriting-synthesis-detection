@@ -1,0 +1,120 @@
+V18 CLOUD 2, TASK T: THE TWO MISSING IMAGE TOOLS
+December 31, 2026 (Toronto). Second cloud helper. Anonymous. No model weights were downloaded and no picture was made.
+
+HOW TO READ THE MARKS
+  VERIFIED [n]   read on the page linked at the end, through a page reader.
+  GUESS [n]      seen only as an extract in a web search, page itself closed to me. Probably right, please look before you rely on it.
+  GUESS          my own judgement.
+  CLOSED TO ME: huggingface.co, arxiv.org, microsoft.github.io, readthedocs.io. So no settings file on Hugging Face, no licence file next to weights, and no file list was read.
+
+SHORT ANSWER
+  F6  HiDream-O1-Image: I found NO reason against it. Use it, with four conditions (below). One limit: it has no decoder, so it is an unusual tool, and a harder test than most.
+  F4  Mage-Flow (Microsoft) is the only one that comes close. It has its own decoder network, is small, and claims long readable text. But its hidden picture was
+      trained to resemble that of FLUX.2 (F2). If "unrelated" is meant strictly, NOTHING I found fits. My choice: take it, and watch F2 and F4 together.
+  NOBODY has shown a handwritten full page from either tool. Try Mage-Flow with 3 practice prompts before making 120 pages.
+
+F6: HIDREAM-O1-IMAGE
+  Maker, licence     HiDream-ai. "The code in this repository and the HiDream-O1-Image models are licensed under MIT License".                VERIFIED [1]
+  Decoder            None: "no VAE, no disjoint text encoder". It draws pixels in squares of 32 x 32 (PATCH_SIZE = 32).                       VERIFIED [1][2]
+  Size, steps        8B. Full model 50 steps, guidance 5, shift 3. Dev (shortened) 28 steps, no guidance.                                     VERIFIED [1]
+  Picture size       Trained shapes from 2048 x 2048 to 1440 x 2560. stable-diffusion.cpp: "1024 works" for the full model.                   VERIFIED [3][4]
+  Runs in sd.cpp     Yes, own guide page, one file, no --vae.                                                                                 VERIFIED [4]
+  Long text          LongText-Bench English 0.979. The maker's own number. That test mostly uses short texts, so it is no proof for a full page.   VERIFIED [1], second part GUESS [15]
+  Your file          hidream-o1-image-Q4_K_M.gguf, 5.53 GB, moonbox-dev: I could NOT confirm name, size or uploader. A search did not find it.
+                     The guide page names other files: hidream_o1_image_q5_0_akv.gguf at Solictous (VERIFIED [4]), 6.98 GB (VERIFIED [5]).
+
+  REASONS AGAINST IT THAT I LOOKED FOR
+  1. Derived from F1 to F5?        No sign. Its network code is that of Qwen3-VL, a model that READS pictures (VERIFIED [6]). Whether it also started from those weights is not said
+                                   (GUESS: yes). Qwen-Image also uses a Qwen-VL as text reader (GUESS), but neither the picture part nor a decoder is shared. Not a reason against it.
+                                   Do not confuse it with HiDream-I1, the older model, which uses a FLUX decoder (GUESS).
+  2. Trained on another tool's     Not said on any page I read. The report names public web pages and licensed collections, with slides, posters, documents and long texts
+     pictures?                     (GUESS [7]). Any web collection of 2025 or 2026 holds AI pictures (GUESS). That is true of every candidate and cannot be ruled out.
+  3. Few steps?                    The full model: no, 50. The Dev model: 28, shortened. Use the full one.
+  4. Readable full page?           Probable from its numbers, not shown. See condition 3.
+
+  CONDITIONS I WOULD WRITE INTO THE COMMIT
+  1. The FULL model, 50 steps, guidance 5, sampler euler. Check on the PC that the packed file is the full model and not Dev: the name does not say it. The checksum goes in.
+  2. White specks. The Dev model with sampler euler left 7.4% specks at 1024 pixels (VERIFIED [5]). A Q8 file gave white pictures on a Mac; the advice was
+     --linear-scale 0.0078125 --attn-scale 0.0078125 (VERIFIED [8]). I found nothing about Q4_K_M. Specks would give a page away for the wrong reason.
+  3. So test that the FILE works with one picture that is no page and no writing, for example a red apple. That keeps F6 unseen and avoids finding a broken file on the last day.
+  4. If the pages cannot be read on the last day, they still count. No second tool may be chosen after seeing the result.
+
+  WHAT A RESULT WOULD MEAN. All known families have a decoder; HiDream has none. Caught: strong. Missed: it may only say "tools without a decoder". Tools with one are what people mostly use
+  (GUESS). This is one more reason for the second never-seen tool that Task V asks for. That one should have a decoder. I found no safe candidate for it.
+
+F4: MAGE-FLOW, THE BEST CANDIDATE
+  Maker, licence     Microsoft. Code and model listed as MIT.                                                                                 VERIFIED [9]
+  Size, steps        4B. Base 30 steps, the tuned "Mage-Flow-4B" 20, Turbo 4 (shortened). Take Base, or the 20-step one. Not Turbo.              VERIFIED [10]
+  Decoder            Mage-VAE, own network, 128 channels, 16 times smaller. The settings are in the code file, not in a separate file:          VERIFIED [11]
+                     latent_channels = 128, downsample_factor = 16. No FLUX file is loaded and the network is built differently from FLUX.2's.
+  THE CATCH          Training "regularizes the posterior toward FLUX.2-VAE latents".                                                           VERIFIED [10]
+                     So the hidden picture resembles that of F2, while the network that turns it into pixels, and with it the trace, is its own (GUESS).
+  Long text          LongText-Bench English: Base 0.904, 20-step 0.944, Turbo 0.911. The maker's own numbers. Handwriting is not mentioned.       VERIFIED [10]
+  Files              VAE mage_vae.safetensors and text reader Qwen3-VL-4B-Instruct-Q4_K_M.gguf are the names in the guide.                        VERIFIED [12]
+                     Sizes: VAE 0.32 GB (there called mage_flow_vae_bf16.safetensors), text reader 2.33 GB.                                         GUESS [13]
+                     Main model: the guide names only Mage-Flow-Turbo.safetensors and Mage-Flow-Edit.safetensors. I did not find the exact name of the Base file. A packed
+                     sister model (Edit-Turbo) is 8.23 GB unpacked, 4.08 GB as Q8_0, 2.65 GB as Q5_K; its Q4 left visible faults.                   GUESS [13]
+  6 GB card          The maker measured 18 to 20 GB for the unpacked model (VERIFIED [10]). With Q8_0 for the main model, parts loaded one after the other and
+                     --offload-to-cpu I expect it to fit: largest part 4.1 GB, all parts 6.7 GB in the 16 GB memory (GUESS).
+                     No ready packed Base model was found. stable-diffusion.cpp can pack one itself with its convert mode and --type q8_0 (GUESS).
+  Pictures from others   "a combination of public, licensed, and internal datasets", "largely sourced from web-scale collections". Nothing about pictures made by other tools.   VERIFIED [9]
+  Trained by         no known relation to F1, F3 or F6. Shares the text reader's family (Qwen3-VL) with HiDream, which does not draw.                                        GUESS
+
+  HOW TO USE IT CAREFULLY
+  a. First 3 practice pages with 30 steps. Readable and at least 4 lines on all three: go on. Otherwise F4 stays missing.
+  b. When F2 is left out, do it twice if time allows: with and without Mage-Flow in training. If Mage-Flow lifts the catch on FLUX.2 by 10 points or more, count F2 and F4 as ONE family.
+     Then only three families are left and the plan's stop "fewer than 4" applies. Write this down before the run.
+
+THE OTHERS, AND WHY NOT
+  Tool                          Decoder                                               Why not
+  Stable Diffusion 3.5 Medium   Own, 16 channels (z_channels=16, scale 1.5305,        Unrelated and fits: sd3.5_medium, Q8_0 2.86 or 3.19 GB (GUESS [14], two uploaders). But the larger
+   (Stability AI)               shift 0.0609)               VERIFIED [16]             3.5 model gets clearly worse with longer text (GUESS [15]). A full page will probably be
+                                                                                      scribble (GUESS). Licence of the weights not read. SECOND CHOICE: if three practice pages have 4 lines.
+  SenseNova U1.5 8B             None, draws pixels           VERIFIED [17]            50 steps, trained at 2048, good text by its own account, but "mistakes in dense, small" text (VERIFIED [17]).
+   (SenseNova)                                                                        24 GB card and 64 GB memory advised (VERIFIED [17]); packed Q4 about 13.5 GB (GUESS [18]). Too big.
+                                                                                      Also like F6: no decoder. It would no longer leave F6 alone in its kind.
+  Iris-3B (speridlabs)          None, draws pixels           VERIFIED [19]            Licence and steps not on the page, nothing about text. Same doubt about F6.
+  MiniMax-H3-Image, P-H3-Image  Own                          VERIFIED [20][21]        6 and 8 steps, shortened. P-H3 has 33B parameters and a licence that excludes several regions, the
+                                                                                      EU, UK and US among them (GUESS [22]). Too big.
+  CogView4 6B (Zhipu)           16 channels (GUESS [23]),    settings not read        Best case 13 GB on the card and 32 GB memory advised (VERIFIED [24]). Too big. English long text unproven.
+  GLM-Image (Zhipu)             not named on its page                                 9B plus 7B, about 38 GB measured at 1024 (VERIFIED [25]). Too big.
+  SDXL, SD 1.5, PixArt          own, older                   (GUESS)                  No readable sentences (GUESS).
+  RELATED DECODER, all VERIFIED on the guide pages of stable-diffusion.cpp [26]:
+    of FLUX.1:   Chroma, Ovis-Image, LongCat-Image, Boogu Image
+    of FLUX.2:   ERNIE-Image, Lens, SeFi-Image, Ideogram 4, MOSS-Image, Fibo 2.0, LLaDA-Image
+    of Qwen or Wan:   Anima, Nucleus-Image, Krea2.   Ming-Image: probably (GUESS), and it asks for an 80 GB card (VERIFIED [27]).
+  Not looked at: MiniT2I, Chroma1-Radiance (no decoder, but grown out of FLUX.1, GUESS), Z-Image L2P (Z-Image family), FLUX.3 Klein (FLUX maker), Lumina, Sana, Infinity, Kandinsky.
+
+TO CHECK ON THE PC, WHERE HUGGING FACE IS OPEN (10 minutes)
+  1. moonbox-dev/HiDream-O1-Image-GGUF: full or Dev, size, checksum.          2. microsoft/Mage-Flow-Base: file names, sizes, licence file, vae/config.json.
+  3. arXiv 2605.11061, section 2.1 on data: does it name another image tool?  4. arXiv 2607.19064: was the Mage-VAE decoder started from FLUX.2 weights? If yes, F4 = F2 and Mage-Flow is out.
+
+LINKS
+ [1] https://github.com/HiDream-ai/HiDream-O1-Image
+ [2] https://raw.githubusercontent.com/HiDream-ai/HiDream-O1-Image/main/models/pipeline.py
+ [3] https://raw.githubusercontent.com/HiDream-ai/HiDream-O1-Image/main/models/utils.py
+ [4] https://github.com/leejet/stable-diffusion.cpp/blob/master/docs/models/hidream_o1_image.md
+ [5] https://github.com/leejet/stable-diffusion.cpp/pull/2407
+ [6] https://raw.githubusercontent.com/HiDream-ai/HiDream-O1-Image/main/models/qwen3_vl_transformers.py
+ [7] https://arxiv.org/pdf/2605.11061 (extract only)
+ [8] https://github.com/leejet/stable-diffusion.cpp/issues/1847
+ [9] https://github.com/microsoft/Mage
+ [10] https://github.com/microsoft/Mage/blob/main/mage_flow/README.md
+ [11] https://raw.githubusercontent.com/microsoft/Mage/main/mage_flow/models/modules/mage_vae.py
+ [12] https://github.com/leejet/stable-diffusion.cpp/blob/master/docs/models/mage_flow.md
+ [13] https://huggingface.co/johnsor/Mage-Flow-Edit-Turbo-GGUF (extract only)
+ [14] https://huggingface.co/calcuis/sd3.5-medium-gguf and https://huggingface.co/second-state/stable-diffusion-3.5-medium-GGUF (extracts only)
+ [15] https://arxiv.org/pdf/2503.20198 (long text) and a search summary on LongText-Bench, source page not named there (extracts only)
+ [16] https://raw.githubusercontent.com/Stability-AI/sd3.5/main/sd3_impls.py
+ [17] https://github.com/OpenSenseNova/SenseNova-U1 and https://github.com/leejet/stable-diffusion.cpp/blob/master/docs/models/sensenova_u1.md
+ [18] https://huggingface.co/realrebelai/SenseNova-U1.5-8B_GGUFs (extract only)
+ [19] https://github.com/leejet/stable-diffusion.cpp/blob/master/docs/models/iris.md
+ [20] https://github.com/leejet/stable-diffusion.cpp/blob/master/docs/models/minimax_h3_image.md
+ [21] https://github.com/leejet/stable-diffusion.cpp/blob/master/docs/models/p_h3_image.md
+ [22] https://huggingface.co/PrunaAI/P-H3-Image (extract only)
+ [23] https://huggingface.co/THUDM/CogView4-6B (extract only)
+ [24] https://github.com/zai-org/CogView4
+ [25] https://github.com/zai-org/GLM-Image
+ [26] https://github.com/leejet/stable-diffusion.cpp/tree/master/docs/models : chroma.md, ovis_image.md, longcat_image.md, boogu_image.md, ernie_image.md, lens.md, sefi_image.md,
+      ideogram4.md, moss_image.md, fibo2.md, llada_image.md, anima.md, nucleus_image.md, krea2.md
+ [27] https://github.com/inclusionAI/Ming-Image
