@@ -1,0 +1,58 @@
+V18 CLOUD, TASK P: LEARN AI IN GENERAL, NOT ONE TOOL
+December 31, 2026 (Toronto). Cloud Claude. Anonymous. Rules of my trial: docs/v18_unseen_plan.md, committed before any training (aee8964, a30c19d).
+
+HOW I READ THE LITERATURE: the paper site is blocked from here. I saw search excerpts of the papers, not the full texts. Numbers marked (e) come from such an
+excerpt. Please open a paper before you spend a night on it.
+
+IN SHORT
+1. Decoder copies are worth ONE small, cheap test on the PC, not a big one. In my trial most of what the reader learned was "a little softer". With blurred human pages in training
+   something more was left (Task Q report).
+2. Your own numbers already say that the shared decoder is not what today's readers see: Z-Image and FLUX.1 share it, 19 of 20 Z-Image pages are caught and 3 to 4 of 20 of FLUX.1.
+3. The best open question is still "few steps or AI?". Your full-step Qwen pages answer it. FLUX.1-schnell on the same prompts (a shortened FLUX.1, 1 to 4 steps, Apache-2.0 (e)) would be the
+   mirror test: if schnell is caught and dev is not, steps are the gap, and full-step pages of every family are what V18 needs.
+
+MY TRIAL (results/v18_decoder_trial.json): four small decoders, trained here on 60 people; readers learn "page against its own copy" from 100 others; judged on 80 more. AUC per page:
+                                               clean pages     after degrade()
+    unseen decoder, one known                     0.95              0.74
+    unseen decoder, three known                   0.98              0.76
+    worst unseen decoder, three known             0.96              0.71       needed: 0.80
+  FAILED ITS RULE: after heavy degrading the trace does not carry over well enough. More decoders in training helped by 0.02, not by the 0.05 I asked for.
+  TWO THINGS THAT WEAKEN EVEN THE GOOD NUMBERS. (1) A later check showed that such a reader is largely a blur meter, and all four decoders blur. So "it knows unseen decoders" may only
+  mean "it knows soft". (2) My row finder could read only a part of the 80 test people (27 in the same measurement on clean pages), because touching rows were not split.
+
+IDEA 1: COPIES OF REAL PAGES THROUGH THE LAST PART OF A GENERATOR
+  Papers: Rajan et al., Aligned Datasets Improve Detection of Latent Diffusion-Generated Images, ICLR 2025, arXiv 2410.11835. Chen et al., Dual Data Alignment, arXiv
+    2505.14359. Liu et al., Exploiting the Final Component of Generator Architectures, arXiv 2601.20461 (100 samples from each of three kinds; 98.8% on 22 test sets (e)).
+  Why it fits: the "fake" is the same page with the same text and pen, so topic, paper and phone can teach nothing. It needs no prompts and no nights of drawing,
+    and it uses the real phone photos you already have on BOTH sides.
+  Warning: Deja VAE, arXiv 2611.31036: one resize plus JPEG, or mild blur, costs such detectors 19 to 27 points (e). Our web pages are exactly that.
+  Fair test: the left-out runs A and B. Add 120 real training pages sent through the autoencoders of Stable Diffusion, FLUX.1 and FLUX.2, then degrade() or photo() on page
+    and copy with the SAME seed. Control: the same number of lines from image tools the run already knows.
+  Proves it wrong: web FLUX pages in run A gain less than 10 points at 1% over the control. Exact rules: docs/v18_decoder_copies_plan.md.
+  Must be in it: human pages blurred at random on the real side.
+  Memory: an autoencoder alone runs on 6 GB in tiles. Licences: check each one; the FLUX.1-dev files are non-commercial.
+
+IDEA 2: FROZEN GENERAL FEATURES WITH A SMALL HEAD
+  Papers: Zhou et al., Simplicity Prevails, arXiv 2602.01738 (a linear classifier on frozen features of DINOv3 and others beats special detectors in the wild (e)). Dhakal et al.,
+    SimLBR, CVPR 2026, arXiv 2602.20412 (mixes AI features into real ones to draw a tight border around real).
+  Why it fits: our network starts from V9 and learns whatever separates the training tools. Frozen features cannot be bent that way.
+  Doubt: these networks know photos, not 64-pixel grey lines, and the same paper says that they are blind to pure autoencoder traces (e). So ideas 1 and 2 see
+    different things.
+  Fair test: the smallest frozen model on whole 224-pixel page parts and on lines, a linear head, runs A and B, one evening. No new pages.
+  Proves it wrong: the worst left-out group at 1% is not at least 10 points above today's readers.
+
+IDEA 3: JUDGE AND TRAIN BY THE WORST TOOL
+  Paper: Sagawa et al., Distributionally Robust Neural Networks for Group Shifts, ICLR 2020, arXiv 1911.08731 (from memory, not looked up today).
+  Why it fits: a reader that does well on average hides one tool at 15%. Here every batch gives the tool with the highest loss more weight, with strong
+    regularisation. No new data, a few lines of code.
+  Doubt: it helps for tools that are in training. Whether it helps for unseen ones is open, and with only 3 families it may do nothing.
+  Fair test: runs A and B, same lines, same steps, only the weights differ.
+  Proves it wrong: the worst left-out group gains less than 5 points, or the known tools lose more than 5.
+
+WHAT THE WHOLE-PAGE TEST ADDED (Task R): a reader that knew three kinds of artificial pages saw a fourth kind made from real ink at pure chance. Kinds do not carry over by themselves.
+
+ORDER: (1) full-step Qwen, and FLUX.1-schnell if the owner allows the download; (2) idea 2, one evening, no new pages; (3) idea 1, first the one-hour check, then run A only; (4) idea 3.
+One at a time, one pass each. If all fail, the honest answer is: this small reader learns tools, not AI, and V18 can only promise the tools it was shown.
+
+SOURCES (links to the papers named above): https://arxiv.org/abs/2410.11835  https://arxiv.org/abs/2505.14359  https://arxiv.org/abs/2601.20461  https://arxiv.org/abs/2611.31036
+  https://arxiv.org/abs/2602.01738  https://arxiv.org/abs/2602.20412  https://arxiv.org/abs/1911.08731  https://huggingface.co/black-forest-labs/FLUX.1-schnell

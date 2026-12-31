@@ -43,3 +43,15 @@ Reported next to it: each reader singly, each tool, phone photos and scans apart
 Only the last part of a tool is copied. Everything that happens before (how strokes are invented) is not in a copy. Tools without such a decoder, or with an unknown one, may not be covered. The files of FLUX.1-dev are non-commercial.
 
 **Added December 31, 2026, before any copy or training on the PC, after reading the status of 12:08:** run C with its part in the reading. A study that repeated the first paper (arXiv 2512.21562, named in the PC's status) found that such detectors work for tools with the same decoder and struggle with others. Run C asks exactly that. If time allows only one run, take C.
+
+---
+# Changes of December 31, 2026, 15:00 Toronto. No copy with a real decoder and no training on the PC exists yet
+
+Seen by now: the small trial, the trace and the softness measurement of this branch, and the PC's Qwen result (83% of 48 pages caught by readers that never saw Qwen; web FLUX 29%).
+
+1. **The human side is blurred.** `lines` blurs each human page by 0 to 1.2 pixels at random (`--soft 1.2`, the default) before both sides get the same treatment. Without it a reader of copies was a blur meter in the small trial: it called human pages with a 0.7 to 1 pixel blur copies more readily than real copies. With it that was gone (`results/v18_softness.json`). Do not switch it off. In arms 2 and 3 the sharp human pages of the "today" arm stay in training as well.
+2. **Same places.** Page and copy are cut at identical places (`page_lines(..., twin=, twins=)`). The first version lost about 9 of 10 pairs and resized the copy only.
+3. **Run A comes first, not run C.** Run C was put first to ask whether an unrelated tool is caught. Today's readers already catch Qwen at 83%, so C has almost no room to show a gain. The gap is FLUX.1 and web FLUX, and run A asks about them. C is second, B last.
+4. **Reading, corrected for the ceiling.** *Go on* if in arm 2 or 3 of run A the average over web FLUX and FLUX.1 is at least 10 points above arm 1 at 1%, web FLUX alone at least 5 points above, the 90% range stays above 0, and, once run C is done, Qwen is not more than 5 points below arm 1. The stop rule and the safety rule stay as they are.
+5. **Before any big training, one hour:** 100 pages through the real decoders, then `scripts/v18_softness_check.py` with those copies instead of the four small ones. *Stop at once* if the reader trained with blurred human pages stays under a mean AUC of 0.70 against any blur level in the recapture form. Real decoders are better than the small ones, so their trace may be weaker.
+6. If the full-step Qwen pages are caught at least 20 points less than the 8-step ones, judge run C on the full-step pages.

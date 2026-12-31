@@ -1,0 +1,42 @@
+V18 CLOUD, TASK Q (WITH ITEM 18): DECODER COPIES, READY FOR THE PC
+December 31, 2026, 15:00 Toronto. Cloud Claude. Anonymous. Branch claude/tender-archimedes-6dpync.
+Code: scripts/v18_decoder_copies.py. Rules: docs/v18_decoder_copies_plan.md. Tests: tests/test_decoder_copies.py (13, all pass, also with the real diffusers 0.43 classes of
+FLUX.1, FLUX.2 and Qwen, small and with random numbers, with and without tiles). I could NOT load real weights here: the site is closed. The first real run is yours.
+
+ITEM 18: YOU WERE RIGHT, AND IT WAS WORSE THAN IT LOOKED
+- Only the copy was resized. Gone.
+- Counting the pairs, as you asked, showed that about 9 of 10 were thrown away: a softer copy is cut at slightly other places, and its lines get another length.
+      40 pages, 120 views, at most 8 lines each      first version        now
+      pairs that can be used                         71 to 140           858 to 884
+      pairs of different size                        many                 0
+      difference between decoders                    twofold              3%
+- Now page and copy are cut at exactly the SAME places. The places are looked for on the page or on the copy by the toss of a coin, so that neither side gets the better cut.
+  page_lines(page, twin=copy, twins={}) does it. Without twin nothing changes: V9's lines are the same as on main in 84 of 84 cases.
+
+PART C: WHAT IS LEFT OF THE TRACE (four small decoders of my own, NOT real ones)
+  Best case, all decoders known, AUC per page:       raw 0.99     JPEG 75 0.90     as sent by chat 0.85     after degrade() 0.73
+  By my rule the trace is left as sent by chat and not after degrade().
+
+THE FINDING THAT MATTERS: SUCH A READER IS A BLUR METER, AND THERE IS A CURE
+  Decoders make a page a little softer. Human pages called copies when only blurred by 0.7 pixels (on a 1,024-pixel page): 100% on raw pages. That is V9's mistake again.
+  Second look, 54 to 58 test people, rule written first. Copies against human pages, mean AUC over four decoders, pages as sent by chat:
+                                                       human pages blurred by   0      0.4     0.7     1.0 pixels
+      trained on sharp human pages                                             0.76    0.74    0.58    0.43       worse than a coin at the end
+      trained on human pages blurred by 0 to 1.2 px                            0.82    0.85    0.91    0.90       PASSED (0.70 needed everywhere)
+  Human pages with 1 pixel of blur flagged, at 5% for sharp ones: 26% before, 7% with the cure.
+  So the script now blurs the HUMAN side at random by default (--soft 1.2). Leave it on.
+  This may be useful beyond this task: V9 learned "soft means AI" because its AI lines were softer. Randomly blurred real lines in V18's training could cure that at the root. A small
+  test for the PC, not a result.
+
+HOW TO RUN
+  1. python scripts/v18_decoder_copies.py copies PAGES OUT flux2 --weights .../vae          the same for qwen and flux1; stop and start as you like
+       Tiles of 512 are set by the script. The FLUX classes only cut pictures above 1,024 pixels by themselves, so 1,024-pixel pages could have run out of memory.
+  2. python scripts/v18_decoder_copies.py seams PAGES flux2 --weights .../vae               more than 1 grey level on average: use --tile 0 --device cpu
+  3. ONE HOUR FIRST: python scripts/v18_softness_check.py --real OUT flux1 flux2 qwen      about 100 pages. It stops the idea if real decoders leave nothing but softness.
+  4. python scripts/v18_decoder_copies.py lines OUT flux2 LINES                             writes pairs: "human for flux2" and "flux2"
+  5. Run A, then C, then B.
+
+CHANGED IN THE PLAN TODAY, before any copy or training on the PC, and after I had seen your Qwen result
+  Run A first. Qwen is already at 83%, so run C has no room to show a gain; web FLUX at 29% is the gap. The reading for Qwen is now "not more than 5 points worse".
+
+LIMITS: my small decoders blur more than real ones; the real trace may be weaker or of another kind. Two readers, 54 to 58 people, only scans.
