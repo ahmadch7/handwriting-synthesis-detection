@@ -1,0 +1,31 @@
+V18 CLOUD, TASK M: DO WE NEED ALL FOUR LINE STEPS?
+December 31, 2026 (Toronto). Cloud Claude. Anonymous. Rule: docs/v18_steps_plan.md, committed before measuring (1881488). Numbers: results/v18_steps.json.
+
+ANSWER: YES, ALL FOUR, BY THE RULE. Each one repairs something the others do not. I had hoped for a smaller set and found none that keeps the gain.
+100 people, human pages only, each page in five forms, plus 100 photos of empty paper.
+
+PAGES WITH AT LEAST 4 LINES              scan   degrade   photo   faint ink   squared   EMPTY paper (should be 0)
+  none (V9 today)                        100%     64%      69%       1%       100%         7%
+  second try only                        100%    100%      94%      19%       100%         7%
+  all four                               100%    100%      99%      99%       100%         9%
+  all but second try (rescue)            100%     95%      94%      98%        99%         7%
+  all but levelling (level)              100%    100%      95%      19%       100%         3%
+  all but real holes                     100%    100%      99%      99%       100%         4%
+  all but sheet finder (paper)           100%    100%      98%      99%       100%        28%
+
+WHAT EACH STEP IS FOR, WHEN TAKEN OUT OF THE FULL SET
+  rescue       5 points of pages on degraded pages and photos, 9 points of pages with the right number of lines there.
+  level        80 points on faint ink. Costs 6 points more false lines on empty paper.
+  real_holes   no page more, but 6% more of the text on scans and squared paper: the first and last letters of the rows. Costs 5 points on empty paper.
+  paper        19 points fewer false lines on empty paper, 8 points more photos with the right number of lines. Costs 4% of the text length in photos.
+
+IF THE BROWSER HAD TO DO WITH LESS, give them up in this order:
+  1. real_holes: V18 would lose row ends, as V9 does. No page is lost. But then it must also be off in training.
+  2. level: faint pencil gets "no verdict", as today. Nobody is accused by that.
+  Never level without paper: levelling is what turns a desk into writing.
+  rescue costs nothing new, the browser had it already.
+
+TWO THINGS I DO NOT LIKE
+- Empty paper on a desk still gives 4 lines in 9 of 100 photos. In Task I it was 10 of 200. So 5 to 9% is the honest range, and my 5% was the lucky end.
+  For a user it matters little: nobody uploads an empty sheet. For training it does: check a sample of lines by eye for desk grain.
+- On photos only 82% of the pages have the right number of lines (within 20%). Lines are merged or cut there more often than on scans.
