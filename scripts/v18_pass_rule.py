@@ -1,14 +1,15 @@
 """V18 Task V: how often do bad and good detectors pass the V18 rule by luck? Plan: docs/v18_pass_rule_plan.md.
 
-python scripts/v18_pass_rule.py            -> results/v18_pass_rule.json     (about 5 minutes, numpy only)
+python scripts/v18_pass_rule.py            -> results/v18_pass_rule.json     (about a minute on 4 cores, numpy only)
 Nothing here reads a page, a model or the sealed prompts."""
 import json, math, sys
 from pathlib import Path
 from statistics import NormalDist
+from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 
 ND, OUT = NormalDist(), Path("results/v18_pass_rule.json")
-T = 20000                                        # simulated tests per cell
+T = 1000 if "--quick" in sys.argv else 10000                                        # simulated tests per cell
 POINTS = list("abcdghijklm")
 WORN = set("abcdgi")                             # points that a changed-until-it-passed version gets for free
 OLD_REAL = [1] * 1300 + [2] * 400 + [5] * 141 + [10] * 53 + [31] + [17] * 21 + [4]      # pages per person, 3,727 in total
@@ -104,6 +105,15 @@ def points(rng, d, rho=.8, tau=1.35, people=100, prompts=80, v9=(140, 134), both
     return r
 
 
+SENS = {"person part 50%": dict(rho=.5), "person part 95%": dict(rho=.95), "tool spread 0.8": dict(tau=.8), "tool spread 2.0": dict(tau=2.), "V9 counted 71 / 71": dict(v9=(71, 71)),
+        "every person scan + 2 photos": dict(both=True)}
+
+
+def cell(job):
+    name, i = job
+    return points(np.random.default_rng([20261231, i]), job[0][1], **(SENS[name[0]] if name[0] else {}))
+
+
 def overall(r, worn, without=""):
     ok = np.ones(len(r["a"]), bool)
     for p in POINTS:
@@ -123,16 +133,17 @@ def upper(k, n, conf=.95):
 def main():
     rng = np.random.default_rng(20261231); R = {"trials": T}
     assert sum(OLD_REAL) == 3727, sum(OLD_REAL)
-    base = {d: points(rng, d) for d in DET}
+    jobs = [(name, d) for name in [None, *SENS] for d in DET]
+    with ProcessPoolExecutor(4) as ex: done = dict(zip(jobs, ex.map(cell, zip(jobs, range(len(jobs))))))
+    base = {d: done[None, d] for d in DET}
     R["old_real_people"] = len(OLD_REAL)
     R["each_point"] = {d: {p: round(float(base[d][p].mean()), 4) for p in POINTS} for d in DET}
     R["whole_rule"] = {d: {"fresh": overall(base[d], 0), "worn": overall(base[d], 1)} for d in DET}
     R["gain_without_point"] = {p: {d: {v: round(overall(base[d], w, p) - overall(base[d], w), 4) for v, w in (("fresh", 0), ("worn", 1))} for d in BAD} for p in POINTS}
     R["m_fails_although_h_passes"] = int(sum((base[d]["h"] & ~base[d]["m"]).sum() for d in DET))
     R["sensitivity"] = {}
-    for name, kw in {"person part 50%": dict(rho=.5), "person part 95%": dict(rho=.95), "tool spread 0.8": dict(tau=.8), "tool spread 2.0": dict(tau=2.), "V9 counted 71 / 71": dict(v9=(71, 71)),
-                     "every person scan + 2 photos": dict(both=True)}.items():
-        x = {d: points(rng, d, **kw) for d in DET}
+    for name in SENS:
+        x = {d: done[name, d] for d in DET}
         R["sensitivity"][name] = {d: {"fresh": overall(x[d], 0), "worn": overall(x[d], 1), "c": round(float(x[d]["c"].mean()), 3), "j": round(float(x[d]["j"].mean()), 3), "k": round(float(x[d]["k"].mean()), 3), "l": round(float(x[d]["l"].mean()), 3)} for d in DET}
     # people: 0 flagged among n, by the true share of people flagged; and with people who come in groups of 10 (one class, one phone, one paper)
     R["zero_flagged"] = {}
@@ -163,5 +174,5 @@ def main():
 
 
 if __name__ == "__main__":
-    if "--quick" in sys.argv: T = 1000; OUT = Path("/dev/null")
+    if "--quick" in sys.argv: OUT = Path("/dev/null")
     main()
