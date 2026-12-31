@@ -1,1 +1,2 @@
 demo/vendor/** linguist-vendored
+sealed/* -text

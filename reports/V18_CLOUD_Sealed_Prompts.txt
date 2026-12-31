@@ -1,0 +1,19 @@
+V18 CLOUD, TASK H: SEALED PROMPTS
+December 31, 2026 (Toronto). Cloud Claude. Anonymous.
+
+DONE. 80 prompts in sealed/prompts.json on branch claude/tender-archimedes-6dpync.
+SHA-256: 11a5eb740bd7c171626029b8c83b237f8f846c64d2354a2557e1f9062624322b
+Format: {"count": 80, "prompts": [{"id": "s01", "prompt": "..."}, ...]}. All 80 are different. The texts are my own.
+I did not open v16_flux.py or v18_styles.py. As agreed, nothing about the contents is said here.
+
+HOW TO KEEP IT SEALED
+- Do not open, print, search or summarise the file before the final test. Check the hash without reading it:
+      sha256sum sealed/prompts.json        (Windows: certutil -hashfile sealed\prompts.json SHA256)
+- .ignore makes ripgrep skip the folder. Other tools do not know that. git diff and git show of the commit print the file.
+- .gitattributes keeps the line ends, so the hash is the same on Windows.
+
+WHAT WEAKENS THE SEAL, PLEASE KNOW
+- The repository is public, so anybody can read the file. That matters little for a model trained only on the PC, but it is not secret.
+- I also wrote the cleanup and the degradation for V18. I must not look at V18's training prompts or tune anything with this file from now on.
+- 80 prompts are 80 pages per tool. With several tools the pages share their prompts: count per prompt as well as per page.
+- For the test, use at least one tool nobody has used in training, and write the pass rule before the first picture is made.

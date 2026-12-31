@@ -1,0 +1,326 @@
+{
+ "made": "2026-12-31",
+ "count": 80,
+ "prompts": [
+  {
+   "id": "s01",
+   "prompt": "Photo of a notebook page with handwritten biology notes about how leaves make sugar from light, water and air. Blue pen, a small arrow diagram of a leaf in the corner, two words crossed out."
+  },
+  {
+   "id": "s02",
+   "prompt": "make me a pic of handwritten homework, 5 long division problems worked out in pencil on squared paper, one mistake corrected with eraser smudge"
+  },
+  {
+   "id": "s03",
+   "prompt": "A letter from a granddaughter to her grandmother, handwritten in black ink on cream paper: \"Dear Nana, the tomatoes you gave us finally came up. Dad says they need string to climb. We put them by the kitchen window where the sun stays longest. Come and see them soon.\""
+  },
+  {
+   "id": "s04",
+   "prompt": "handwritten to do list on yellow sticky note, \"call dentist, return library books, buy bulbs for hallway, ask Priya about Saturday\""
+  },
+  {
+   "id": "s05",
+   "prompt": "Realistic scan of an exam answer booklet. The student explains in blue ballpoint why rivers bend. Cursive, slightly rushed, about fifteen lines, margin on the left, question number 3 written at the top."
+  },
+  {
+   "id": "s06",
+   "prompt": "can you write my history paragraph so it looks like i wrote it by hand on lined paper: \"The canal took nine years to dig. Most of the workers came from farms and had never held a pickaxe. When it opened, flour that once took a month to reach the coast arrived in eight days.\""
+  },
+  {
+   "id": "s07",
+   "prompt": "Lecture notes on supply and demand, messy handwriting, two curves drawn by hand with labels, highlighted keywords in orange, spiral notebook, shot from above with a phone."
+  },
+  {
+   "id": "s08",
+   "prompt": "A page of physics working in dark blue fountain pen: a block slides down a slope at 25 degrees, free body diagram, five steps of algebra, final answer boxed. Plain white paper."
+  },
+  {
+   "id": "s09",
+   "prompt": "A child's story in big wobbly pencil letters on wide ruled paper: \"My dog can not swim but he trys. He went in the lake and came out with a stick that was not his. A lady wanted it back.\""
+  },
+  {
+   "id": "s10",
+   "prompt": "Recipe card written by hand in brown ink. Lentil soup: 2 cups lentils, 1 onion, 3 carrots, cumin, lemon at the end. Cook 40 minutes. A grease spot in one corner."
+  },
+  {
+   "id": "s11",
+   "prompt": "Whiteboard-free please. I want a sheet of A4 paper with handwritten French vocabulary, 20 words in two columns with the English next to them, green pen, neat."
+  },
+  {
+   "id": "s12",
+   "prompt": "Handwritten lab report page: \"We heated 50 ml of salt water until only crystals were left. The dish weighed 2.4 g more than before.\" Include a small table with three rows of measurements. Black gel pen."
+  },
+  {
+   "id": "s13",
+   "prompt": "Journal entry at night, left-handed writer, ink slightly smeared to the right, unlined paper: \"Could not sleep again. The bus shelter light flickers like it is trying to say something. Tomorrow I will ask for the earlier shift.\""
+  },
+  {
+   "id": "s14",
+   "prompt": "an essay page in cursive about whether zoos should exist, about 200 words, photographed on a wooden desk, natural window light, paper a bit curled"
+  },
+  {
+   "id": "s15",
+   "prompt": "Close-up photograph of a maths test paper: printed-looking question replaced by handwriting only, student solves two simultaneous equations by substitution, red tick from the teacher next to the answer."
+  },
+  {
+   "id": "s16",
+   "prompt": "Notes from a meeting written quickly in capital letters: MOVE LAUNCH TO MARCH. SAM CHECKS PRICES. NOBODY OWNS THE PACKAGING QUESTION. NEXT CALL THURSDAY 10. Squared pad, black marker pen."
+  },
+  {
+   "id": "s17",
+   "prompt": "Handwritten chemistry revision sheet about acids and bases with coloured pens, headings underlined with a ruler, a pH scale drawn from 1 to 14, very tidy student handwriting."
+  },
+  {
+   "id": "s18",
+   "prompt": "A postcard message in faded blue ink: \"The ferry was late so we ate chips on the wall. Tom lost a shoe to a wave. It rained on the only day we had planned for the castle, so we went to the castle in the rain.\""
+  },
+  {
+   "id": "s19",
+   "prompt": "Photo, slightly blurry, of a crumpled paper with handwritten directions: left at the bakery, over the small bridge, third gate, do not trust the dog."
+  },
+  {
+   "id": "s20",
+   "prompt": "Una pagina de cuaderno escrita a mano en espanol, boligrafo azul, sobre el ciclo del agua: el sol calienta el mar, el vapor sube, se enfria y vuelve como lluvia. Letra de estudiante."
+  },
+  {
+   "id": "s21",
+   "prompt": "Une page de cahier Seyes avec une redaction ecrite a la main au stylo plume: \"Le matin du marche, mon oncle installait les caisses de pommes avant que les reverberes ne s'eteignent.\" Dix lignes, quelques ratures."
+  },
+  {
+   "id": "s22",
+   "prompt": "I need a handwritten apology note from a student to a teacher for being late three times this week, casual but polite, pencil, torn from a notebook."
+  },
+  {
+   "id": "s23",
+   "prompt": "Handwritten poem, 12 short lines, about an empty swimming pool in October. Thin black pen, lots of white space, some words rewritten above the line."
+  },
+  {
+   "id": "s24",
+   "prompt": "Geometry homework: triangle with an altitude drawn in pencil, sides 13, 14, 15, student finds the area with working beside the figure, graph paper, compass marks visible."
+  },
+  {
+   "id": "s25",
+   "prompt": "A teacher's comments in red ink on a blank page: \"Good opening. Your second point needs an example. Watch your commas. See me about the ending, I think you have a better one.\""
+  },
+  {
+   "id": "s26",
+   "prompt": "Three pages worth of tiny handwriting squeezed on one cheat-sheet style A5 page: statistics formulas, mean, variance, normal curve, arrows between boxes, black 0.3 mm pen."
+  },
+  {
+   "id": "s27",
+   "prompt": "handwriting on kraft paper gift tag and next to it a full letter, white gel ink, \"for the new house, may the roof hold and the neighbours be odd\""
+  },
+  {
+   "id": "s28",
+   "prompt": "Old looking diary page from a sailor, iron gall ink, slanted script, weather and wind direction every few lines, stains, no modern words."
+  },
+  {
+   "id": "s29",
+   "prompt": "Student's reading log written over several days with different pens: date, pages read, one sentence of thoughts. Seven entries. Lined paper with punched holes."
+  },
+  {
+   "id": "s30",
+   "prompt": "realistic handwritten answer to: Explain why the moon has phases. 8 sentences, sketch of earth moon sun, blue ink, some letters not closed properly like real people write"
+  },
+  {
+   "id": "s31",
+   "prompt": "Shopping list on the back of an envelope, two different people's handwriting, one adds \"NOT the cheap coffee\" underneath."
+  },
+  {
+   "id": "s32",
+   "prompt": "A flat scan at 300 dpi, no shadows, of one page of cursive handwriting in black ink copying this text: \"The clockmaker kept every broken spring in a jar. When asked why, he said that a jar of failures ticks louder than one good watch.\""
+  },
+  {
+   "id": "s33",
+   "prompt": "Programming notes by hand: pseudocode for sorting a list, boxes for the array, arrows showing swaps, pencil, squared paper, one page."
+  },
+  {
+   "id": "s34",
+   "prompt": "Handwritten complaint letter to a landlord, firm but polite, about a leaking radiator, dated and with a made up illegible signature, blue pen on printer paper."
+  },
+  {
+   "id": "s35",
+   "prompt": "picture of a teenager's planner week view filled in by hand, football practice, bio quiz, \"NO PHONE sunday\", doodles of stars, several colours"
+  },
+  {
+   "id": "s36",
+   "prompt": "Philosophy class notes, very bad handwriting, abbreviations, half sentences: \"if everyth. caused -> no blame?? prof says dif. betw. forced + caused\". One coffee ring."
+  },
+  {
+   "id": "s37",
+   "prompt": "A neat handwritten thank-you card to a nurse on the third floor, two short paragraphs, dark green ink, rounded letters."
+  },
+  {
+   "id": "s38",
+   "prompt": "Handwritten multiplication table from 1 to 12 made by a pupil, columns not quite straight, pencil on plain paper, two wrong answers."
+  },
+  {
+   "id": "s39",
+   "prompt": "Create an image of an A4 page: \"Weekly reflection\" at the top, then 150 words by a trainee teacher about a class that would not settle down after lunch, handwritten with a cheap ballpoint that skips."
+  },
+  {
+   "id": "s40",
+   "prompt": "A letter written on graph paper by an engineer to a friend, tiny upright capitals and lower case mixed, explains how he fixed a squeaking door with a pencil."
+  },
+  {
+   "id": "s41",
+   "prompt": "music theory homework done by hand, a stave with notes and under it three lines of handwritten explanation of why the chord wants to resolve"
+  },
+  {
+   "id": "s42",
+   "prompt": "Night photo with phone flash of handwritten notes taped to a fridge: rota for dishes, four names Ana, Lev, Jo, Mika, arrows showing swaps."
+  },
+  {
+   "id": "s43",
+   "prompt": "Page from a field notebook: birds seen at the marsh, times, wind, a quick pencil drawing of a wading bird, rain drops blurred some of the ink."
+  },
+  {
+   "id": "s44",
+   "prompt": "write in human handwriting on lined paper: \"In conclusion, the evidence shows that cities with trees along the streets are cooler by several degrees, and that the difference is largest at night.\""
+  },
+  {
+   "id": "s45",
+   "prompt": "Economics exam, handwritten, student compares two ways of taxing petrol, a paragraph for and a paragraph against, then a rushed conclusion with letters getting larger."
+  },
+  {
+   "id": "s46",
+   "prompt": "A father's lunchbox note in block letters: \"You have a spare sock in the front pocket. Do not ask how I know. Love, Dad.\""
+  },
+  {
+   "id": "s47",
+   "prompt": "Handwritten Latin verb table, amo amas amat, student added memory tricks in the margin, violet ink, old school exercise book."
+  },
+  {
+   "id": "s48",
+   "prompt": "scan of handwritten calculus: integrate x times e to the x by parts, every line shown, answer checked by differentiating, black pen, a line struck through"
+  },
+  {
+   "id": "s49",
+   "prompt": "Interview notes by a journalist, shorthand mixed with normal words, quotes in quotation marks, arrows, dated at top, reporter pad with top spiral."
+  },
+  {
+   "id": "s50",
+   "prompt": "Bitte ein Foto von einer handgeschriebenen Seite: Hausaufgabe ueber Vulkane, acht Saetze, blaue Tinte, liniertes Heft, ein Tintenklecks."
+  },
+  {
+   "id": "s51",
+   "prompt": "A handwritten will-you-be-my-roommate letter, funny, bullet points of good and bad habits, purple pen on lined yellow legal pad."
+  },
+  {
+   "id": "s52",
+   "prompt": "Portrait orientation photo of a single sheet: handwritten summary of a short story about a lighthouse keeper who is afraid of water. 120 words. Medium neat, slants left."
+  },
+  {
+   "id": "s53",
+   "prompt": "Knitting pattern written out by hand by an older person, abbreviations, row numbers, shaky but careful lettering, index card."
+  },
+  {
+   "id": "s54",
+   "prompt": "make it look like real: page of english homework, 10 sentences using the past tense, numbered, pencil, some spelling errors, teacher stamp but no printed text"
+  },
+  {
+   "id": "s55",
+   "prompt": "Handwritten experiment diary of a pupil growing beans: day 1 to day 10, heights in cm, small drawings of the sprout getting taller."
+  },
+  {
+   "id": "s56",
+   "prompt": "a persuasive letter to the mayor about a dangerous crossing near a school, handwritten by a ten year old, date top right, big margins"
+  },
+  {
+   "id": "s57",
+   "prompt": "Two facing pages of an open notebook with handwritten psychology notes on memory: short term, long term, a drawn box model, a question for the tutor circled twice."
+  },
+  {
+   "id": "s58",
+   "prompt": "Handwritten quotation wall: one sheet with the same sentence \"patience is a kind of attention\" practised twelve times in slightly different ways, dip pen."
+  },
+  {
+   "id": "s59",
+   "prompt": "Notes in Portuguese by hand about a bicycle repair, step by step, oily fingerprints, \"apertar devagar, testar, apertar de novo\"."
+  },
+  {
+   "id": "s60",
+   "prompt": "Doctor-like scribble but it is a gardening plan: beds A to D, what to plant when, crossed out plans, pencil and pen mixed."
+  },
+  {
+   "id": "s61",
+   "prompt": "Photograph at an angle: math notebook lying on a bed, handwritten proof that the square root of 2 is not a fraction, one page, soft daylight."
+  },
+  {
+   "id": "s62",
+   "prompt": "handwritten speech cards for a wedding toast, three cards on a table, large letters, words underlined where to pause"
+  },
+  {
+   "id": "s63",
+   "prompt": "A page where the pen runs out halfway and the writer continues in pencil, a story about finding a key that fits nothing in the house."
+  },
+  {
+   "id": "s64",
+   "prompt": "Scanned worksheet answers without the worksheet: numbers 1 to 8, short handwritten answers about the layers of the earth, blue erasable pen."
+  },
+  {
+   "id": "s65",
+   "prompt": "Handwritten translation exercise: English sentences on odd lines, Italian on even lines, corrections in another colour, about ordering food and missing trains."
+  },
+  {
+   "id": "s66",
+   "prompt": "An unsent letter: \"I practised saying this on the stairs. By the fourth floor it sounded true, by the fifth it sounded like you.\" black ink, unruled paper, folded in three"
+  },
+  {
+   "id": "s67",
+   "prompt": "computer science student handwriting truth table for (A and not B) or C, eight rows, then a simplified expression, light grey pencil hard to read"
+  },
+  {
+   "id": "s68",
+   "prompt": "A page from a cook's notebook in a restaurant kitchen: prep list with quantities, ticks next to finished items, marker, water damage at the bottom."
+  },
+  {
+   "id": "s69",
+   "prompt": "Clean digital looking tablet handwriting, white background, dark stroke, notes about cell division with five labelled circles, as if written with a stylus."
+  },
+  {
+   "id": "s70",
+   "prompt": "Handwritten minutes of a chess club: who won, who forgot the clock, the biscuit budget, signed by nobody, blue pen, lined paper, slightly tilted scan."
+  },
+  {
+   "id": "s71",
+   "prompt": "A love note in tiny cursive on a train ticket sized paper scrap and the same writer's longer letter behind it, both readable."
+  },
+  {
+   "id": "s72",
+   "prompt": "give me a handwritten geography essay page on why people live near volcanoes, realistic student, not too perfect, phone photo with shadow of a hand"
+  },
+  {
+   "id": "s73",
+   "prompt": "Handwritten table of irregular verbs, three columns, lines drawn by hand and not straight, ink colour changes in the middle."
+  },
+  {
+   "id": "s74",
+   "prompt": "A page of a novel draft by hand with many corrections, arrows moving whole sentences, set in a village where the church bell rings thirteen times."
+  },
+  {
+   "id": "s75",
+   "prompt": "Handwritten IT helpdesk notes: ticket times, short descriptions of problems, \"user had it upside down\", messy, ballpoint on recycled grey paper."
+  },
+  {
+   "id": "s76",
+   "prompt": "Black and white photocopy of a handwritten page: instructions for looking after a parrot for a week, numbered list, warnings underlined."
+  },
+  {
+   "id": "s77",
+   "prompt": "Arithmetic test of a second grader, 16 sums in pencil, reversed number 3 and 7 in places, smiley drawn at the end."
+  },
+  {
+   "id": "s78",
+   "prompt": "Law student's case notes handwritten on lined paper: facts, issue, decision, reason, made-up case about a borrowed ladder, two ink colours."
+  },
+  {
+   "id": "s79",
+   "prompt": "A quiet letter to a future self, one full page, mid-blue ink, even handwriting, right margin ragged, no title, the last line runs up the side of the page because there was no more room."
+  },
+  {
+   "id": "s80",
+   "prompt": "handwritten packing list for a week of hiking + weights in grams, sum at the bottom is wrong and corrected, waterproof notebook with grid, photo in a tent with headlamp light"
+  }
+ ]
+}
