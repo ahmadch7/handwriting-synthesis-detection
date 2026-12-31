@@ -14,7 +14,7 @@ ITEM 18: YOU WERE RIGHT, AND IT WAS WORSE THAN IT LOOKED
   page_lines(page, twin=copy, twins={}) does it. Without twin nothing changes: V9's lines are the same as on main in 84 of 84 cases.
 
 PART C: WHAT IS LEFT OF THE TRACE (four small decoders of my own, NOT real ones)
-  Best case, all decoders known, AUC per page:       raw 0.99     JPEG 75 0.90     as sent by chat 0.85     after degrade() 0.73
+  Best case, all decoders known, AUC per page:       raw 0.98     JPEG 75 0.90     as sent by chat 0.85     after degrade() 0.73
   By my rule the trace is left as sent by chat and not after degrade().
 
 THE FINDING THAT MATTERS: SUCH A READER IS A BLUR METER, AND THERE IS A CURE
