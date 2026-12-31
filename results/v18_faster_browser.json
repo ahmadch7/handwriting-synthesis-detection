@@ -342,5 +342,108 @@
    "2 lines at most 3 grey levels apart, 95% of lines": true,
    "3 V9's lines unchanged on every page": true
   }
+ },
+ "quiet_timing_all_four_steps": {
+  "pages": 168,
+  "untouched": 168,
+  "tabs": 1,
+  "runs": 2,
+  "ways": {
+   "v18": {
+    "byte_for_byte": 168,
+    "old_ms_50_95_max": [
+     11172,
+     29557,
+     32542
+    ],
+    "new_ms_50_95_max": [
+     1400,
+     4898,
+     5218
+    ],
+    "median_ratio": 0.125,
+    "slowest_ratio": 0.16,
+    "worst_page_ratio": 0.471
+   }
+  },
+  "by_kind": {
+   "scan": {
+    "setting": "v18",
+    "old_ms_50_max": [
+     11357,
+     20450
+    ],
+    "new_ms_50_max": [
+     1424,
+     3859
+    ]
+   },
+   "degrade": {
+    "setting": "v18",
+    "old_ms_50_max": [
+     3224,
+     9659
+    ],
+    "new_ms_50_max": [
+     719,
+     2560
+    ]
+   },
+   "photo": {
+    "setting": "v18",
+    "old_ms_50_max": [
+     3054,
+     14340
+    ],
+    "new_ms_50_max": [
+     951,
+     3432
+    ]
+   },
+   "squared": {
+    "setting": "v18",
+    "old_ms_50_max": [
+     11386,
+     20678
+    ],
+    "new_ms_50_max": [
+     1405,
+     4363
+    ]
+   },
+   "faint": {
+    "setting": "v18",
+    "old_ms_50_max": [
+     28293,
+     32542
+    ],
+    "new_ms_50_max": [
+     4294,
+     5218
+    ]
+   },
+   "holes": {
+    "setting": "v18",
+    "old_ms_50_max": [
+     11249,
+     18487
+    ],
+    "new_ms_50_max": [
+     1408,
+     4098
+    ]
+   },
+   "empty_photo": {
+    "setting": "v18",
+    "old_ms_50_max": [
+     5149,
+     15631
+    ],
+    "new_ms_50_max": [
+     782,
+     4134
+    ]
+   }
+  }
  }
 }
