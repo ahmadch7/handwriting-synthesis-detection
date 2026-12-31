@@ -1,0 +1,298 @@
+{
+ "limit": 0.27,
+ "people": 175,
+ "all_captures": {
+  "pages": 2975,
+  "judged_before": 1790,
+  "called_ai_before": 80,
+  "people_before": 36,
+  "loses_verdict": 1167,
+  "called_ai_after": 2,
+  "people_after": 2,
+  "loses_verdict_at_0.24": 938,
+  "called_ai_after_at_0.24": 5,
+  "sharpness_5_50_95": [
+   0.121,
+   0.235,
+   0.41
+  ]
+ },
+ "captures": {
+  "as is": {
+   "pages": 175,
+   "judged_before": 175,
+   "called_ai_before": 0,
+   "people_before": 0,
+   "loses_verdict": 3,
+   "called_ai_after": 0,
+   "people_after": 0,
+   "loses_verdict_at_0.24": 1,
+   "called_ai_after_at_0.24": 0,
+   "sharpness_5_50_95": [
+    0.299,
+    0.397,
+    0.491
+   ]
+  },
+  "gauss 1": {
+   "pages": 175,
+   "judged_before": 167,
+   "called_ai_before": 0,
+   "people_before": 0,
+   "loses_verdict": 57,
+   "called_ai_after": 0,
+   "people_after": 0,
+   "loses_verdict_at_0.24": 21,
+   "called_ai_after_at_0.24": 0,
+   "sharpness_5_50_95": [
+    0.211,
+    0.289,
+    0.372
+   ]
+  },
+  "gauss 1.5": {
+   "pages": 175,
+   "judged_before": 134,
+   "called_ai_before": 2,
+   "people_before": 2,
+   "loses_verdict": 113,
+   "called_ai_after": 0,
+   "people_after": 0,
+   "loses_verdict_at_0.24": 85,
+   "called_ai_after_at_0.24": 1,
+   "sharpness_5_50_95": [
+    0.15,
+    0.223,
+    0.312
+   ]
+  },
+  "gauss 2": {
+   "pages": 175,
+   "judged_before": 82,
+   "called_ai_before": 21,
+   "people_before": 21,
+   "loses_verdict": 81,
+   "called_ai_after": 0,
+   "people_after": 0,
+   "loses_verdict_at_0.24": 77,
+   "called_ai_after_at_0.24": 1,
+   "sharpness_5_50_95": [
+    0.12,
+    0.155,
+    0.242
+   ]
+  },
+  "gauss 2.5": {
+   "pages": 175,
+   "judged_before": 38,
+   "called_ai_before": 16,
+   "people_before": 16,
+   "loses_verdict": 38,
+   "called_ai_after": 0,
+   "people_after": 0,
+   "loses_verdict_at_0.24": 38,
+   "called_ai_after_at_0.24": 0,
+   "sharpness_5_50_95": [
+    0.083,
+    0.122,
+    0.177
+   ]
+  },
+  "gauss 3": {
+   "pages": 175,
+   "judged_before": 12,
+   "called_ai_before": 4,
+   "people_before": 4,
+   "loses_verdict": 12,
+   "called_ai_after": 0,
+   "people_after": 0,
+   "loses_verdict_at_0.24": 12,
+   "called_ai_after_at_0.24": 0,
+   "sharpness_5_50_95": [
+    0.068,
+    0.102,
+    0.153
+   ]
+  },
+  "disk 2": {
+   "pages": 175,
+   "judged_before": 166,
+   "called_ai_before": 0,
+   "people_before": 0,
+   "loses_verdict": 84,
+   "called_ai_after": 0,
+   "people_after": 0,
+   "loses_verdict_at_0.24": 47,
+   "called_ai_after_at_0.24": 0,
+   "sharpness_5_50_95": [
+    0.193,
+    0.269,
+    0.354
+   ]
+  },
+  "disk 3": {
+   "pages": 175,
+   "judged_before": 122,
+   "called_ai_before": 3,
+   "people_before": 3,
+   "loses_verdict": 113,
+   "called_ai_after": 0,
+   "people_after": 0,
+   "loses_verdict_at_0.24": 104,
+   "called_ai_after_at_0.24": 1,
+   "sharpness_5_50_95": [
+    0.133,
+    0.195,
+    0.282
+   ]
+  },
+  "disk 4": {
+   "pages": 175,
+   "judged_before": 69,
+   "called_ai_before": 21,
+   "people_before": 21,
+   "loses_verdict": 69,
+   "called_ai_after": 0,
+   "people_after": 0,
+   "loses_verdict_at_0.24": 68,
+   "called_ai_after_at_0.24": 0,
+   "sharpness_5_50_95": [
+    0.101,
+    0.143,
+    0.216
+   ]
+  },
+  "motion 5": {
+   "pages": 175,
+   "judged_before": 167,
+   "called_ai_before": 0,
+   "people_before": 0,
+   "loses_verdict": 96,
+   "called_ai_after": 0,
+   "people_after": 0,
+   "loses_verdict_at_0.24": 52,
+   "called_ai_after_at_0.24": 0,
+   "sharpness_5_50_95": [
+    0.182,
+    0.265,
+    0.364
+   ]
+  },
+  "motion 9": {
+   "pages": 175,
+   "judged_before": 131,
+   "called_ai_before": 4,
+   "people_before": 4,
+   "loses_verdict": 117,
+   "called_ai_after": 2,
+   "people_after": 2,
+   "loses_verdict_at_0.24": 112,
+   "called_ai_after_at_0.24": 2,
+   "sharpness_5_50_95": [
+    0.108,
+    0.188,
+    0.297
+   ]
+  },
+  "noisy 2": {
+   "pages": 175,
+   "judged_before": 83,
+   "called_ai_before": 0,
+   "people_before": 0,
+   "loses_verdict": 82,
+   "called_ai_after": 0,
+   "people_after": 0,
+   "loses_verdict_at_0.24": 77,
+   "called_ai_after_at_0.24": 0,
+   "sharpness_5_50_95": [
+    0.118,
+    0.158,
+    0.241
+   ]
+  },
+  "half": {
+   "pages": 175,
+   "judged_before": 141,
+   "called_ai_before": 0,
+   "people_before": 0,
+   "loses_verdict": 69,
+   "called_ai_after": 0,
+   "people_after": 0,
+   "loses_verdict_at_0.24": 41,
+   "called_ai_after_at_0.24": 0,
+   "sharpness_5_50_95": [
+    0.182,
+    0.271,
+    0.355
+   ]
+  },
+  "half 1": {
+   "pages": 175,
+   "judged_before": 36,
+   "called_ai_before": 1,
+   "people_before": 1,
+   "loses_verdict": 36,
+   "called_ai_after": 0,
+   "people_after": 0,
+   "loses_verdict_at_0.24": 35,
+   "called_ai_after_at_0.24": 0,
+   "sharpness_5_50_95": [
+    0.121,
+    0.157,
+    0.224
+   ]
+  },
+  "phone": {
+   "pages": 175,
+   "judged_before": 144,
+   "called_ai_before": 0,
+   "people_before": 0,
+   "loses_verdict": 81,
+   "called_ai_after": 0,
+   "people_after": 0,
+   "loses_verdict_at_0.24": 58,
+   "called_ai_after_at_0.24": 0,
+   "sharpness_5_50_95": [
+    0.15,
+    0.261,
+    0.362
+   ]
+  },
+  "phone 1": {
+   "pages": 175,
+   "judged_before": 86,
+   "called_ai_before": 4,
+   "people_before": 4,
+   "loses_verdict": 79,
+   "called_ai_after": 0,
+   "people_after": 0,
+   "loses_verdict_at_0.24": 74,
+   "called_ai_after_at_0.24": 0,
+   "sharpness_5_50_95": [
+    0.11,
+    0.179,
+    0.279
+   ]
+  },
+  "phone 1.5": {
+   "pages": 175,
+   "judged_before": 37,
+   "called_ai_before": 4,
+   "people_before": 4,
+   "loses_verdict": 37,
+   "called_ai_after": 0,
+   "people_after": 0,
+   "loses_verdict_at_0.24": 36,
+   "called_ai_after_at_0.24": 0,
+   "sharpness_5_50_95": [
+    0.092,
+    0.14,
+    0.219
+   ]
+  }
+ },
+ "rule": {
+  "1 at most 1% of sharp pages lose their verdict": false,
+  "2 no person called AI, in any capture": false
+ }
+}
