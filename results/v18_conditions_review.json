@@ -1,0 +1,191 @@
+{
+ "pages": 96,
+ "fonts": 12,
+ "note": "drawn with fonts, not handwriting",
+ "table": {
+  "as is | V9": {
+   "scan": {
+    "4_lines": 96,
+    "lines": 1558,
+    "true": 1636,
+    "width_px": 1939771
+   },
+   "AI size": {
+    "4_lines": 95,
+    "lines": 1558,
+    "true": 1636,
+    "width_px": 1754966
+   }
+  },
+  "as is | V9 + second try": {
+   "scan": {
+    "4_lines": 96,
+    "lines": 1558,
+    "true": 1636,
+    "width_px": 1939771
+   },
+   "AI size": {
+    "4_lines": 96,
+    "lines": 1576,
+    "true": 1636,
+    "width_px": 1771742
+   }
+  },
+  "as is | V18": {
+   "scan": {
+    "4_lines": 96,
+    "lines": 1557,
+    "true": 1636,
+    "width_px": 2102499
+   },
+   "AI size": {
+    "4_lines": 96,
+    "lines": 1576,
+    "true": 1636,
+    "width_px": 1935193
+   }
+  },
+  "recapture | V9": {
+   "scan": {
+    "4_lines": 95,
+    "lines": 1550,
+    "true": 1636,
+    "width_px": 1796432
+   },
+   "AI size": {
+    "4_lines": 95,
+    "lines": 1576,
+    "true": 1636,
+    "width_px": 1800561
+   }
+  },
+  "recapture | V9 + second try": {
+   "scan": {
+    "4_lines": 96,
+    "lines": 1568,
+    "true": 1636,
+    "width_px": 1813507
+   },
+   "AI size": {
+    "4_lines": 96,
+    "lines": 1594,
+    "true": 1636,
+    "width_px": 1817335
+   }
+  },
+  "recapture | V18": {
+   "scan": {
+    "4_lines": 96,
+    "lines": 1565,
+    "true": 1636,
+    "width_px": 1966524
+   },
+   "AI size": {
+    "4_lines": 96,
+    "lines": 1592,
+    "true": 1636,
+    "width_px": 1976508
+   }
+  },
+  "degrade | V9": {
+   "scan": {
+    "4_lines": 95,
+    "lines": 1548,
+    "true": 1636,
+    "width_px": 1815400
+   },
+   "AI size": {
+    "4_lines": 95,
+    "lines": 1547,
+    "true": 1636,
+    "width_px": 1860451
+   }
+  },
+  "degrade | V9 + second try": {
+   "scan": {
+    "4_lines": 96,
+    "lines": 1566,
+    "true": 1636,
+    "width_px": 1833112
+   },
+   "AI size": {
+    "4_lines": 96,
+    "lines": 1565,
+    "true": 1636,
+    "width_px": 1878160
+   }
+  },
+  "degrade | V18": {
+   "scan": {
+    "4_lines": 96,
+    "lines": 1567,
+    "true": 1636,
+    "width_px": 2003246
+   },
+   "AI size": {
+    "4_lines": 96,
+    "lines": 1566,
+    "true": 1636,
+    "width_px": 2051546
+   }
+  },
+  "photo | V9": {
+   "scan": {
+    "4_lines": 94,
+    "lines": 1509,
+    "true": 1636,
+    "width_px": 1700223
+   },
+   "AI size": {
+    "4_lines": 93,
+    "lines": 1504,
+    "true": 1636,
+    "width_px": 1718459
+   }
+  },
+  "photo | V9 + second try": {
+   "scan": {
+    "4_lines": 96,
+    "lines": 1544,
+    "true": 1636,
+    "width_px": 1723947
+   },
+   "AI size": {
+    "4_lines": 96,
+    "lines": 1557,
+    "true": 1636,
+    "width_px": 1759070
+   }
+  },
+  "photo | V18": {
+   "scan": {
+    "4_lines": 96,
+    "lines": 1534,
+    "true": 1636,
+    "width_px": 1788521
+   },
+   "AI size": {
+    "4_lines": 96,
+    "lines": 1549,
+    "true": 1636,
+    "width_px": 1831147
+   }
+  }
+ },
+ "size_from_sharpness_auc": {
+  "as is | V9": 0.819,
+  "as is | V9 + second try": 0.816,
+  "as is | V18": 0.823,
+  "recapture | V9": 0.663,
+  "recapture | V9 + second try": 0.66,
+  "recapture | V18": 0.662,
+  "degrade | V9": 0.627,
+  "degrade | V9 + second try": 0.625,
+  "degrade | V18": 0.627,
+  "photo | V9": 0.595,
+  "photo | V9 + second try": 0.589,
+  "photo | V18": 0.586,
+  "training mix of arm now": 0.726,
+  "training mix of arm conditions": 0.602
+ }
+}

@@ -1,0 +1,87 @@
+V18 CLOUD, TASK O: REVIEW OF THE PHOTO-CONDITION TEST, WRITTEN BEFORE ITS RESULT WAS KNOWN
+December 31, 2026 (Toronto). Cloud Claude, new session. Anonymous. Branch claude/affectionate-meitner-gk7x3e.
+
+WHAT I SAW AND DID NOT SEE
+OneDrive is not connected to this session. NOT read: V18_Conditions_Test_Plan.txt, V18_Conditions_Test_Script.txt, V18_Tasks_for_cloud_Claude.txt.
+I did NOT see the test script. This reviews the design as described in the owner's brief, with v18_degrade.py, v18_photo.py, v10_build.py,
+v11_build.py and src/ on this branch. Points marked (check) depend on the script. I have seen no status, handoff or result file.
+Measured here: scripts/v18_conditions_review.py on 96 pages DRAWN with 12 open handwriting fonts (not handwriting; for line counts and sharpness
+only), numbers in results/v18_conditions_review.json. No reader was trained.
+
+IN SHORT
+The design is honest about its rules, and rule 2 protects against the worst mistake. But rule 1 leans towards arm "conditions" for two reasons that
+have nothing to do with learning AI handwriting: the two arms cut lines with different cutters (point 1), and two of the three judged forms are
+exactly what arm "conditions" trained on (point 2). So a "yes" on rule 1 proves less than it seems. A "no" on rule 1 is strong.
+Nothing here asks for a change of the rules. Print the extra numbers below next to them, and fix how you read them before you look.
+
+FAVOURS ARM "CONDITIONS"
+1. TWO THINGS CHANGE AT ONCE: CONDITIONS AND CUTTER. This is the biggest problem.
+   After degrade(), V9's cutter gives 4 lines on 54% of human pages, the new cutter on 99% (Task G, 175 people). A page without 4 lines counts as
+   missed. Example: two readers of the SAME skill, both catching 40% of the pages they can read, and V9's cutter reading about half of the two
+   treated forms. Then "now" gets about 27% over all forms and "conditions" about 40%: a gain of 13 points, rule 1 passed, nothing learned.
+   How large it is on AI pages I cannot say. On my drawn pages it was nearly zero (V9's cutter: 95 of 96 after degrade, 93 of 96 after photo), so
+   dark, tidy pages hardly suffer. Thin or pale AI writing will.
+   PRINT: every reader with BOTH cutters (2 x 2 table). No training needed. Also the number of pages without 4 lines, per arm, group and form.
+   READ: if arm "now" with the new cutter closes most of the gap, the gain comes from the cutter. Then the finding is "use the new line
+   steps", not "train on conditions". Give also the catch on pages that BOTH cutters can read.
+2. TWO OF THREE FORMS ARE THE TRAINING CONDITIONS OF ONE ARM. "Conditions" trained on degrade() and photo() with the same ranges. "Now" trained on
+   recapture(), and recapture is not one of the judged forms. Rule 1 averages over all forms, so +15 points on each treated form and 0 on
+   pages as they are gives +10 and passes. Rule 2 also passes. That would say "robust against our own simulation", not "sees unseen tools".
+   PRINT: the gain per form, and a fourth form that neither arm trained on (the capture chain of v8_build.py or sim_rephoto.py).
+   READ: call it a gain on unseen tools only if pages as they are gain too, or if the fourth form does.
+3. REAL PHONE PHOTOS GET PHOTOGRAPHED TWICE. A real practice page that is already a phone photo goes through photo() again: second desk, second
+   blur. AI pages are clean files and get it once. Those doubled real pages are extreme, and extreme real pages set the limit. "Conditions" trained on
+   doubled pages, "now" never saw one. PRINT the limit with these pages left out, and how many of the top 5 real pages of each form are phone photos.
+
+FAVOURS ARM "NOW"
+4. PICTURE SIZE STILL GIVES THE CLASS AWAY. recapture() never enlarges: a 1,024 pixel AI page stays about as it is, a 3,300 pixel scan shrinks to 900 to
+   1,700. The as-is copy keeps the full difference. On drawn pages, the SAME page in both sizes: how well does stroke sharpness alone tell
+   the sizes apart (50% = coin flip)?   as is 82%   recapture 66%   degrade 63%   photo 59%   all copies of "now" 73%   of "conditions" 60%
+   On pages as they are "now" may use this shortcut, and it helps there: AI pages really are smaller. It can lift "now" in rule 2 without being
+   skill. The same shortcut raises its limit on treated pages, where real pages turn soft as well.
+   READ: if "now" wins only as-is and only on real SCANS, suspect size. Print the catch against real pages of similar pixel size.
+5. "CONDITIONS" NEVER SEES A PAGE AS IT IS (my side's own advice, Task K), yet rule 2 judges exactly that form. A small loss there is expected
+   and does not show that conditions are harmful. That is what the mix is for.
+6. OLDER LINE DATA IS NOT TOUCHED. V11's build starts from more than 38,000 finished lines; new pages add far fewer (check the counts). So conditions reach only
+   a small part of the training. This pulls both arms together and makes 10 points harder to reach.
+   There is also a possible new shortcut: in "conditions" every new page line is treated and every old line is clean. If new pages have another
+   real-to-AI ratio than old lines, "clean" or "treated" itself tells the class. PRINT a table: real / AI by old / new, in lines and in steps. READ: if
+   the two ratios differ by more than a factor of 1.5, a loss of "conditions" may come from this and not from the idea.
+
+CAN GO EITHER WAY
+7. HOW THE LIMIT IS SET (check). One limit per reader over all forms is how the product works. One limit per form flatters both. With one
+   common limit, a bad form pushes the limit up and lowers the catch on pages as they are, mostly for "now", so rule 2 becomes easy for "conditions".
+   Print both ways. The decision follows whatever the committed plan says.
+   Pages without 4 lines also leave the REAL side. V9's cutter drops the palest real pages, which are the likeliest false alarms, so its
+   limit is set on easier pages. PRINT how many real pages each limit stands on, per form. Both arms need the same count, or the same pages.
+8. NUMBER OF LINES AND STEPS. Three copies each is fair for pages, not for lines. V9's cutter drops marks at both page edges: on drawn pages after
+   degrade it kept 8% less line width. On human pages it can lose whole pages. More lines mean more steps if rounds are fixed.
+   PRINT lines per class and total steps per arm. Fair is: same steps, same share of real and AI per batch, same cap of lines per page.
+9. BEST ROUND (check). src/hwsd/detector/train.py keeps the round with the best validation AUC. If validation lines come from each arm's own cutter and
+   conditions, the arms choose by different yardsticks. Use the last round for all 8 readers.
+10. SMALL PAGES. degrade() and photo() leave a trace of the size on pages under 1,024 pixels. Web pages are often that small. PRINT how many web pages and
+   practice pages are under 1,024, per class.
+11. SAME PICTURES FOR BOTH ARMS (check). Practice copies must have the same random numbers for both arms, and other ones than training copies.
+
+HOW FAR THE NUMBERS CARRY
+12. FOUR GROUPS ARE NOT FOUR TOOLS. In run A the reader still trains on FLUX.2, a sister of FLUX.1. In run B it trains on FLUX.1, a sister of
+   FLUX.2. Web FLUX is nearly one collection. Only Z-Image in run B is a stranger, and earlier readers that knew FLUX caught 92% of it.
+   So neither a gain nor a level here says how V18 does on a tool like Gemini, where V17 caught 1 of 39.
+13. ONE FLUX.1 PAGE IS 4.2 POINTS of its group and 1 point of the average (24 pages, a quarter of the weight). Print page counts, and also the gain with
+   all 248 pages weighted the same.
+14. NOISE. A simulation (scripts/v18_conditions_noise.py; the reader noise and 200 or 425 real pages are my assumptions) puts the spread of the average gain at 3 to
+   6 points. Without any true gain, 10 points come up in at most 3 of 100 tests. With a true gain of 10 points the rule passes only about half the
+   time. The true noise is larger, because pages of one collection or one prompt are alike.
+   READ: a pass is probably not luck. A miss with +5 to +9 means "not shown", not "useless". The rule still says: today's way stays.
+
+THREE THINGS THE BRIEF LEAVES OPEN. FIX THEM IN WRITING BEFORE OPENING THE RESULT
+  a. "Worst left-out group under 40% at 1%": of which arm, and as it is or over all forms? Strictest and closest to real use: the arm that is
+     chosen, the lower of "as it is" and "over all forms".
+  b. "A mix is tested once": which mix? My proposal: one copy as it is, one degrade, one photo, all with the new cutter, same steps.
+  c. Is a page without 4 lines a miss in all numbers? The project's rule says yes. Then point 1 decides much, so print both.
+
+IF THE RESULT IS ALREADY COMPUTED WHEN YOU READ THIS
+Keep the decision the rules give. Add the 2 x 2 table (point 1), the gain per form (point 2) and the counts (points 6 to 8). They need no new
+training. If they show that cutter or simulation explains the gain, say so in the same paragraph as the result.
+
+NOT CHECKED: anything in the script itself, the real counts, seeds, limits, and the effect on real or AI pages.
