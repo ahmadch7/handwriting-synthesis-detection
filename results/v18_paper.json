@@ -1,0 +1,254 @@
+{
+ "people": 75,
+ "people_flagged": 0,
+ "plain_pages_identical_to_version_3": "360/360",
+ "same_answer_with_ruling": 0.988,
+ "seconds_one_core": {
+  "median": 0.61,
+  "max": 2.47
+ },
+ "groups": {
+  "person | plain | as is": {
+   "pages": 75,
+   "copied": 0,
+   "varies": 75,
+   "not_judged": 0
+  },
+  "pasted | plain | as is": {
+   "pages": 20,
+   "copied": 20,
+   "varies": 0,
+   "not_judged": 0
+  },
+  "person | plain | phone 1": {
+   "pages": 75,
+   "copied": 0,
+   "varies": 74,
+   "not_judged": 1
+  },
+  "pasted | plain | phone 1": {
+   "pages": 20,
+   "copied": 19,
+   "varies": 0,
+   "not_judged": 1
+  },
+  "person | plain | half size": {
+   "pages": 75,
+   "copied": 0,
+   "varies": 75,
+   "not_judged": 0
+  },
+  "pasted | plain | half size": {
+   "pages": 20,
+   "copied": 20,
+   "varies": 0,
+   "not_judged": 0
+  },
+  "person | lined | as is": {
+   "pages": 75,
+   "copied": 0,
+   "varies": 75,
+   "not_judged": 0
+  },
+  "pasted | lined | as is": {
+   "pages": 20,
+   "copied": 20,
+   "varies": 0,
+   "not_judged": 0
+  },
+  "person | lined | phone 1": {
+   "pages": 75,
+   "copied": 0,
+   "varies": 74,
+   "not_judged": 1
+  },
+  "pasted | lined | phone 1": {
+   "pages": 20,
+   "copied": 18,
+   "varies": 0,
+   "not_judged": 2
+  },
+  "person | lined | half size": {
+   "pages": 75,
+   "copied": 0,
+   "varies": 75,
+   "not_judged": 0
+  },
+  "pasted | lined | half size": {
+   "pages": 20,
+   "copied": 20,
+   "varies": 0,
+   "not_judged": 0
+  },
+  "person | grey grid | as is": {
+   "pages": 75,
+   "copied": 0,
+   "varies": 75,
+   "not_judged": 0
+  },
+  "pasted | grey grid | as is": {
+   "pages": 20,
+   "copied": 20,
+   "varies": 0,
+   "not_judged": 0
+  },
+  "person | grey grid | phone 1": {
+   "pages": 75,
+   "copied": 0,
+   "varies": 75,
+   "not_judged": 0
+  },
+  "pasted | grey grid | phone 1": {
+   "pages": 20,
+   "copied": 19,
+   "varies": 0,
+   "not_judged": 1
+  },
+  "person | grey grid | half size": {
+   "pages": 75,
+   "copied": 0,
+   "varies": 75,
+   "not_judged": 0
+  },
+  "pasted | grey grid | half size": {
+   "pages": 20,
+   "copied": 19,
+   "varies": 0,
+   "not_judged": 1
+  },
+  "person | dark grid | as is": {
+   "pages": 75,
+   "copied": 0,
+   "varies": 72,
+   "not_judged": 3
+  },
+  "pasted | dark grid | as is": {
+   "pages": 20,
+   "copied": 17,
+   "varies": 2,
+   "not_judged": 1
+  },
+  "person | dark grid | phone 1": {
+   "pages": 75,
+   "copied": 0,
+   "varies": 75,
+   "not_judged": 0
+  },
+  "pasted | dark grid | phone 1": {
+   "pages": 20,
+   "copied": 17,
+   "varies": 2,
+   "not_judged": 1
+  },
+  "person | dark grid | half size": {
+   "pages": 75,
+   "copied": 0,
+   "varies": 75,
+   "not_judged": 0
+  },
+  "pasted | dark grid | half size": {
+   "pages": 20,
+   "copied": 16,
+   "varies": 1,
+   "not_judged": 3
+  },
+  "person | broken grid | as is": {
+   "pages": 75,
+   "copied": 0,
+   "varies": 73,
+   "not_judged": 2
+  },
+  "pasted | broken grid | as is": {
+   "pages": 20,
+   "copied": 20,
+   "varies": 0,
+   "not_judged": 0
+  },
+  "person | broken grid | phone 1": {
+   "pages": 75,
+   "copied": 0,
+   "varies": 74,
+   "not_judged": 1
+  },
+  "pasted | broken grid | phone 1": {
+   "pages": 20,
+   "copied": 19,
+   "varies": 0,
+   "not_judged": 1
+  },
+  "person | broken grid | half size": {
+   "pages": 75,
+   "copied": 0,
+   "varies": 75,
+   "not_judged": 0
+  },
+  "pasted | broken grid | half size": {
+   "pages": 20,
+   "copied": 16,
+   "varies": 4,
+   "not_judged": 0
+  },
+  "person | dotted | as is": {
+   "pages": 75,
+   "copied": 0,
+   "varies": 72,
+   "not_judged": 3
+  },
+  "pasted | dotted | as is": {
+   "pages": 20,
+   "copied": 20,
+   "varies": 0,
+   "not_judged": 0
+  },
+  "person | dotted | phone 1": {
+   "pages": 75,
+   "copied": 0,
+   "varies": 74,
+   "not_judged": 1
+  },
+  "pasted | dotted | phone 1": {
+   "pages": 20,
+   "copied": 19,
+   "varies": 0,
+   "not_judged": 1
+  },
+  "person | dotted | half size": {
+   "pages": 75,
+   "copied": 0,
+   "varies": 75,
+   "not_judged": 0
+  },
+  "pasted | dotted | half size": {
+   "pages": 20,
+   "copied": 20,
+   "varies": 0,
+   "not_judged": 0
+  },
+  "person, form | plain | as is": {
+   "pages": 75,
+   "copied": 0,
+   "varies": 67,
+   "not_judged": 8
+  },
+  "person, form | grey grid | as is": {
+   "pages": 75,
+   "copied": 0,
+   "varies": 75,
+   "not_judged": 0
+  },
+  "person, form | lined | as is": {
+   "pages": 75,
+   "copied": 0,
+   "varies": 72,
+   "not_judged": 3
+  }
+ },
+ "rule": {
+  "1 no person flagged on any paper or capture": true,
+  "2a pasted pages found on every paper as is, 95%": false,
+  "2b in photos and half size, dark grid aside, 80%": true,
+  "3 pages without ruling: exactly the numbers of version 3": true,
+  "4 people: same answer with and without ruling on 95% of pages": true,
+  "5 at most 3 seconds a page": true
+ }
+}

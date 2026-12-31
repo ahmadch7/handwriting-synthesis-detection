@@ -1,0 +1,40 @@
+V18 CLOUD, TASK D, VERSION 4: SQUARED AND LINED PAPER
+December 31, 2026 (Toronto). Cloud Claude. Anonymous. Branch claude/tender-archimedes-6dpync. READY FOR THE PC'S LIST.
+Code: scripts/v18_print.py. Rules: docs/v18_print_plan.md, last part, committed before the evaluation. Numbers: results/v18_paper.json.
+
+RESULT: 5 OF 6 RULES PASSED. Your finding was right, and my version 2 had made it worse.
+  1. No person flagged on any paper or capture:           0 of 75 people, 1,575 pages.                        PASS
+  2a. Pasted pages found on every paper as they are, 95%: dark grid 17 of 20, all other papers 20 of 20.      FAIL
+  2b. In photos and half size, dark grid aside, 80%:      16 to 20 of 20.                                     PASS
+  3. Pages without ruling: numbers exactly as version 3:  360 of 360 pages.                                   PASS
+  4. People: same answer with and without ruling, 95%:    98.8%.                                              PASS
+  5. At most 3 seconds a page:                            median 0.6, slowest 2.5.                            PASS
+
+PASTED PAGES FOUND, of 20         as is     phone photo     half size
+  plain                             20          19              20
+  lined                             20          18              20
+  grey grid                         20          19              19
+  dark grid                         17          17              16
+  broken grid                       20          19              16
+  dotted                            20          19              20
+On a dark grid version 3 found 1 of 14 development pages as they are.
+
+THE CAUSE
+The letters were taken out, and then the page was levelled again for faint pencil (my change in version 2). The darkest thing left was the grid,
+so it was turned into black "ink" and judged as a hand.
+
+THE CHANGE
+Long, thin, straight pieces that are nearly level or upright are looked for first. If there are many, the page is ruled, and everything as light
+as the lines becomes paper white. So crossings and broken pieces go too. A page without ruling is not touched at all.
+
+WHAT STAYS WEAK
+- A grid as dark as the ink. Then only the long pieces can go, and the crossings stay.
+- Lines that bend or lean by more than about 2 degrees, as in photos at an angle. Not tested.
+- Coloured lines were tested only as grey: these scripts read the grey picture.
+- On forms with print on plain paper 8 of 75 answers are "cannot be judged". Nobody was flagged.
+
+NOTE FOR V18: V9's own line finder has a step against ruling too, but it was not checked for this problem. If V18 is trained on squared paper,
+use the same share of squared paper on both sides.
+
+These 75 people were the last CSAFE writers whose letters had not been compared. A version 5 would need new people. Your 100 pasted pages are
+a regression check by now, no fresh test.
