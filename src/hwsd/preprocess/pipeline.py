@@ -99,8 +99,91 @@ def drop_binding_holes(ink: np.ndarray, min_count: int = 12) -> np.ndarray:
     return out
 
 
-def binarize(img: np.ndarray) -> np.ndarray:
+def find_holes(ink: np.ndarray, min_count: int = 8) -> list[tuple[float, float, float, float]]:
+    """Boxes (x0, y0, x1, y1) of real binding or punched holes. ink: 1 = ink, 0 = paper.
+
+    drop_binding_holes() only asks for 12 small marks near an edge, which the first and last letters of a full page
+    are too. Holes made by a machine are also solid, of one size, on one straight line and evenly spaced:
+      - a binding: at least min_count of them, over at least 30% of the page height;
+      - a ring binder: 2 to 7 large round ones on one line, solid, well above letter size."""
+    h, w = ink.shape
+    n, lab, st, cen = cv2.connectedComponentsWithStats(ink, connectivity=8)
+    if n < 3:
+        return []
+    bw, bh, cx, cy = st[:, 2].astype(float), st[:, 3].astype(float), cen[:, 0], cen[:, 1]
+    margin = (cx < 0.15 * w) | (cx > 0.85 * w)
+    ok = margin & (bw >= 6) & (bh >= 6) & (bw < 0.06 * w) & (bh < 0.06 * h) & (bw < 3.2 * bh) & (bh < 3.2 * bw)
+    ok[0] = False
+    solid, circle = np.zeros(n), np.zeros(n)
+    for i in np.where(ok)[0]:
+        x0, y0, ww, hh = st[i, :4]
+        c = max(cv2.findContours((lab[y0:y0 + hh, x0:x0 + ww] == i).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0], key=len)
+        hull = cv2.contourArea(cv2.convexHull(c))
+        solid[i] = st[i, 4] / max(hull + len(c) / 2, 1)          # letters are thin strokes: well below 0.8
+        circle[i] = st[i, 4] / (np.pi / 4 * ww * hh)
+    cand = np.where(ok & (solid > 0.78))[0]
+    letters = float(np.median(bh[1:][bh[1:] >= 8])) if (bh[1:] >= 8).any() else 0.0
+    out = []
+    for side in (cx[cand] < 0.5 * w, cx[cand] >= 0.5 * w):
+        left = list(cand[side])
+        while len(left) >= 2:
+            best = []
+            for i in left:                                        # all of the size of this one ...
+                same = np.array([j for j in left if abs(bw[j] - bw[i]) <= 0.25 * bw[i] + 1 and abs(bh[j] - bh[i]) <= 0.25 * bh[i] + 1])
+                if len(same) <= len(best) or len(same) < 2:
+                    continue
+                for j in same[abs(cy[same] - cy[i]) > 0.1 * h]:   # ... on a nearly upright line through it
+                    k = (cx[j] - cx[i]) / (cy[j] - cy[i])
+                    if abs(k) < 0.2:
+                        on = same[abs(cx[same] - cx[i] - k * (cy[same] - cy[i])) < 0.2 * bw[i] + 1]
+                        if len(on) > len(best):
+                            best = on
+            if len(best) < 2:
+                break
+            y = np.sort(cy[best])
+            gap = np.diff(y)
+            pitch = float(np.median(gap))
+            steps = gap / pitch
+            even = float(np.mean(abs(steps - np.maximum(np.round(steps), 1)) < 0.12))      # a missing hole is a gap of two steps
+            big = float(np.median(bh[best])) > 1.25 * letters and float(np.median(circle[best])) > 0.85 and abs(np.median(bw[best] / bh[best]) - 1) < 0.2
+            if (len(best) >= min_count and np.ptp(y) > 0.3 * h and even >= 0.8) or (2 <= len(best) <= 7 and big and np.ptp(y) > 0.2 * h):
+                k, a = np.polyfit(cy[best], cx[best], 1)
+                rx, ry = 0.7 * float(np.median(bw[best])) + 2, 0.7 * float(np.median(bh[best])) + 2
+                ys = list(cy[best])
+                if len(best) >= min_count:                        # holes that were torn or broke into pieces
+                    ys += [y[i] + s * gap[i] / round(steps[i]) for i in range(len(gap)) for s in range(1, int(round(steps[i])))]
+                    ys += [y[0] - pitch, y[-1] + pitch]
+                out += [(a + k * v - rx, v - ry, a + k * v + rx, v + ry) for v in ys]
+            left = [i for i in left if i not in set(best)]
+    return out
+
+
+def drop_real_holes(ink: np.ndarray) -> np.ndarray:
+    """Remove the holes of find_holes(); every other mark at the page edge stays."""
+    box = find_holes(ink)
+    if not box:
+        return ink
+    n, lab, st, _ = cv2.connectedComponentsWithStats(ink, connectivity=8)
+    x, y, w, h = st[:, 0], st[:, 1], st[:, 2], st[:, 3]
+    drop = np.zeros(n, bool)
+    for x0, y0, x1, y1 in box:
+        drop |= (np.minimum(x + w, x1) - np.maximum(x, x0) >= 0.8 * w) & (np.minimum(y + h, y1) - np.maximum(y, y0) >= 0.8 * h)
+    drop[0] = False
+    out = ink.copy()
+    out[drop[lab]] = 0
+    for x0, y0, x1, y1 in box:                # a hole that touches the writing: take out only its solid area
+        cx, cy, rx, ry = (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2.8, (y1 - y0) / 2.8
+        a, b, c, d = max(int(cx - rx), 0), int(cx + rx) + 1, max(int(cy - ry), 0), int(cy + ry) + 1
+        if out[c:d, a:b].size and out[c:d, a:b].mean() > 0.6:
+            out[max(c - 3, 0):d + 3, max(a - 3, 0):b + 3] = 0
+    return out
+
+
+def binarize(img: np.ndarray, real_holes: bool = False) -> np.ndarray:
     """Ink -> 0, paper -> 255.
+
+    real_holes=True (for V18, off by default) uses drop_real_holes(), which keeps the letters at the page edges. V9 was
+    tested with drop_binding_holes() and must keep it.
 
     Why not cv2.adaptiveThreshold: it marks anything locally darker than its
     neighbours as ink, which includes light-grey iPad grid lines and blue notebook
@@ -111,7 +194,7 @@ def binarize(img: np.ndarray) -> np.ndarray:
     """
     gray = cv2.medianBlur(to_gray(img), 3)  # kill sensor speckle, keep stroke edges
     ink = (flatten_illumination(gray) < INK_THRESHOLD).astype(np.uint8)
-    ink = drop_binding_holes(drop_junk_components(remove_rules(ink)))
+    ink = (drop_real_holes if real_holes else drop_binding_holes)(drop_junk_components(remove_rules(ink)))
     return np.where(ink > 0, 0, 255).astype(np.uint8)
 
 
@@ -229,7 +312,8 @@ def level_ink(gray: np.ndarray) -> np.ndarray | None:
     return None if dark > 0.88 else (np.clip((flat - dark) / (1 - dark), 0, 1) * 255).astype(np.uint8)
 
 
-def page_lines(img: np.ndarray, min_w: int = 96, rescue: bool = False, level: bool = False) -> list[np.ndarray]:
+def page_lines(img: np.ndarray, min_w: int = 96, rescue: bool = False, level: bool = False,
+               real_holes: bool = False) -> list[np.ndarray]:
     """Lines of a page for the page model: grey pixels, without slivers and tiny fragments.
 
     rescue=True (V10) tries again with rescue_lines() when fewer than 4 lines are found, or when the page is tilted
@@ -237,16 +321,18 @@ def page_lines(img: np.ndarray, min_w: int = 96, rescue: bool = False, level: bo
     All other pages give exactly the same crops with and without it.
 
     level=True (V18, off by default) first tries level_ink() on a page with fewer than 4 lines, before rescue. Pages that
-    already had 4 lines are not touched, so their score cannot change."""
-    lines, angle = _grey_lines(img, drop_slivers=True)
+    already had 4 lines are not touched, so their score cannot change.
+
+    real_holes=True (V18, off by default): see binarize(). It changes the lines of most full pages."""
+    lines, angle = _grey_lines(img, drop_slivers=True, real_holes=real_holes)
     lines = [ln for ln in lines if ln.shape[1] >= min_w]
     if level and len(lines) < MIN_LINES and (even := level_ink(to_gray(img))) is not None:
-        more, tilt = _grey_lines(even, drop_slivers=True)
+        more, tilt = _grey_lines(even, drop_slivers=True, real_holes=real_holes)
         more = [ln for ln in more if ln.shape[1] >= min_w]
         if len(more) >= MIN_LINES and abs(tilt) < 9.5:
             return more
     if rescue and (len(lines) < MIN_LINES or abs(angle) >= 9.5):
-        more = [ln for ln, _ in rescue_lines(to_gray(img)) if ln.shape[1] >= min_w]
+        more = [ln for ln, _ in rescue_lines(to_gray(img), real_holes=real_holes) if ln.shape[1] >= min_w]
         if len(more) >= MIN_LINES:
             return more
     return lines
@@ -306,7 +392,7 @@ def _texty(ink: np.ndarray, heights: np.ndarray) -> bool:
     return float((tall >= 0.25 * h).mean()) > 0.6 and float((tall > 2.5 * h).mean()) < 0.35
 
 
-def rescue_lines(gray: np.ndarray, max_side: int = 2200) -> list[tuple[np.ndarray, tuple]]:
+def rescue_lines(gray: np.ndarray, max_side: int = 2200, real_holes: bool = False) -> list[tuple[np.ndarray, tuple]]:
     """Second try for pages the normal path cannot read: faint pencil, crowded or tilted lines, strong ruling.
 
     Tries three ink cuts and two directions (about level, about sideways). For each: find the tilt, level the
@@ -343,7 +429,7 @@ def rescue_lines(gray: np.ndarray, max_side: int = 2200) -> list[tuple[np.ndarra
             m[1, 2] += H / 2 - h / 2
             f8 = cv2.warpAffine(flat, m, (W, H), flags=cv2.INTER_LINEAR, borderValue=255)
             on = cv2.warpAffine(sheet, m, (W, H), flags=cv2.INTER_NEAREST, borderValue=0)
-            ink2 = drop_binding_holes(drop_junk_components(remove_rules(((f8 < cut * 255) & (on > 0)).astype(np.uint8))))
+            ink2 = (drop_real_holes if real_holes else drop_binding_holes)(drop_junk_components(remove_rules(((f8 < cut * 255) & (on > 0)).astype(np.uint8))))
             spans, depth = _valley_spans(ink2.sum(axis=1).astype(np.float64))
             if depth < 0.4:
                 continue
@@ -395,11 +481,11 @@ def preprocess_photo_grey(img: np.ndarray, drop_slivers: bool = False) -> list[n
     return _grey_lines(img, drop_slivers)[0]
 
 
-def _grey_lines(img: np.ndarray, drop_slivers: bool = False) -> tuple[list[np.ndarray], float]:
+def _grey_lines(img: np.ndarray, drop_slivers: bool = False, real_holes: bool = False) -> tuple[list[np.ndarray], float]:
     """preprocess_photo_grey, plus the angle the page was levelled by."""
     from ..generator.base import whiten_background  # lazy: avoid import cycles
     gray = to_gray(img)
-    binary = binarize(img)
+    binary = binarize(img, real_holes)
     angle = estimate_skew_deg(binary)
     h, w = gray.shape
     flat = (flatten_illumination(cv2.medianBlur(gray, 3)) * 255).astype(np.uint8)
