@@ -1,0 +1,71 @@
+V18 CLOUD, TASK S: TRAINING PLAN AND PASS RULE, VERSION 2
+December 31, 2026 (Toronto), about 13:30. Cloud Claude. Anonymous. A DRAFT for one commit by the PC BEFORE any V18 training. It replaces my Task K draft. Numbers marked * are proposals.
+Written before the Qwen result. I have not seen it.
+
+1. WHAT CHANGED SINCE VERSION 1
+  Known now                                                                          Consequence
+  Photo conditions gained 3.7 points on left-out tools, 10 were needed.              OUT. Pictures are treated as today: once as is, twice as sent by chat.
+  I had predicted 15 or more. I was wrong.
+  Worst left-out group: web FLUX, 29%, under the 40% line.                           V18 does not start. More tools first.
+  FLUX.1 and Z-Image share one decoder.                                              One family. They always leave together.
+  About a third of the FLUX.1 gain came from "more AI lines of any tool".            Every comparison gets a control with the same number of AI lines.
+  Real phone photos make most false alarms.                                          The 515 new photos go in. More people are still needed.
+  Today's readers with the new cutter: web FLUX 39% against 30%, seen afterwards.    A hint. Its check on the Qwen pages is fixed already. Cutter stays old until then.
+
+2. FAMILIES, for weights and for leaving out
+  F1 FLUX.1 + Z-Image      F2 FLUX.2      F3 Qwen-Image      F4 Stable Diffusion (needs pages*)      F5 pasted, drawn, fonts, older line tools
+  F6 A TOOL THAT NO READER EVER SEES. Choose it now, write its name into the commit, do not draw one test page with it before the final test, not even to look. It must have
+     its own maker and its own decoder. If no such open tool can be found, say so in the commit: then the final test cannot show "unseen tool", only "unseen prompts".
+
+3. A SECOND WAY TO SPLIT THE TOOLS, PLEASE WRITE IT DOWN BEFORE THE QWEN RESULT
+  All tools that carried over so far are SHORTENED models: FLUX.2 klein (4 steps), Z-Image-Turbo (8), and Qwen with the Lightning add-on (8). FLUX.1-dev, the gap, takes many steps.
+  So a good Qwen result has two readings: "unrelated tools are caught" or "few steps are caught". People on the web mostly use full models.
+  Test: 20 of the 48 prompts again, Qwen WITHOUT Lightning, full number of steps. Same tool, same decoder, same prompts, only the steps differ.
+     both caught alike:            steps do not matter, the Qwen result stands.
+     full steps 20 points* lower:  the readers know "few steps". Then every family needs pages with full steps, and the 40 and 70% lines are read on the full-step pages.
+
+4. ORDER, WITH A STOP AT EACH STEP
+  a. Qwen test, then the 20 full-step pages.                                         Stop: under 40%: Qwen pages go into training, find one more unrelated tool.
+  b. Decoder copies, one pilot (docs/v18_decoder_copies_plan.md, run C first).       Stop: its own rule. No second try with other settings.
+  c. Tools: at least 4 image families, each 120 pages*, full steps included.          Stop: fewer than 4.
+  d. Left-out runs: each of F1, F2, F3, F4 out once, two readers each.                 Stop: worst family under 40% at 1% on pages as they are.
+  e. Only then: V18 with all families except F6, limit, old tests, sealed test once.
+
+5. HOW OFTEN
+  Half of a batch real, half AI. AI: every family the same, then every tool, then every page; no family above 30%*. Real: every collection the same, then every person.
+  At least a third* of the real lines from real phone photos. At most 8 lines a page and round. Last round, never the best. Start from V9.
+  Same number of lines, steps and rounds in all arms of a comparison; print the counts.
+  Squared and lined paper on both sides in the same share.
+
+6. THE LIMIT
+  At least 1,000 pages* of at least 300 people* who are in no other list, phone photos and scans apart, the higher of the two limits plus V17's margin of 0.5.
+  Print the catch with the top 1 and top 3 pages left out. A jump of more than 10 points means the limit hangs on single pages: more people first.
+  The blur check (Task E, 0.24) is part of V18 if the owner puts it on the site.
+
+7. PASS RULE. NOTHING FROM V17 IS LOWERED
+  a. Old real pages flagged                                 0
+  b. Pages without handwriting flagged                      at most 1 in 200
+  c. Older AI pages, clean / simulated photo                at least 130 / 124 of 160, and more than V9
+  d. Old image-model pages                                  at least 20%, also without the owner's own, and more than V9
+  g. New real pages flagged                                 at most 1 in 500 of at least 750, and at most 1 more than V9
+  h. Pasted letters of new people                           at least 40 of 80, and more than V9
+  i. Pages one person made with Claude                      at least 3 of 6, and more than V9
+  ADDED
+  j. Sealed test, real people                               0 people flagged, counted per person, scans and phone photos
+  k. The same pages blurred by 1 and 2 pixels               0 people flagged
+  l. Sealed test, tool F6 with the 80 sealed prompts        at least 40% caught*
+  m. Pasted letters, against V9 on the same pages           not lower. (The conditions arm lost 12 points there; nobody had asked for it.)
+  n. Browser and Python                                     same answer on every test file further than 0.01 from the limit
+  A page with fewer than 4 lines is missed (AI) or "no answer" (real). Pages of a to d have judged many versions: necessary, but weak evidence.
+  WHO JUDGES: one agent runs it once on frozen files (checksums in the commit), a second one counts again from the raw scores.
+
+8. THE SEALED TEST STILL NEEDS PEOPLE
+  At least 100 new people* writing Latin letters, 2 or 3 pages each, half of them phone photos from their own phones, with consent. The Bengali sets can be added for false
+  alarms, apart. 0 of 100 flagged allows 3%, 0 of 300 allows 1%. The site then states what was tested, no more.
+
+9. FOR THE OWNER: FOUR DECISIONS
+  1. Research only, or a product one day? FLUX.1-dev pages and its decoder files are non-commercial as far as I know. For a product F1 would need FLUX.1-schnell and Z-Image instead
+     (both Apache-2.0 by their model pages). Mixing cannot be undone later. Not legal advice.
+  2. Who can bring real phone photos, for training and, other people, for the sealed test?
+  3. Is 40% of an unseen tool worth a release? V17 reached 11%.
+  4. The blur check for the live site, independent of all this.
