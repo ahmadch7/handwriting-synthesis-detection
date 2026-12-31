@@ -28,7 +28,7 @@ def work(j):
     if g is None: return j, "no page", 0
     if lay: g = M.with_print(g, FONTS[i % len(FONTS)], lay, size=(34, 44, 56)[i % 3], seed=i)
     g = M.capture(g, cap, i); t = time.time(); n = P.page_numbers(g); s = time.time() - t
-    if k == "many letters" and n is not None: q = L.page_numbers(g); n["plain"] = q and q["closest_quarter"]          # what the comparison says when nothing is taken out
+    if k == "many letters": q = L.page_numbers(g); n = {**(n or {"none": True}), "plain": q and q["closest_quarter"]}          # what the comparison says when nothing is taken out
     return j, n, s
 
 
@@ -40,7 +40,7 @@ def main():
     for lay in (None, "header"):
         for c in ("as is", "half size", "phone 1"): J += [("font", f, b, lay, c, i) for i, f in enumerate(A.SEPARATE) for b in (0, 3)] + [("pasted", w, i, lay, c, i) for i, w in enumerate(tst)] + [("pasted scan", w, i, lay, c, i) for i, w in E[:30]]
     J += [("many letters", w, b, lay, "as is", i) for b in range(len(HARD)) for lay in (None, "header") for i, w in enumerate(tst)]
-    with ProcessPoolExecutor(4) as ex: R = {j: n for j, n, _ in ex.map(work, J, chunksize=6) if n != "no page"}
+    with ProcessPoolExecutor(4) as ex: R = {j: n for j, n, _ in ex.map(work, J, chunksize=6) if n != "no page"}; plain = {j: n.pop("plain") for j, n in R.items() if j[0] == "many letters"}; R = {j: None if n and n.get("none") else n for j, n in R.items()}
     Path("outputs/v18").mkdir(parents=True, exist_ok=True); Path("outputs/v18/print_3_raw.json").write_text(json.dumps([[*j, n] for j, n in R.items()]))
     base = {j[1]: n for j, n in R.items() if j[0] == "human" and j[2] == LONG and not j[3]}; rows, flagged = {}, set()
     for j, n in R.items():
@@ -51,7 +51,7 @@ def main():
             if j[2] == LONG: r["same_answer"] += k == P.kind(base[j[1]]); r["change"] += [abs(n["closest_quarter"] - base[j[1]]["closest_quarter"])] if n and base[j[1]] else []
     for r in rows.values(): c = r.pop("change"); r["change_50_95_max"] = [round(float(v), 3) for v in np.percentile(c, [50, 95, 100])] if c else None
     free = [work(j)[2] for j in J[100:500:14]]                              # one page after the other, nothing else running
-    lay = [rows[f"human | {x} | as is"] for x in M.LAYOUTS]; fake = [r for k, r in rows.items() if not k.startswith(("human", "many"))]; seen = [n for j, n in R.items() if j[0] == "many letters" and n and n["plain"] is not None and n["plain"] < L.LIMIT]; found = sum(P.kind(n) == "copied" for n in seen)
+    lay = [rows[f"human | {x} | as is"] for x in M.LAYOUTS]; fake = [r for k, r in rows.items() if not k.startswith(("human", "many"))]; seen = [R[j] for j, v in plain.items() if v is not None and v < L.LIMIT]; found = sum(P.kind(n) == "copied" for n in seen)      # no answer counts as missed
     rule = {"1 no person flagged in any layout or capture": not flagged, "2 same answer with and without print on 90% of pages, every layout": all(r["same_answer"] >= .90 * r["pages"] for r in lay), "3 at least 90% of the difficult pasted pages that the plain comparison finds are still found": found >= .9 * len(seen),
             "4 at least 95% of fonts and pasted pages flagged, with and without a printed header, every capture": all(r["copied"] >= .95 * r["pages"] for r in fake), "5 print taken out of at most 2% of pages without print": rows["human | no print | as is"]["print_taken_out"] <= .02 * len(ws), "6 at most 3 seconds a page": max(free) <= 3}
     res = {"people": len(ws), "people_flagged": len(flagged), "difficult_pasted_found": f"{found}/{len(seen)}", "groups": rows, "seconds_one_core": {"median": round(float(np.median(free)), 2), "max": round(max(free), 2)}, "rule": {k: bool(v) for k, v in rule.items()}}
