@@ -316,7 +316,7 @@ async function scoreLine(cv, raw, stop = () => {}) {
 }
 
 // lines.stroke_sharpness: how steep the stroke edges of a 64 px line are, as a share of its ink depth (75% point). Out of
-// focus pages of real people looked like AI to the page model, so below min_sharpness there is no verdict.
+// focus pages of real people looked like AI to the page model, so below min_sharpness a page is never flagged.
 function strokeSharpness(d, w, h = H) {
   const hist = new Uint32Array(256); for (const v of d) hist[v]++;
   const pos = (d.length - 1) * 0.02, lo = Math.floor(pos), kth = i => { let c = 0; for (let v = 0; v < 256; v++) { c += hist[v]; if (c > i) return v; } return 255; };
@@ -545,11 +545,10 @@ async function scorePages(job, count, getCanvas, which = "page") {
     }
   } finally { pages.forEach(p => { (p.lines || []).forEach(l => l.delete()); delete p.lines; }); }
   const enough = pages.filter(p => p.results.length >= (which === "page" ? MIN_LINES : 1));   // too little handwriting: no score
-  if (which === "page") enough.forEach(p => p.sharp = pageSharpness(p.results));
-  const soft = p => which === "page" && p.sharp !== null && p.sharp < MODELS.page.minSharp, found = enough.filter(p => !soft(p));
-  job.blurred = enough.filter(soft).map(p => p.name); last = { sharp: enough.map(p => p.sharp) };   // too blurred: no score either
+  enough.forEach(p => { p.score = p.results.reduce((a, r) => a + r.score, 0) / p.results.length; if (which === "page") p.sharp = pageSharpness(p.results); });
+  const soft = p => which === "page" && p.score >= threshold && p.sharp !== null && p.sharp < MODELS.page.minSharp, found = enough.filter(p => !soft(p));
+  job.blurred = enough.filter(soft).map(p => p.name); last = { sharp: enough.map(p => p.sharp) };   // a flag on a blurred page is withheld
   job.short = !enough.length && pages.some(p => p.results.length);
-  found.forEach(p => p.score = p.results.reduce((a, r) => a + r.score, 0) / p.results.length);
   return found;
 }
 
@@ -656,7 +655,7 @@ function showLabel(name) {
 }
 function showScores(name, pages, pdf, job, notes = []) {
   if (!pages.length && job.blurred?.length) {
-    headline(name, "Too blurred to judge", "mid", "The strokes are not sharp enough. On blurred pictures the detector wrongly flagged real writers, so it gives no verdict.", "Take a sharper photo in good light, or use the original file.");
+    headline(name, "Too blurred to judge", "mid", "The strokes are not sharp enough. On blurred pictures the detector wrongly flagged real writers, so it gives no verdict. This is not a hint in either direction.", "Take a sharper photo in good light, or use the original file.");
     $("meter").hidden = true; reasons(notes, true); return facts([]);
   }
   if (job.blurred?.length) notes = [...notes, `Too blurred to judge, so not counted: ${job.blurred.join(", ").toLowerCase()}.`];

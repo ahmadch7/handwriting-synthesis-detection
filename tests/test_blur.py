@@ -1,4 +1,4 @@
-"""No verdict on a blurred page. The check may take a verdict away, it may never add or change one."""
+"""No verdict on a blurred page. Only a flag is withheld; every other answer stays as it is."""
 import json
 import sys
 from pathlib import Path
@@ -33,7 +33,11 @@ def test_sharp_page_keeps_its_verdict_and_blurred_page_has_none(det_page):
 def test_it_only_takes_verdicts_away(det_page, s):
     g = blur(page(bent=.1), s); model, meta = det_page.page_model(); new = det_page.analyze(g)
     det_page._page_model = (model, {k: v for k, v in meta.items() if k != "min_sharpness"}); old = det_page.analyze(g); det_page._page_model = (model, meta)
-    assert (new.score, new.label, new.path) == (old.score, old.label, old.path) or (new.path == "page-blurred" and new.score is None and old.path == "page")
+    assert (new.score, new.label, new.path) == (old.score, old.label, old.path) or (new.path == "page-blurred" and new.score is None and old.label == "Likely AI-generated")
+
+
+def test_a_blurred_page_under_the_threshold_keeps_its_answer(det_page):
+    v = det_page.analyze(blur(page(bent=.1), 1.5)); assert v.path == "page" and v.label == "No evidence either way" and page_sharpness([x.image for x in v.lines]) < det_page.page_model()[1]["min_sharpness"]
 
 
 def test_sharpness_falls_with_blur_and_ignores_ink_strength():

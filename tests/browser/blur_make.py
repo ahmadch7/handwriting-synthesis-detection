@@ -16,6 +16,7 @@ det, want = Detector("src/hwsd/weights/detector_mix.onnx", "src/hwsd/weights/det
 det._page_model = "not loaded"
 for n, im in pics.items():
     cv2.imwrite(str(out / f"{n}.png"), im); v = det.analyze(im, kind="page"); want[f"{n}.png"] = {"label": v.label, "score": v.score, "sharp": page_sharpness([r.image for r in v.lines]) if len(v.lines) >= 4 else None}
+assert want["drawn_3.png"]["label"] == "Too blurred to judge" and want["drawn_1.5.png"]["label"] == "No evidence either way"      # one blurred page that V9 would flag, one that it would not
 a, b = (Image.fromarray(pics[k]) for k in ("drawn_0", "drawn_3")); a.save(out / "mixed.pdf", save_all=True, append_images=[b], resolution=150); b.save(out / "blurred.pdf", resolution=150)
 want["mixed.pdf"] = {"label": want["drawn_0.png"]["label"], "note": "Too blurred to judge, so not counted: page 2."}; want["blurred.pdf"] = {"label": "Too blurred to judge"}
 (out / "expected.json").write_text(json.dumps(want, indent=1)); print(len(want), "files")

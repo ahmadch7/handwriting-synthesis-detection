@@ -1,6 +1,6 @@
-"""Task E, the evaluation: no verdict on blurred pages. Rules: docs/v18_blur_plan.md, committed before a page of these people was scored.
+"""Task E, the evaluation of version 2: a blurred page is never flagged. (Version 1: commit c80f0cc.) Rules: docs/v18_blur_plan.md, committed before a page of these people was scored.
 
-python scripts/v18_blur_study.py                              the one evaluation -> results/v18_blur.json
+python scripts/v18_blur_study.py                              the one evaluation -> results/v18_blur_2.json
 python scripts/v18_blur_study.py --folder DIR [--every N]     any other pictures as they are (real photos, AI pages): counts only"""
 import argparse, json, re, sys
 from concurrent.futures import ProcessPoolExecutor
@@ -10,8 +10,8 @@ sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve
 from hwsd.detector.infer import _PKG_WEIGHTS, Detector  # noqa: E402
 from hwsd.detector.lines import page_sharpness  # noqa: E402
 
-DET, MILD, OUT = None, .24, Path("results/v18_blur.json")
-KINDS = ["as is", "gauss 1", "gauss 1.5", "gauss 2", "gauss 2.5", "gauss 3", "disk 2", "disk 3", "disk 4", "motion 5", "motion 9", "noisy 2", "half", "half 1", "phone", "phone 1", "phone 1.5"]
+DET, LIMITS, OUT = None, (.24, .27, .30), Path("results/v18_blur_2.json")
+KINDS = ["as is", "gauss 1", "gauss 1.5", "gauss 2", "gauss 2.5", "gauss 3", "disk 2", "disk 3", "disk 4", "motion 5", "motion 9", "motion 13", "motion 17", "noisy 2", "half", "half 1", "phone", "phone 1", "phone 1.5"]
 
 
 def degrade(g, kind, seed):
@@ -41,10 +41,11 @@ def work(j):
     v = DET.analyze(degrade(g, kind, seed), kind="page"); return j, v.score, page_sharpness([x.image for x in v.lines]) if v.score is not None else None
 
 
-def count(rows, limit, T, who):
-    ok = [r for r in rows if r[1] is not None]; soft = lambda r, q: r[2] is not None and r[2] < q; ai = [r for r in ok if r[1] >= T]; keep = [r for r in ai if not soft(r, limit)]; p = lambda v: len({who(r[0][0]) for r in v})
-    return {"pages": len(rows), "judged_before": len(ok), "called_ai_before": len(ai), "people_before": p(ai), "loses_verdict": sum(soft(r, limit) for r in ok), "called_ai_after": len(keep), "people_after": p(keep),
-            f"loses_verdict_at_{MILD}": sum(soft(r, MILD) for r in ok), f"called_ai_after_at_{MILD}": sum(not soft(r, MILD) for r in ai), "sharpness_5_50_95": [round(float(v), 3) for v in np.percentile([r[2] for r in ok if r[2] is not None] or [0], [5, 50, 95])]}
+def count(rows, T, who):
+    ok = [r for r in rows if r[1] is not None]; ai = [r for r in ok if r[1] >= T]; p = lambda v: len({who(r[0][0]) for r in v}); q = lambda l: [r for r in ai if r[2] is None or r[2] >= l]
+    out = {"pages": len(rows), "judged": len(ok), "called_ai_today": len(ai), "people_today": p(ai)}
+    for l in LIMITS: out |= {f"called_ai_at_{l}": len(q(l)), f"people_at_{l}": p(q(l))}
+    return out | {"sharpness_5_50_95": [round(float(v), 3) for v in np.percentile([r[2] for r in ok if r[2] is not None] or [0], [5, 50, 95])]}
 
 
 def main():
@@ -52,13 +53,14 @@ def main():
     if o.folder:
         f = sorted(p for p in Path(o.folder).rglob("*") if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp"))[::o.every]
         if any(re.search("blind|locked", str(x), re.I) for x in f): raise SystemExit("blind or locked pages in the folder")
-        with ProcessPoolExecutor(o.workers) as ex: print(json.dumps(count(list(ex.map(work, [(str(x), "as is", 0) for x in f], chunksize=4)), limit, T, lambda x: x), indent=1))
+        with ProcessPoolExecutor(o.workers) as ex: print(json.dumps(count(list(ex.map(work, [(str(x), "as is", 0) for x in f], chunksize=4)), T, lambda x: x), indent=1))
         return
     if OUT.exists(): raise SystemExit("the evaluation has been run already")
-    ws = json.loads(Path("results/v18_blur_writers.json").read_text())["writers"]
+    ws = json.loads(Path("results/v18_blur_writers_2.json").read_text())["writers"]
     with ProcessPoolExecutor(o.workers) as ex: R = list(ex.map(work, [(f"data/csafe/{w}_s01_pLND_r01.png", k, i) for k in KINDS for i, w in enumerate(ws)], chunksize=8))
-    who = lambda p: Path(p).name[:5]; res = {k: count([r for r in R if r[0][1] == k], limit, T, who) for k in KINDS}; every = count(R, limit, T, who); left = sorted({who(r[0][0]) for r in R if r[1] is not None and r[1] >= T and not (r[2] is not None and r[2] < limit)})
-    rule = {"1 at most 1% of sharp pages lose their verdict": res["as is"]["loses_verdict"] <= .01 * res["as is"]["judged_before"], "2 no person called AI, in any capture": not left}
+    who = lambda p: Path(p).name[:5]; res = {k: count([r for r in R if r[0][1] == k], T, who) for k in KINDS}; every = count(R, T, who)
+    shake = [k for k in KINDS if k.startswith("motion")]; rest = [k for k in KINDS if k not in shake]
+    rule = {"1 no person called AI, camera shake aside": not any(res[k][f"called_ai_at_{limit}"] for k in rest), "2 camera shake: at least 80% of the flags withheld": sum(res[k][f"called_ai_at_{limit}"] for k in shake) <= .2 * sum(res[k]["called_ai_today"] for k in shake)}
     text = json.dumps({"limit": limit, "people": len(ws), "all_captures": every, "captures": res, "rule": rule}, indent=1, default=lambda v: v.item()); OUT.write_text(text + "\n"); print(text)
 
 

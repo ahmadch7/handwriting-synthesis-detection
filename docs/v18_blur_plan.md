@@ -18,3 +18,19 @@ People: all 175 CSAFE writers that no earlier cloud study had measured (results/
 4. The browser demo gives the same answer as the Python package on every test picture (`tests/browser/blur_check.mjs`): same verdict, score within 0.02, sharpness within 0.01.
 
 **Not on the live site.** This is on a branch. Merging it into main would switch it on for the website and the package.
+
+---
+# Version 2 (written before its evaluation)
+
+**Version 1** (results/v18_blur.json) removed 78 of 80 false flags on 175 people, but 3 of 175 sharp scans lost their answer, and on the PC 18 of 41 ordinary phone photos did, although V9 had flagged none of them.
+
+**Change, suggested by the PC.** The check is used only when V9 would say "Likely AI-generated". A page under the threshold keeps today's answer. So no page can lose anything except a flag. The limit stays 0.27; 0.24 and 0.30 are reported next to it.
+
+**People.** 140 CSAFE writers that no cloud study had scored with V9 (results/v18_blur_writers_2.json). Their letters were compared in Tasks A and D, so they are new for this question only. One page each, 19 captures, now with stronger camera shake (13 and 17 pixels).
+
+1. No person is called AI in any capture other than camera shake.
+2. Camera shake in one direction, known as the weak spot: at least 80% of the flags are withheld.
+3. Every answer other than a flag is unchanged (`tests/test_blur.py`).
+4. The browser demo gives the same answer as Python on every test picture, among them blurred pages above and below the threshold.
+
+**A side effect to know.** "Too blurred to judge" now appears only on pages that V9 would have flagged. A reader who knows that can take it for a hint. The text on the page must keep saying that it is none.

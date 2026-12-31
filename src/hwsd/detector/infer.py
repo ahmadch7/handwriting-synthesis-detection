@@ -91,7 +91,7 @@ class Verdict:
                     "image models, so a low score says nothing about who wrote it.")
         if self.path == "page-blurred":
             return ("The strokes are not sharp enough. On blurred pictures the model wrongly flagged real writers, so it gives "
-                    "no verdict. Take a sharper photo in good light, or use the original file.")
+                    "no verdict. This is not a hint in either direction. Take a sharper photo in good light, or use the original file.")
         if self.path == "page-short":
             return "A page needs at least 4 lines of handwriting for a verdict."
         if self.path == "page-binary":
@@ -250,10 +250,12 @@ class Detector:
             res = [model.score_line(ln) for ln in lines]
             if len(res) < meta["min_lines"]:
                 return Verdict(None, model.threshold, res, "page-short" if res else path)
-            sharp = page_sharpness([r.image for r in res])
-            if sharp is not None and sharp < meta.get("min_sharpness", 0):      # can only take a verdict away
-                return Verdict(None, model.threshold, res, "page-blurred")
-            return Verdict(float(np.mean([r.score for r in res])), model.threshold, res, path)
+            score = float(np.mean([r.score for r in res]))
+            if score >= model.threshold:      # blur looks like AI to the model: a flag needs sharp strokes. Nothing else changes.
+                sharp = page_sharpness([r.image for r in res])
+                if sharp is not None and sharp < meta.get("min_sharpness", 0):
+                    return Verdict(None, model.threshold, res, "page-blurred")
+            return Verdict(score, model.threshold, res, path)
         if is_line and not on_white_paper(gray):
             return Verdict(None, self.threshold, [], "line-photo")
         if is_line:
