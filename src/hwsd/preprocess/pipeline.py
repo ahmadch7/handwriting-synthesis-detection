@@ -299,6 +299,73 @@ MIN_LINES = 4      # a page with fewer lines gets no verdict
 MIN_RESCUE = 0.45  # set on 139 calibration pages V9 could not read: keeps 53 of 57 pages of notes, drops most signs and textures
 
 
+def _sheet_edge(flat: np.ndarray, sheet: np.ndarray) -> bool:
+    """Is there a real edge around this area? A shadow or a fold on a page that fills the picture has one on a side only."""
+    k = np.ones((3, 3), np.uint8)
+    h, w = sheet.shape
+    ring = (sheet > 0) & (cv2.erode(sheet, k, borderType=cv2.BORDER_CONSTANT, borderValue=0) == 0)
+    inner = np.zeros_like(ring)
+    inner[4:h - 4, 4:w - 4] = True
+    if (ring & inner).sum() < 0.6 * ring.sum():                  # most of its outline is the picture's own border
+        return False
+    f = flat.astype(np.float32)
+    grey = cv2.morphologyEx(f, cv2.MORPH_GRADIENT, np.ones((7, 7), np.uint8))
+    return float((grey[ring & inner] > 12).mean()) > 0.8
+
+
+def find_paper(gray: np.ndarray) -> np.ndarray | None:
+    """Where the sheet of paper lies in a photo: a small 0/1 mask, or None when it fills the picture or cannot be told.
+
+    The writing is closed away, then the smooth area around the middle grows until it meets an edge. A sheet has an edge
+    all around, light and shadow on it change slowly."""
+    k = 320 / max(gray.shape)
+    small = cv2.resize(gray, None, fx=k, fy=k, interpolation=cv2.INTER_AREA)
+    h, w = small.shape
+    flat = cv2.medianBlur(cv2.morphologyEx(small, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8)), 5)
+    for step in (4, 3, 2, 1):                                     # a sheet on a desk of nearly its own brightness needs small steps
+        best = None
+        for y, x in ((0.5, 0.5), (0.35, 0.5), (0.65, 0.5), (0.5, 0.35), (0.5, 0.65)):
+            m = np.zeros((h + 2, w + 2), np.uint8)
+            cv2.floodFill(flat.copy(), m, (int(x * w), int(y * h)), 0, step, step, 4 | (1 << 8) | cv2.FLOODFILL_MASK_ONLY)
+            if best is None or m.sum() > best.sum():
+                best = m
+        m = cv2.morphologyEx(best[1:-1, 1:-1], cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))          # cut thin leaks along the grain
+        m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8))
+        found = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0]
+        if not found:
+            continue
+        c = max(found, key=cv2.contourArea)
+        hull = cv2.convexHull(c)
+        area = cv2.contourArea(hull)
+        if 0.42 * h * w < area < 0.97 * h * w and cv2.contourArea(c) > 0.93 * area:
+            sheet = cv2.fillConvexPoly(np.zeros((h, w), np.uint8), hull, 1)
+            if _sheet_edge(flat, sheet):
+                return sheet
+        if area <= 0.42 * h * w:
+            break
+    return None
+
+
+def only_paper(gray: np.ndarray) -> np.ndarray:
+    """The photo with everything around the sheet replaced by empty paper in the same light, so that a desk gives no lines."""
+    m = find_paper(gray)
+    if m is None:
+        return gray
+    h, w = m.shape
+    inside = cv2.erode(m, np.ones((5, 5), np.uint8), borderType=cv2.BORDER_CONSTANT, borderValue=1)
+    small = cv2.morphologyEx(cv2.resize(gray, (w, h), interpolation=cv2.INTER_AREA), cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8)).astype(np.float32)
+    near, weight = small * inside, inside.astype(np.float32)
+    fill, have = np.zeros_like(near), np.zeros_like(near)
+    for s in (3, 10, 40, 160):                                    # the paper's brightness, carried outwards
+        a, b = cv2.GaussianBlur(near, (0, 0), s), cv2.GaussianBlur(weight, (0, 0), s)
+        new = (have == 0) & (b > 0.02)
+        fill[new], have[new] = a[new] / b[new], 1
+    fill[have == 0] = float(np.median(small[inside > 0]))
+    size = gray.shape[::-1]
+    keep = cv2.resize(inside, size, interpolation=cv2.INTER_NEAREST) > 0
+    return np.where(keep, gray, np.clip(cv2.resize(cv2.GaussianBlur(fill, (0, 0), 2), size), 0, 255).astype(np.uint8))
+
+
 def level_ink(gray: np.ndarray) -> np.ndarray | None:
     """Same ink strength on every page: even out the light, then stretch until the page's darkest strokes are black.
 
@@ -313,27 +380,32 @@ def level_ink(gray: np.ndarray) -> np.ndarray | None:
 
 
 def page_lines(img: np.ndarray, min_w: int = 96, rescue: bool = False, level: bool = False,
-               real_holes: bool = False) -> list[np.ndarray]:
+               real_holes: bool = False, paper: bool = False) -> list[np.ndarray]:
     """Lines of a page for the page model: grey pixels, without slivers and tiny fragments.
 
     rescue=True (V10) tries again with rescue_lines() when fewer than 4 lines are found, or when the page is tilted
     as far as the normal path can level it (10 degrees): beyond that its "lines" are slices across several rows.
     All other pages give exactly the same crops with and without it.
 
-    level=True (V18, off by default) first tries level_ink() on a page with fewer than 4 lines, before rescue. Pages that
+    level=True (V18, off by default) tries level_ink() last, on a page where nothing else found 4 lines. Pages that
     already had 4 lines are not touched, so their score cannot change.
 
-    real_holes=True (V18, off by default): see binarize(). It changes the lines of most full pages."""
+    real_holes=True (V18, off by default): see binarize(). It changes the lines of most full pages.
+
+    paper=True (V18, off by default): look for lines on the sheet of paper only, see only_paper()."""
+    if paper:
+        img = only_paper(to_gray(img))
     lines, angle = _grey_lines(img, drop_slivers=True, real_holes=real_holes)
     lines = [ln for ln in lines if ln.shape[1] >= min_w]
-    if level and len(lines) < MIN_LINES and (even := level_ink(to_gray(img))) is not None:
-        more, tilt = _grey_lines(even, drop_slivers=True, real_holes=real_holes)
-        more = [ln for ln in more if ln.shape[1] >= min_w]
-        if len(more) >= MIN_LINES and abs(tilt) < 9.5:
-            return more
     if rescue and (len(lines) < MIN_LINES or abs(angle) >= 9.5):
         more = [ln for ln, _ in rescue_lines(to_gray(img), real_holes=real_holes) if ln.shape[1] >= min_w]
         if len(more) >= MIN_LINES:
+            return more
+    if level and len(lines) < MIN_LINES and (even := level_ink(to_gray(img))) is not None:
+        found, tilt = _grey_lines(even, drop_slivers=True, real_holes=real_holes)
+        more = [ln for ln in found if ln.shape[1] >= min_w and _pen_marks(ln)]
+        # Without ink on the page, levelling makes a desk or paper grain black. Then few strips look like pen marks.
+        if len(more) >= max(MIN_LINES, 0.7 * len(found)) and abs(tilt) < 9.5:
             return more
     return lines
 
@@ -390,6 +462,13 @@ def _texty(ink: np.ndarray, heights: np.ndarray) -> bool:
         return False
     tall = heights[ink > 0]                      # for each ink pixel, the height of the mark it belongs to
     return float((tall >= 0.25 * h).mean()) > 0.6 and float((tall > 2.5 * h).mean()) < 0.35
+
+
+def _pen_marks(line: np.ndarray) -> bool:
+    """_texty() for a finished 64 px line."""
+    ink = (line < 150).astype(np.uint8)
+    _, lab, st, _ = cv2.connectedComponentsWithStats(ink, connectivity=8)
+    return _texty(ink, st[:, 3][lab])
 
 
 def rescue_lines(gray: np.ndarray, max_side: int = 2200, real_holes: bool = False) -> list[tuple[np.ndarray, tuple]]:

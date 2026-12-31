@@ -12,7 +12,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve
 from hwsd.detector.infer import Detector, as_uint8  # noqa: E402
 from hwsd.preprocess.pipeline import page_lines, to_gray  # noqa: E402
 
-WAYS = {"online": {}, "level": {"level": True}, "second try": {"rescue": True}, "level, then second try": {"level": True, "rescue": True}}
+WAYS = {"online": {}, "level": {"level": True}, "second try": {"rescue": True}, "second try, then level": {"level": True, "rescue": True}}
 SIMS = ["as is", "faded 50%", "faded 35%", "blur", "half size", "small", "phone 1", "phone 2"]
 DET = None
 
@@ -28,7 +28,7 @@ def work(j):
     if sim.startswith("faded"): g = np.clip(255 - (255. - g) * int(sim[6:8]) / 100 + np.random.default_rng(seed).normal(0, 3, g.shape), 0, 255).astype(np.uint8)
     elif sim != "as is": from v18_letters_make import capture; g = capture(g, sim, seed)
     out, seen, lines = {}, {}, {k: page_lines(g, **o) for k, o in WAYS.items() if len(o) < 2}
-    lines["level, then second try"] = lines["level"] if len(lines["online"]) < 4 <= len(lines["level"]) else lines["second try"]          # what page_lines does with both on
+    lines["second try, then level"] = lines["second try"] if len(lines["second try"]) >= 4 else lines["level"]          # what page_lines does with both on
     for k, ln in lines.items():
         key = hash(b"".join(x.tobytes() for x in ln))
         if key not in seen: seen[key] = float(np.mean([DET.score_line(x).score for x in ln])) if len(ln) >= 4 else None
@@ -37,10 +37,10 @@ def work(j):
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("where"); ap.add_argument("--sim", action="store_true"); ap.add_argument("--group", default=r"^.*$"); ap.add_argument("--out"); ap.add_argument("--workers", type=int, default=4); o = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("where"); ap.add_argument("--sim", action="store_true"); ap.add_argument("--only", help="comma separated captures"); ap.add_argument("--group", default=r"^.*$"); ap.add_argument("--out"); ap.add_argument("--workers", type=int, default=4); o = ap.parse_args()
     w = Path(o.where); files = [Path(x) for x in w.read_text(encoding="utf-8").split("\n") if x.strip()] if w.is_file() else sorted(p for p in w.rglob("*") if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp"))
     if any(re.search(r"blind|locked", str(f), re.I) for f in files): raise SystemExit("blind or locked pages in the list")
-    J = [(str(f), s, i) for s in (SIMS if o.sim else SIMS[:1]) for i, f in enumerate(files)]; who = lambda f: (re.search(o.group, Path(f).name) or [Path(f).name])[0]
+    J = [(str(f), s, i) for s in (o.only.split(",") if o.only else SIMS if o.sim else SIMS[:1]) for i, f in enumerate(files)]; who = lambda f: (re.search(o.group, Path(f).name) or [Path(f).name])[0]
     with ProcessPoolExecutor(o.workers) as ex: R = {j: r for j, r in ex.map(work, J, chunksize=8) if r}
     T, res = 0.6733651922293105, {"pages": len(files), "people_or_files": len({who(str(f)) for f in files})}
     for s in dict.fromkeys(j[1] for j in J):
