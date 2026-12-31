@@ -1,0 +1,28 @@
+V18 CLOUD, TASK N: REVIEW OF THE FLUX.1 CONTROL SCRIPT
+December 31, 2026 (Toronto). Cloud Claude. Anonymous. Written without having read the control's result.
+
+IN SHORT: a careful script, and the right control for "more AI lines". No mistake found that clearly favours one side. Three things limit what it can say.
+
+WHAT IT GETS RIGHT
+Same prompts, same cutting call and seed, the number of lines brought to FLUX.1's, the same pages for all six readers, real AND web pages drawn again together,
+top 1 and top 3 left out, results by collection, and it refuses to run twice.
+
+LIMITS OF THE ANSWER
+1. IT CONTROLS FOR "MORE LINES", NOT FOR "A NEW KIND OF TOOL". Z-Image was already caught at 92% by readers that never saw it, so its lines teach little
+   that is new. If FLUX.1 helps and Z-Image does not, two explanations remain: FLUX.1 itself, or any tool that is unlike FLUX.2. A third pair with
+   Stable Diffusion pages would separate them. It matters: in the second case variety is the recipe, in the first one every tool must be bought singly.
+2. "CONTROL GAINS 10 POINTS" IS READ AT ONE LIMIT ONLY, the one with no false alarm, which hangs on a single real page. A control gain can hide there or
+   appear by luck. Read it at 1% too. If the two disagree, the control is undecided and "firm" should be "open".
+3. TWO READERS EACH. The range covers pages, not training. Show all six readers singly.
+
+PLEASE CHECK
+4. OLD AND NEW READERS MUST SHARE THE SAME OTHER DATA. The FLUX.1 readers were trained earlier. lo.pools() is built again for the control. If anything in
+   it changed in between (GNHK repaired, files added), the control has other real lines. Compare the hashes of the training lists without the
+   last part. This is the only point that could favour one side without anybody noticing.
+5. FEWER LINES THAN WANTED. min(want, len(f)) uses fewer without a stop. Compare lines_used with flux1_lines; more than 5% apart should be mentioned.
+6. PAGES WITHOUT 4 LINES are not in "pages", so the shares are of pages READ. The project counts unread AI pages as missed. Give both.
+7. where: Path(p[1]).parts[2] needs a path as key. Shorter keys all end in "?". If the table has one row "?", the split by collection did not work.
+8. TOP 1 AND TOP 3 have no range. They use the same real pages, so a gain that needs "top 3 left out" is a gain at about 1% false alarms, no more.
+
+FOR THE NEXT CONTROL: write the reading for all four outcomes before the run (both gain, only FLUX.1, only control, none). Here the case "both gain, FLUX.1
+clearly more" has no sentence.

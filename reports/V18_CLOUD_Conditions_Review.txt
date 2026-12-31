@@ -1,0 +1,57 @@
+V18 CLOUD, TASK O: REVIEW OF THE PHOTO-CONDITION TEST, WRITTEN BEFORE SEEING A RESULT
+December 31, 2026, about 11:20 Toronto. Cloud Claude. Anonymous.
+Read: V18_Conditions_Test_Plan.txt, V18_Conditions_Test_Script.txt, V18_FLUX1_Control_Script.txt. NOT opened before writing this: V18_status, V18_handoff, the new
+part of V18_FLUX1_Plan, V18_PC_Check_of_Task_I. NOT seen: v18_left_out.py (points marked "check" depend on it). The rules stay as they are; everything
+here is to be reported NEXT TO them. I wrote degrade(), photo() and the line steps, so I am not neutral. That is why point 1 comes first.
+
+IN SHORT
+Rule 1 favours "conditions" so strongly that passing it says little. Rule 2 is the honest one. Please read the result by rule 2, by web FLUX, and by the
+pages that BOTH arms can read.
+
+WHAT FAVOURS "CONDITIONS"
+1. RULE 1 TESTS THE NEW ARM ON ITS OWN TRAINING PICTURES. Two of the three judging forms are degrade() and photo(), the very functions one arm was
+   trained with and the other never saw. That shows it learned them, not that it finds unseen tools.
+2. RULE 1 ALSO TESTS THE LINE FINDER, NOT THE READER. "Now" cuts the degraded pages with V9's steps plus the second try. In my own test only 54% of
+   degraded pages gave 4 lines with V9's plain steps, 99% with the new ones; the second try closes part of that gap. Every AI page without 4 lines is a
+   miss for "now". That alone can be worth 10 points.
+   REPORT: (a) the gain on pages and forms where BOTH arms have 4 lines; (b) the crossed cells: the "now" readers on lines cut the new way, and the
+   "conditions" readers on lines cut the old way. All readers and pictures exist, only judging is needed. This separates reader from cutter.
+3. THE AVERAGE HIDES THE ONLY FOREIGN GROUP. Three of the four left-out groups are our own prompts and page styles. FLUX.2 and Z-Image are close
+   relatives (readers of one catch 92% of the other) and count twice. Web FLUX can gain nothing and rule 1 still passes. Quote web FLUX alone, always.
+
+WHAT FAVOURS "NOW"
+4. SAME 4 ROUNDS FOR A HARDER TASK. Degraded lines need longer to learn. If the training loss of "conditions" is still falling in round 4, say so.
+5. NO UNTOUCHED PAGE IN TRAINING. My own draft plan asked for that ("never neither"). Pages as they are, with 3,300-pixel scans among them, are then new
+   to these readers. If rule 2 fails, this is the first thing to suspect, and your planned mix is the right answer.
+
+COULD FAVOUR EITHER, PLEASE CHECK
+6. NUMBER OF AI LINES. own * -(-N_OWN // len(own)) repeats the list until it has AT LEAST N_OWN lines, not up to N_OWN. The arms cut different numbers
+   of lines. Example with N_OWN 8,000: 2,700 lines are used 3 times = 8,100; 2,650 lines 4 times = 10,600. One arm would then see 30% more AI
+   lines from image tools. If lo.train() does not cut to N_OWN itself (check), report the final numbers for all four trainings.
+7. "SAME NUMBER OF LINES" IS NOT ENFORCED. At most 8 lines a view, but a view with 3 lines gives 3. info.json has the counts: give lines per source and
+   arm. If they differ by more than 10% on one side only, the balance of real to AI differs between the arms.
+8. OLDER LINES ARE TOUCHED BY NO CONDITION. In the "conditions" arm all image-tool lines are degraded, but only a part of the real lines (the seven
+   page sources) and none of the older lines on either side. If the share of degraded lines is higher among AI than among real, "degraded" itself
+   becomes a weak sign of AI. REPORT that share per class as the trainer draws it. It should be equal. If it is not, false alarms on the degraded and
+   photo forms of real pages will be higher than on pages as they are: look at that table first.
+9. THE LIMIT. 1% of the real pages as they are is about 3 pages. Rule 2 therefore hangs on the fourth-highest real page. The range covers that, the
+   yes/no does not. Give the 90% range next to rule 2, and the gain with the top 1 and top 3 left out.
+10. PAGES THAT CANNOT BE READ. Real pages without 4 lines get -99 and still count in the 1%. "Now" loses more of them, so its limit may sit on
+   a slightly higher share of the pages it really reads. Small, but give the false alarms per page READ as well.
+11. TWO READERS PER CELL. The 2,000 draws cover pages, not training luck. Give both readers separately. If they differ by more than the gain, there is no gain.
+
+COULD GO WRONG WITHOUT A MESSAGE
+12. PAGE NUMBERS. Lines are named by the position in a list, and run() builds the list again. If a page was added or removed after cut() (FLUX.1 and
+   Z-Image pages were being made all night), every later page gets the wrong name, and for the forms even the wrong size rule. Compare the counts in
+   info.json with "judged"; better, store the list in cut().
+13. LEFT-OUT TOOLS IN OLDER LINES (check). "img11" is filtered. Are "t100", "t101", "t102", "t11", "top0" and "hard" free of FLUX, Stable Diffusion and Z-Image
+   pages? One FLUX web page in there breaks run A. Print the families.
+14. NEW PHONE PHOTOS (515) go into training, practice photos judge. If both come from the same collection, check that no author or album is on both sides.
+15. WEIGHTS. "All forms" counts pictures, so a page of 1,024 pixels or more counts three times and a small one once. Many web pages are small. Give the
+   catch per PAGE as well.
+
+MY PREDICTION, SO THAT THIS REVIEW CAN BE CHECKED
+  Rule 1 passes, by 15 points or more. More than half of the gain disappears on pages that both arms can read.
+  Rule 2 is close: the average within 5 points of zero. Web FLUX as it is stays under 40% in both arms.
+  So the conditions will look good and will NOT solve unseen tools. They protect real people on bad photos, which is worth having for its own sake.
+If I am wrong on the last line, that is the best news of the week.
