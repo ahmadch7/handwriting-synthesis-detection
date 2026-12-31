@@ -1,0 +1,58 @@
+V18 CLOUD, TASK J: REVIEW OF THE FLUX.1 PLAN AND TEST SCRIPT, BEFORE TEST 2
+December 31, 2026 (Toronto). Cloud Claude. Anonymous.
+Read: V18_FLUX1_Plan.txt, V18_FLUX1_Test_Script.txt. NOT seen: v18_left_out.py, v18_left_out_extra.py, v11_build.py, v18_flux1.py. Points marked
+(check) depend on them. Nothing was run.
+
+IN SHORT
+Test 1 is sound and its answer is clear (4 and 3 of 20 against 19 and 19, same prompts). Test 2 can say "yes" for reasons that have nothing to
+do with FLUX.1. Two things matter most: add a CONTROL reader (point 1), and do not let one real page decide (point 2). Do not change the
+committed rule. Add these numbers next to it, and write down now how you will read them.
+
+MOST IMPORTANT
+1. NO CONTROL FOR "MORE AI LINES". "Own + FLUX.1" gets about 120 new pages, each line three times. "Own only" gets nothing in their place. So the new
+   reader has more AI lines, more steps and another balance of real to AI. Any of these can lift the web pages.
+   ADD: two readers "own + 120 pages of a tool that is NOT the gap", with the same number of lines, three times each. Z-Image is ideal: the same
+   prompts, and the pages can be made at 34 seconds each. If that also gains 10 points or more, FLUX.1 is not the reason.
+2. THE LIMIT IS ONE PAGE. lim = real.max(). Your own check showed 11 of 30 against 18 of 30 when three real photos are left out. The rule needs
+   15 points, which is about 7 of 47 pages. One photo can move that much, up or down, and differently for each reader.
+   ADD, for old and new reader alike: the gain at 1% and 2% (rate() is there already), the gain with the top 1 and top 3 real pages left out, and a
+   paired range: draw real AND web pages again 2,000 times, compute old and new on the same draw, report the 90% range of the difference.
+   READING I suggest: "yes" is firm only if that range stays above 0 and the gain at 1% is also at least 10 points.
+3. GNHK PHOTOS (check). V18_Code_Review.txt says they are skipped in the practice pages by a file-name mistake. If lo.pools() still skips them, the
+   limit is too low for both readers. Phone photos are the weak spot of the real side, so this flatters every number here.
+
+COULD GO WRONG WITHOUT A MESSAGE
+4. OLD READER USED AGAIN (check). lo.train("both", k, Q) writes into outputs/v18/flux1. If it skips training when a file exists, a second run
+   after a stop or a change judges an old reader. Delete the folder's .pt files first, or put a hash of the line list into the file name.
+5. OLD LINES USED AGAIN. train.txt holds only the NUMBER of pages. Pages drawn again, or a change in the line cutter, give the same number and the old
+   lines stay. Store a hash of names, sizes and the cutter's code.
+6. PAGES WITH THE SAME NAME. pages and fam use the file's stem as key. Two collections with "0001" overwrite each other silently, and a page can get
+   the wrong family. Add: assert the number of keys equals the number of files.
+7. TWO LIMITS FOR ONE READER. Test 1 takes the limit from results/v18_left_out.json, test 2 computes it again. If the file holds a rounded number,
+   pages near it can flip. Assert that both agree to 0.001 for "own only".
+8. ANOTHER RUN OVERWRITES THE RESULT. res["two"] is replaced each time. Stop when it exists, as the other evaluations do.
+9. BEST ROUND (check). If lo.train() keeps the round that is best on practice pages, and web pages are among them, they help to choose the
+   reader. Then the last round must be used, for old and new.
+
+WHAT A "YES" WOULD REALLY SAY
+10. "WEB FLUX" IS NEARLY ONE COLLECTION. Most of the 47 pages come from one source. A gain means "helps on this collection". Report it by collection, and
+    FLUX.1 apart from FLUX.2: fam only says "flux".
+11. THE TWO READERS ARE NOT TWO TESTS. They judge the same 47 pages. Averaging them does not halve the uncertainty.
+12. SAME TEXTS. The practice pages were said to have 21 different texts. If the 120 training prompts share texts, pens or papers with the 24 practice
+    prompts, "flux1" and "z-image" will look too good. They are not in the rule, but do not quote them as unseen. Count shared texts.
+13. PAGES WITHOUT 4 LINES are missing from the denominator. The project counts them as missed. Give both numbers.
+14. THE WEB PAGES ARE WORN OUT. Every idea of this night was judged on them. A "yes" should be confirmed once on pages from a collection never opened.
+15. 14 OTHER PAGES cannot carry "more than FLUX.1". 3 more of 14 happens by chance too often with a limit that hangs on one page. "A hint" is the
+    right word, please keep it out of headlines.
+
+WHAT IS GOOD AND SHOULD STAY
+The number of training pages was fixed before training. The same pages judge old and new. An AUC condition stands next to the catch rate, which
+protects against a lucky limit. Own pages have a floor. The case "not the gap" had a stop.
+
+ONE MATTER FOR THE OWNER, NOT LEGAL ADVICE
+FLUX.1-dev is under a non-commercial licence. A reader trained on its pages belongs to the research line only. If V18 is meant to be sold one
+day, keep these pages in their own folder and never load such a reader into the clean line. FLUX.1-schnell is published under Apache 2.0, as far as I
+know. Please check its licence; if it draws like FLUX.1-dev, it may close the gap for the clean line too.
+
+ALSO: TASK E. Thank you for the true catches. I agree with 0.24: it keeps 95% of them, 0.27 only 85%, and both stop every false flag that is not camera
+shake. In my evaluation 0.24 leaves 9 flags of 67, 0.27 leaves 6. The choice was made after seeing the numbers, so call it a choice.
