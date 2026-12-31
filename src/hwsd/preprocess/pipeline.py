@@ -380,7 +380,7 @@ def level_ink(gray: np.ndarray) -> np.ndarray | None:
 
 
 def page_lines(img: np.ndarray, min_w: int = 96, rescue: bool = False, level: bool = False,
-               real_holes: bool = False, paper: bool = False) -> list[np.ndarray]:
+               real_holes: bool = False, paper: bool = False, where: dict | None = None) -> list[np.ndarray]:
     """Lines of a page for the page model: grey pixels, without slivers and tiny fragments.
 
     rescue=True (V10) tries again with rescue_lines() when fewer than 4 lines are found, or when the page is tilted
@@ -392,17 +392,22 @@ def page_lines(img: np.ndarray, min_w: int = 96, rescue: bool = False, level: bo
 
     real_holes=True (V18, off by default): see binarize(). It changes the lines of most full pages.
 
-    paper=True (V18, off by default): look for lines on the sheet of paper only, see only_paper()."""
+    paper=True (V18, off by default): look for lines on the sheet of paper only, see only_paper().
+
+    where: an empty dict to be told where each line lies: where[id(line)] = (x, y, width, height) on the levelled page."""
     if paper:
         img = only_paper(to_gray(img))
-    lines, angle = _grey_lines(img, drop_slivers=True, real_holes=real_holes)
+    lines, angle = _grey_lines(img, drop_slivers=True, real_holes=real_holes, where=where)
     lines = [ln for ln in lines if ln.shape[1] >= min_w]
     if rescue and (len(lines) < MIN_LINES or abs(angle) >= 9.5):
-        more = [ln for ln, _ in rescue_lines(to_gray(img), real_holes=real_holes) if ln.shape[1] >= min_w]
+        found = [(ln, box) for ln, box in rescue_lines(to_gray(img), real_holes=real_holes) if ln.shape[1] >= min_w]
+        more = [ln for ln, _ in found]
+        if where is not None:
+            where.update({id(ln): box[:4] for ln, box in found})
         if len(more) >= MIN_LINES:
             return more
     if level and len(lines) < MIN_LINES and (even := level_ink(to_gray(img))) is not None:
-        found, tilt = _grey_lines(even, drop_slivers=True, real_holes=real_holes)
+        found, tilt = _grey_lines(even, drop_slivers=True, real_holes=real_holes, where=where)
         more = [ln for ln in found if ln.shape[1] >= min_w and _pen_marks(ln)]
         # Without ink on the page, levelling makes a desk or paper grain black. Then few strips look like pen marks.
         if len(more) >= max(MIN_LINES, 0.7 * len(found)) and abs(tilt) < 9.5:
@@ -560,7 +565,8 @@ def preprocess_photo_grey(img: np.ndarray, drop_slivers: bool = False) -> list[n
     return _grey_lines(img, drop_slivers)[0]
 
 
-def _grey_lines(img: np.ndarray, drop_slivers: bool = False, real_holes: bool = False) -> tuple[list[np.ndarray], float]:
+def _grey_lines(img: np.ndarray, drop_slivers: bool = False, real_holes: bool = False,
+                where: dict | None = None) -> tuple[list[np.ndarray], float]:
     """preprocess_photo_grey, plus the angle the page was levelled by."""
     from ..generator.base import whiten_background  # lazy: avoid import cycles
     gray = to_gray(img)
@@ -596,6 +602,8 @@ def _grey_lines(img: np.ndarray, drop_slivers: bool = False, real_holes: bool = 
         x0, x1 = max(xs.min() - 4, 0), min(xs.max() + 5, w)
         out.append(whiten_background(normalize_height(flat[y0:y1, x0:x1])))
         heights.append(y1 - y0)
+        if where is not None:
+            where[id(out[-1])] = (int(x0), int(y0), int(x1 - x0), int(y1 - y0))
     # Unlike split_lines, strips much shorter than the median line are kept by default: the grey-mode
     # numbers up to V7 were measured that way. V8 drops them (rule fragments, underlines, page numbers).
     if drop_slivers and out:
