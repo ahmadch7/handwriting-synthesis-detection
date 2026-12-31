@@ -1,0 +1,65 @@
+{
+ "people": 175,
+ "origin_told_apart": {
+  "page look": {
+   "before": 0.988,
+   "after": 0.468
+  },
+  "writing shape": {
+   "before": 0.858,
+   "after": 0.455
+  },
+  "line texture": {
+   "before": 0.976,
+   "after": 0.577
+  },
+  "everything": {
+   "before": 0.982,
+   "after": 0.533
+  }
+ },
+ "photos_with_4_lines": 0.991,
+ "by_desk": {
+  "cloth": 1.0,
+  "no border": 1.0,
+  "plain": 0.957,
+  "speckled": 1.0,
+  "tiles": 0.97,
+  "wood": 1.0
+ },
+ "by_fold": {
+  "0": 0.992,
+  "1": 0.98,
+  "2": 1.0
+ },
+ "lines_within_30_percent": 0.926,
+ "empty_paper_with_4_lines": 0.05,
+ "the_same_without_finding_the_paper": 0.345,
+ "sheet_found": {
+  "border": 0.891,
+  "no border": 0.0
+ },
+ "scans_whose_lines_change": 0,
+ "after_degrade_4_lines": 0.994,
+ "empty_paper_desks": [
+  "cloth",
+  "plain",
+  "speckled",
+  "tiles",
+  "wood"
+ ],
+ "ms_50_95_max": [
+  72,
+  143,
+  182
+ ],
+ "rule": {
+  "1 origin told apart before, at least 95%": true,
+  "2 after it at most 60%": true,
+  "3 at least 90% of the photos give 4 lines": true,
+  "4 empty paper gives 4 lines in at most 5% of photos": true,
+  "5 number of lines within 30% of the flat page on 80% of photos": true,
+  "6 at most 150 ms on 95% of scans, one free core": true,
+  "7 finding the paper removes more than 10% of a page in at most 2% of photos": true
+ }
+}

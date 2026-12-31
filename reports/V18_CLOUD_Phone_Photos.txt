@@ -1,0 +1,41 @@
+V18 CLOUD, TASK I: PHONE PHOTOS FOR BOTH CLASSES
+December 31, 2026 (Toronto). Cloud Claude. Anonymous. Branch claude/tender-archimedes-6dpync.
+Code: scripts/v18_photo.py. Rules: docs/v18_photo_plan.md, committed before the evaluation (9ebc92b). Numbers: results/v18_photo.json.
+
+RESULT: ALL 7 RULES PASSED, NUMBERS 4 AND 6 ONLY JUST.
+175 people, human pages only, each once as a scan and once in the size of an AI picture; 200 photos of empty paper.
+  1. A simple model tells the two origins apart before, 95%:       98%.                              PASS
+  2. After photo(), at most 60% (coin flip 50%):                   53%.                              PASS
+  3. At least 90% of the photos give 4 lines:                      99%.                              PASS
+  4. Empty paper gives "lines" in at most 5% of photos:            5.0% (10 of 200). Before: 35%.    PASS
+  5. Number of lines within 30% of the flat page, 80%:             93%.                              PASS
+  6. At most 150 ms on 95% of scans:                               143 ms (typical 72).              PASS
+  7. Finding the paper cuts more than 10% of a page, at most 2%:   within the limit.                 PASS
+
+A PROBLEM I FOUND IN MY OWN WORK. PLEASE READ BEFORE YOU CUT TRAINING LINES
+On photos of EMPTY paper the options I had recommended (level, second try, real holes) read the grain of the desk as writing in 35% of the
+pictures. The main cause was my levelling step from Task B: with no ink on the page it makes the desk black. Repaired on this branch:
+- levelling comes last now, and its strips must look like pen marks;
+- new option paper=True finds the sheet first and turns everything around it into empty paper. It found 89% of the sheets with a visible border and
+  never cut a close-up. When it sees no clear sheet it changes nothing. No clean scan got other lines.
+USE THIS FOR V18, AND CUT THE LINES AGAIN IF YOU HAVE STARTED WITH THE OLD OPTIONS:
+      page_lines(page, rescue=True, level=True, real_holes=True, paper=True)
+All four are off by default. V9 sees exactly what it saw. After degrade() 99% of the pages still give 4 lines with the new call.
+
+WHAT photo(page, rng) DRAWS, SAME ODDS FOR EVERY PAGE, GREY OR COLOUR
+Detail cut as in degrade(); a desk (plain, wood, cloth, speckled, tiles) in 60%, a thumb in 20%; perspective, turned up to 5 degrees; curled paper in
+half, folds in a quarter; lamp and shadow; blur, or shake in 15%; noise; the phone's smoothing and sharpening; tint; JPEG 40 to 95.
+Desks and hands are drawn by formula. No outside pictures, so no sources or licences to list.
+Use it INSTEAD of degrade() on a page, not after it: half of the rounds one, half the other.
+
+WHAT I COULD NOT MEASURE, AND THE CHECK THAT COUNTS
+I have no real phone photos and no AI pages. On the PC a simple model took 21 of 186 real phone photos for AI after degrade(). Please repeat that
+source test with half degrade() and half photo() on both sides. If the 21 do not fall clearly, drawn photos are not close enough to real ones, and only
+real photos from more people will help. I would not be surprised: this makes scans look like photos, it does not make V18 know real photos.
+
+LIMITS: no pens, cups, second sheets or patterned cloths on the desk; no strong angles; one page per photo. An AI picture that already shows a
+desk gets a second one around it, and so does a real photo.
+
+TASK B REPEATED WITH THE SAFER LEVELLING (results/v18_level_2.json, 200 pages of the same 100 people, so not a fresh test)
+Faint pages with a verdict: ink at 50% 196 of 200 (before 197), ink at 35% 189 of 200 (before 194). V9 flags nobody, and no page that already had
+a verdict changed. So the repair costs almost nothing. The blur capture was not repeated; the blur check belongs in front in any case.
