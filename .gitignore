@@ -83,3 +83,6 @@ data/real_scripts/
 data/v11/
 data/blind3/
 data/blind3_key/
+
+# V18 human study: CSAFE pages (CC BY 4.0), re-download with scripts/v18_csafe_fetch.py
+data/csafe/
