@@ -41,3 +41,13 @@ def test_blank_page():
 def test_copies_between_other_letters_are_not_taken_for_print():
     """What version 2 got wrong on real pasted pages: letters without a twin stood between the copies."""
     n = [P.page_numbers(page(jitter=.05, unique=.4)), P.page_numbers(page(jitter=.05, unique=.5, gap=.8, uneven=.4))]; assert all(q["printed_share"] == 0 and P.kind(q) == "copied" for q in n)
+
+
+@pytest.mark.parametrize("paper", ["lined", "grey grid", "dark grid", "broken grid", "dotted"])
+def test_paper_lines_do_not_change_the_answer(hand, paper):
+    import v18_letters_make as M
+    pasted = page(jitter=.05); assert P.kind(P.page_numbers(M.on_paper(pasted, paper, 3, 30))) == "copied" and P.kind(P.page_numbers(M.on_paper(hand, paper, 3, 30))) == "varies"
+
+
+def test_a_page_without_ruling_is_not_touched(hand):
+    g = P.L.even_ink(hand); assert P.without_grid(g) is g

@@ -138,3 +138,21 @@ def with_print(gray, ttf, layout, size=44, seed=0):
 
 
 LAYOUTS = ["header", "header and footer", "worksheet", "label"]
+
+
+PAPERS = ["plain", "lined", "grey grid", "dark grid", "broken grid", "dotted"]
+
+
+def on_paper(gray, kind, seed=0, letter=None):
+    """The same writing on ruled, squared or dotted paper. letter: letter height in pixels, one square is 1.1 to 2 letters high."""
+    if kind == "plain": return gray
+    r = np.random.default_rng(seed); h, w = gray.shape; H = letter or .015 * h; step = float(r.uniform(1.1, 2.) * H) * (1.6 if kind == "lined" else 1); level = {"lined": r.uniform(150, 200), "grey grid": r.uniform(165, 205), "dark grid": r.uniform(90, 145), "broken grid": r.uniform(110, 170), "dotted": r.uniform(90, 160)}[kind]
+    t = max(1, int(round(H * r.uniform(.03, .07)))); p = np.full((h, w), 255, np.uint8); ys, xs = np.arange(r.uniform(0, step), h, step).astype(int), np.arange(r.uniform(0, step), w, step).astype(int)
+    if kind == "dotted":
+        for y in ys: p[y:y + 2 * t][:, np.concatenate([xs + i for i in range(2 * t)]).clip(0, w - 1)] = level
+    else:
+        for y in ys: p[y:y + t] = level
+        if kind != "lined":
+            for x in xs: p[:, x:x + t] = level
+    if kind == "broken grid": m = cv2.resize(r.random((h // 12 + 1, w // 12 + 1)).astype(np.float32), (w, h), interpolation=cv2.INTER_LINEAR); p[m > .55] = 255          # worn print: the lines fall to pieces
+    p = cv2.warpAffine(p, cv2.getRotationMatrix2D((w / 2, h / 2), r.uniform(-.8, .8), 1), (w, h), borderValue=255); return (gray.astype(np.uint16) * cv2.GaussianBlur(p, (0, 0), .8) // 255).astype(np.uint8)

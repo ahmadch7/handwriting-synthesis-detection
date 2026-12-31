@@ -54,3 +54,21 @@ Written before any page of the evaluation below was measured. Code: `scripts/v18
 4. At least 95% of the simple fonts and pasted pages are flagged, every kind, with and without header, every capture.
 5. Print is taken out of at most 2% of the pages without print.
 6. At most 3 seconds a page on one free core.
+
+---
+# Version 4: ruled and squared paper (written before its evaluation)
+
+**Version 3** passed 5 of 6 rules here but still missed the same 17 pasted pages on the PC. The PC found the cause: all 17 are on squared paper. The letters are taken out as copies, and pieces of the grid are then judged as if they were a hand. Version 2 had made this worse, because the page is levelled again after the letters are gone, and then the grid is the darkest thing left.
+
+**Reproduced here:** on a dark grid version 3 found 1 of 14 pasted pages, on plain paper 14 of 14.
+
+**Change.** Before anything else, long thin straight pieces that are nearly level or upright are looked for at three darkness levels. If they add up to many page widths, the page is ruled. Then everything as light as the lines becomes paper white, so crossings and broken pieces go too. Only when the lines are nearly as dark as the ink, just the long pieces are taken out. Pages without ruling are not touched.
+
+**Development:** 60 people of study 1, 20 UJI training writers, five kinds of drawn paper (lined, grey, dark and broken grid, dotted), squares of 1.1 to 2 letter heights, turned by up to 0.8 degrees. A smoothing step was tried and made it worse; it is not used.
+
+**Evaluation:** the last 75 CSAFE people whose letters had not been compared, 20 UJI test writers, the same papers with other seeds, as they are, as phone photo and in half size, and 225 form pages with a printed header.
+1. No person is flagged on any paper or in any capture.
+2. Pasted pages are found on every paper: 95% as they are; 80% in photos and half size. The dark grid in photos is reported but not in the rule: on development pages only 6 of 14 were found, because the lines are as dark as the ink there.
+3. Pages without ruling give exactly the numbers of version 3.
+4. People get the same answer with and without ruling on at least 95% of pages.
+5. At most 3 seconds a page on one free core.

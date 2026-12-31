@@ -1,4 +1,4 @@
-"""Task D: find the printed text of a page, so that letters are compared only inside the handwriting (docs/v18_print_plan.md).
+"""Task D (version 4): lift ruled and squared paper lines, find the printed text of a page, so that letters are compared only inside the handwriting (docs/v18_print_plan.md).
 
     from v18_print import page_numbers, kind
     n = page_numbers(gray)      as in v18_letters.py, with printed text left out; also letter_px, printed_share
@@ -17,7 +17,34 @@ sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve
 import v18_letters as L  # noqa: E402
 from hwsd.preprocess.pipeline import INK_THRESHOLD, binarize, drop_junk_components, estimate_skew_deg, flatten_illumination, remove_rules  # noqa: E402
 
-TWIN, REGION, HAND, LEAST, OTHER, DOUBT, MIXED, MAX_MARKS = L.LIMIT, .35, .15, 10, .15, .10, .10, 1400
+TWIN, REGION, HAND, LEAST, OTHER, DOUBT, MIXED, RULED, MAX_MARKS = L.LIMIT, .35, .15, 10, .15, .10, .10, 18, 1400
+
+
+def paper_lines(g):
+    """Thin, long, straight, nearly level or upright pieces of a levelled page: ruling and squares. Letters bend or are too short.
+    Looked for at three darkness levels, because a dark line in a soft photo is only thin near its core."""
+    side = max(g.shape); t, n = max(3, round(side / 600)), max(25, side // 45); out = np.zeros(g.shape, np.uint8)
+    for cut in (238, 205, 165):
+        m = (g < cut).astype(np.uint8)
+        for up in (False, True):
+            a = m.T if up else m; thin = a & (1 - cv2.morphologyEx(a, cv2.MORPH_OPEN, np.ones((t + 2, 1), np.uint8))); wide = cv2.dilate(thin, np.ones((3, 1), np.uint8))        # a tilt of 1 in 25 stays inside
+            wide = cv2.morphologyEx(wide, cv2.MORPH_CLOSE, np.ones((1, 4 * t + 1), np.uint8))                     # crossings interrupt a line
+            o = cv2.morphologyEx(wide, cv2.MORPH_OPEN, np.ones((1, n), np.uint8)) & thin; out |= o.T if up else o
+    return out
+
+
+def without_grid(g):
+    """The page with its ruling lifted to paper white, or the same object when it has none.
+
+    The lines are lighter than the writing on nearly all paper. Everything as light as they are becomes paper, so crossings and broken
+    pieces go too. When the lines are as dark as the ink, only the long straight pieces can be taken out."""
+    line = paper_lines(g)
+    if line.sum() < RULED * max(g.shape) * max(2, max(g.shape) / 1500): return g                     # development pages without ruling stayed below 90% of this, ruled full-size pages were far above
+    level = float(np.percentile(g[line > 0], 25)); dark = g[(g < 160) & (cv2.dilate(line, np.ones((5, 5), np.uint8)) == 0)]
+    if len(dark) < 300: return g
+    ink = float(np.percentile(dark, 25))
+    if level - ink > 45: return cv2.LUT(g, np.clip((np.arange(256) - ink * .5) / (level - 4 - ink * .5) * 255, 0, 255).astype(np.uint8))
+    out = g.copy(); out[cv2.dilate(line, np.ones((3, 3), np.uint8)) > 0] = 255; return out
 
 
 def marks(g):
@@ -98,7 +125,7 @@ def split_print(gray):
     """(levelled page, the same page without its printed text or None, facts)"""
     g = L.even_ink(gray)
     if g is None: return None, None, {}
-    a = estimate_skew_deg(binarize(g))
+    g = without_grid(g); a = estimate_skew_deg(binarize(g))
     if abs(a) >= .3: h, w = g.shape; g = cv2.warpAffine(g, cv2.getRotationMatrix2D((w / 2, h / 2), a, 1), (w, h), borderValue=255)
     lab, st, ids = marks(g)
     if len(ids) < LEAST: return g, None, {"printed_share": 0., "copied_area": 0.}
