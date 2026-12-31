@@ -99,7 +99,7 @@ def reader_init(seed):
 def reader(p, x):
     import jax, jax.numpy as jnp
     h = x
-    for i in range(4): h = conv(h, p[f"c{i}"], 2 if i else 1); h = (h - h.mean((1, 2, 3), keepdims=True)) / (h.std((1, 2, 3), keepdims=True) + 1e-5) * p[f"g{i}"] + p[f"b{i}"]; h = jax.nn.relu(h)
+    for i in range(4): h = conv(h, p[f"c{i}"], 2 if i else 1); h = (h - h.mean((1, 2, 3), keepdims=True)) / jnp.sqrt(h.var((1, 2, 3), keepdims=True) + 1e-4) * p[f"g{i}"] + p[f"b{i}"]; h = jax.nn.relu(h)
     return h.mean((1, 2)) @ p["w"] + p["w0"]
 
 
@@ -126,6 +126,7 @@ def run():
             ks = [names.index(n) + 1 for n in know]; Z = []
             for seed in (0, 1):
                 part = np.random.default_rng(seed).integers(0, len(ks), len(X)); fake = X[np.arange(len(X)), np.array(ks)[part]]; p, l = fit(np.concatenate([X[:, 0], fake]), np.r_[np.zeros(len(X)), np.ones(len(X))], seed); s = np.stack([np.concatenate([np.asarray(prob(p, jnp.asarray(1 - T[i:i + 256, j][..., None].astype(np.float32) / 255))) for i in range(0, len(T), 256)]) for j in range(T.shape[1])], 1)
+                assert np.isfinite(s).all(), "the reader broke down"
                 Z.append(np.array([s[who == q].mean(0) for q in np.unique(who)]))
             res[" + ".join(know)] = {n: round(float(np.mean([roc_auc_score(np.r_[np.zeros(len(z)), np.ones(len(z))], np.r_[z[:, 0], z[:, names.index(n) + 1]]) for z in Z])), 3) for n in names} | {"last loss": round(l, 3)}
             print(form, know, res[" + ".join(know)], flush=True)
