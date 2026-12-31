@@ -3,5 +3,6 @@
   "page_threshold": 0.6733651922293105,
   "line_mark": 0.9105587005615234,
   "min_lines": 4,
+  "min_sharpness": 0.27,
   "threshold_source": "scripts/v9_eval.py: highest of 2,192 real calibration pages + 0.5 log-odds"
 }

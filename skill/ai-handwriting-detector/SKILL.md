@@ -31,8 +31,9 @@ Runs the open-source HWSD detector (github.com/ahmadch7/handwriting-synthesis-de
    ```bash
    hwsd-detect <image> [<image> ...] --json --heatmap-dir /tmp/hwsd_heatmaps
    ```
-   Output per image: `verdict` ("Likely AI-generated" / "Inconclusive" / "No AI signs found" (single lines only) / "No evidence either way" / "Too little handwriting to judge" / "No handwriting found" / "Can't judge a photo of one line"), `score` (0 = nothing found, 1 = AI), `threshold`, `scored_as` ("line", "page", "page-short" or "line-photo"), `note`, `line_scores`, and the paths of the heatmap PNGs.
+   Output per image: `verdict` ("Likely AI-generated" / "Inconclusive" / "No AI signs found" (single lines only) / "No evidence either way" / "Too little handwriting to judge" / "Too blurred to judge" / "No handwriting found" / "Can't judge a photo of one line"), `score` (0 = nothing found, 1 = AI), `threshold`, `scored_as` ("line", "page", "page-short", "page-blurred" or "line-photo"), `note`, `line_scores`, and the paths of the heatmap PNGs.
    - If `n_lines` is 0 or the score looks meaningless, the photo probably isn't clear lines of handwriting. Say so and ask for a clearer photo instead of reporting a verdict.
+   - "Too blurred to judge" is not a hint in either direction. Ask for a sharper photo.
 
 4. **Report:**
    - Lead with the verdict and score in one sentence, e.g. "Likely AI-generated (score 0.97; flagging threshold 0.67)". Use the `threshold` from the output: pages and single lines have different ones.

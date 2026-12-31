@@ -21,6 +21,26 @@ def on_white_paper(arr: np.ndarray) -> bool:
     return bool((normalize_text_height(arr) >= 254).mean() >= 0.25)
 
 
+def stroke_sharpness(line: np.ndarray) -> float | None:
+    """How steep the stroke edges of a 64 px line are, as a share of its ink depth (75% point). None without clear ink.
+
+    V9 flagged real pages that were out of focus (15 of 95 at a 2 px blur). It learned AI lines that are softer than
+    scans, so blur looks like AI to it. demo/app.js has the same function; keep the two equal (tests/browser)."""
+    f = line.astype(np.float32)
+    depth = 255 - float(np.percentile(f, 2))
+    if depth < 20 or min(f.shape) < 3:
+        return None
+    near = cv2.dilate((f < 255 - 0.3 * depth).astype(np.uint8), np.ones((3, 3), np.uint8))[1:, 1:] > 0
+    steep = np.hypot(f[1:, 1:] - f[1:, :-1], f[1:, 1:] - f[:-1, 1:])[near]
+    return float(np.percentile(steep, 75)) / depth if steep.size else None
+
+
+def page_sharpness(lines: list[np.ndarray]) -> float | None:
+    """Median over the lines of a page, as the model sees them."""
+    v = [s for s in map(stroke_sharpness, lines) if s is not None]
+    return float(np.median(v)) if v else None
+
+
 def normalize_text_height(arr: np.ndarray, pad: int = 4, height: int = 64) -> np.ndarray:
     """Crop to the rows that contain ink, then rescale to a fixed height.
 

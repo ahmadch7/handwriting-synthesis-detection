@@ -315,6 +315,19 @@ async function scoreLine(cv, raw, stop = () => {}) {
   return { score: mean, img, heat, lw, W, mx };
 }
 
+// lines.stroke_sharpness: how steep the stroke edges of a 64 px line are, as a share of its ink depth (75% point). Out of
+// focus pages of real people looked like AI to the page model, so below min_sharpness there is no verdict.
+function strokeSharpness(d, w, h = H) {
+  const hist = new Uint32Array(256); for (const v of d) hist[v]++;
+  const pos = (d.length - 1) * 0.02, lo = Math.floor(pos), kth = i => { let c = 0; for (let v = 0; v < 256; v++) { c += hist[v]; if (c > i) return v; } return 255; };
+  const p2 = kth(lo) + (kth(Math.min(lo + 1, d.length - 1)) - kth(lo)) * (pos - lo), depth = 255 - p2; if (depth < 20 || w < 3) return null;
+  const lim = 255 - 0.3 * depth, near = new Uint8Array(d.length), steep = [];
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (d[y*w + x] < lim) for (let b = Math.max(y - 1, 0); b <= Math.min(y + 1, h - 1); b++) for (let a = Math.max(x - 1, 0); a <= Math.min(x + 1, w - 1); a++) near[b*w + a] = 1;
+  for (let y = 1; y < h; y++) for (let x = 1; x < w; x++) if (near[y*w + x]) { const v = d[y*w + x]; steep.push(Math.hypot(v - d[y*w + x - 1], v - d[(y - 1)*w + x])); }
+  return steep.length ? percentile(Float64Array.from(steep).sort(), 75) / depth : null;
+}
+const pageSharpness = rs => { const v = rs.map(r => strokeSharpness(r.img, r.lw)).filter(s => s !== null); return v.length ? median(v) : null; };
+
 function jet(v) { // ~ cv2.COLORMAP_JET
   const r = Math.min(Math.max(1.5 - Math.abs(4*v - 3), 0), 1), g = Math.min(Math.max(1.5 - Math.abs(4*v - 2), 0), 1), b = Math.min(Math.max(1.5 - Math.abs(4*v - 1), 0), 1);
   return [r*255, g*255, b*255];
@@ -474,7 +487,7 @@ function load(which) {
   (async () => {
     ort.env.wasm.numThreads = 1; ort.env.wasm.wasmPaths = new URL("vendor/ort/", document.baseURI).href;
     const [meta, bytes] = await Promise.all([fetch(WEIGHTS + m.file + ".json").then(r => r.json()), download(WEIGHTS + m.file + ".onnx", m.dl), getCv()]);
-    m.threshold = meta.page_threshold ?? meta.threshold_1pct_fpr_from_val; m.lineMark = meta.line_mark ?? m.threshold; m.rescue = !!meta.rescue;
+    m.threshold = meta.page_threshold ?? meta.threshold_1pct_fpr_from_val; m.lineMark = meta.line_mark ?? m.threshold; m.rescue = !!meta.rescue; m.minSharp = meta.min_sharpness ?? 0;
     m.session = await ort.InferenceSession.create(bytes, { executionProviders: ["wasm"] });
   })().catch(e => { m.error = e; m.loading = false; console.error(e); });
 }
@@ -531,8 +544,11 @@ async function scorePages(job, count, getCanvas, which = "page") {
       const r = await scoreLine(cv, ln, stop); learn("win", (performance.now() - t) / n); r.corners = ln.corners; p.results.push(r); winDone += n; stop();
     }
   } finally { pages.forEach(p => { (p.lines || []).forEach(l => l.delete()); delete p.lines; }); }
-  const found = pages.filter(p => p.results.length >= (which === "page" ? MIN_LINES : 1));   // too little handwriting: no score
-  job.short = !found.length && pages.some(p => p.results.length);
+  const enough = pages.filter(p => p.results.length >= (which === "page" ? MIN_LINES : 1));   // too little handwriting: no score
+  if (which === "page") enough.forEach(p => p.sharp = pageSharpness(p.results));
+  const soft = p => which === "page" && p.sharp !== null && p.sharp < MODELS.page.minSharp, found = enough.filter(p => !soft(p));
+  job.blurred = enough.filter(soft).map(p => p.name); last = { sharp: enough.map(p => p.sharp) };   // too blurred: no score either
+  job.short = !enough.length && pages.some(p => p.results.length);
   found.forEach(p => p.score = p.results.reduce((a, r) => a + r.score, 0) / p.results.length);
   return found;
 }
@@ -639,6 +655,11 @@ function showLabel(name) {
   $("meter").hidden = true; reasons(["Label found: trained algorithmic media (IPTC and Content Credentials)."]); facts([]);
 }
 function showScores(name, pages, pdf, job, notes = []) {
+  if (!pages.length && job.blurred?.length) {
+    headline(name, "Too blurred to judge", "mid", "The strokes are not sharp enough. On blurred pictures the detector wrongly flagged real writers, so it gives no verdict.", "Take a sharper photo in good light, or use the original file.");
+    $("meter").hidden = true; reasons(notes, true); return facts([]);
+  }
+  if (job.blurred?.length) notes = [...notes, `Too blurred to judge, so not counted: ${job.blurred.join(", ").toLowerCase()}.`];
   if (!pages.length && job.short) {
     headline(name, "Too little handwriting to judge", "mid", "The page check needs at least 4 lines of handwriting.", "Try a page with more writing on it.");
     $("meter").hidden = true; reasons(notes, true); return facts([]);
@@ -654,14 +675,14 @@ function showScores(name, pages, pdf, job, notes = []) {
     lv === "ai" ? "Treat this as a reason to talk to the writer, not as proof." : single ? "Compare it with other writing by the same person." : pdf ? "Compare it with other writing by the same person." : "If it was sent as a PDF, check the original PDF. Otherwise compare it with other writing by the same person.");
   $("meter").hidden = false; reasons(notes, true); $("meter").style.setProperty("--h", (single ? threshold * 50 : threshold * 100) + "%"); $("meter").style.setProperty("--t", threshold * 100 + "%"); $("vmark").style.left = `clamp(2px, ${top.score * 100}%, calc(100% - 2px))`;
   const rows = [["Score", `${top.score.toFixed(3)} (flagged from ${threshold.toFixed(3)})`], ["Lines checked", pages.reduce((a, p) => a + p.results.length, 0)]];
-  if (pdf) { if (pdf.N > 1) rows.push(["Pages checked", pdf.N > pages.length ? `First ${pages.length} of ${pdf.N}` : `All ${pdf.N}`], ["Highest page", top.name]); if (!notes.length) rows.push(["Fonts", "No known handwriting font"]); if (pdf.typed > 50) rows.push(["Note", "Typed text on the page was scored too"]); }
+  if (pdf) { if (pdf.N > 1) rows.push(["Pages checked", pdf.N > pages.length ? `${job.blurred?.length ? "" : "First "}${pages.length} of ${pdf.N}` : `All ${pdf.N}`], ["Highest page", top.name]); if (!notes.length) rows.push(["Fonts", "No known handwriting font"]); if (pdf.typed > 50) rows.push(["Note", "Typed text on the page was scored too"]); }
   facts(rows);
   const open = p => { showPage(p); drawLines(false); [...$("tabs").children].forEach((b, i) => b.setAttribute("aria-pressed", pages[i] === p)); };
   $("tabs").hidden = pages.length < 2; $("tabs").replaceChildren(...pages.map(p => { const b = document.createElement("button"); b.textContent = `${p.name}: ${p.score.toFixed(2)}`; b.onclick = () => open(p); return b; }));
   open(top);
 }
 
-let job = null;
+let job = null, last = null;
 async function handle(file) {
   if (!file || job) return;
   const me = job = { cancelled: false }; me.aborted = new Promise((_, no) => { me.abort = () => no(new Cancelled()); }); me.aborted.catch(() => {}); shown = 0; $("fill").style.transition = "none"; $("fill").style.transform = "scaleX(0)"; $("page").replaceChildren(); $("wname").textContent = file.name; setState("busy");
@@ -685,4 +706,4 @@ $("samples").onclick = async e => {
 ["dragenter", "dragover"].forEach(t => addEventListener(t, e => { e.preventDefault(); $("drop").classList.add("over"); }));
 ["dragleave", "drop"].forEach(t => addEventListener(t, e => { e.preventDefault(); if (t === "drop" || !e.relatedTarget) $("drop").classList.remove("over"); }));
 addEventListener("drop", e => handle(e.dataTransfer.files[0]));
-window.hwsdDemo = { handle, ready: () => !!MODELS.page.session };   // used by tests
+window.hwsdDemo = { handle, ready: () => !!MODELS.page.session, last: () => last };   // used by tests
