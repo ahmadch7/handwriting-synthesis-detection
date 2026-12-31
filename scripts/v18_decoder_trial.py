@@ -52,7 +52,7 @@ def ae(p, x, up):
     return f(h, "out")
 
 
-def train(name, steps=2500, batch=12, crop=128):
+def train(name, steps=2000, batch=12, crop=128):
     import jax, jax.numpy as jnp, optax
     up, r = DECODERS[name][0], np.random.default_rng(1); P = [1 - page(w).astype(np.float32) / 255 for w in people()["decoder"]]; p = jax.tree.map(jnp.asarray, ae_init(name)); o = optax.adam(optax.cosine_decay_schedule(2e-3, steps)); s = o.init(p)
     def loss(p, x): e = ae(p, x, up) - x; return jnp.abs(e).mean() + 4 * (jnp.abs(e) * (x > .15)).mean()
@@ -103,12 +103,12 @@ def reader(p, x):
     return h.mean((1, 2)) @ p["w"] + p["w0"]
 
 
-def fit(X, y, seed, steps=1500, batch=64):
+def fit(X, y, seed, steps=700, batch=32, width=96):
     import jax, jax.numpy as jnp, optax
     p = jax.tree.map(jnp.asarray, reader_init(seed)); o = optax.adamw(optax.cosine_decay_schedule(2e-3, steps), weight_decay=1e-3); s = o.init(p); r = np.random.default_rng([3, seed]); A, B = np.flatnonzero(y == 0), np.flatnonzero(y == 1)
     @jax.jit
     def step(p, s, x, t): l, g = jax.value_and_grad(lambda p: optax.sigmoid_binary_cross_entropy(reader(p, x), t).mean())(p); u, s = o.update(g, s, p); return optax.apply_updates(p, u), s, l
-    for i in range(steps): k = np.r_[r.choice(A, batch // 2), r.choice(B, batch // 2)]; p, s, l = step(p, s, jnp.asarray(1 - X[k][..., None].astype(np.float32) / 255), jnp.asarray(y[k].astype(np.float32)))
+    for i in range(steps): k = np.r_[r.choice(A, batch // 2), r.choice(B, batch // 2)]; a = r.integers(0, X.shape[2] - width + 1); p, s, l = step(p, s, jnp.asarray(1 - X[k][:, :, a:a + width, None].astype(np.float32) / 255), jnp.asarray(y[k].astype(np.float32)))
     return p, float(l)
 
 

@@ -12,3 +12,5 @@ Written before any decoder or reader of this trial was trained. Code: `scripts/v
 - If the clean form works and the degraded one does not, the trace is too fine for phone photos and web pictures, and the idea is not worth a run on the PC.
 
 **What it cannot show.** These decoders are tiny and blur more than those of FLUX or Stable Diffusion, so they may be easier to see. No picture here is made by an image tool. A pass means "worth one run on the PC", never "it finds AI". A failure is stronger evidence than a pass.
+
+**Changed before any training, for time only:** the readers get 700 steps of 32 windows, each a random 96-pixel part, instead of 1,500 steps of 64 whole windows; the decoders 2,000 steps instead of 2,500. Timed on random noise and on 60 steps of one decoder that was thrown away. The reading stays the same.
