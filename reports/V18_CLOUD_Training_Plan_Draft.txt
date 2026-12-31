@@ -1,0 +1,81 @@
+V18 CLOUD, TASK K: DRAFT OF THE V18 TRAINING PLAN AND ITS PASS RULE
+December 31, 2026 (Toronto). Cloud Claude. Anonymous. A DRAFT: numbers marked * are my proposals. The owner and the PC fix them BEFORE any training,
+in one commit. After that nothing in sections 5 to 7 may change.
+
+1. GOAL
+Catch pages from image tools V18 has never seen, without flagging one more real person than V9. If that fails, the result is "collect more", not
+"tune more".
+
+2. WHAT GOES IN
+REAL PAGES                                              AI PAGES
+  real phone photos: as many people as possible,          older line tools that V9 knows (4 families)
+    aim 40%* of the real side; weakest part today         FLUX.2 klein, FLUX.1-dev (see licence, section 8), Z-Image
+  scans: GNHK is photos; CSAFE, RIMES, Firemaker ...      Stable Diffusion family, at least one more open family*
+  neat, clean student writing (V11's false alarm)         pasted letters, drawn by program, handwriting fonts
+  lined, squared and dotted paper on BOTH sides in the same share; forms with printed text; faint pencil
+  pages without handwriting (print, pictures) as "not AI", as in V11
+Not used: any test or blind page, Google pages, OpenAI pages until the terms are clear, people without consent.
+Before training, publish the counts: pages, people or texts, tool, maker, phone or scan, paper kind. Same text on both sides where possible.
+
+3. HOW OFTEN
+- Half of every batch real, half AI.
+- AI side: every FAMILY counts the same, then every maker, then every page. No family above 25%*.
+- Real side: every collection the same, then every PERSON the same. One keen writer must not count a hundred times.
+- At most 8 lines a page and round, taken at random. Count people and texts, not lines, when you report size.
+
+4. CONDITIONS, SAME ODDS FOR EVERY PAGE, WHATEVER ITS CLASS
+- Each page, each round: 50% degrade(), 50% photo(). Never neither: an untouched page shows where it comes from by its size.
+- Then page_lines(page, rescue=True, level=True, real_holes=True, paper=True). The same call later in use.
+- Seed from page id and round. Practice and calibration pages: once untouched, once degraded, once photographed. Report all three.
+- CHECK BEFORE TRAINING: run the source test on the finished lines. If page look or line texture still tells real from AI for an unseen tool far
+  better than writing shape does, find out why first. This costs minutes and has found every shortcut so far.
+
+5. WHAT IS LEFT OUT EACH TIME
+FLUX.2 and Z-Image are one group: readers that know one catch 92% of the other. Leaving out only one of them proves nothing. Four runs*:
+  run A without FLUX.1        run B without FLUX.2 AND Z-Image        run C without Stable Diffusion        run D without pasted, drawn, fonts
+Two readers each. Same number of steps in every run, last round kept, never the best one. Every choice (network, share, conditions) is
+made by the WORST left-out group, never by the average and never by known tools.
+Network: the same small line reader. A bigger one only if the small one passes and still leaves room.
+
+6. WHEN TO STOP
+  Stop 1, before training: a shortcut is found, or fewer than 100* people with real phone photos on the real side.
+  Stop 2, after the four runs: the worst left-out group is caught below 40%* at 1% false alarms on practice pages. Collect that group's kind, do not tune.
+  Stop 3: one more try is allowed after a stop, with new DATA. No second try with other settings on the same data.
+  Stop 4: any real practice page is flagged at the final limit in the untouched, degraded or photographed form.
+The limit: calibration people who are in no other list, at least 1,000* pages and 300* people, scans and phone photos set apart. The higher of the
+two limits counts, plus the usual 0.5 margin. Report the catch again with the top 1 and top 3 calibration pages left out. If it jumps by more
+than 10 points, the limit hangs on single pages: get more calibration people first.
+
+7. PASS RULE (V17's requirements are the minimum; none is lowered)
+  a. Old real pages flagged                                0
+  b. Pages without handwriting flagged                     at most 1 in 200
+  c. Older AI pages, clean / simulated photo               at least 130 / 124 of 160, and more than V9
+  d. Old image-model pages                                 at least 20%, also without the owner's own, and more than V9
+  g. New real pages flagged                                at most 1 in 500 of at least 750, and at most 1 more than V9
+  h. Pasted letters of new people                          at least 40 of 80, and more than V9
+  i. Pages one person made with Claude                     at least 3 of 6, and more than V9
+  NEW, added on top:
+  j. Real people flagged in the sealed test                0 people, counted per person, on scans and phone photos
+  k. Real pages of j again, blurred by 2 pixels and as photo()     0 people. With the blur check of Task E as part of V18.
+  l. Unseen tool in the sealed test                        at least 40%* of the 80 prompts caught
+  m. Browser and Python give the same answer               every test file further than 0.01 from the limit
+  A page without an answer counts as missed (AI) and as "no answer" (real), never as correct. The old pages of a to d have judged many versions:
+  passing them is necessary and proves little.
+
+8. THE SEALED TEST, ONCE, AFTER EVERYTHING IS FROZEN BY CHECKSUM
+- sealed/prompts.json, 80 prompts, with a tool that nobody has trained on and that is no relative of a trained one. Choose and write down the tool
+  now. Two tools are better: 160 pages, but still 80 prompts, so count per prompt too.
+- NEW PEOPLE: at least 100* who appear in no list, each 2 to 3 pages, at least half phone photos, with consent. CSAFE has nobody left.
+- What it can show: 0 of 100 people flagged still allows 3%. 0 of 300 allows 1%. 0 of 1,500 allows 0.2%. Say on the site what was tested.
+- One agent runs it, a second one recomputes. If it fails, the set is used up and V9 stays.
+
+9. BEFORE IT COULD GO ONLINE
+- The browser demo needs the same line steps (levelling, real holes, sheet finder). Without them it would see other lines than V18 was trained on.
+- FLUX.1-dev is non-commercial as far as I know. A V18 trained with it stays a research model, like V9. Decide now whether a second, clean line is
+  wanted; it cannot be cleaned afterwards. Not legal advice.
+- The pasted-letter check stays next to the network, shown as a reason, never as the only one.
+
+THE THREE DECISIONS THE OWNER HAS TO MAKE
+  1. Research model or, one day, a product? This decides whether FLUX.1-dev pages may go in.
+  2. Who can give real phone photos, with consent, for training and separately for the sealed test? This is the bottleneck.
+  3. Is 40% on an unseen tool enough to be worth a release? V17 reached 11% on image-model pages.
