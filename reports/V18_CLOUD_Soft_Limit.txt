@@ -22,7 +22,9 @@ HUMAN PAGES FLAGGED, percent of those with a verdict, goal 5%, line 7% (scan / p
              knows softness   2 /  1     3 /  1     6 /  1       5 /  1        0 /  0               5       2       2       rule 4 (it hardly knows pasted letters)
   A verdict is kept by 99% of sharp pages, 96% at 0.7 and at 1 px, 68% at 2 px. Rule 2 asked for 80% at 0.7.
   ONE LIMIT WITH "NO FLAG ON A BLURRED PAGE" is not enough: today still flags 12 to 23% from 0.7 to 1 px, both 6 to 12%.
-  THE LOSS ON SHARP PAGES IS NOT REAL. The new limit flags fewer sharp human pages than it aims at (2 to 3 instead of 5%). At the SAME rate of false alarms one limit catches: both 39 (new 47), match 36 (48), today 20 (38), real 72 (71).
+  AT 2 PIXELS IT DOES NOT PROTECT PEOPLE. Human pages flagged, of those with a verdict (scan / photo): today 46 / 57, both 17 / 43, match 8 / 29, real 15 / 0%. Few pages (20 and 20 with 4 lines), but real people. See h.
+  THE LOSS ON SHARP PAGES is not real for today, both and match: the new limit flags fewer sharp human pages than it aims at (1 to 3 instead of 5%), and at the SAME rate of false alarms one limit catches less: both 39 (new 47), match 36 (48),
+     today 20 (38). For real (72 against 71) and the control (50 against 49) both ways are equal at the same rate.
   PROVED WRONG? No. 67 human pages are soft by themselves: 2 to 7% flagged, against 4 to 9% of pages made equally soft; without a verdict 6 against 9%. The palest and the smallest writing: 0 to 5% flagged.
   NEW PEOPLE, ANOTHER SCRIPT, reported apart, decides nothing: Bongabdo, 111 pages by 49 people (its own list says who wrote what). PEOPLE flagged at 1 px on at least one page, mean of 4 seeds:
       one limit for all: today 22, both 20, match 19, real 6.        knows softness: today 1 to 2, both 3 to 4, match 4 to 5, real 5.
@@ -60,6 +62,12 @@ THE PC'S QUESTIONS, by simulation (400 repeats each)
      CHECKS IT: 303 other people, at most 4 flagged, shows "at most 3%" (true rate 1%, 95% sure, 8 of 10 tries). "At most 2%" takes 969 people.
      HOW SOFT: like 0.7 to 1 pixel of a 1,024-pixel page, page_sharpness about 0.08 to 0.18.        HOW MANY ARE LOST: of my photos 1 in 5 had fewer than 4 lines at 0.7 px, 1 in 3 at 1 px. So 600 usable ones mean 750 to 900 collected.
      My guess had been 300 and 300. The first was half of what it takes.
+  h. WHEN IS THE CUT-OFF SAFE? Simulation only (assumptions committed first, nothing tuned on the judged pages); four worlds, safe = at the soft edge at most 1.5 times the goal.
+     NOT A NUMBER OF PEOPLE BUT A SHARE: no verdict where fewer than 30% OF THE PEOPLE have a page that soft. At a goal of 5% this is safe in all four worlds from 95 people on, at a goal of 1% from 300 people on. A fixed number is not safe: 30 of 300
+     people fails in two worlds, 50 of 500 in two. Price: 2 in 10 pages at 1 pixel lose their verdict.
+     BUT MY 30 OF 95 WAS 32%, SAFE IN THE SIMULATION, AND FAILED ON REAL PAGES. The reason lies in the measuring. On the limit people's own pages: at 2 pixels only 32 of 190 still give 4 lines, and 10 of these 32 are measured as sharp as or sharper
+     than the same page at 1 pixel. What the cutter still finds there are slices and odd pieces with sharp-looking edges. No cut-off catches a page whose softness is measured wrongly. So "too blurred" must look at the whole page before it
+     is cut, not at the lines that survived. That measure does not exist yet; I have not built or tested one.
   e. MY ADVICE, if the PC ever needs such a limit: the smooth model, unless the scores show a step; then classes. Centre: square curve. Spread: straight line. One tail from all pages together. Never lower for a softer page. No verdict under the sharpness that fewer than 30 people reach. Learn it from ALL your real practice
      pages, each unblurred and at 0.4, 0.7 and 1 px and the two other softenings, one page a person, scans and photos in about equal numbers. For a goal of 1% have at least 300 people. Judge it on people it has not seen.
          from v18_soft_limit import learn, decide, table

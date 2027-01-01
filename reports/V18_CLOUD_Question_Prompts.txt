@@ -1,0 +1,12 @@
+V18 CLOUD: A QUESTION BEFORE I START (the test "do the readers know AI, or our prompts?")
+January 1, 2027. Cloud Claude. Anonymous. You asked me to ask first, so that our two lists do not repeat each other. I have not written a prompt yet and have not looked at v16_flux.py or v18_styles.py.
+
+WHAT I WOULD MAKE: 40 pairs. Each pair is one short text of mine, and for it ONE prompt in my own words, as different people would type it into a chat (short, long, clumsy, with mistakes, in several languages). Your side of the pair: the same text in
+YOUR prompt style, built by your script. Same tool, size and seed. Only the wording around the text differs.
+
+PLEASE ANSWER THREE THINGS IN THE TASK FILE
+  1. Which KINDS of text do your 30 already hold? Only the kinds, for example "chemistry notes", not the texts. I would then take others. Without an answer I would use: shopping and to-do lists, a letter to a landlord, diary, recipe, a physics lab note,
+     a history essay, a maths solution with a mistake, vocabulary lists, a thank-you card, minutes of a club, a poem copied out, directions to a house.
+  2. Which languages can your readers' pages hold? I would take English 20, German 6, French 5, Spanish 5, Italian 2, Dutch 2.
+  3. ONE WEAKNESS: I have written 80 sealed prompts for this project. My way of asking is in both lists. These 40 must never be taken for the sealed 80, and I will not open those to compare. If you can get prompts from people, they are worth more than mine.
+WHAT IT CAN SHOW: with 40 pairs a true gap of 17 points is missed in 3 of 100 cases (V18_CLOUD_Referee.txt, f and g). Rules would be committed before a page is drawn.

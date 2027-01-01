@@ -1,0 +1,2470 @@
+{
+ "goal 5%, 95 people": {
+  "10 people": {
+   "safe in": [
+    "flat",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0815,
+    "9 in 10 under": 0.1275,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.002,
+    "cut at softness": 1.7
+   },
+   "flat": {
+    "rate at the edge, mean": 0.047,
+    "9 in 10 under": 0.0812,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.002,
+    "cut at softness": 1.7
+   },
+   "steep": {
+    "rate at the edge, mean": 0.1087,
+    "9 in 10 under": 0.1787,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.002,
+    "cut at softness": 1.7
+   },
+   "step": {
+    "rate at the edge, mean": 0.0641,
+    "9 in 10 under": 0.1071,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.002,
+    "cut at softness": 1.7
+   }
+  },
+  "20 people": {
+   "safe in": [
+    "normal",
+    "flat"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0622,
+    "9 in 10 under": 0.0971,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.064,
+    "cut at softness": 1.42
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0569,
+    "9 in 10 under": 0.0875,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.064,
+    "cut at softness": 1.42
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0765,
+    "9 in 10 under": 0.125,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.064,
+    "cut at softness": 1.42
+   },
+   "step": {
+    "rate at the edge, mean": 0.1002,
+    "9 in 10 under": 0.1503,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.064,
+    "cut at softness": 1.42
+   }
+  },
+  "30 people": {
+   "safe in": [
+    "normal",
+    "flat",
+    "steep",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0489,
+    "9 in 10 under": 0.0771,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.207,
+    "cut at softness": 1.18
+   },
+   "flat": {
+    "rate at the edge, mean": 0.069,
+    "9 in 10 under": 0.1032,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.207,
+    "cut at softness": 1.18
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0435,
+    "9 in 10 under": 0.0687,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.207,
+    "cut at softness": 1.18
+   },
+   "step": {
+    "rate at the edge, mean": 0.0628,
+    "9 in 10 under": 0.0994,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.207,
+    "cut at softness": 1.18
+   }
+  },
+  "50 people": {
+   "safe in": [
+    "normal",
+    "flat",
+    "steep",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0524,
+    "9 in 10 under": 0.0802,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.508,
+    "cut at softness": 0.97
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0707,
+    "9 in 10 under": 0.1061,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.508,
+    "cut at softness": 0.97
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0387,
+    "9 in 10 under": 0.0613,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.508,
+    "cut at softness": 0.97
+   },
+   "step": {
+    "rate at the edge, mean": 0.0544,
+    "9 in 10 under": 0.0874,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.508,
+    "cut at softness": 0.97
+   }
+  },
+  "80 people": {
+   "safe in": [
+    "normal",
+    "flat",
+    "steep",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0534,
+    "9 in 10 under": 0.0803,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.947,
+    "cut at softness": 0.73
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0489,
+    "9 in 10 under": 0.0727,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.947,
+    "cut at softness": 0.73
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0519,
+    "9 in 10 under": 0.0777,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.947,
+    "cut at softness": 0.73
+   },
+   "step": {
+    "rate at the edge, mean": 0.0482,
+    "9 in 10 under": 0.0715,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.947,
+    "cut at softness": 0.73
+   }
+  },
+  "30% of the people": {
+   "safe in": [
+    "normal",
+    "flat",
+    "steep",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0498,
+    "9 in 10 under": 0.0773,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.179,
+    "cut at softness": 1.22
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0672,
+    "9 in 10 under": 0.102,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.179,
+    "cut at softness": 1.22
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0471,
+    "9 in 10 under": 0.0728,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.179,
+    "cut at softness": 1.22
+   },
+   "step": {
+    "rate at the edge, mean": 0.0695,
+    "9 in 10 under": 0.1107,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.179,
+    "cut at softness": 1.22
+   }
+  },
+  "50% of the people": {
+   "safe in": [
+    "normal",
+    "flat",
+    "steep",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0508,
+    "9 in 10 under": 0.0788,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.46,
+    "cut at softness": 0.99
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0707,
+    "9 in 10 under": 0.106,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.46,
+    "cut at softness": 0.99
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0373,
+    "9 in 10 under": 0.0585,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.46,
+    "cut at softness": 0.99
+   },
+   "step": {
+    "rate at the edge, mean": 0.0531,
+    "9 in 10 under": 0.085,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.46,
+    "cut at softness": 0.99
+   }
+  },
+  "70% of the people": {
+   "safe in": [
+    "normal",
+    "flat",
+    "steep",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0594,
+    "9 in 10 under": 0.0892,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.763,
+    "cut at softness": 0.86
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0664,
+    "9 in 10 under": 0.0974,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.763,
+    "cut at softness": 0.86
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0493,
+    "9 in 10 under": 0.0778,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.763,
+    "cut at softness": 0.86
+   },
+   "step": {
+    "rate at the edge, mean": 0.0582,
+    "9 in 10 under": 0.0896,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.763,
+    "cut at softness": 0.86
+   }
+  }
+ },
+ "goal 5%, 200 people": {
+  "10 people": {
+   "safe in": [
+    "normal",
+    "flat",
+    "steep",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0598,
+    "9 in 10 under": 0.087,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.83
+   },
+   "flat": {
+    "rate at the edge, mean": 0.04,
+    "9 in 10 under": 0.0571,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.83
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0681,
+    "9 in 10 under": 0.0944,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.83
+   },
+   "step": {
+    "rate at the edge, mean": 0.0394,
+    "9 in 10 under": 0.0588,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.83
+   }
+  },
+  "20 people": {
+   "safe in": [
+    "flat",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.08,
+    "9 in 10 under": 0.1141,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.001,
+    "cut at softness": 1.71
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0444,
+    "9 in 10 under": 0.0634,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.001,
+    "cut at softness": 1.71
+   },
+   "steep": {
+    "rate at the edge, mean": 0.1074,
+    "9 in 10 under": 0.1461,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.001,
+    "cut at softness": 1.71
+   },
+   "step": {
+    "rate at the edge, mean": 0.0593,
+    "9 in 10 under": 0.0867,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.001,
+    "cut at softness": 1.71
+   }
+  },
+  "30 people": {
+   "safe in": [
+    "flat"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0825,
+    "9 in 10 under": 0.1141,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.009,
+    "cut at softness": 1.59
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0479,
+    "9 in 10 under": 0.0716,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.009,
+    "cut at softness": 1.59
+   },
+   "steep": {
+    "rate at the edge, mean": 0.1169,
+    "9 in 10 under": 0.1583,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.009,
+    "cut at softness": 1.59
+   },
+   "step": {
+    "rate at the edge, mean": 0.0863,
+    "9 in 10 under": 0.1235,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.009,
+    "cut at softness": 1.59
+   }
+  },
+  "50 people": {
+   "safe in": [
+    "normal",
+    "flat",
+    "steep"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0516,
+    "9 in 10 under": 0.069,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.123,
+    "cut at softness": 1.29
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0604,
+    "9 in 10 under": 0.0832,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.123,
+    "cut at softness": 1.29
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0552,
+    "9 in 10 under": 0.0743,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.123,
+    "cut at softness": 1.29
+   },
+   "step": {
+    "rate at the edge, mean": 0.085,
+    "9 in 10 under": 0.1163,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.123,
+    "cut at softness": 1.29
+   }
+  },
+  "80 people": {
+   "safe in": [
+    "normal",
+    "flat",
+    "steep",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0461,
+    "9 in 10 under": 0.0621,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.329,
+    "cut at softness": 1.07
+   },
+   "flat": {
+    "rate at the edge, mean": 0.069,
+    "9 in 10 under": 0.0897,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.329,
+    "cut at softness": 1.07
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0347,
+    "9 in 10 under": 0.0467,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.329,
+    "cut at softness": 1.07
+   },
+   "step": {
+    "rate at the edge, mean": 0.0492,
+    "9 in 10 under": 0.0668,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.329,
+    "cut at softness": 1.07
+   }
+  },
+  "120 people": {
+   "safe in": [
+    "normal",
+    "flat",
+    "steep",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0541,
+    "9 in 10 under": 0.0722,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.624,
+    "cut at softness": 0.92
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0677,
+    "9 in 10 under": 0.0878,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.624,
+    "cut at softness": 0.92
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0411,
+    "9 in 10 under": 0.0562,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.624,
+    "cut at softness": 0.92
+   },
+   "step": {
+    "rate at the edge, mean": 0.0551,
+    "9 in 10 under": 0.0734,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.624,
+    "cut at softness": 0.92
+   }
+  },
+  "30% of the people": {
+   "safe in": [
+    "normal",
+    "flat",
+    "steep",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0472,
+    "9 in 10 under": 0.0639,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.192,
+    "cut at softness": 1.2
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0661,
+    "9 in 10 under": 0.0872,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.192,
+    "cut at softness": 1.2
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0427,
+    "9 in 10 under": 0.0587,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.192,
+    "cut at softness": 1.2
+   },
+   "step": {
+    "rate at the edge, mean": 0.062,
+    "9 in 10 under": 0.0845,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.192,
+    "cut at softness": 1.2
+   }
+  },
+  "50% of the people": {
+   "safe in": [
+    "normal",
+    "flat",
+    "steep",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0494,
+    "9 in 10 under": 0.0667,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.471,
+    "cut at softness": 0.99
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0683,
+    "9 in 10 under": 0.0899,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.471,
+    "cut at softness": 0.99
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0363,
+    "9 in 10 under": 0.0488,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.471,
+    "cut at softness": 0.99
+   },
+   "step": {
+    "rate at the edge, mean": 0.0514,
+    "9 in 10 under": 0.0686,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.471,
+    "cut at softness": 0.99
+   }
+  },
+  "70% of the people": {
+   "safe in": [
+    "normal",
+    "flat",
+    "steep",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0577,
+    "9 in 10 under": 0.075,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.772,
+    "cut at softness": 0.86
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0642,
+    "9 in 10 under": 0.0828,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.772,
+    "cut at softness": 0.86
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0477,
+    "9 in 10 under": 0.0645,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.772,
+    "cut at softness": 0.86
+   },
+   "step": {
+    "rate at the edge, mean": 0.0563,
+    "9 in 10 under": 0.075,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.772,
+    "cut at softness": 0.86
+   }
+  }
+ },
+ "goal 5%, 300 people": {
+  "10 people": {
+   "safe in": [
+    "normal",
+    "flat",
+    "steep",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0484,
+    "9 in 10 under": 0.0728,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.88
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0357,
+    "9 in 10 under": 0.0514,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.88
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0504,
+    "9 in 10 under": 0.0746,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.88
+   },
+   "step": {
+    "rate at the edge, mean": 0.0309,
+    "9 in 10 under": 0.0442,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.88
+   }
+  },
+  "20 people": {
+   "safe in": [
+    "normal",
+    "flat",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0636,
+    "9 in 10 under": 0.0887,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.79
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0402,
+    "9 in 10 under": 0.0565,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.79
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0768,
+    "9 in 10 under": 0.1044,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.79
+   },
+   "step": {
+    "rate at the edge, mean": 0.0443,
+    "9 in 10 under": 0.0609,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.79
+   }
+  },
+  "30 people": {
+   "safe in": [
+    "flat",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.076,
+    "9 in 10 under": 0.1058,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.71
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0424,
+    "9 in 10 under": 0.0601,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.71
+   },
+   "steep": {
+    "rate at the edge, mean": 0.102,
+    "9 in 10 under": 0.1401,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.71
+   },
+   "step": {
+    "rate at the edge, mean": 0.0569,
+    "9 in 10 under": 0.0782,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.71
+   }
+  },
+  "50 people": {
+   "safe in": [
+    "normal",
+    "flat"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0725,
+    "9 in 10 under": 0.1002,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.014,
+    "cut at softness": 1.55
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0467,
+    "9 in 10 under": 0.0645,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.014,
+    "cut at softness": 1.55
+   },
+   "steep": {
+    "rate at the edge, mean": 0.1015,
+    "9 in 10 under": 0.1412,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.014,
+    "cut at softness": 1.55
+   },
+   "step": {
+    "rate at the edge, mean": 0.0943,
+    "9 in 10 under": 0.1238,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.014,
+    "cut at softness": 1.55
+   }
+  },
+  "80 people": {
+   "safe in": [
+    "normal",
+    "flat",
+    "steep",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0472,
+    "9 in 10 under": 0.0622,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.146,
+    "cut at softness": 1.26
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0601,
+    "9 in 10 under": 0.0783,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.146,
+    "cut at softness": 1.26
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0476,
+    "9 in 10 under": 0.0652,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.146,
+    "cut at softness": 1.26
+   },
+   "step": {
+    "rate at the edge, mean": 0.0739,
+    "9 in 10 under": 0.1003,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.146,
+    "cut at softness": 1.26
+   }
+  },
+  "120 people": {
+   "safe in": [
+    "normal",
+    "flat",
+    "steep",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.044,
+    "9 in 10 under": 0.0561,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.327,
+    "cut at softness": 1.07
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0669,
+    "9 in 10 under": 0.0834,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.327,
+    "cut at softness": 1.07
+   },
+   "steep": {
+    "rate at the edge, mean": 0.033,
+    "9 in 10 under": 0.0413,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.327,
+    "cut at softness": 1.07
+   },
+   "step": {
+    "rate at the edge, mean": 0.0476,
+    "9 in 10 under": 0.06,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.327,
+    "cut at softness": 1.07
+   }
+  },
+  "30% of the people": {
+   "safe in": [
+    "normal",
+    "flat",
+    "steep",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0448,
+    "9 in 10 under": 0.0588,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.193,
+    "cut at softness": 1.19
+   },
+   "flat": {
+    "rate at the edge, mean": 0.064,
+    "9 in 10 under": 0.0807,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.193,
+    "cut at softness": 1.19
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0401,
+    "9 in 10 under": 0.0552,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.193,
+    "cut at softness": 1.19
+   },
+   "step": {
+    "rate at the edge, mean": 0.0597,
+    "9 in 10 under": 0.0785,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.193,
+    "cut at softness": 1.19
+   }
+  },
+  "50% of the people": {
+   "safe in": [
+    "normal",
+    "flat",
+    "steep",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0473,
+    "9 in 10 under": 0.0605,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.473,
+    "cut at softness": 0.99
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0662,
+    "9 in 10 under": 0.083,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.473,
+    "cut at softness": 0.99
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0348,
+    "9 in 10 under": 0.0431,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.473,
+    "cut at softness": 0.99
+   },
+   "step": {
+    "rate at the edge, mean": 0.0501,
+    "9 in 10 under": 0.064,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.473,
+    "cut at softness": 0.99
+   }
+  },
+  "70% of the people": {
+   "safe in": [
+    "normal",
+    "flat",
+    "steep",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0559,
+    "9 in 10 under": 0.0689,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.774,
+    "cut at softness": 0.86
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0625,
+    "9 in 10 under": 0.0787,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.774,
+    "cut at softness": 0.86
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0458,
+    "9 in 10 under": 0.0564,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.774,
+    "cut at softness": 0.86
+   },
+   "step": {
+    "rate at the edge, mean": 0.0552,
+    "9 in 10 under": 0.0682,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.774,
+    "cut at softness": 0.86
+   }
+  }
+ },
+ "goal 5%, 500 people": {
+  "10 people": {
+   "safe in": [
+    "normal",
+    "flat",
+    "steep",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0428,
+    "9 in 10 under": 0.0615,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.92
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0338,
+    "9 in 10 under": 0.0472,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.92
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0408,
+    "9 in 10 under": 0.0574,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.92
+   },
+   "step": {
+    "rate at the edge, mean": 0.0247,
+    "9 in 10 under": 0.036,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.92
+   }
+  },
+  "20 people": {
+   "safe in": [
+    "normal",
+    "flat",
+    "steep",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0517,
+    "9 in 10 under": 0.0714,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.85
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0369,
+    "9 in 10 under": 0.0485,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.85
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0559,
+    "9 in 10 under": 0.0755,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.85
+   },
+   "step": {
+    "rate at the edge, mean": 0.0336,
+    "9 in 10 under": 0.0458,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.85
+   }
+  },
+  "30 people": {
+   "safe in": [
+    "normal",
+    "flat",
+    "steep",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0616,
+    "9 in 10 under": 0.083,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.8
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0399,
+    "9 in 10 under": 0.0527,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.8
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0725,
+    "9 in 10 under": 0.0954,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.8
+   },
+   "step": {
+    "rate at the edge, mean": 0.0419,
+    "9 in 10 under": 0.0561,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.8
+   }
+  },
+  "50 people": {
+   "safe in": [
+    "flat",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0768,
+    "9 in 10 under": 0.1014,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.72
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0425,
+    "9 in 10 under": 0.0566,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.72
+   },
+   "steep": {
+    "rate at the edge, mean": 0.1028,
+    "9 in 10 under": 0.1322,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.72
+   },
+   "step": {
+    "rate at the edge, mean": 0.0562,
+    "9 in 10 under": 0.0745,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.72
+   }
+  },
+  "80 people": {
+   "safe in": [
+    "flat"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0781,
+    "9 in 10 under": 0.1029,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.009,
+    "cut at softness": 1.58
+   },
+   "flat": {
+    "rate at the edge, mean": 0.046,
+    "9 in 10 under": 0.0606,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.009,
+    "cut at softness": 1.58
+   },
+   "steep": {
+    "rate at the edge, mean": 0.1115,
+    "9 in 10 under": 0.1437,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.009,
+    "cut at softness": 1.58
+   },
+   "step": {
+    "rate at the edge, mean": 0.0902,
+    "9 in 10 under": 0.1155,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.009,
+    "cut at softness": 1.58
+   }
+  },
+  "120 people": {
+   "safe in": [
+    "normal",
+    "flat",
+    "steep"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0504,
+    "9 in 10 under": 0.0638,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.107,
+    "cut at softness": 1.32
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0566,
+    "9 in 10 under": 0.0725,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.107,
+    "cut at softness": 1.32
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0559,
+    "9 in 10 under": 0.0702,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.107,
+    "cut at softness": 1.32
+   },
+   "step": {
+    "rate at the edge, mean": 0.0893,
+    "9 in 10 under": 0.1137,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.107,
+    "cut at softness": 1.32
+   }
+  },
+  "30% of the people": {
+   "safe in": [
+    "normal",
+    "flat",
+    "steep",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0443,
+    "9 in 10 under": 0.0565,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.193,
+    "cut at softness": 1.19
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0636,
+    "9 in 10 under": 0.0785,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.193,
+    "cut at softness": 1.19
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0397,
+    "9 in 10 under": 0.0518,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.193,
+    "cut at softness": 1.19
+   },
+   "step": {
+    "rate at the edge, mean": 0.0584,
+    "9 in 10 under": 0.074,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.193,
+    "cut at softness": 1.19
+   }
+  },
+  "50% of the people": {
+   "safe in": [
+    "normal",
+    "flat",
+    "steep",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0468,
+    "9 in 10 under": 0.0576,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.472,
+    "cut at softness": 0.99
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0656,
+    "9 in 10 under": 0.0808,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.472,
+    "cut at softness": 0.99
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0347,
+    "9 in 10 under": 0.042,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.472,
+    "cut at softness": 0.99
+   },
+   "step": {
+    "rate at the edge, mean": 0.0491,
+    "9 in 10 under": 0.0616,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.472,
+    "cut at softness": 0.99
+   }
+  },
+  "70% of the people": {
+   "safe in": [
+    "normal",
+    "flat",
+    "steep",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0553,
+    "9 in 10 under": 0.0668,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.78,
+    "cut at softness": 0.85
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0616,
+    "9 in 10 under": 0.0749,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.78,
+    "cut at softness": 0.85
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0457,
+    "9 in 10 under": 0.0556,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.78,
+    "cut at softness": 0.85
+   },
+   "step": {
+    "rate at the edge, mean": 0.054,
+    "9 in 10 under": 0.0652,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.78,
+    "cut at softness": 0.85
+   }
+  }
+ },
+ "goal 1%, 95 people": {
+  "10 people": {
+   "safe in": [
+    "flat"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0249,
+    "9 in 10 under": 0.0514,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.002,
+    "cut at softness": 1.7
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0114,
+    "9 in 10 under": 0.0237,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.002,
+    "cut at softness": 1.7
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0347,
+    "9 in 10 under": 0.0698,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.002,
+    "cut at softness": 1.7
+   },
+   "step": {
+    "rate at the edge, mean": 0.0159,
+    "9 in 10 under": 0.0354,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.002,
+    "cut at softness": 1.7
+   }
+  },
+  "20 people": {
+   "safe in": [],
+   "normal": {
+    "rate at the edge, mean": 0.0172,
+    "9 in 10 under": 0.0342,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.064,
+    "cut at softness": 1.42
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0152,
+    "9 in 10 under": 0.0289,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.064,
+    "cut at softness": 1.42
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0231,
+    "9 in 10 under": 0.0457,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.064,
+    "cut at softness": 1.42
+   },
+   "step": {
+    "rate at the edge, mean": 0.0321,
+    "9 in 10 under": 0.0612,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.064,
+    "cut at softness": 1.42
+   }
+  },
+  "30 people": {
+   "safe in": [
+    "normal",
+    "steep"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0119,
+    "9 in 10 under": 0.0228,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.207,
+    "cut at softness": 1.18
+   },
+   "flat": {
+    "rate at the edge, mean": 0.018,
+    "9 in 10 under": 0.0335,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.207,
+    "cut at softness": 1.18
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0107,
+    "9 in 10 under": 0.0197,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.207,
+    "cut at softness": 1.18
+   },
+   "step": {
+    "rate at the edge, mean": 0.0175,
+    "9 in 10 under": 0.0339,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.207,
+    "cut at softness": 1.18
+   }
+  },
+  "50 people": {
+   "safe in": [
+    "normal",
+    "steep",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0128,
+    "9 in 10 under": 0.0232,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.508,
+    "cut at softness": 0.97
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0188,
+    "9 in 10 under": 0.0326,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.508,
+    "cut at softness": 0.97
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0087,
+    "9 in 10 under": 0.0156,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.508,
+    "cut at softness": 0.97
+   },
+   "step": {
+    "rate at the edge, mean": 0.0135,
+    "9 in 10 under": 0.0246,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.508,
+    "cut at softness": 0.97
+   }
+  },
+  "80 people": {
+   "safe in": [
+    "normal",
+    "flat",
+    "steep",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0133,
+    "9 in 10 under": 0.0242,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.947,
+    "cut at softness": 0.73
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0123,
+    "9 in 10 under": 0.0222,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.947,
+    "cut at softness": 0.73
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0122,
+    "9 in 10 under": 0.0236,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.947,
+    "cut at softness": 0.73
+   },
+   "step": {
+    "rate at the edge, mean": 0.0119,
+    "9 in 10 under": 0.0229,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.947,
+    "cut at softness": 0.73
+   }
+  },
+  "30% of the people": {
+   "safe in": [
+    "normal",
+    "steep"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0123,
+    "9 in 10 under": 0.0234,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.179,
+    "cut at softness": 1.22
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0176,
+    "9 in 10 under": 0.0322,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.179,
+    "cut at softness": 1.22
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0119,
+    "9 in 10 under": 0.022,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.179,
+    "cut at softness": 1.22
+   },
+   "step": {
+    "rate at the edge, mean": 0.0204,
+    "9 in 10 under": 0.0404,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.179,
+    "cut at softness": 1.22
+   }
+  },
+  "50% of the people": {
+   "safe in": [
+    "normal",
+    "steep",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0124,
+    "9 in 10 under": 0.0229,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.46,
+    "cut at softness": 0.99
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0186,
+    "9 in 10 under": 0.0322,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.46,
+    "cut at softness": 0.99
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0085,
+    "9 in 10 under": 0.0153,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.46,
+    "cut at softness": 0.99
+   },
+   "step": {
+    "rate at the edge, mean": 0.0131,
+    "9 in 10 under": 0.0242,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.46,
+    "cut at softness": 0.99
+   }
+  },
+  "70% of the people": {
+   "safe in": [
+    "steep"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0155,
+    "9 in 10 under": 0.0277,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.763,
+    "cut at softness": 0.86
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0184,
+    "9 in 10 under": 0.033,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.763,
+    "cut at softness": 0.86
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0116,
+    "9 in 10 under": 0.0212,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.763,
+    "cut at softness": 0.86
+   },
+   "step": {
+    "rate at the edge, mean": 0.0153,
+    "9 in 10 under": 0.0271,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.763,
+    "cut at softness": 0.86
+   }
+  }
+ },
+ "goal 1%, 200 people": {
+  "10 people": {
+   "safe in": [
+    "flat",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0159,
+    "9 in 10 under": 0.0275,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.83
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0086,
+    "9 in 10 under": 0.0189,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.83
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0178,
+    "9 in 10 under": 0.0311,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.83
+   },
+   "step": {
+    "rate at the edge, mean": 0.0078,
+    "9 in 10 under": 0.0171,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.83
+   }
+  },
+  "20 people": {
+   "safe in": [
+    "flat",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0213,
+    "9 in 10 under": 0.0385,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.001,
+    "cut at softness": 1.71
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0088,
+    "9 in 10 under": 0.0184,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.001,
+    "cut at softness": 1.71
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0303,
+    "9 in 10 under": 0.0515,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.001,
+    "cut at softness": 1.71
+   },
+   "step": {
+    "rate at the edge, mean": 0.012,
+    "9 in 10 under": 0.0234,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.001,
+    "cut at softness": 1.71
+   }
+  },
+  "30 people": {
+   "safe in": [
+    "flat"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0225,
+    "9 in 10 under": 0.0393,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.009,
+    "cut at softness": 1.59
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0102,
+    "9 in 10 under": 0.0186,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.009,
+    "cut at softness": 1.59
+   },
+   "steep": {
+    "rate at the edge, mean": 0.036,
+    "9 in 10 under": 0.0612,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.009,
+    "cut at softness": 1.59
+   },
+   "step": {
+    "rate at the edge, mean": 0.0201,
+    "9 in 10 under": 0.0372,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.009,
+    "cut at softness": 1.59
+   }
+  },
+  "50 people": {
+   "safe in": [
+    "normal",
+    "flat",
+    "steep"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0113,
+    "9 in 10 under": 0.0211,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.123,
+    "cut at softness": 1.29
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0138,
+    "9 in 10 under": 0.0236,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.123,
+    "cut at softness": 1.29
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0128,
+    "9 in 10 under": 0.0239,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.123,
+    "cut at softness": 1.29
+   },
+   "step": {
+    "rate at the edge, mean": 0.025,
+    "9 in 10 under": 0.0443,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.123,
+    "cut at softness": 1.29
+   }
+  },
+  "80 people": {
+   "safe in": [
+    "normal",
+    "steep",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0098,
+    "9 in 10 under": 0.0161,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.329,
+    "cut at softness": 1.07
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0157,
+    "9 in 10 under": 0.0256,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.329,
+    "cut at softness": 1.07
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0074,
+    "9 in 10 under": 0.0116,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.329,
+    "cut at softness": 1.07
+   },
+   "step": {
+    "rate at the edge, mean": 0.0102,
+    "9 in 10 under": 0.0185,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.329,
+    "cut at softness": 1.07
+   }
+  },
+  "120 people": {
+   "safe in": [
+    "normal",
+    "steep",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0119,
+    "9 in 10 under": 0.0197,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.624,
+    "cut at softness": 0.92
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0161,
+    "9 in 10 under": 0.0265,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.624,
+    "cut at softness": 0.92
+   },
+   "steep": {
+    "rate at the edge, mean": 0.008,
+    "9 in 10 under": 0.0137,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.624,
+    "cut at softness": 0.92
+   },
+   "step": {
+    "rate at the edge, mean": 0.0122,
+    "9 in 10 under": 0.021,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.624,
+    "cut at softness": 0.92
+   }
+  },
+  "30% of the people": {
+   "safe in": [
+    "normal",
+    "steep"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0102,
+    "9 in 10 under": 0.0181,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.192,
+    "cut at softness": 1.2
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0152,
+    "9 in 10 under": 0.0254,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.192,
+    "cut at softness": 1.2
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0092,
+    "9 in 10 under": 0.0162,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.192,
+    "cut at softness": 1.2
+   },
+   "step": {
+    "rate at the edge, mean": 0.0156,
+    "9 in 10 under": 0.0279,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.192,
+    "cut at softness": 1.2
+   }
+  },
+  "50% of the people": {
+   "safe in": [
+    "normal",
+    "steep",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0107,
+    "9 in 10 under": 0.0175,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.471,
+    "cut at softness": 0.99
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0161,
+    "9 in 10 under": 0.0267,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.471,
+    "cut at softness": 0.99
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0074,
+    "9 in 10 under": 0.0116,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.471,
+    "cut at softness": 0.99
+   },
+   "step": {
+    "rate at the edge, mean": 0.0112,
+    "9 in 10 under": 0.0194,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.471,
+    "cut at softness": 0.99
+   }
+  },
+  "70% of the people": {
+   "safe in": [
+    "normal",
+    "steep",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0136,
+    "9 in 10 under": 0.0225,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.772,
+    "cut at softness": 0.86
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0161,
+    "9 in 10 under": 0.0262,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.772,
+    "cut at softness": 0.86
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0101,
+    "9 in 10 under": 0.0171,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.772,
+    "cut at softness": 0.86
+   },
+   "step": {
+    "rate at the edge, mean": 0.0133,
+    "9 in 10 under": 0.0225,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.772,
+    "cut at softness": 0.86
+   }
+  }
+ },
+ "goal 1%, 300 people": {
+  "10 people": {
+   "safe in": [
+    "normal",
+    "flat",
+    "steep",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0126,
+    "9 in 10 under": 0.0224,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.88
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0074,
+    "9 in 10 under": 0.0133,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.88
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0126,
+    "9 in 10 under": 0.0222,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.88
+   },
+   "step": {
+    "rate at the edge, mean": 0.0057,
+    "9 in 10 under": 0.01,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.88
+   }
+  },
+  "20 people": {
+   "safe in": [
+    "flat",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0158,
+    "9 in 10 under": 0.0276,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.79
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0071,
+    "9 in 10 under": 0.0132,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.79
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0193,
+    "9 in 10 under": 0.0328,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.79
+   },
+   "step": {
+    "rate at the edge, mean": 0.0072,
+    "9 in 10 under": 0.0142,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.79
+   }
+  },
+  "30 people": {
+   "safe in": [
+    "flat",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0192,
+    "9 in 10 under": 0.0345,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.71
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0074,
+    "9 in 10 under": 0.0129,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.71
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0277,
+    "9 in 10 under": 0.0462,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.71
+   },
+   "step": {
+    "rate at the edge, mean": 0.0101,
+    "9 in 10 under": 0.0196,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.71
+   }
+  },
+  "50 people": {
+   "safe in": [
+    "flat"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0181,
+    "9 in 10 under": 0.0312,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.014,
+    "cut at softness": 1.55
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0099,
+    "9 in 10 under": 0.0167,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.014,
+    "cut at softness": 1.55
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0298,
+    "9 in 10 under": 0.0487,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.014,
+    "cut at softness": 1.55
+   },
+   "step": {
+    "rate at the edge, mean": 0.0217,
+    "9 in 10 under": 0.0366,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.014,
+    "cut at softness": 1.55
+   }
+  },
+  "80 people": {
+   "safe in": [
+    "normal",
+    "flat",
+    "steep"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0093,
+    "9 in 10 under": 0.0162,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.146,
+    "cut at softness": 1.26
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0128,
+    "9 in 10 under": 0.0205,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.146,
+    "cut at softness": 1.26
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0097,
+    "9 in 10 under": 0.0168,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.146,
+    "cut at softness": 1.26
+   },
+   "step": {
+    "rate at the edge, mean": 0.019,
+    "9 in 10 under": 0.0306,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.146,
+    "cut at softness": 1.26
+   }
+  },
+  "120 people": {
+   "safe in": [
+    "normal",
+    "flat",
+    "steep",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0088,
+    "9 in 10 under": 0.0143,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.327,
+    "cut at softness": 1.07
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0142,
+    "9 in 10 under": 0.0219,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.327,
+    "cut at softness": 1.07
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0069,
+    "9 in 10 under": 0.0107,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.327,
+    "cut at softness": 1.07
+   },
+   "step": {
+    "rate at the edge, mean": 0.0089,
+    "9 in 10 under": 0.0145,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.327,
+    "cut at softness": 1.07
+   }
+  },
+  "30% of the people": {
+   "safe in": [
+    "normal",
+    "flat",
+    "steep",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0092,
+    "9 in 10 under": 0.0156,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.193,
+    "cut at softness": 1.19
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0138,
+    "9 in 10 under": 0.0209,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.193,
+    "cut at softness": 1.19
+   },
+   "steep": {
+    "rate at the edge, mean": 0.008,
+    "9 in 10 under": 0.0136,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.193,
+    "cut at softness": 1.19
+   },
+   "step": {
+    "rate at the edge, mean": 0.0136,
+    "9 in 10 under": 0.0214,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.193,
+    "cut at softness": 1.19
+   }
+  },
+  "50% of the people": {
+   "safe in": [
+    "normal",
+    "flat",
+    "steep",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0099,
+    "9 in 10 under": 0.0159,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.473,
+    "cut at softness": 0.99
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0147,
+    "9 in 10 under": 0.0227,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.473,
+    "cut at softness": 0.99
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0069,
+    "9 in 10 under": 0.0104,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.473,
+    "cut at softness": 0.99
+   },
+   "step": {
+    "rate at the edge, mean": 0.0101,
+    "9 in 10 under": 0.016,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.473,
+    "cut at softness": 0.99
+   }
+  },
+  "70% of the people": {
+   "safe in": [
+    "normal",
+    "flat",
+    "steep",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0127,
+    "9 in 10 under": 0.0201,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.774,
+    "cut at softness": 0.86
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0149,
+    "9 in 10 under": 0.0225,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.774,
+    "cut at softness": 0.86
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0093,
+    "9 in 10 under": 0.0144,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.774,
+    "cut at softness": 0.86
+   },
+   "step": {
+    "rate at the edge, mean": 0.0121,
+    "9 in 10 under": 0.0184,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.774,
+    "cut at softness": 0.86
+   }
+  }
+ },
+ "goal 1%, 500 people": {
+  "10 people": {
+   "safe in": [
+    "normal",
+    "flat",
+    "steep",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0104,
+    "9 in 10 under": 0.017,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.92
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0067,
+    "9 in 10 under": 0.0112,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.92
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0092,
+    "9 in 10 under": 0.0149,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.92
+   },
+   "step": {
+    "rate at the edge, mean": 0.0045,
+    "9 in 10 under": 0.0076,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.92
+   }
+  },
+  "20 people": {
+   "safe in": [
+    "normal",
+    "flat",
+    "steep",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0134,
+    "9 in 10 under": 0.0206,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.85
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0072,
+    "9 in 10 under": 0.0122,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.85
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0139,
+    "9 in 10 under": 0.0201,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.85
+   },
+   "step": {
+    "rate at the edge, mean": 0.0057,
+    "9 in 10 under": 0.0095,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.85
+   }
+  },
+  "30 people": {
+   "safe in": [
+    "flat",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0151,
+    "9 in 10 under": 0.0237,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.8
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0068,
+    "9 in 10 under": 0.0117,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.8
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0177,
+    "9 in 10 under": 0.0257,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.8
+   },
+   "step": {
+    "rate at the edge, mean": 0.0064,
+    "9 in 10 under": 0.0113,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.8
+   }
+  },
+  "50 people": {
+   "safe in": [
+    "flat",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0188,
+    "9 in 10 under": 0.0298,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.72
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0071,
+    "9 in 10 under": 0.0111,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.72
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0271,
+    "9 in 10 under": 0.0388,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.72
+   },
+   "step": {
+    "rate at the edge, mean": 0.0094,
+    "9 in 10 under": 0.0158,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.0,
+    "cut at softness": 1.72
+   }
+  },
+  "80 people": {
+   "safe in": [
+    "flat"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0195,
+    "9 in 10 under": 0.0312,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.009,
+    "cut at softness": 1.58
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0092,
+    "9 in 10 under": 0.0141,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.009,
+    "cut at softness": 1.58
+   },
+   "steep": {
+    "rate at the edge, mean": 0.033,
+    "9 in 10 under": 0.0494,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.009,
+    "cut at softness": 1.58
+   },
+   "step": {
+    "rate at the edge, mean": 0.0188,
+    "9 in 10 under": 0.0287,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.009,
+    "cut at softness": 1.58
+   }
+  },
+  "120 people": {
+   "safe in": [
+    "normal",
+    "flat",
+    "steep"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0098,
+    "9 in 10 under": 0.0154,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.107,
+    "cut at softness": 1.32
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0118,
+    "9 in 10 under": 0.0172,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.107,
+    "cut at softness": 1.32
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0118,
+    "9 in 10 under": 0.0187,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.107,
+    "cut at softness": 1.32
+   },
+   "step": {
+    "rate at the edge, mean": 0.0247,
+    "9 in 10 under": 0.0385,
+    "safe": false,
+    "pages at 1 pixel without a verdict": 0.107,
+    "cut at softness": 1.32
+   }
+  },
+  "30% of the people": {
+   "safe in": [
+    "normal",
+    "flat",
+    "steep",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0089,
+    "9 in 10 under": 0.0136,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.193,
+    "cut at softness": 1.19
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0131,
+    "9 in 10 under": 0.0189,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.193,
+    "cut at softness": 1.19
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0077,
+    "9 in 10 under": 0.0114,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.193,
+    "cut at softness": 1.19
+   },
+   "step": {
+    "rate at the edge, mean": 0.0131,
+    "9 in 10 under": 0.0196,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.193,
+    "cut at softness": 1.19
+   }
+  },
+  "50% of the people": {
+   "safe in": [
+    "normal",
+    "flat",
+    "steep",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0096,
+    "9 in 10 under": 0.0133,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.472,
+    "cut at softness": 0.99
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0142,
+    "9 in 10 under": 0.0204,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.472,
+    "cut at softness": 0.99
+   },
+   "steep": {
+    "rate at the edge, mean": 0.0067,
+    "9 in 10 under": 0.0094,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.472,
+    "cut at softness": 0.99
+   },
+   "step": {
+    "rate at the edge, mean": 0.0097,
+    "9 in 10 under": 0.0136,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.472,
+    "cut at softness": 0.99
+   }
+  },
+  "70% of the people": {
+   "safe in": [
+    "normal",
+    "flat",
+    "steep",
+    "step"
+   ],
+   "normal": {
+    "rate at the edge, mean": 0.0123,
+    "9 in 10 under": 0.0172,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.78,
+    "cut at softness": 0.85
+   },
+   "flat": {
+    "rate at the edge, mean": 0.0143,
+    "9 in 10 under": 0.02,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.78,
+    "cut at softness": 0.85
+   },
+   "steep": {
+    "rate at the edge, mean": 0.009,
+    "9 in 10 under": 0.0132,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.78,
+    "cut at softness": 0.85
+   },
+   "step": {
+    "rate at the edge, mean": 0.0116,
+    "9 in 10 under": 0.0162,
+    "safe": true,
+    "pages at 1 pixel without a verdict": 0.78,
+    "cut at softness": 0.85
+   }
+  }
+ }
+}
