@@ -36,6 +36,42 @@
   "j, k and p": 0.977
  },
  "cautious, 100 people, 1 in 1,000 flagged": {
+  "j": 0.915,
+  "k": 0.722,
+  "j and k": 0.712,
+  "p, scan": 1.0,
+  "p, photos": 0.817,
+  "p": 0.817,
+  "j, k and p": 0.58
+ },
+ "cautious, 100 people, 1 in 10,000 flagged": {
+  "j": 0.991,
+  "k": 0.958,
+  "j and k": 0.956,
+  "p, scan": 1.0,
+  "p, photos": 0.817,
+  "p": 0.817,
+  "j, k and p": 0.782
+ },
+ "cautious, 150 people, 1 in 1,000 flagged": {
+  "j": 0.876,
+  "k": 0.615,
+  "j and k": 0.602,
+  "p, scan": 1.0,
+  "p, photos": 0.846,
+  "p": 0.846,
+  "j, k and p": 0.507
+ },
+ "cautious, 150 people, 1 in 10,000 flagged": {
+  "j": 0.987,
+  "k": 0.94,
+  "j and k": 0.938,
+  "p, scan": 1.0,
+  "p, photos": 0.846,
+  "p": 0.846,
+  "j, k and p": 0.794
+ },
+ "cautious, first count, built on a wrong number for scans, 100 people, 1 in 1,000 flagged": {
   "j": 0.918,
   "k": 0.73,
   "j and k": 0.721,
@@ -44,7 +80,7 @@
   "p": 0.148,
   "j, k and p": 0.105
  },
- "cautious, 100 people, 1 in 10,000 flagged": {
+ "cautious, first count, built on a wrong number for scans, 100 people, 1 in 10,000 flagged": {
   "j": 0.991,
   "k": 0.959,
   "j and k": 0.958,
@@ -53,7 +89,7 @@
   "p": 0.148,
   "j, k and p": 0.141
  },
- "cautious, 150 people, 1 in 1,000 flagged": {
+ "cautious, first count, built on a wrong number for scans, 150 people, 1 in 1,000 flagged": {
   "j": 0.88,
   "k": 0.627,
   "j and k": 0.614,
@@ -62,7 +98,7 @@
   "p": 0.09,
   "j, k and p": 0.055
  },
- "cautious, 150 people, 1 in 10,000 flagged": {
+ "cautious, first count, built on a wrong number for scans, 150 people, 1 in 10,000 flagged": {
   "j": 0.988,
   "k": 0.942,
   "j and k": 0.94,

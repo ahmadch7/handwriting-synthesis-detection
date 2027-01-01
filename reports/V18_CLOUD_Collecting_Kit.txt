@@ -44,11 +44,12 @@ THREE THINGS FOR YOU TO DECIDE OR CHECK
                                      j     k     j and k    p, scan   p, photos   j, k and p
         friendly,  100 people       91    87      86          100        100          86
         friendly,  150              87    82      80          100        100          80
-        cautious,  100              92    73      72           16         82          11
-        cautious,  150              88    63      61            9         85           6
-     POINT p IS THE DANGEROUS ONE, not k. "Cautious" takes the answer rates of your practice pages: 14% of the scans and web pages there have fewer than 4 lines. With that, p fails nine times in ten, however good V18 is.
-     To pass p safely the true rate must be about 94 of 100. The sheet asks for 10 to 15 lines, which helps. Before anything is frozen, look at how many of the FIRST 20 new people get 4 lines: the collecting script
-     counts that without a score ("hard pictures"). If it is under 19 of 20, mend the cutter or the sheet, not the rule.
+        cautious,  100              92    72      71          100         82          58
+        cautious,  150              88    62      60          100         85          51
+        (first count, WRONG NUMBER:  100 people  73 / 16 / 82 / 11,  150 people  63 / 9 / 85 / 6 for k, p scan, p photos, all)
+     CORRECTED by the PC: the unread scans on the practice pages are all one-sentence pages; with a full text 126 of 126 get an answer. So point p is NOT dangerous for scans. The photos can fail it, 1 time in 6.
+     What costs a good detector most is point k: with 150 people it stops a good one in 18 to 38 of 100 tries. One ten times better (1 in 10,000 people) passes k in 94 to 98.
+     Still worth doing: after the FIRST 20 new people, look at "hard pictures" in the collecting script (no score is involved). If fewer than 19 of 20 have a photo with 4 lines, mend the sheet or the cutter, not the rule.
   3. POINT e (BLIND TEST 3) STANDS IN "BEFORE". It opens only if all others hold; so run it last of that list.
 
 WHAT THE KIT CANNOT DO

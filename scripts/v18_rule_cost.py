@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 from scipy.stats import norm
 
-CASES = {"friendly": dict(move=(0, 0, 0, 0), alike=.95, answer=(.97, .95, .95), left=(1., .98, .95, .6)), "cautious": dict(move=(.1, .2, .3, .4), alike=.8, answer=(.86, .81, .81), left=(.95, .9, .85, .4))}
+CASES = {"friendly": dict(move=(0, 0, 0, 0), alike=.95, answer=(.97, .95, .95), left=(1., .98, .95, .6)), "cautious": dict(move=(.1, .2, .3, .4), alike=.8, answer=(.97, .81, .81), left=(.95, .9, .85, .4)), "cautious, first count, built on a wrong number for scans": dict(move=(.1, .2, .3, .4), alike=.8, answer=(.86, .81, .81), left=(.95, .9, .85, .4))}
 
 
 def scores(r, tests, people, move, alike):
