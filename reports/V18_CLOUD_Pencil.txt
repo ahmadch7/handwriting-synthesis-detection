@@ -1,0 +1,39 @@
+V18 CLOUD, TASK AI (32): PENCIL
+January 1, 2027 (Toronto). Cloud Claude. Anonymous. Rules first: docs/v18_pencil_plan.md. Script: scripts/v18_pencil.py, results/v18_pencil.json. The repair is an option, page_lines(pale=True), OFF by default, this branch only.
+
+ANSWER: THE REPAIR HELPS MUCH AND DOES NOT PASS. Real pencil pages that get 4 lines: 6 of 11 today, 9 of 11 with it (90% needed). Nobody is flagged on a sharp pencil page. Lined paper and photos stay too low, and photos of empty paper give more false lines.
+AND A CORRECTION: MY "466 OF 474 PEOPLE GET NO ANSWER" WAS TOO DARK A PICTURE. My program made the pencil paler than pencil is. On real pencil V9 reads about half of the pages today.
+
+REAL PENCIL EXISTS: CREMMA-Wikipedia (GitHub, CC BY 4.0) notes the writing tool of every page: 26 pages "pencil / mechanical pencil" by 21 adults, and 36 pen pages by THE SAME people. French, scans. 7 people built, 14 judged. Pages marked "teenager" were not fetched.
+  MY MISTAKE: these 62 pages weigh 418 MB. Your limit is 200 MB a download; I had not looked at the size first. Nothing more was fetched. None of it is in the repository.
+
+WHY PENCIL IS LOST, step by step (7 real pages, 13 made by program; build people)
+  the darkest tenth of the ink, as a share of the paper's brightness:    real pencil 0.52 to 0.66     ball pen 0.01 to 0.55     my program's pencil in task 30c about 0.70
+  1  THE CUT AT 0.6 IS THE REASON. Of the pencil strokes 4 to 38% are left after it, of pen strokes 50 to 90%. Of my too pale pencil: nothing at all.
+  2  what is left is crumbs: specks under 15 pixels are then thrown away, another 3 to 6%.
+  3  ruling, binding holes, the size rule: almost no part in it.
+  On a page with PRINT and pencil (a worksheet!) the print is found and counted as lines. V9 then judges mostly the print. The repair does not touch such a page. This is open, and for schools it matters more than anything above.
+
+THE REPAIR: only if fewer than 4 lines are found AND all ink on the page is pale (above 0.55): make the ink as dark as an ordinary pen, look again with the same finder, drop strips of ruling. "level" from December makes it black: that thickened the strokes, and on empty photos it gave twice as many false lines.
+
+  PAGES WITH 4 LINES OR MORE                today            with the repair        needed        lines wrong by more than 20%     flagged by V9
+  real pencil (4 marked lines or more)      6 of 11          9 of 11   82%          90%  NO       see the json                     0 (highest 0.21)
+  program, as real                          7 of 190       182 of 190  96%          90%  yes      28 of 175                        0 of 182
+  program, paler                            1 of 190       179 of 190  94%          90%  yes      25 of 178                        0 of 179
+  program, on lined paper                   8 of 190       144 of 190  76%          90%  NO       29 of 136                        0 of 144
+  program, on dark squares                 41 of 190       110 of 190  58%          reported      25 of 69                         0 of 110
+  stand-in phone photo / on lined paper    21 / 17         125 / 102   66 / 54%     90%  NO       25 of 104 / 25 of 85             0
+  blurred by 0.7 pixel                      1 of 190       172 of 190  91%          reported      31 of 171                        0 of 172
+  blurred by 1 pixel                        0 of 190       164 of 190  86%          reported      29 of 164                        11 of 164; WITH THE LIVE BLUR CHECK 0
+  DARK PAGES: none changed. My own rule said "no PEN page", and that one FAILED: 10 of 200 pen scans and 42 of 200 pen photos changed. All of them were pale (0.58 or more) and had no answer before; now they have one, none is flagged.
+  EMPTY PAPER with 4 "lines": scans 4 of 100 before and after. Photos 14 and 22 of 200: 4 points more, 2 allowed. FAILED. Mostly squared paper.
+  Nothing was adjusted after the judging.
+WHY TWO REAL PAGES ARE STILL LOST: their lines ARE found (9 and 4), then the filter "looks like pen marks" refuses them, because very pale pencil falls into pieces. Loosening it would let more empty paper through.
+
+AI PAGES IN PENCIL: cannot be answered here. V9 catches none of my 52 artificial pages in pen either. The one AI page of the site: 1.00 in pen, 0.72 to 0.77 and 0.77 to 0.86 in two strengths of program pencil, flagged each time, but nearer to the limit (0.67). Please run your AI pages.
+
+WHAT I ADVISE
+  1. Not for the live site. V9 was never trained on pencil, and an answer there says even less than elsewhere.
+  2. For V18: real pencil in TRAINING, on both sides. CREMMA has 26 real pages; the twins of task 35 can be drawn in pencil. Then judge the cutter again, with "pale" in place of "level", together with the second try, which I did not measure with it.
+  3. Worksheets (print and pencil on one page) deserve a task of their own.
+LIMITS. 11 real pages by few people: the honest range for 9 of 11 is 48 to 98%. Program pencil is still paler than real pencil (middle of the pages 0.67 against 0.56). The 200 people are not new to the project.

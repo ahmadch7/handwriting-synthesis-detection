@@ -1,0 +1,412 @@
+{
+ "real pencil": {
+  "pages, people": [
+   19,
+   14
+  ],
+  "ink level, pencil and pen (10/50/90%)": [
+   [
+    0.35,
+    0.56,
+    0.73
+   ],
+   [
+    0.13,
+    0.31,
+    0.44
+   ]
+  ],
+  "4 marked lines or more: 4 lines found today": [
+   6,
+   11
+  ],
+  "with the repair": [
+   9,
+   11
+  ],
+  "lines found of lines marked, all pencil pages, today": [
+   61,
+   103
+  ],
+  "with the repair ": [
+   76,
+   103
+  ],
+  "flagged, highest score, with the repair": [
+   0,
+   0.20617815135763243
+  ],
+  "each page: marked, today, repaired, ink": [
+   [
+    2,
+    3,
+    3,
+    0.5
+   ],
+   [
+    3,
+    2,
+    2,
+    0.58
+   ],
+   [
+    5,
+    2,
+    4,
+    0.6
+   ],
+   [
+    9,
+    0,
+    6,
+    0.62
+   ],
+   [
+    1,
+    0,
+    0,
+    0.65
+   ],
+   [
+    7,
+    0,
+    7,
+    0.63
+   ],
+   [
+    7,
+    7,
+    7,
+    0.55
+   ],
+   [
+    2,
+    2,
+    2,
+    0.56
+   ],
+   [
+    6,
+    5,
+    5,
+    0.52
+   ],
+   [
+    10,
+    0,
+    0,
+    0.75
+   ],
+   [
+    3,
+    0,
+    0,
+    0.74
+   ],
+   [
+    4,
+    0,
+    0,
+    0.72
+   ],
+   [
+    13,
+    13,
+    13,
+    0.39
+   ],
+   [
+    1,
+    1,
+    1,
+    0.3
+   ],
+   [
+    3,
+    1,
+    1,
+    0.58
+   ],
+   [
+    2,
+    2,
+    2,
+    0.54
+   ],
+   [
+    8,
+    7,
+    7,
+    0.35
+   ],
+   [
+    10,
+    10,
+    10,
+    0.35
+   ],
+   [
+    7,
+    7,
+    7,
+    0.41
+   ]
+  ]
+ },
+ "program pencil, people whose pen page gives 4 lines": 190,
+ "ink level of pen and program pencil, median": [
+  0.51,
+  0.67
+ ],
+ "as real": {
+  "4 lines today": [
+   7,
+   190
+  ],
+  "4 lines with the repair": [
+   182,
+   190
+  ],
+  "repaired pages with a wrong number of lines": [
+   28,
+   175
+  ],
+  "flagged of answered": [
+   0,
+   182
+  ],
+  "flagged, blur check on": 0,
+  "highest score": 0.435
+ },
+ "paler": {
+  "4 lines today": [
+   1,
+   190
+  ],
+  "4 lines with the repair": [
+   179,
+   190
+  ],
+  "repaired pages with a wrong number of lines": [
+   25,
+   178
+  ],
+  "flagged of answered": [
+   0,
+   179
+  ],
+  "flagged, blur check on": 0,
+  "highest score": 0.343
+ },
+ "lined": {
+  "4 lines today": [
+   8,
+   190
+  ],
+  "4 lines with the repair": [
+   144,
+   190
+  ],
+  "repaired pages with a wrong number of lines": [
+   29,
+   136
+  ],
+  "flagged of answered": [
+   0,
+   144
+  ],
+  "flagged, blur check on": 0,
+  "highest score": 0.41
+ },
+ "dark grid": {
+  "4 lines today": [
+   41,
+   190
+  ],
+  "4 lines with the repair": [
+   110,
+   190
+  ],
+  "repaired pages with a wrong number of lines": [
+   25,
+   69
+  ],
+  "flagged of answered": [
+   0,
+   110
+  ],
+  "flagged, blur check on": 0,
+  "highest score": 0.273
+ },
+ "photo": {
+  "4 lines today": [
+   21,
+   190
+  ],
+  "4 lines with the repair": [
+   125,
+   190
+  ],
+  "repaired pages with a wrong number of lines": [
+   25,
+   104
+  ],
+  "flagged of answered": [
+   0,
+   125
+  ],
+  "flagged, blur check on": 0,
+  "highest score": 0.515
+ },
+ "photo, lined": {
+  "4 lines today": [
+   17,
+   190
+  ],
+  "4 lines with the repair": [
+   102,
+   190
+  ],
+  "repaired pages with a wrong number of lines": [
+   25,
+   85
+  ],
+  "flagged of answered": [
+   0,
+   102
+  ],
+  "flagged, blur check on": 0,
+  "highest score": 0.429
+ },
+ "blur 0.7": {
+  "4 lines today": [
+   1,
+   190
+  ],
+  "4 lines with the repair": [
+   172,
+   190
+  ],
+  "repaired pages with a wrong number of lines": [
+   31,
+   171
+  ],
+  "flagged of answered": [
+   0,
+   172
+  ],
+  "flagged, blur check on": 0,
+  "highest score": 0.668
+ },
+ "blur 1": {
+  "4 lines today": [
+   0,
+   190
+  ],
+  "4 lines with the repair": [
+   164,
+   190
+  ],
+  "repaired pages with a wrong number of lines": [
+   29,
+   164
+  ],
+  "flagged of answered": [
+   11,
+   164
+  ],
+  "flagged, blur check on": 0,
+  "highest score": 0.763
+ },
+ "pen pages changed: scans, photos, CREMMA pen, CREMMA pen with print": [
+  [
+   10,
+   200
+  ],
+  [
+   42,
+   200
+  ],
+  [
+   0,
+   33
+  ],
+  [
+   0,
+   33
+  ]
+ ],
+ "empty paper with 4 lines: today, repair, of": {
+  "scans": [
+   4,
+   4,
+   100
+  ],
+  "photos": [
+   14,
+   22,
+   200
+  ]
+ },
+ "empty photos by paper: today, repair, of": {
+  "plain": [
+   3,
+   3,
+   40
+  ],
+  "lined": [
+   1,
+   2,
+   40
+  ],
+  "grey grid": [
+   3,
+   7,
+   40
+  ],
+  "dark grid": [
+   5,
+   8,
+   40
+  ],
+  "dotted": [
+   2,
+   2,
+   40
+  ]
+ },
+ "rules": {
+  "1 real pencil": false,
+  "1 as real": true,
+  "1 paler": true,
+  "1 lined": false,
+  "1 photo": false,
+  "1 photo, lined": false,
+  "2": false,
+  "3": true,
+  "5": false
+ },
+ "looked at afterwards": {
+  "pen pages that changed: scans, photos": [
+   10,
+   42
+  ],
+  "of these with an answer before": 0,
+  "their ink level, lowest": 0.58,
+  "flagged": 0,
+  "real pencil pages still without 4 lines": "2 of 11: the strips are found (9 and 4), then refused by the pen mark filter",
+  "the one AI page of the site, scores: pen, pencil 0.75 (three draws), pencil 0.5 with the repair (three draws)": [
+   0.997,
+   [
+    0.767,
+    0.741,
+    0.72
+   ],
+   [
+    0.864,
+    0.768,
+    0.797
+   ]
+  ]
+ }
+}

@@ -10,6 +10,7 @@ ANSWER: NOT A KIND OF PERSON, BUT A KIND OF PICTURE. Sharp pages: nobody. SLIGHT
   scan blurred by 0.7 pixel                   282           32         8 to 16 of 100
   scan blurred by 1 pixel                     106           33         23 to 41 of 100
   made to look like pencil                      8            0         NO ANSWER for 466 of 474: V9 cannot read these pages
+     CORRECTED LATER (task 32): my program made the pencil too pale. On REAL pencil pages V9 finds 4 lines on 6 of 11. See V18_CLOUD_Pencil.txt.
   The pixels are those of a 1,024-pixel page: what an unsteady hand or a dirty lens does. Sharp pages are far from the limit (highest score 0.35, limit 0.67).
   THIS IS HOW THE LIVE SITE ANSWERS TODAY. The check "too blurred to judge" exists and waits for the owner's word. After these numbers I advise to switch it on; Task 29 is building a better one.
 
