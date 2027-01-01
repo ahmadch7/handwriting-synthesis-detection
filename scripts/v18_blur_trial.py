@@ -199,25 +199,29 @@ def chosen(arm, left=""):
     return [p for p in P if p["side"] == "real" or arm != "few pages" or p["key"] in few]
 
 
-def batches(arm, sd, steps=STEPS):
+def batches(arm, sd, steps=STEPS, left=""):
     import v18_train as V
-    a = ARMS[arm]; d = V.Draw(chosen(arm), sd, steps, BATCH, "family"); return V.Batches(d, DIR / "lines", a.get("blur", "off"), .3, sorted(d.family_share["ai"]), a.get("res_aug", .3), a.get("res_low", .4))
+    a = ARMS[arm]; d = V.Draw(chosen(arm, left), sd, steps, BATCH, "family"); return V.Batches(d, DIR / "lines", a.get("blur", "off"), .3, sorted(d.family_share["ai"]), a.get("res_aug", .3), a.get("res_low", .4))
 
 
-def features(arm, sd):
+def store(arm, sd, left=""): return DIR / "features" / f"{arm}{' without ' + left if left else ''}_{sd}.npz".replace(" ", "_")
+
+
+def features(arm, sd, left=""):
     """The windows one reader learns from, as V9 sees them."""
     import torch
-    f = DIR / "features" / f"{arm}_{sd}.npz".replace(" ", "_")
+    f = store(arm, sd, left)
     if f.exists(): return
-    torch.set_num_threads(1); net, B, F, Y, K = v9().eval(), batches(arm, int(sd)), [], [], []
+    torch.set_num_threads(1); net, B, F, Y, K = v9().eval(), batches(arm, int(sd), left=left), [], [], []
     for s in range(STEPS): x, y, k = B[s]; F.append(numbers_of(net, np.round(x[:, 0] * 255).astype(np.uint8))); Y.append(y); K += [B.families[i] if i >= 0 else "human" for i in k]
     f.parent.mkdir(exist_ok=True); np.savez(f.with_suffix(".part.npz"), F=np.concatenate(F), y=np.concatenate(Y), k=np.array(K)); os.replace(f.with_suffix(".part.npz"), f)
 
 
 def head(arm, sd, left=""):
-    """A small reader on top of V9's features. Gives a function: features -> score between 0 and 1."""
+    """A small reader on top of V9's features. Gives a function: features -> score between 0 and 1. A kind left out: its windows are dropped; for "match" the windows were made without it from the start,
+    because the partners of dropped lines would stay behind."""
     import torch, torch.nn as nn
-    z = np.load(DIR / "features" / f"{arm}_{sd}.npz".replace(" ", "_")); use = np.array([not (left and k.startswith(left)) for k in z["k"]]); X, y = z["F"][use].astype(np.float32), z["y"][use]; m, s = X.mean(0), X.std(0) + 1e-3; X, y = torch.from_numpy((X - m) / s), torch.from_numpy(y); w = torch.where(y > 0, (y == 0).sum() / (y > 0).sum(), 1.)
+    z = np.load(store(arm, sd, left if arm == "match" else "")); use = np.array([not (left and k.startswith(left)) for k in z["k"]]); X, y = z["F"][use].astype(np.float32), z["y"][use]; m, s = X.mean(0), X.std(0) + 1e-3; X, y = torch.from_numpy((X - m) / s), torch.from_numpy(y); w = torch.where(y > 0, (y == 0).sum() / (y > 0).sum(), 1.)
     torch.manual_seed(int(sd)); n = nn.Sequential(nn.Dropout(.2), nn.Linear(X.shape[1], 256), nn.ReLU(), nn.Dropout(.3), nn.Linear(256, 1)); A = torch.optim.swa_utils; avg = A.AveragedModel(n, multi_avg_fn=A.get_ema_multi_avg_fn(.99)); o = torch.optim.AdamW(n.parameters(), 1e-3, weight_decay=1e-2); T = 10 * -(-len(X) // 256); sc = torch.optim.lr_scheduler.CosineAnnealingLR(o, T)
     for _ in range(10):
         for i in torch.randperm(len(X)).split(256): loss = (w[i] * nn.functional.binary_cross_entropy_with_logits(n(X[i])[:, 0], y[i], reduction="none")).mean(); o.zero_grad(); loss.backward(); o.step(); sc.step(); avg.update_parameters(n)
@@ -227,12 +231,12 @@ def head(arm, sd, left=""):
     return score
 
 
-def deep(arm, steps=1600):
+def deep(arm, sd=7, steps=1600):
     """Only reported: V9 with its last two stages trained as well, one reader an arm."""
     import torch
-    torch.set_num_threads(1); torch.manual_seed(7); f = DIR / "deep" / f"{arm}.pt"; f.parent.mkdir(exist_ok=True); steps = int(steps)
+    torch.set_num_threads(1); torch.manual_seed(int(sd)); f = DIR / "deep" / f"{arm}_{sd}.pt"; f.parent.mkdir(exist_ok=True); steps = int(steps)
     if f.exists(): return
-    net = v9(True); B = batches(arm, 7, steps); ps = [p for m in [*net.b[4:], net.fc] for p in m.parameters()]; A = torch.optim.swa_utils; avg = A.AveragedModel(net, multi_avg_fn=A.get_ema_multi_avg_fn(.99)); o = torch.optim.AdamW(ps, 2e-4, weight_decay=1e-4); sc = torch.optim.lr_scheduler.CosineAnnealingLR(o, steps); L = []
+    net = v9(True); B = batches(arm, int(sd), steps); ps = [p for m in [*net.b[4:], net.fc] for p in m.parameters()]; A = torch.optim.swa_utils; avg = A.AveragedModel(net, multi_avg_fn=A.get_ema_multi_avg_fn(.99)); o = torch.optim.AdamW(ps, 2e-4, weight_decay=1e-4); sc = torch.optim.lr_scheduler.CosineAnnealingLR(o, steps); L = []
     for s in range(steps):
         x, y, _ = B[s]; loss = torch.nn.functional.binary_cross_entropy_with_logits(net(torch.from_numpy(x))[:, 0], torch.from_numpy(y)); o.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(ps, 5.); o.step(); sc.step(); avg.update_parameters(net); L.append(float(loss.detach()))
         if s % 100 == 99: print(arm, s + 1, round(float(np.mean(L[-100:])), 3), flush=True)
@@ -277,6 +281,13 @@ def read_head(a):
     torch.set_num_threads(1); arm, left, sd = a; h = head(arm, sd, left); return pages_of(lambda p: h(np.load(p)["F"]))
 
 
+def read_v9(_):
+    """V9 itself, untouched: its own last layer on its own numbers."""
+    import onnx
+    from onnx import numpy_helper
+    I = {i.name: numpy_helper.to_array(i) for i in onnx.load("src/hwsd/weights/detector_pages.onnx").graph.initializer}; return pages_of(lambda p: 1 / (1 + np.exp(-(np.load(p)["F"][:, -1024:-512].astype(np.float64) @ I["net.fc.weight"][0] + I["net.fc.bias"][0]))))
+
+
 def read_deep(arm):
     import torch
     torch.set_num_threads(1); n = v9(); n.load_state_dict(torch.load(DIR / "deep" / f"{arm}.pt", weights_only=True)); n.eval()
@@ -299,24 +310,49 @@ def numbers(Z, lim_p, test_p, form, mixed=False):
     return {k: float(np.nanmean(v)) for k, v in out.items()}
 
 
-def verdict(N, T):
+def verdict(N, T, few=False):
     ai = lambda M, b: np.mean([M[k, "all", b] for k in KINDS[1:]]); mean = lambda M: np.mean([ai(M, b) for b in BLURS[:4]]); q = {"human flagged at 1 px": N["human", "all", 1.], "human flagged at 2 px": N["human", "all", 2.], "AI caught, mean of 0 to 1 px": mean(N), "less than today": mean(T) - mean(N), "AI caught sharp": ai(N, 0.), "sharp, less than today": ai(T, 0.) - ai(N, 0.), "lost at 1 px against sharp": ai(N, 0.) - ai(N, 1.), "lost when out of focus": ai(N, 0.) - ai(N, "1 disc"), "lost when made small and large again": ai(N, 0.) - ai(N, "1 small")}
-    return q, {"cured": q["human flagged at 1 px"] <= .08 and not q["human flagged at 2 px"] > .10, "price": q["less than today"] <= .05 and q["sharp, less than today"] <= .05, "door": max(q["lost at 1 px against sharp"], q["lost when out of focus"], q["lost when made small and large again"]) <= .10}
+    return q, {"cured": q["human flagged at 1 px"] <= .08 and (few or not q["human flagged at 2 px"] > .10), "price": q["less than today"] <= .05 and q["sharp, less than today"] <= .05, "door": max(q["lost at 1 px against sharp"], q["lost when out of focus"], q["lost when made small and large again"]) <= .10}
+
+
+FLOOR, ENOUGH = .30, 30
+
+
+def rules(N, T, C, few, kinds):
+    """The second reading, fixed by the PC on January 1, 01:20 and 01:51, before anybody had seen a number. N, T, C: numbers of the arm, of "today" and of "control"; few: too few answered human pages at 2 px;
+    kinds: those the control catches well enough. None = not decided."""
+    ai = lambda M, b: np.mean([M[k, "all", b] for k in kinds]); mean = lambda M: np.mean([ai(M, b) for b in BLURS[:4]]); out = {"cured at 1 px": N["human", "all", 1.] <= .08, "cured at 2 px": None if few else N["human", "all", 2.] <= .10}
+    return out | ({"price": None, "door": None} if not kinds else {"price": ai(N, 0.) >= ai(T, 0.) - .05 and mean(N) >= mean(C) - .05, "door": ai(N, 0.) - min(ai(N, b) for b in (1., "1 disc", "1 small")) <= .10})
+
+
+def second_reading(M, answered, matched, need=3):
+    """M: arm -> the numbers of each seed. Every rule in the mean and in at least 3 of 4 seeds; the arm without pasted letters judged on pasted letters alone."""
+    avg = lambda L: {k: float(np.nanmean([n[k] for n in L])) if any(n[k] == n[k] for n in L) else float("nan") for k in L[0]}; C, T = avg(M["control"]), avg(M["today"]); kinds = [k for k in KINDS[1:] if C[k, "all", 0.] >= FLOOR]; few = answered < ENOUGH; out = {"kinds that can decide (control catches at least 30% of the sharp pages)": kinds, "human pages with an answer at 2 px": answered, "arms": {}}
+    def ok(arm, kinds, T, t):
+        m = rules(avg(M[arm]), T, C, few, kinds); s = [rules(n, x, c, few, kinds) for n, x, c in zip(M[arm], M[t], M["control"])]; return {k: None if v is None else bool(v and sum(bool(q[k]) for q in s) >= need) for k, v in m.items()}
+    for arm in ("real", "both", "match"):
+        a = ok(arm, kinds, T, "today"); left = f"{arm} without pasted"; a["holds for pasted letters it never saw"] = None
+        if "pasted" in kinds and left in M: q = ok(left, ["pasted"], avg(M["today without pasted"]), "today without pasted"); a["holds for pasted letters it never saw"] = all(q[k] is not False for k in ("cured at 1 px", "cured at 2 px", "door"))
+        if arm == "match": a["really matched"] = bool(matched)
+        a["passes"] = all(v is not False for v in a.values()) and bool(kinds); out["arms"][arm] = a
+    out["chosen"] = next((a for a, v in out["arms"].items() if v["passes"]), "none"); return out
 
 
 def judge():
     assert not OUT.exists(), "judged already"
     (DIR / "test_features").mkdir(exist_ok=True); ctx = multiprocessing.get_context("spawn"); names = [f.stem for f in sorted((DIR / "test").glob("*.npz"))]; J = [(a, "", s) for a in ARMS for s in SEEDS] + [(a, "pasted", s) for a in ("today", "real", "both", "match") for s in SEEDS]; done = [f.stem for f in sorted((DIR / "deep").glob("*.pt"))]; S = {}
     with ProcessPoolExecutor(4, mp_context=ctx) as ex:
-        list(ex.map(test_features, names)); [S.setdefault(a + (f" without {l}" if l else ""), []).append(z) for (a, l, _), z in zip(J, ex.map(read_head, J))]; [S.update({f"{a} with V9's last stages trained": [z]}) for a, z in zip(done, ex.map(read_deep, done))]
+        list(ex.map(test_features, names)); [S.setdefault(a + (f" without {l}" if l else ""), []).append(z) for (a, l, _), z in zip(J, ex.map(read_head, J))]; [S.setdefault(f"{a[:-2]} with V9's last stages trained", []).append(z) for a, z in zip(done, ex.map(read_deep, done))]; S["V9 untouched"] = list(ex.map(read_v9, [0]))
     who = names; P = people(); A, B = (np.array([i for i, w in enumerate(who) if w in P[k]]) for k in ("limit", "test"))
-    z = S["today"][0]; d = FORMS.index("chat"); res = {"people": {"limit": len(A), "test": len(B)}, "pages with an answer of " + str(len(B)): {f"{k}, {l}": {str(b): int((~np.isnan(z[B][:, a, c, e, d])).sum()) for e, b in enumerate(BLURS)} for a, k in enumerate(KINDS) for c, l in enumerate(LOOKS)}, "softness": json.loads((DIR / "softness.json").read_text()), "what softness alone tells in training": json.loads((DIR / "spread.json").read_text()), "arms": {}}; r = np.random.default_rng(0); draws = [(r.choice(A, len(A)), r.choice(B, len(B))) for _ in range(400)]; flat = lambda N: {" ".join(map(str, k)) + " px": round(v, 3) for k, v in N.items() if v == v}
+    z = S["today"][0]; d = FORMS.index("chat"); answered = int((~np.isnan(z[B][:, 0, :, BLURS.index(2.), d])).sum()); few = answered < ENOUGH; res = {"people": {"limit": len(A), "test": len(B)}, "pages with an answer of " + str(len(B)): {f"{k}, {l}": {str(b): int((~np.isnan(z[B][:, a, c, e, d])).sum()) for e, b in enumerate(BLURS)} for a, k in enumerate(KINDS) for c, l in enumerate(LOOKS)}, "softness": json.loads((DIR / "softness.json").read_text()), "what softness alone tells in training": json.loads((DIR / "spread.json").read_text()), "arms": {}}; r = np.random.default_rng(0); draws = [(r.choice(A, len(A)), r.choice(B, len(B))) for _ in range(400)]; flat = lambda N: {" ".join(map(str, k)) + " px": round(v, 3) for k, v in N.items() if v == v}
     for arm, Z in S.items():
-        base = S["today" + arm[len(arm.split(" with")[0]):]]; N, T = numbers(Z, A, B, "chat"), numbers(base, A, B, "chat"); q, ok = verdict(N, T); boot = [verdict(numbers(Z, a, b, "chat"), numbers(base, a, b, "chat"))[0] for a, b in draws]
-        res["arms"][arm] = {"readers": len(Z), "rules": {k: bool(v) for k, v in ok.items()}, "numbers, 90% range over people": {k: [round(float(v), 3), *np.nanpercentile([x[k] for x in boot], (5, 95)).round(3).tolist()] for k, v in q.items()}, "each seed passes": [[k for k, v in verdict(numbers([y], A, B, "chat"), numbers([x], A, B, "chat"))[1].items() if v] for y, x in zip(Z, base)],
+        base = S["today" + arm[len(arm.split(" with")[0]):]] if arm != "V9 untouched" else S["today"]; N, T = numbers(Z, A, B, "chat"), numbers(base, A, B, "chat"); q, ok = verdict(N, T, few); boot = [verdict(numbers(Z, a, b, "chat"), numbers(base, a, b, "chat"))[0] for a, b in draws]
+        res["arms"][arm] = {"readers": len(Z), "rules": {k: bool(v) for k, v in ok.items()}, "numbers, 90% range over people": {k: [round(float(v), 3), *np.nanpercentile([x[k] for x in boot], (5, 95)).round(3).tolist()] for k, v in q.items()}, "each seed passes": [[k for k, v in verdict(numbers([y], A, B, "chat"), numbers([x], A, B, "chat"), few)[1].items() if v] for y, x in zip(Z, base)],
                              "as sent by chat": flat(N), "raw": flat(numbers(Z, A, B, "raw")), "jpeg 75": flat(numbers(Z, A, B, "jpeg75")), "limit from a mix of blurs, as sent by chat (only reported)": flat(numbers(Z, A, B, "chat", True))}
     t = res["arms"]; built = t["today"]["numbers, 90% range over people"]["human flagged at 1 px"][0]; good = [a for a in ("real", "both", "match") if all(t[a]["rules"].values())]; res["reading"] = {"the mistake was rebuilt (today's recipe flags at least 15% at 1 px)": built >= .15, "arms that pass all three": good, "proposed": (good or ["no blur switch"])[0] if built >= .15 else "nothing: the mistake was not rebuilt"}
-    OUT.write_text(json.dumps(res, indent=1, default=lambda v: v.item()) + "\n"); print(json.dumps(res["reading"]))
+    w = res["what softness alone tells in training"]["match"]; both = (w["all"]["AI softer than human"], w["by fine detail, a measure the matching does not use"]); res["second reading, fixed before any number was seen"] = second_reading({a: [numbers([y], A, B, "chat") for y in Z] for a, Z in S.items()}, answered, all(.45 <= x <= .55 for x in both))
+    first, two = res["reading"]["proposed"], res["second reading, fixed before any number was seen"]["chosen"]; res["both readings"] = f"the same: {first}" if first == two or (first.startswith("no") and two == "none") else f"they differ (first: {first}; second: {two}), so nothing is proposed"
+    OUT.write_text(json.dumps(res, indent=1, default=lambda v: v.item()) + "\n"); print(json.dumps(res["reading"])); print(json.dumps(res["second reading, fixed before any number was seen"], indent=1)); print(res["both readings"])
     for a, v in t.items(): print(a, v["rules"], {k: x[0] for k, x in v["numbers, 90% range over people"].items()})
 
 

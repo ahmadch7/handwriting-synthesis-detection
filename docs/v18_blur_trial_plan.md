@@ -43,3 +43,23 @@ Today, real, both and match once more **without pasted letters in training**: do
 | 8% | 25% | 30% | 15% | 2% | 7% | 5% |
 
 H1 (too weak) mostly right: the same blur on both sides helps once it reaches as far as the pages to be judged, because softness then is common on the human side too. H2 (cannot work) wrong in its strong form: I expect "both" to remove at least half of the excess, not all. H3 (few pages) a small part, about 5 points. "Real" cures best and opens the door: I expect it to lose 15 points on artificial pages at 1 px. My guess for the winner: match.
+
+## Second reading, added before any number was seen (the PC's reviews of 01:04, 01:20 and 01:51)
+
+The rules above stay and are reported first. Beside them, in code and tested on invented numbers (`second_reading`):
+
+- **Which kinds can decide.** Price and door count a kind only if the *control* catches at least 30% of its sharp pages at the 5% limit, as sent by chat. None: the trial says nothing about price and door. The two kinds are printed apart everywhere.
+- **Price 2.** Sharp artificial pages at most 5 points below *today*, and the average over 0 to 1 pixel at most 5 points below the *control*. (Today catches soft artificial pages because of the mistake; a cured arm must lose there.)
+- **Seeds.** Every rule in the mean and in at least 3 of the 4 seeds.
+- **2 pixels.** Fewer than 30 answered human pages: not decided.
+- **Left out.** The arm trained without pasted letters must be cured and keep the door shut for pasted letters alone.
+- **Match** counts as matched only if both measures of softness give 0.45 to 0.55. Measured in the training windows: 0.49 and 0.46. Without pasted letters its windows are made again from the start, so that no human partner stays behind.
+- **If the two readings name different arms, nothing is proposed.**
+
+Also printed: how V9 itself, untouched, flags the human test pages at each blur.
+
+**What I would not carry over to the PC.** "No arm cures" may only mean "not with V9's fixed layers", because V9 has the mistake itself and a small head can only weigh what V9 measures. "Real opens the door" and "the mistake needs few pages" I would carry over as warnings, not as findings. An arm that works here is a candidate, no more.
+
+**Do I still believe my table?** It was written for another network. With V9 below, which already takes soft for AI, I now expect more: control 15%, today 30%, few pages 33%, stronger loss 25%, real 4%, both 10%, match 8% of human pages flagged at 1 pixel. Lost on artificial pages at 1 pixel against sharp ones: real 20 points, both 8, match 6. Sharp pages caught less than today: real 3, both 4, match 6.
+
+**How a real AI picture gets its kind, one rule for a script:** take the brightness of the paper (the 41-pixel median of the page, as in `even_ink`) on a grid. If its darkest tenth is at most 0.90 of its brightest tenth, or a dark border touches the edge of the picture, it is `phone`, else `scan`. This is a proposal and has not been tested on real AI pages.
