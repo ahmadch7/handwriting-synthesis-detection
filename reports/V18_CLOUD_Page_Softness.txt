@@ -18,6 +18,8 @@ AGAINST THE OLD CHECK (limit 0.24, on the cut lines), the same pages, untreated.
   blurred by 0.7 pixel            123                  98  (80%)                     5  (4%)            V9 FLAGS ONE IN NINE OF THESE (task 30c)
   blurred by 1, three ways        260                 219  (84%)                   230  (88%)           right to stop
   As sent by chat: sharp 83 and 2 of 156 stopped; 0.7 pixel 47 and 7 of 56; 1 pixel 110 and 115 of 123.
+  This table stops every soft page. The old check as it is BUILT takes back only flags, so its 63 sharp pages would keep their answer: none of them was flagged in task 30c. For V9 the old check with 0.24 is the better one: it leaves 4 of 65 wrong flags,
+  the new one 33 (V18_CLOUD_Wrongly_Accused.txt).
   So the new check is no better protection for V9 as it is today. It fits a reader that stands 0.7 pixel (your readers trained with blurred pages: 2.1% flagged). For V9, use the number only on pages that would be FLAGGED, with a line near 0.6; what
   that costs in AI pages caught I cannot measure here. Please run the number on your AI pages and on the 41 real photos.
 

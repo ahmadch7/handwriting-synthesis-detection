@@ -712,5 +712,87 @@
   "0 flagged shows at most 1 in 50 (95% sure)": 149,
   "0 flagged shows at most 1 in 33": 99,
   "to notice 5% against 1% in the others, 8 of 10 tries": 200
+ },
+ "with the blur check on": {
+  "scan": {
+   "answered": 472,
+   "flagged": 0,
+   "0.24": {
+    "wrong flags left": 0,
+    "pages it calls too blurred, of all answered": 1
+   },
+   "0.27": {
+    "wrong flags left": 0,
+    "pages it calls too blurred, of all answered": 4
+   },
+   "new number, 0.89": {
+    "wrong flags left": 0,
+    "pages it calls too blurred, of all answered": 0
+   },
+   "new number, 0.60": {
+    "wrong flags left": 0,
+    "pages it calls too blurred, of all answered": 0
+   }
+  },
+  "phone photo": {
+   "answered": 334,
+   "flagged": 0,
+   "0.24": {
+    "wrong flags left": 0,
+    "pages it calls too blurred, of all answered": 117
+   },
+   "0.27": {
+    "wrong flags left": 0,
+    "pages it calls too blurred, of all answered": 164
+   },
+   "new number, 0.89": {
+    "wrong flags left": 0,
+    "pages it calls too blurred, of all answered": 10
+   },
+   "new number, 0.60": {
+    "wrong flags left": 0,
+    "pages it calls too blurred, of all answered": 68
+   }
+  },
+  "blurred by 0.7 pixel": {
+   "answered": 282,
+   "flagged": 32,
+   "0.24": {
+    "wrong flags left": 4,
+    "pages it calls too blurred, of all answered": 218
+   },
+   "0.27": {
+    "wrong flags left": 1,
+    "pages it calls too blurred, of all answered": 251
+   },
+   "new number, 0.89": {
+    "wrong flags left": 32,
+    "pages it calls too blurred, of all answered": 0
+   },
+   "new number, 0.60": {
+    "wrong flags left": 2,
+    "pages it calls too blurred, of all answered": 273
+   }
+  },
+  "blurred by 1 pixel": {
+   "answered": 106,
+   "flagged": 33,
+   "0.24": {
+    "wrong flags left": 0,
+    "pages it calls too blurred, of all answered": 99
+   },
+   "0.27": {
+    "wrong flags left": 0,
+    "pages it calls too blurred, of all answered": 103
+   },
+   "new number, 0.89": {
+    "wrong flags left": 1,
+    "pages it calls too blurred, of all answered": 101
+   },
+   "new number, 0.60": {
+    "wrong flags left": 0,
+    "pages it calls too blurred, of all answered": 106
+   }
+  }
  }
 }

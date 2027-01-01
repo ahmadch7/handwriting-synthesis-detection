@@ -2,6 +2,7 @@
 
 python scripts/v18_wrongly_accused.py strips OUT           one strip of each page, in a mixed order, for the raters
 python scripts/v18_wrongly_accused.py score                V9's answers -> outputs/v18/accused/scores.json (not printed)
+python scripts/v18_wrongly_accused.py check                the same with the blur check on
 python scripts/v18_wrongly_accused.py count SURVEY.csv RATER1.json RATER2.json        -> results/v18_wrongly_accused.json (groups only, no person)"""
 import csv, json, multiprocessing, sys
 from concurrent.futures import ProcessPoolExecutor
@@ -74,8 +75,34 @@ def count(survey, *raters):
     OUT.write_text(json.dumps(res, indent=1) + "\n"); return res
 
 
+def soft_one(w):
+    """How sharp the same pages are: as the old blur check sees them (lines), and the new number (whole page)."""
+    from hwsd.detector.lines import normalize_text_height, page_sharpness
+    from hwsd.preprocess.pipeline import page_lines
+    from v18_page_softness import page_softness
+    f = DIR / "sharp" / f"{w}.json"
+    if f.exists(): return json.loads(f.read_text())
+    cv2.setNumThreads(1); out = {}
+    for k, g in pages(w).items():
+        if k == "pencil": continue
+        L = [normalize_text_height(l) for l in page_lines(g)]; s = page_sharpness(L) if len(L) >= 4 else None; out[k] = [None if s is None else float(s), page_softness(g)]
+    f.write_text(json.dumps(out)); return out
+
+
+def check():
+    """The wrong flags that are left with the blur check on (limits 0.24 and 0.27), and the answers it costs on sharp pages."""
+    (DIR / "sharp").mkdir(exist_ok=True); W = [w for w in people() if w != TWIN]; S = json.loads((DIR / "scores.json").read_text())
+    with ProcessPoolExecutor(4, mp_context=multiprocessing.get_context("spawn")) as ex: Q = dict(zip(W, ex.map(soft_one, W, chunksize=4)))
+    T = 0.6733651922293105; res = {}
+    for k in Q[W[0]]:
+        A = [w for w in W if S[w][k] is not None]; F = [w for w in A if S[w][k] >= T]; row = {"answered": len(A), "flagged": len(F)}
+        for name, soft in (("0.24", lambda q: q[0] < .24), ("0.27", lambda q: q[0] < .27), ("new number, 0.89", lambda q: q[1] is not None and q[1] > .89), ("new number, 0.60", lambda q: q[1] is not None and q[1] > .60)): row[name] = {"wrong flags left": sum(not soft(Q[w][k]) for w in F), "pages it calls too blurred, of all answered": sum(soft(Q[w][k]) for w in A)}
+        res[k] = row; print(k, row)
+    f = Path("results/v18_wrongly_accused.json"); f.write_text(json.dumps(json.loads(f.read_text()) | {"with the blur check on": res}, indent=1) + "\n")
+
+
 if __name__ == "__main__":
-    r = {"strips": strips, "score": score, "count": count}[sys.argv[1]](*sys.argv[2:])
+    r = {"strips": strips, "score": score, "count": count, "check": check}[sys.argv[1]](*sys.argv[2:])
     if sys.argv[1] == "count":
         print(r["raters agree (share of people, both say or both do not say)"], r["needed"])
         for k, v in r["kinds"].items(): print(k, v["people"]); [print("   ", f, v[f]) for f in FORMS if f in v]

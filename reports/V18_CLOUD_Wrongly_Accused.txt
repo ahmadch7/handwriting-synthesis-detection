@@ -13,6 +13,16 @@ ANSWER: NOT A KIND OF PERSON, BUT A KIND OF PICTURE. Sharp pages: nobody. SLIGHT
   The pixels are those of a 1,024-pixel page: what an unsteady hand or a dirty lens does. Sharp pages are far from the limit (highest score 0.35, limit 0.67).
   THIS IS HOW THE LIVE SITE ANSWERS TODAY. The check "too blurred to judge" exists and waits for the owner's word. After these numbers I advise to switch it on; Task 29 is building a better one.
 
+ADDED 14:00, THE NUMBER THE OWNER NEEDS: THE SAME 474 PEOPLE WITH THE BLUR CHECK ON (script: check; the check as it is built: it can only take back a flag, every other answer stays)
+                                       no check (live today)    limit 0.24    limit 0.27    new number of task 29 (line 0.89)
+  wrong flags, blurred by 0.7 pixel              32                  4             1             32
+  wrong flags, blurred by 1 pixel                33                  0             0              1
+  people who lose their answer, sharp scan        0                  0             0              0
+  people who lose their answer, sharp stand-in photo   0             0             0              0
+  If the check stopped EVERY soft page and not only the flagged ones: 1 (0.24) or 4 (0.27) of 472 sharp scans, but 117 or 164 of 334 photos would get no answer. So keep it as it is built.
+  The price, from your own count in Task E: 0.24 keeps 95% of the AI pages V9 catches, 0.27 keeps 85%.
+  MY ADVICE: SWITCH IT ON WITH 0.24. 61 of 65 wrong flags go, nobody on a sharp page loses anything. The new number with its line does NOT help V9 at 0.7 pixel. This counts blur made by program; real shaken photos have not been counted here.
+
   KIND OF WRITER                people    flagged, sharp scan    blurred 0.7: flagged of answered    READING (rules from before)
   very neat                       29       0 (up to 12 of 100)      7 of 16                          "too few to say", one person short of my line. But 6 of them are among the 24 highest scores (1.5 expected)
   separate letters (print)       321       0 (up to 1 in 90)       27 of 181                         STANDS OUT: 23 of the 24 highest scores (16 expected, luck 1 in 800)
