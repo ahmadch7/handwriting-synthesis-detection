@@ -7,7 +7,7 @@ The texts themselves must stand on BOTH sides. Simplest: let the AI tools write 
 THE CALCULATION. Three of five AI families with student texts = 60% of the AI side. Words only, 600 pages a side, mean of 3 draws. Value for a page / a line / three words; 0.60 is the highest allowed.
   real side with student words                         0%                  20%                 40%                 60%
   formula 0.5 + (0.6 - share)/2                       0.80                0.70                0.60                0.50
-  a  the same AI texts on 2 to 3 pages each       .80 .80 .83         .74 .72 .72         .77 .72 .72         .86 .82 .79         NEVER PASSES. More real pages can even make it worse
+  a  the same AI texts on 2 to 3 pages each       .80 .80 .83         .74 .72 .72         .77 .72 .72         .86 .82 .79         never passes here (see limits)
   b  every AI text only once                      .81 .80 .82         .69 .68 .68         .59 .58 .56         .51 .50 .49         passes from 40%
   c  the real student texts have AI twins         .81 .80 .83         .70 .70 .70         .60 .59 .58         .49 .50 .50         passes from 40%, without room to spare
   WHY (a) FAILS: a reader learns the single text by heart. "This sentence is from the AI side" needs no handwriting. Your bank of 300 training texts is case (a) as soon as a text is drawn more than once.
@@ -42,4 +42,5 @@ WHAT I ADVISE, in this order
   3. ASAP-SAS (98 MB). Its typed answers are then also prompts for Qwen and Mage-Flow: real student words on both sides.
   4. Ask the owner about SMHD: 219 MB, and whether it may go into training instead of a test.
 WHAT WOULD PROVE THIS WRONG: the words check over your real list gives 0.60 or less although bank texts come back. Or it passes, and the detector still flags real homework more often than other real pages.
-LIMITS. The "real" student words of the trial came from my own bank, the best case: real students write differently from it, and a reader can see that too. Neutral text was the same licence texts on both sides. Nothing was measured on your list.
+LIMITS. In case (a) the real texts came back too from 40% on, because my bank holds only 160 for that side; real collections do not, so 40 and 60% may look worse there than they would be. At 20% every real text stood once, and it failed as well (0.72 to 0.74).
+  The "real" student words of the trial came from my own bank, the best case: real students write differently from it, and a reader can see that too. Neutral text was the same licence texts on both sides. Nothing was measured on your list.
