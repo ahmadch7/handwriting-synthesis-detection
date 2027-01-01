@@ -1,0 +1,13 @@
+{
+ "pages": 201,
+ "largest difference": 0,
+ "pages more than 2% apart": 0,
+ "another answer": 0,
+ "milliseconds, median and longest": [
+  191,
+  485
+ ],
+ "pages that took more than 0.3 seconds": 11,
+ "switched off in the live model": true,
+ "a soft page, when switched on": "Too blurred to judge"
+}

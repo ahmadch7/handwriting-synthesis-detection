@@ -1,0 +1,565 @@
+{
+ "people": 200,
+ "line": 0.89,
+ "stand-in photos that count as ordinary": 143,
+ "1 blurred by 1 or 2 pixels, called": {
+  "gauss": {
+   "all": 0.943,
+   "raw": 0.946,
+   "chat": 0.93,
+   "jpeg75": 0.952,
+   "1 pixel": 0.885,
+   "2 pixels": 1.0
+  },
+  "focus": {
+   "all": 0.988,
+   "raw": 0.984,
+   "chat": 0.994,
+   "jpeg75": 0.985,
+   "1 pixel": 0.976,
+   "2 pixels": 1.0
+  },
+  "motion": {
+   "all": 0.911,
+   "raw": 0.889,
+   "chat": 0.933,
+   "jpeg75": 0.91,
+   "1 pixel": 0.841,
+   "2 pixels": 0.981
+  }
+ },
+ "2 unblurred, called": {
+  "scan": {
+   "raw": 0.0,
+   "chat": 0.01,
+   "jpeg75": 0.0
+  },
+  "phone": {
+   "raw": 0.042,
+   "chat": 0.07,
+   "jpeg75": 0.042
+  }
+ },
+ "reported: 0.35 and 0.7 pixels, called": {
+  "scan": {
+   "gauss 0.35": 0.002,
+   "gauss 0.7": 0.052,
+   "focus 0.7": 0.127,
+   "motion 0.7": 0.057
+  },
+  "phone": {
+   "gauss 0.35": 0.089,
+   "gauss 0.7": 0.298,
+   "focus 0.7": 0.438,
+   "motion 0.7": 0.291
+  }
+ },
+ "photos with more than 0.5 pixel of their own blur, called": [
+  0.263,
+  57
+ ],
+ "3 rises on the same page": {
+  "gauss": {
+   "0.0 to 0.7": 0.992,
+   "0.7 to 1.0": 0.99,
+   "1.0 to 2.0": 0.993
+  },
+  "focus": {
+   "0.0 to 0.7": 0.995,
+   "0.7 to 1.0": 0.993,
+   "1.0 to 2.0": 0.98
+  },
+  "motion": {
+   "0.0 to 0.7": 0.995,
+   "0.7 to 1.0": 0.993,
+   "1.0 to 2.0": 0.95
+  }
+ },
+ "4 cannot measure, unblurred": {
+  "scan": 0.0,
+  "phone": 0.007
+ },
+ "apart: unblurred called, not measured, 1 pixel called, not measured, median of both": {
+  "pen as written": [
+   0.0,
+   0,
+   0.965,
+   0,
+   0.379,
+   0.991
+  ],
+  "pen thick marker": [
+   0.0,
+   0,
+   0.995,
+   0,
+   0.39,
+   1.19
+  ],
+  "pen thin pen": [
+   0.0,
+   0,
+   0.92,
+   0,
+   0.321,
+   0.971
+  ],
+  "pen pale pen": [
+   0.0,
+   0,
+   1.0,
+   0,
+   0.395,
+   1.035
+  ],
+  "pen pencil": [
+   0.0,
+   0,
+   1.0,
+   0,
+   0.391,
+   1.025
+  ],
+  "paper plain": [
+   0.0,
+   0,
+   0.965,
+   0,
+   0.379,
+   0.991
+  ],
+  "paper lined": [
+   0.0,
+   0,
+   0.945,
+   0,
+   0.375,
+   0.999
+  ],
+  "paper grey grid": [
+   0.0,
+   0,
+   0.985,
+   0,
+   0.475,
+   1.096
+  ],
+  "paper dark grid": [
+   0.0,
+   1,
+   0.995,
+   5,
+   0.483,
+   1.251
+  ],
+  "paper dotted": [
+   0.0,
+   0,
+   0.66,
+   0,
+   0.395,
+   0.951
+  ],
+  "size 1000": [
+   0.0,
+   0,
+   0.42,
+   0,
+   0.486,
+   0.877
+  ],
+  "size 1600": [
+   0.0,
+   0,
+   0.95,
+   0,
+   0.356,
+   0.975
+  ],
+  "size 2800": [
+   0.0,
+   0,
+   0.95,
+   0,
+   0.362,
+   0.979
+  ]
+ },
+ "sharp ordinary photos by desk: people, called (of three forms)": {
+  "cloth": [
+   16,
+   0.0
+  ],
+  "no desk": [
+   52,
+   0.0
+  ],
+  "plain": [
+   14,
+   0.095
+  ],
+  "speckled": [
+   20,
+   0.017
+  ],
+  "tiles": [
+   21,
+   0.063
+  ],
+  "wood": [
+   20,
+   0.228
+  ]
+ },
+ "blurred by 1 or 2 pixels, not measured": {
+  "gauss": [
+   0,
+   2058
+  ],
+  "focus": [
+   0,
+   2058
+  ],
+  "motion": [
+   0,
+   2058
+  ]
+ },
+ "the new number on the same pages, as sent by chat": {
+  "scan, gauss 0.0": 0.01,
+  "scan, gauss 0.7": 0.145,
+  "scan, gauss 1.0": 0.85,
+  "scan, gauss 2.0": 1.0,
+  "scan, focus 0.7": 0.25,
+  "scan, focus 1.0": 0.99,
+  "scan, focus 2.0": 1.0,
+  "scan, motion 0.7": 0.11,
+  "scan, motion 1.0": 0.865,
+  "scan, motion 2.0": 0.995,
+  "phone, gauss 0.0": 0.07,
+  "phone, gauss 0.7": 0.399,
+  "phone, gauss 1.0": 0.874,
+  "phone, gauss 2.0": 1.0,
+  "phone, focus 0.7": 0.531,
+  "phone, focus 1.0": 0.986,
+  "phone, focus 2.0": 1.0,
+  "phone, motion 0.7": 0.371,
+  "phone, motion 1.0": 0.874,
+  "phone, motion 2.0": 1.0
+ },
+ "curve: line, unblurred called (worse of scan and photo), blurred called (worst way)": [
+  [
+   0.45,
+   0.763,
+   1.0
+  ],
+  [
+   0.5,
+   0.592,
+   1.0
+  ],
+  [
+   0.55,
+   0.408,
+   1.0
+  ],
+  [
+   0.6,
+   0.312,
+   1.0
+  ],
+  [
+   0.65,
+   0.221,
+   1.0
+  ],
+  [
+   0.7,
+   0.148,
+   0.998
+  ],
+  [
+   0.75,
+   0.087,
+   0.994
+  ],
+  [
+   0.8,
+   0.073,
+   0.98
+  ],
+  [
+   0.85,
+   0.059,
+   0.946
+  ],
+  [
+   0.9,
+   0.052,
+   0.896
+  ],
+  [
+   0.95,
+   0.045,
+   0.813
+  ]
+ ],
+ "rules": {
+  "1": false,
+  "2": false,
+  "3": true,
+  "4": true
+ },
+ "proved wrong": {
+  "a pen or a paper is called blurred": [],
+  "a pen or a paper hides blur": [
+   "paper dotted",
+   "size 1000"
+  ],
+  "shake caught 15 points less than the Gaussian": false
+ },
+ "old blur check (0.24) and the new number on the same pages": {
+  "raw: scan, gauss 0.0": {
+   "pages": 200,
+   "no 4 lines": 10,
+   "old check stops": 15,
+   "lets through": 175,
+   "new number calls": 0
+  },
+  "raw: scan, gauss 0.7": {
+   "pages": 200,
+   "no 4 lines": 120,
+   "old check stops": 63,
+   "lets through": 17,
+   "new number calls": 1
+  },
+  "raw: scan, gauss 1.0": {
+   "pages": 200,
+   "no 4 lines": 166,
+   "old check stops": 32,
+   "lets through": 2,
+   "new number calls": 193
+  },
+  "raw: scan, gauss 2.0": {
+   "pages": 200,
+   "no 4 lines": 199,
+   "old check stops": 1,
+   "lets through": 0,
+   "new number calls": 200
+  },
+  "raw: scan, focus 1.0": {
+   "pages": 200,
+   "no 4 lines": 178,
+   "old check stops": 20,
+   "lets through": 2,
+   "new number calls": 192
+  },
+  "raw: scan, motion 1.0": {
+   "pages": 200,
+   "no 4 lines": 94,
+   "old check stops": 81,
+   "lets through": 25,
+   "new number calls": 155
+  },
+  "raw: phone, gauss 0.0": {
+   "pages": 143,
+   "no 4 lines": 30,
+   "old check stops": 48,
+   "lets through": 65,
+   "new number calls": 6
+  },
+  "raw: phone, gauss 0.7": {
+   "pages": 143,
+   "no 4 lines": 100,
+   "old check stops": 35,
+   "lets through": 8,
+   "new number calls": 34
+  },
+  "raw: phone, gauss 1.0": {
+   "pages": 143,
+   "no 4 lines": 122,
+   "old check stops": 19,
+   "lets through": 2,
+   "new number calls": 113
+  },
+  "raw: phone, gauss 2.0": {
+   "pages": 143,
+   "no 4 lines": 141,
+   "old check stops": 2,
+   "lets through": 0,
+   "new number calls": 143
+  },
+  "raw: phone, focus 1.0": {
+   "pages": 143,
+   "no 4 lines": 125,
+   "old check stops": 17,
+   "lets through": 1,
+   "new number calls": 140
+  },
+  "raw: phone, motion 1.0": {
+   "pages": 143,
+   "no 4 lines": 84,
+   "old check stops": 50,
+   "lets through": 9,
+   "new number calls": 121
+  },
+  "chat: scan, gauss 0.0": {
+   "pages": 200,
+   "no 4 lines": 110,
+   "old check stops": 43,
+   "lets through": 47,
+   "new number calls": 2
+  },
+  "chat: scan, gauss 0.7": {
+   "pages": 200,
+   "no 4 lines": 167,
+   "old check stops": 27,
+   "lets through": 6,
+   "new number calls": 29
+  },
+  "chat: scan, gauss 1.0": {
+   "pages": 200,
+   "no 4 lines": 186,
+   "old check stops": 14,
+   "lets through": 0,
+   "new number calls": 170
+  },
+  "chat: scan, gauss 2.0": {
+   "pages": 200,
+   "no 4 lines": 199,
+   "old check stops": 1,
+   "lets through": 0,
+   "new number calls": 200
+  },
+  "chat: scan, focus 1.0": {
+   "pages": 200,
+   "no 4 lines": 190,
+   "old check stops": 9,
+   "lets through": 1,
+   "new number calls": 198
+  },
+  "chat: scan, motion 1.0": {
+   "pages": 200,
+   "no 4 lines": 158,
+   "old check stops": 38,
+   "lets through": 4,
+   "new number calls": 173
+  },
+  "chat: phone, gauss 0.0": {
+   "pages": 143,
+   "no 4 lines": 77,
+   "old check stops": 40,
+   "lets through": 26,
+   "new number calls": 10
+  },
+  "chat: phone, gauss 0.7": {
+   "pages": 143,
+   "no 4 lines": 120,
+   "old check stops": 20,
+   "lets through": 3,
+   "new number calls": 57
+  },
+  "chat: phone, gauss 1.0": {
+   "pages": 143,
+   "no 4 lines": 131,
+   "old check stops": 10,
+   "lets through": 2,
+   "new number calls": 125
+  },
+  "chat: phone, gauss 2.0": {
+   "pages": 143,
+   "no 4 lines": 142,
+   "old check stops": 1,
+   "lets through": 0,
+   "new number calls": 143
+  },
+  "chat: phone, focus 1.0": {
+   "pages": 143,
+   "no 4 lines": 129,
+   "old check stops": 13,
+   "lets through": 1,
+   "new number calls": 141
+  },
+  "chat: phone, motion 1.0": {
+   "pages": 143,
+   "no 4 lines": 112,
+   "old check stops": 26,
+   "lets through": 5,
+   "new number calls": 125
+  }
+ },
+ "scans and photos with 4 lines or more, let through": {
+  "raw: gauss 0.0": {
+   "pages V9 would judge": 303,
+   "old lets through": 240,
+   "new lets through": 300,
+   "both let through": 240
+  },
+  "raw: gauss 0.7": {
+   "pages V9 would judge": 123,
+   "old lets through": 25,
+   "new lets through": 118,
+   "both let through": 24
+  },
+  "raw: gauss 1.0": {
+   "pages V9 would judge": 55,
+   "old lets through": 4,
+   "new lets through": 6,
+   "both let through": 2
+  },
+  "raw: gauss 2.0": {
+   "pages V9 would judge": 3,
+   "old lets through": 0,
+   "new lets through": 0,
+   "both let through": 0
+  },
+  "raw: focus 1.0": {
+   "pages V9 would judge": 40,
+   "old lets through": 3,
+   "new lets through": 1,
+   "both let through": 0
+  },
+  "raw: motion 1.0": {
+   "pages V9 would judge": 165,
+   "old lets through": 34,
+   "new lets through": 23,
+   "both let through": 3
+  },
+  "chat: gauss 0.0": {
+   "pages V9 would judge": 156,
+   "old lets through": 73,
+   "new lets through": 154,
+   "both let through": 73
+  },
+  "chat: gauss 0.7": {
+   "pages V9 would judge": 56,
+   "old lets through": 9,
+   "new lets through": 49,
+   "both let through": 9
+  },
+  "chat: gauss 1.0": {
+   "pages V9 would judge": 26,
+   "old lets through": 2,
+   "new lets through": 1,
+   "both let through": 0
+  },
+  "chat: gauss 2.0": {
+   "pages V9 would judge": 2,
+   "old lets through": 0,
+   "new lets through": 0,
+   "both let through": 0
+  },
+  "chat: focus 1.0": {
+   "pages V9 would judge": 24,
+   "old lets through": 2,
+   "new lets through": 0,
+   "both let through": 0
+  },
+  "chat: motion 1.0": {
+   "pages V9 would judge": 73,
+   "old lets through": 9,
+   "new lets through": 7,
+   "both let through": 1
+  }
+ }
+}

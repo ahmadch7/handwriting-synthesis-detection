@@ -447,10 +447,10 @@ function pageSoftness(cv, gray, coef) {
     const big = Math.max(g8.rows, g8.cols), u = 1024 / big, s8 = M(new cv.Mat()), wide = g8.cols, all = g8.rows * wide; cv.GaussianBlur(g8, s8, one, .6);
     const d = M(new cv.Mat()), n = odd(30 / 1600 * big), c8 = M(new cv.Mat()); cv.morphologyEx(s8, c8, cv.MORPH_CLOSE, sq(n)); cv.subtract(c8, s8, c8); c8.convertTo(d, F);
     const w = odd(80 / 1600 * big), a = M(new cv.Mat()), b = M(new cv.Mat()), dd = M(new cv.Mat()); cv.multiply(d, d, dd); cv.boxFilter(d, a, -1, new cv.Size(w, w)); cv.boxFilter(dd, b, -1, new cv.Size(w, w));
-    const D0 = d.data32F.slice(), A = a.data32F.slice(), B = b.data32F.slice(), dark = [];          // copies: a view dies when OpenCV needs more memory
-    for (let i = 0; i < all; i++) { if (!(A[i] * A[i] < .45 * (B[i] + 1))) D0[i] = 0; else if (D0[i] > 12) dark.push(D0[i]); }
-    if (dark.length < 200) return null;
-    const top = Float32Array.from(dark).sort()[Math.floor(.9 * (dark.length - 1))];
+    const D0 = d.data32F.slice(), A = a.data32F.slice(), B = b.data32F.slice(), hist = new Uint32Array(256);          // copies: a view dies when OpenCV needs more memory
+    for (let i = 0; i < all; i++) { if (!(A[i] * A[i] < .45 * (B[i] + 1))) D0[i] = 0; else if (D0[i] > 12) hist[D0[i]]++; }
+    const dark = hist.reduce((s, v) => s + v, 0); if (dark < 200) return null;
+    let top = 0; for (let left = Math.floor(.9 * (dark - 1)); left >= hist[top]; top++) left -= hist[top];          // the 90% point; whole grey levels
     // from here on only the part with writing, and 20 pixels around it: the same numbers in less time
     let x0 = wide, x1 = -1, y0 = -1, y1 = 0; for (let i = 0; i < all; i++) if (D0[i] > .5 * top) { const x = i % wide, y = (i - x) / wide; if (y0 < 0) y0 = y; y1 = y; if (x < x0) x0 = x; if (x > x1) x1 = x; }
     x0 = Math.max(0, x0 - 20); y0 = Math.max(0, y0 - 20); const cols = Math.min(wide, x1 + 21) - x0, rows = Math.min(all / wide, y1 + 21) - y0, N = rows * cols, D = new Float32Array(N); for (let y = 0; y < rows; y++) D.set(D0.subarray((y + y0) * wide + x0, (y + y0) * wide + x0 + cols), y * cols);
@@ -461,8 +461,19 @@ function pageSoftness(cv, gray, coef) {
     cv.dilate(G, Gd, three); cv.dilate(dp, P, sq(7)); cv.distanceTransform(ink, wid, cv.DIST_L2, 3); cv.dilate(wid, wd, three);
     const at = [], ridge = [], p = P.data32F.slice(), m = Gd.data32F.slice(), W = wid.data32F.slice(), V = wd.data32F.slice(); for (let i = 0; i < N; i++) { if (q[i] > 2 && p[i] > .5 * top && q[i] >= m[i] - 1e-4) at.push(i); if (W[i] > 0 && W[i] >= V[i] - 1e-4) ridge.push(W[i]); }
     if (at.length < 300 || !ridge.length) return null;
-    const six = Array.from({ length: 6 }, () => [[], [], []]), way = at.map(i => pyRound(((Math.atan2(gy[i], gx[i]) * 180 / Math.PI) % 180 + 180) % 180 / 30) % 6); at.forEach((i, j) => six[way[j]][0].push(q[i] / p[i]));
-    [1.5, 3].forEach((s, r) => { const h = M(new cv.Mat()); cv.GaussianBlur(g, h, one, s); const [hx, hy] = sobel(h); at.forEach((i, j) => six[way[j]][r + 1].push(Math.sqrt(hx[i] * hx[i] + hy[i] * hy[i]) / q[i])); });
+    // exactly 45 degrees lies on the border of two directions; NumPy rounds it down (44.999996), so the same here
+    const six = Array.from({ length: 6 }, () => [[], [], []]), way = at.map(i => gx[i] === gy[i] && gx[i] > 0 ? 1 : pyRound(((Math.atan2(gy[i], gx[i]) * 180 / Math.PI) % 180 + 180) % 180 / 30) % 6); at.forEach((i, j) => six[way[j]][0].push(q[i] / p[i]));
+    // Gaussian blur and slope in one step, and only at the points that are needed
+    const I = g.data32F.slice(), mirror = (v, n) => v < 0 ? -v : v >= n ? 2 * n - 2 - v : v;
+    [1.5, 3].forEach((sd, r) => {
+      const h = Math.round(sd * 4), K = Array.from({ length: 2 * h + 1 }, (_, i) => Math.exp(-((i - h) ** 2) / (2 * sd * sd))), sum = K.reduce((a, v) => a + v), at0 = i => (K[i] ?? 0) / sum, R = h + 1, n = 2 * R + 1;
+      const slope = Float64Array.from({ length: n }, (_, i) => at0(i - 2) - at0(i)), even = Float64Array.from({ length: n }, (_, i) => at0(i - 2) + 2 * at0(i - 1) + at0(i));
+      at.forEach((i, j) => {
+        const x = i % cols, y = (i - x) / cols, inside = x >= R && x + R < cols; let hx = 0, hy = 0;
+        for (let b = 0; b < n; b++) { const row = mirror(y + b - R, rows) * cols; let dx = 0, sx = 0; for (let a = 0; a < n; a++) { const v = I[row + (inside ? x + a - R : mirror(x + a - R, cols))]; dx += slope[a] * v; sx += even[a] * v; } hx += even[b] * dx; hy += slope[b] * sx; }
+        six[way[j]][r + 1].push(Math.sqrt(hx * hx + hy * hy) / 8 / q[i]);
+      });
+    });
     let best = null; for (const v of six) if (v[0].length >= 40) { const o = v.map(med); if (!best || o[0] < best[0]) best = o; }
     if (!best) return null;
     const x = [best[0] / u, best[1], best[2], Math.max(med(ridge) * 2 * u, .3)].map(Math.log), f = [1, ...x]; for (let i = 0; i < 4; i++) for (let j = i; j < 4; j++) f.push(x[i] * x[j]);

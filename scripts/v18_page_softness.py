@@ -8,7 +8,7 @@ How: dark things thinner than a marker are kept (a closing takes away shadows, d
 edge is for the depth of its ink, and how much of that is left after two known extra blurs. Pale ink changes neither. The worst direction counts, because a shaken photo is soft in one direction only. A short formula,
 fitted on people who judge nothing, turns the three numbers and the width of the strokes into pixels.
 
-python scripts/v18_page_softness.py build | line | judge"""
+python scripts/v18_page_softness.py build | line | judge | old"""
 import json, pickle, sys
 from pathlib import Path
 
@@ -162,9 +162,9 @@ def person(job):
 
 def old(x):
     """The blur check of Task E: sharpness of the lines V9 reads; None without 4 lines."""
-    from hwsd.detector.lines import page_sharpness
+    from hwsd.detector.lines import normalize_text_height, page_sharpness
     from hwsd.preprocess.pipeline import page_lines
-    L = page_lines(x); return None if len(L) < 4 or (s := page_sharpness(L)) is None else float(s)
+    L = [normalize_text_height(l) for l in page_lines(x)]; return None if len(L) < 4 or (s := page_sharpness(L)) is None else float(s)
 
 
 def run(part, jobs):
@@ -207,5 +207,36 @@ def judge():
     res["proved wrong"] = {"a pen or a paper is called blurred": [k for k, v in ap.items() if v[0] > .10], "a pen or a paper hides blur": [k for k, v in ap.items() if v[2] < .80], "shake caught 15 points less than the Gaussian": a["motion"]["all"] <= a["gauss"]["all"] - .15}; OUT.write_text(json.dumps(res, indent=1) + "\n"); print(json.dumps(res, indent=1))
 
 
+OLD = [("gauss", 0.), ("gauss", .7), ("gauss", 1.), ("gauss", 2.), ("focus", 1.), ("motion", 1.)]
+
+
+def old_one(job):
+    """The old check of one person, as it runs in the detector. (The first judging gave it lines of the wrong size; only that part is replaced.)"""
+    import v18_blur_trial as T
+    cv2.setNumThreads(1); w, path = job; f = DIR / "old" / f"{w}.json"
+    if f.exists(): return json.loads(f.read_text())
+    g0 = cv2.imread(path, 0); k = 2000 / max(g0.shape); g0 = cv2.resize(g0, None, fx=k, fy=k, interpolation=cv2.INTER_AREA) if k < 1 else g0; way_ = (0, 45, 90, 135)[T.seed(w, "way") % 4]; out = {}
+    for kind in ("scan", "phone"):
+        g, out[f"{kind}|own"] = look(g0, kind, T.seed(w, "softness photo"))
+        for how, px in OLD:
+            b = blurred(g, how, px, way_)
+            for form in ("raw", "chat"): out[f"{kind}|{how}|{px}|{form}"] = old(T.form_of(b, form, w, kind, how, str(px)))
+    f.write_text(json.dumps(out)); return out
+
+
+def old_again():
+    from concurrent.futures import ProcessPoolExecutor
+
+    import v18_blur_trial as T
+    (DIR / "old").mkdir(exist_ok=True); W = T.people()["test"]
+    with ProcessPoolExecutor(4) as ex: O = list(ex.map(old_one, [(w, f"data/csafe_new/{w}_s01_pWOZ_r02.png") for w in W]))
+    N = [json.loads((DIR / "test" / f"{w}.json").read_text()) for w in W]; L = json.loads(FIT.read_text())["line"]; res = json.loads(OUT.read_text()); tab = {}
+    for form in ("raw", "chat"):
+        for k in ("scan", "phone"):
+            for how, px in OLD: key = f"{k}|{how}|{px}|{form}"; I = [i for i, o in enumerate(O) if k == "scan" or o["phone|own"] <= ORDINARY]; v = [O[i][key] for i in I]; tab[f"{form}: {k}, {how} {px}"] = {"pages": len(I), "no 4 lines": sum(x is None for x in v), "old check stops": sum(x is not None and x < .24 for x in v), "lets through": sum(x is not None and x >= .24 for x in v), "new number calls": sum(N[i][key] is not None and N[i][key] > L for i in I)}
+    res.pop("old blur check (0.24), as sent by chat: called, without 4 lines, of", None); res["old blur check (0.24) and the new number on the same pages"] = tab; OUT.write_text(json.dumps(res, indent=1) + "\n")
+    for k, v in tab.items(): print(k, list(v.values()))
+
+
 if __name__ == "__main__":
-    {"build": build, "line": lambda: line(), "judge": lambda: judge()}[sys.argv[1]](*sys.argv[2:])
+    {"build": build, "line": lambda: line(), "judge": lambda: judge(), "old": old_again}[sys.argv[1]](*sys.argv[2:])

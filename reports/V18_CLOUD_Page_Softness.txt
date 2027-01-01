@@ -1,0 +1,41 @@
+V18 CLOUD, TASK AD (29): HOW SOFT IS A WHOLE PAGE, BEFORE IT IS CUT?        (and task 28, at the end)
+January 1, 2027 (Toronto). Cloud Claude. Anonymous. Rules first: docs/v18_page_softness_plan.md. Script: scripts/v18_page_softness.py (one function: picture in, number out). Numbers: results/v18_page_softness.json.
+
+ANSWER: NOT PASSED, BY A LITTLE. Two of four rules hold. The number itself is good: one scale for scans, photos, pens and papers, and far better than the old check on sharp pages. Two warnings: it does not stop blur of 0.7 pixel, and the photos are
+made by program. Nothing is switched on.
+
+  RULE (200 people, 200 scans, 143 ordinary stand-in photos, line 0.89)                                                                                   RESULT
+  1  blurred by 1 or 2 pixels: at least 90% called, each way, each form      Gaussian 94%, out of focus 99%, shake 91%; but shake untreated 88.9%          FAILED by 1 point
+  2  unblurred: at most 5% called, each form                                 scans 0 / 1 / 0% (untreated / chat / JPEG 75); photos 4.2 / 7.0 / 4.2%        FAILED for photos sent by chat
+  3  the same page rises with each step, at least 95%                        95.0 to 99.5%                                                                 holds, just (shake, 1 to 2 pixels: 95.0%)
+  4  at most 2% not measurable                                               scans 0%, photos 0.7%; of the blurred ones none                               holds
+  Blurred by 0.35 pixel: scans 0%, photos 9% called. By 0.7: scans 5 to 13%, photos 29 to 44%. Photos with more than 0.5 pixel of their own blur: 26% called (57 people).
+  THE CURVE (unblurred called, worse of scan and photo / blurred called, weakest way):   line 0.75: 9 / 99%    0.80: 7 / 98%    0.85: 6 / 95%    0.90: 5 / 90%    0.95: 5 / 81%.   90 and 5 just miss each other.
+
+AGAINST THE OLD CHECK (limit 0.24, on the cut lines), the same pages, untreated. Counted are only pages with 4 lines or more: V9 gives no answer on the others anyway.
+  PAGE                       V9 would judge      stopped by the old check      stopped by the new one
+  sharp                           303                  63  (21%)                     3  (1%)            wrong to stop
+  blurred by 0.7 pixel            123                  98  (80%)                     5  (4%)            V9 FLAGS ONE IN NINE OF THESE (task 30c)
+  blurred by 1, three ways        260                 219  (84%)                   230  (88%)           right to stop
+  As sent by chat: sharp 83 and 2 of 156 stopped; 0.7 pixel 47 and 7 of 56; 1 pixel 110 and 115 of 123.
+  So the new check is no better protection for V9 as it is today. It fits a reader that stands 0.7 pixel (your readers trained with blurred pages: 2.1% flagged). For V9, use the number only on pages that would be FLAGGED, with a line near 0.6; what
+  that costs in AI pages caught I cannot measure here. Please run the number on your AI pages and on the 41 real photos.
+
+WHERE IT GOES WRONG
+  A wooden table: 23% of sharp photos called; without wood 2.4% (4.1% by chat). Stone, cloth, no table: 0 to 2%. The wood is drawn by program; real tables must decide. Seen afterwards, so no new rule is made of it.
+  Dotted paper hides blur: only 66% called at 1 pixel. Pictures of 1,000 pixels: 42%; of 1,600 and 2,800: 95%. By my plan these two count as PROVED WRONG in part: the number still follows the dots, and small pictures look sharper.
+  Pens: marker, thin, pale, pencil: 0% called when sharp, 92 to 100% at 1 pixel. Lined and squared paper: 0% and 95 to 99%.
+  Real pictures, for information: 111 pages of Bongabdo (49 people, softness unknown): all measured, 0 called, highest 0.63.
+
+MY MISTAKES ON THE WAY. 1. The first version measured the desk: on the 95 people of the line 15% of sharp pages were called. Repaired before a judging page was opened, added to the plan. 2. The first judging gave the OLD check lines of the wrong size;
+  noticed because its numbers looked too bad, repeated correctly. The rules were not touched by it.
+WHO. Built on 180 people, line from 95 others, judged on 200 others, on a page never opened before. None of the people is new to the project.
+
+BROWSER: the same number in demo/app.js, SWITCHED OFF (it needs "page_softness" in the model's .json; V9's has none). 297 pages: the same number as Python to four places. Time: median 0.19 seconds, longest 0.49; 11 of 201 pages over 0.3 seconds,
+  so the time limit is NOT kept on every page (large, full pages). V9's lines are byte for byte those of the live site on 28 of 28 pages. Tests: tests/test_v18_page_softness.py, tests/browser/softness_check.mjs.
+  A REMINDER from Task E: V9's settings on THIS BRANCH still hold the old blur check (min_sharpness 0.27). Whoever merges the branch into main switches it on. The live site does not have it.
+
+NEXT, IF YOU WANT IT: 20 real phone photos of one page, some shaken on purpose, would tell more than any further work on stand-ins.
+
+TASK AC (28), THE 40 PAIRS: SETTLED, NOT MADE. Your condition was "if its own 30 pairs leave the question open". They did not: ours 98.3%, other people's 97.5% (V18_status.txt). I know only these two numbers, from the status file. And my 40 would again come
+  from the author of the sealed ones. For student work the 100 practice texts of 30a are there. Still open, and better than my pairs: the same test with a second drawing tool, prompts by real people.
