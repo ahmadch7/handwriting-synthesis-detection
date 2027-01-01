@@ -15,3 +15,12 @@ Written before any change to `demo/app.js` and before any timing. Compared with 
 4. The existing tests pass, and nothing is switched on: `detector_pages.json` is not touched.
 
 **Limits.** Stand-in pages are cleaner than real ones. The PC should repeat rule 3 on the CSAFE pages of Task L. Times are those of this machine; only the ratio carries over.
+
+---
+# Repeat on real scans (written January 1, 2027, before any real scan was fetched here)
+
+The site with the CSAFE scans was opened to this machine after the report. `demo/app.js` stays as frozen in 72402b4; it is not changed whatever comes out.
+
+**Pages.** Exactly those of Task L: `lines_make.py DIR results/v18_letters_writers.json eval 24 1`, 168 pages from the scans of the 100 evaluation people of study 2. Only the one page per person that is needed is fetched.
+
+**Rules.** Rules 1, 2 and 3 above, unchanged: same bytes in all six settings, median and slowest page at most half the time on a quiet machine, and the three rules of Task L. If one fails here, Task U has failed, whatever the stand-in pages said.
