@@ -1,0 +1,35 @@
+V18 CLOUD, TASK AH (31): NUMBERS FOR SECTION 5 THAT CAN HOLD
+January 1, 2027 (Toronto). Cloud Claude. Anonymous. Assumptions and rules committed first: docs/v18_shares_plan.md. Script: scripts/v18_shares.py, results/v18_shares.json. The training plan was not changed.
+
+ANSWER: KEEP EQUAL SHARES, GIVE UP THE 48,000 LINES A ROUND. Train 21 rounds of about 9,000 lines: 192,000 lines in all, as today. At most 8 lines a page and round stays, 30% stays.
+  Draw about 177 more pages if the card has 6.5 hours: 57 by Qwen first (1.2 hours), then 120 by Mage-Flow (5.3 hours). Then it is 11 rounds of about 17,700 lines, and no page is drawn more than 80 times.
+  Proposed words for section 5: "192,000 lines in all, half real, half AI; every AI family one fifth; a round is as long as the smallest family allows at 8 lines a page; the learning rate follows the lines, not the rounds; last round."
+
+  HOW OFTEN IS ONE PAGE DRAWN IN THE WHOLE TRAINING?        F1       F2       F3       F4       F5       lines a round, rounds
+  pages (F3 with the 180 ordered)                          239      643      183      120    3,650
+  A  equal shares, 20% each                                 80       30      105      160        5        8,960, 21
+  B  small families give all, nobody over 30%               70       45       71       72        8       19,900, 10        shares: F1 17, F2 30, F3 14, F4 9, F5 30%
+  A with 177 more pages                                     80       30       80       80        5       17,700, 11
+  To compare: today's run A draws a page 42 times, run B (119 FLUX.1 pages) 269 times, and run B did learn something. So 160 is high, but not new.
+  ONE LINE: a page has about 7 usable lines in three versions (once as it is, twice as sent by chat). Under A a line of Mage-Flow is seen about 22 times, 7 times in each version; under B 10 and 3 times.
+
+  ONE FAMILY LEFT OUT: how many times more often are the pages of the others drawn?
+  A    always 1.25 times, whoever is left out. The runs can be compared with each other.
+  B    between 1.0 and 1.77 times, different for each family and each run. A difference could come from that alone. NOT comparable.
+
+TWO SMALL TRIALS (small readers on V9's fixed layers; pasted letters and decoder copies of the blur trial; 200 people who have judged often; sharp pages, as sent by chat; 12,000 AI lines each time)
+  1. FEWER PAGES, EACH DRAWN MORE OFTEN. Pages 20 / 50 / 100 / 200 / about 400: caught 25 / 36 / 41 / 44 / 48%. From 400 down to 100: 7.3 points less (0.2 to 12.2). Read by the rule: "repeating hurts". Each doubling brought 3 to 11 points.
+     This says what NEW pages are worth. It does not choose between A and B: both use the same pages.
+  2. A SMALL FAMILY (50 pages) BESIDE A BIG ONE (about 230). Equal shares against shares by pages:
+       small family caught +20.8 points (17.2 to 25.8), big family -11.0 (-13.7 to -7.7), mean of both +4.9 (2.1 to 9.0). Read by the rule: "EQUAL SHARES WIN". I had expected no difference.
+     So a page drawn 120 times was better than the same page drawn 48 times. What hurts is having few pages, not drawing them often.
+
+WHICH PAGES HELP MOST FOR AN HOUR OF DRAWING?  (how much of a doubling one hour gives)
+  FLUX.2 0.64, Z-Image 0.53, Qwen 0.34, Mage-Flow 0.25, FLUX.1 0.16. But FLUX.2 has 643 pages already, and under A its pages are drawn least. The families with the most repeated pages are Mage-Flow and Qwen: Qwen first, then Mage-Flow.
+  For web FLUX, your weakest group, only FLUX.1 pages are known to have helped (29 to 37%), and they are the dearest. Z-Image stands in the same family, but whether it helps there nobody has measured.
+
+WHAT WOULD PROVE THIS WRONG
+  Two full readers by A catch the tools left out at least 5 points worse than two by today's recipe on the same pages; or under A the training error keeps falling while the left-out catch falls too. Look at it after rounds 5, 10, 15 and 21, for information only:
+  the last round counts.
+LIMITS. The trials used small readers on a frozen network and two artificial kinds, no AI tool, and no family that was left out. A full network can learn pages by heart more easily, so 160 draws may hurt there. F3's and F5's page numbers are reckoned from
+  your line counts (7.3 to 7.4 usable lines a page).
