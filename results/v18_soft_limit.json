@@ -1,0 +1,1335 @@
+{
+ "pages": {
+  "human": {
+   "scan": 200,
+   "phone": 200
+  },
+  "pasted": {
+   "scan": 200,
+   "phone": 200
+  },
+  "bongabdo": {
+   "as it is": 111
+  }
+ },
+ "people behind the limit": 95,
+ "sharpness that counts as soft": 0.177,
+ "readers": {
+  "today": {
+   "rules": {
+    "1 human pages at most 7%, every softness and kind": false,
+    "2 at least 80% keep a verdict at 0.7 px": true,
+    "3 sharp pasted pages at most 3 points less than with one limit": false,
+    "4 at 1 px at least half as often as sharp": true
+   },
+   "passes": false,
+   "sharp pasted at the same false-alarm rate, one limit would catch": 0.2,
+   "soft by themselves: flagged, without a verdict, pages": [
+    0.02,
+    0.06,
+    67.0
+   ],
+   "made soft, the same measured softness": [
+    0.087,
+    0.088,
+    480.0
+   ],
+   "proved wrong": false,
+   "flagged unblurred: palest quarter, smallest writing": [
+    0.024,
+    0.0
+   ],
+   "no verdict under sharpness": [
+    0.08,
+    0.08,
+    0.08,
+    0.08
+   ],
+   "the limit of seed 0": [
+    {
+     "sharpness": 0.475,
+     "limit": -0.627
+    },
+    {
+     "sharpness": 0.416,
+     "limit": -0.344
+    },
+    {
+     "sharpness": 0.357,
+     "limit": -0.038
+    },
+    {
+     "sharpness": 0.29,
+     "limit": 0.332
+    },
+    {
+     "sharpness": 0.231,
+     "limit": 0.683
+    },
+    {
+     "sharpness": 0.164,
+     "limit": 1.105
+    },
+    {
+     "sharpness": 0.105,
+     "limit": 1.503
+    },
+    {
+     "sharpness": 0.039,
+     "limit": 1.976
+    }
+   ],
+   "one limit": {
+    "human flagged": {
+     "scan": {
+      "0.0": 0.043,
+      "0.4": 0.09,
+      "0.7": 0.368,
+      "1.0": 0.641,
+      "2.0": 0.988,
+      "1 disc": 0.681,
+      "1 small": 0.556
+     },
+     "phone": {
+      "0.0": 0.098,
+      "0.4": 0.171,
+      "0.7": 0.346,
+      "1.0": 0.522,
+      "2.0": 0.975,
+      "1 disc": 0.571,
+      "1 small": 0.5
+     }
+    },
+    "human pages with 4 lines that get a verdict": {
+     "0.0": 1.0,
+     "0.4": 1.0,
+     "0.7": 1.0,
+     "1.0": 1.0,
+     "2.0": 1.0,
+     "1 disc": 1.0,
+     "1 small": 1.0
+    },
+    "pasted caught, of those with 4 lines": {
+     "0.0": 0.466,
+     "0.4": 0.581,
+     "0.7": 0.751,
+     "1.0": 0.905,
+     "2.0": 0.992,
+     "1 disc": 0.909,
+     "1 small": 0.607
+    },
+    "Bongabdo flagged": {
+     "0.0": 0.007,
+     "0.4": 0.02,
+     "0.7": 0.116,
+     "1.0": 0.337,
+     "2.0": 0.911,
+     "1 disc": 0.296,
+     "1 small": 0.461
+    }
+   },
+   "one limit, no flag when soft": {
+    "human flagged": {
+     "scan": {
+      "0.0": 0.019,
+      "0.4": 0.048,
+      "0.7": 0.178,
+      "1.0": 0.229,
+      "2.0": 0.938,
+      "1 disc": 0.195,
+      "1 small": 0.05
+     },
+     "phone": {
+      "0.0": 0.024,
+      "0.4": 0.038,
+      "0.7": 0.12,
+      "1.0": 0.216,
+      "2.0": 0.875,
+      "1 disc": 0.155,
+      "1 small": 0.107
+     }
+    },
+    "human pages with 4 lines that get a verdict": {
+     "0.0": 0.951,
+     "0.4": 0.911,
+     "0.7": 0.757,
+     "1.0": 0.53,
+     "2.0": 0.144,
+     "1 disc": 0.445,
+     "1 small": 0.51
+    },
+    "pasted caught, of those with 4 lines": {
+     "0.0": 0.367,
+     "0.4": 0.42,
+     "0.7": 0.418,
+     "1.0": 0.39,
+     "2.0": 0.156,
+     "1 disc": 0.328,
+     "1 small": 0.117
+    },
+    "Bongabdo flagged": {
+     "0.0": 0.007,
+     "0.4": 0.007,
+     "0.7": 0.013,
+     "1.0": 0.022,
+     "2.0": 0.189,
+     "1 disc": 0.014,
+     "1 small": 0.0
+    }
+   },
+   "knows softness": {
+    "human flagged": {
+     "scan": {
+      "0.0": 0.014,
+      "0.4": 0.033,
+      "0.7": 0.085,
+      "1.0": 0.137,
+      "2.0": 0.462,
+      "1 disc": 0.098,
+      "1 small": 0.082
+     },
+     "phone": {
+      "0.0": 0.034,
+      "0.4": 0.027,
+      "0.7": 0.046,
+      "1.0": 0.171,
+      "2.0": 0.571,
+      "1 disc": 0.113,
+      "1 small": 0.068
+     }
+    },
+    "human pages with 4 lines that get a verdict": {
+     "0.0": 0.989,
+     "0.4": 0.989,
+     "0.7": 0.959,
+     "1.0": 0.96,
+     "2.0": 0.675,
+     "1 disc": 0.917,
+     "1 small": 0.853
+    },
+    "pasted caught, of those with 4 lines": {
+     "0.0": 0.379,
+     "0.4": 0.41,
+     "0.7": 0.392,
+     "1.0": 0.447,
+     "2.0": 0.445,
+     "1 disc": 0.384,
+     "1 small": 0.108
+    },
+    "Bongabdo flagged": {
+     "0.0": 0.0,
+     "0.4": 0.0,
+     "0.7": 0.0,
+     "1.0": 0.016,
+     "2.0": 0.44,
+     "1 disc": 0.022,
+     "1 small": 0.076
+    }
+   }
+  },
+  "real": {
+   "rules": {
+    "1 human pages at most 7%, every softness and kind": false,
+    "2 at least 80% keep a verdict at 0.7 px": true,
+    "3 sharp pasted pages at most 3 points less than with one limit": true,
+    "4 at 1 px at least half as often as sharp": false
+   },
+   "passes": false,
+   "sharp pasted at the same false-alarm rate, one limit would catch": 0.722,
+   "soft by themselves: flagged, without a verdict, pages": [
+    0.067,
+    0.06,
+    67.0
+   ],
+   "made soft, the same measured softness": [
+    0.046,
+    0.088,
+    480.0
+   ],
+   "proved wrong": false,
+   "flagged unblurred: palest quarter, smallest writing": [
+    0.052,
+    0.054
+   ],
+   "no verdict under sharpness": [
+    0.08,
+    0.08,
+    0.08,
+    0.08
+   ],
+   "the limit of seed 0": [
+    {
+     "sharpness": 0.475,
+     "limit": 0.213
+    },
+    {
+     "sharpness": 0.416,
+     "limit": 0.321
+    },
+    {
+     "sharpness": 0.357,
+     "limit": 0.418
+    },
+    {
+     "sharpness": 0.29,
+     "limit": 0.515
+    },
+    {
+     "sharpness": 0.231,
+     "limit": 0.589
+    },
+    {
+     "sharpness": 0.164,
+     "limit": 0.66
+    },
+    {
+     "sharpness": 0.105,
+     "limit": 0.711
+    },
+    {
+     "sharpness": 0.039,
+     "limit": 0.756
+    }
+   ],
+   "one limit": {
+    "human flagged": {
+     "scan": {
+      "0.0": 0.082,
+      "0.4": 0.073,
+      "0.7": 0.065,
+      "1.0": 0.063,
+      "2.0": 0.1,
+      "1 disc": 0.035,
+      "1 small": 0.017
+     },
+     "phone": {
+      "0.0": 0.063,
+      "0.4": 0.049,
+      "0.7": 0.037,
+      "1.0": 0.058,
+      "2.0": 0.025,
+      "1 disc": 0.051,
+      "1 small": 0.059
+     }
+    },
+    "human pages with 4 lines that get a verdict": {
+     "0.0": 1.0,
+     "0.4": 1.0,
+     "0.7": 1.0,
+     "1.0": 1.0,
+     "2.0": 1.0,
+     "1 disc": 1.0,
+     "1 small": 1.0
+    },
+    "pasted caught, of those with 4 lines": {
+     "0.0": 0.731,
+     "0.4": 0.661,
+     "0.7": 0.491,
+     "1.0": 0.339,
+     "2.0": 0.203,
+     "1 disc": 0.25,
+     "1 small": 0.219
+    },
+    "Bongabdo flagged": {
+     "0.0": 0.032,
+     "0.4": 0.038,
+     "0.7": 0.032,
+     "1.0": 0.068,
+     "2.0": 0.121,
+     "1 disc": 0.07,
+     "1 small": 0.167
+    }
+   },
+   "one limit, no flag when soft": {
+    "human flagged": {
+     "scan": {
+      "0.0": 0.076,
+      "0.4": 0.055,
+      "0.7": 0.043,
+      "1.0": 0.021,
+      "2.0": 0.0,
+      "1 disc": 0.013,
+      "1 small": 0.002
+     },
+     "phone": {
+      "0.0": 0.039,
+      "0.4": 0.026,
+      "0.7": 0.017,
+      "1.0": 0.027,
+      "2.0": 0.0,
+      "1 disc": 0.007,
+      "1 small": 0.003
+     }
+    },
+    "human pages with 4 lines that get a verdict": {
+     "0.0": 0.984,
+     "0.4": 0.979,
+     "0.7": 0.978,
+     "1.0": 0.962,
+     "2.0": 0.938,
+     "1 disc": 0.967,
+     "1 small": 0.966
+    },
+    "pasted caught, of those with 4 lines": {
+     "0.0": 0.659,
+     "0.4": 0.571,
+     "0.7": 0.393,
+     "1.0": 0.246,
+     "2.0": 0.078,
+     "1 disc": 0.144,
+     "1 small": 0.104
+    },
+    "Bongabdo flagged": {
+     "0.0": 0.023,
+     "0.4": 0.014,
+     "0.7": 0.005,
+     "1.0": 0.005,
+     "2.0": 0.0,
+     "1 disc": 0.0,
+     "1 small": 0.003
+    }
+   },
+   "knows softness": {
+    "human flagged": {
+     "scan": {
+      "0.0": 0.072,
+      "0.4": 0.058,
+      "0.7": 0.054,
+      "1.0": 0.053,
+      "2.0": 0.154,
+      "1 disc": 0.023,
+      "1 small": 0.003
+     },
+     "phone": {
+      "0.0": 0.048,
+      "0.4": 0.043,
+      "0.7": 0.028,
+      "1.0": 0.033,
+      "2.0": 0.0,
+      "1 disc": 0.024,
+      "1 small": 0.023
+     }
+    },
+    "human pages with 4 lines that get a verdict": {
+     "0.0": 0.989,
+     "0.4": 0.989,
+     "0.7": 0.959,
+     "1.0": 0.96,
+     "2.0": 0.675,
+     "1 disc": 0.917,
+     "1 small": 0.853
+    },
+    "pasted caught, of those with 4 lines": {
+     "0.0": 0.71,
+     "0.4": 0.633,
+     "0.7": 0.449,
+     "1.0": 0.289,
+     "2.0": 0.156,
+     "1 disc": 0.204,
+     "1 small": 0.173
+    },
+    "Bongabdo flagged": {
+     "0.0": 0.029,
+     "0.4": 0.023,
+     "0.7": 0.019,
+     "1.0": 0.052,
+     "2.0": 0.16,
+     "1 disc": 0.05,
+     "1 small": 0.155
+    }
+   }
+  },
+  "both": {
+   "rules": {
+    "1 human pages at most 7%, every softness and kind": false,
+    "2 at least 80% keep a verdict at 0.7 px": true,
+    "3 sharp pasted pages at most 3 points less than with one limit": true,
+    "4 at 1 px at least half as often as sharp": true
+   },
+   "passes": false,
+   "sharp pasted at the same false-alarm rate, one limit would catch": 0.388,
+   "soft by themselves: flagged, without a verdict, pages": [
+    0.036,
+    0.06,
+    67.0
+   ],
+   "made soft, the same measured softness": [
+    0.044,
+    0.088,
+    480.0
+   ],
+   "proved wrong": false,
+   "flagged unblurred: palest quarter, smallest writing": [
+    0.027,
+    0.0
+   ],
+   "no verdict under sharpness": [
+    0.08,
+    0.08,
+    0.08,
+    0.08
+   ],
+   "the limit of seed 0": [
+    {
+     "sharpness": 0.475,
+     "limit": -0.728
+    },
+    {
+     "sharpness": 0.416,
+     "limit": -0.442
+    },
+    {
+     "sharpness": 0.357,
+     "limit": -0.158
+    },
+    {
+     "sharpness": 0.29,
+     "limit": 0.158
+    },
+    {
+     "sharpness": 0.231,
+     "limit": 0.438
+    },
+    {
+     "sharpness": 0.164,
+     "limit": 0.749
+    },
+    {
+     "sharpness": 0.105,
+     "limit": 1.024
+    },
+    {
+     "sharpness": 0.039,
+     "limit": 1.331
+    }
+   ],
+   "one limit": {
+    "human flagged": {
+     "scan": {
+      "0.0": 0.027,
+      "0.4": 0.061,
+      "0.7": 0.194,
+      "1.0": 0.315,
+      "2.0": 0.688,
+      "1 disc": 0.332,
+      "1 small": 0.474
+     },
+     "phone": {
+      "0.0": 0.061,
+      "0.4": 0.1,
+      "0.7": 0.179,
+      "1.0": 0.308,
+      "2.0": 0.887,
+      "1 disc": 0.324,
+      "1 small": 0.443
+     }
+    },
+    "human pages with 4 lines that get a verdict": {
+     "0.0": 1.0,
+     "0.4": 1.0,
+     "0.7": 1.0,
+     "1.0": 1.0,
+     "2.0": 1.0,
+     "1 disc": 1.0,
+     "1 small": 1.0
+    },
+    "pasted caught, of those with 4 lines": {
+     "0.0": 0.49,
+     "0.4": 0.596,
+     "0.7": 0.699,
+     "1.0": 0.767,
+     "2.0": 0.883,
+     "1 disc": 0.753,
+     "1 small": 0.654
+    },
+    "Bongabdo flagged": {
+     "0.0": 0.047,
+     "0.4": 0.083,
+     "0.7": 0.178,
+     "1.0": 0.33,
+     "2.0": 0.77,
+     "1 disc": 0.333,
+     "1 small": 0.583
+    }
+   },
+   "one limit, no flag when soft": {
+    "human flagged": {
+     "scan": {
+      "0.0": 0.016,
+      "0.4": 0.034,
+      "0.7": 0.084,
+      "1.0": 0.063,
+      "2.0": 0.156,
+      "1 disc": 0.05,
+      "1 small": 0.055
+     },
+     "phone": {
+      "0.0": 0.016,
+      "0.4": 0.023,
+      "0.7": 0.055,
+      "1.0": 0.116,
+      "2.0": 0.475,
+      "1 disc": 0.059,
+      "1 small": 0.048
+     }
+    },
+    "human pages with 4 lines that get a verdict": {
+     "0.0": 0.972,
+     "0.4": 0.947,
+     "0.7": 0.874,
+     "1.0": 0.755,
+     "2.0": 0.294,
+     "1 disc": 0.71,
+     "1 small": 0.569
+    },
+    "pasted caught, of those with 4 lines": {
+     "0.0": 0.41,
+     "0.4": 0.457,
+     "0.7": 0.426,
+     "1.0": 0.381,
+     "2.0": 0.156,
+     "1 disc": 0.3,
+     "1 small": 0.143
+    },
+    "Bongabdo flagged": {
+     "0.0": 0.023,
+     "0.4": 0.034,
+     "0.7": 0.041,
+     "1.0": 0.035,
+     "2.0": 0.0,
+     "1 disc": 0.021,
+     "1 small": 0.017
+    }
+   },
+   "knows softness": {
+    "human flagged": {
+     "scan": {
+      "0.0": 0.021,
+      "0.4": 0.02,
+      "0.7": 0.048,
+      "1.0": 0.046,
+      "2.0": 0.173,
+      "1 disc": 0.033,
+      "1 small": 0.064
+     },
+     "phone": {
+      "0.0": 0.026,
+      "0.4": 0.03,
+      "0.7": 0.031,
+      "1.0": 0.094,
+      "2.0": 0.429,
+      "1 disc": 0.05,
+      "1 small": 0.031
+     }
+    },
+    "human pages with 4 lines that get a verdict": {
+     "0.0": 0.989,
+     "0.4": 0.989,
+     "0.7": 0.959,
+     "1.0": 0.96,
+     "2.0": 0.675,
+     "1 disc": 0.917,
+     "1 small": 0.853
+    },
+    "pasted caught, of those with 4 lines": {
+     "0.0": 0.47,
+     "0.4": 0.494,
+     "0.7": 0.411,
+     "1.0": 0.409,
+     "2.0": 0.391,
+     "1 disc": 0.336,
+     "1 small": 0.173
+    },
+    "Bongabdo flagged": {
+     "0.0": 0.007,
+     "0.4": 0.009,
+     "0.7": 0.014,
+     "1.0": 0.043,
+     "2.0": 0.34,
+     "1 disc": 0.039,
+     "1 small": 0.117
+    }
+   }
+  },
+  "match": {
+   "rules": {
+    "1 human pages at most 7%, every softness and kind": false,
+    "2 at least 80% keep a verdict at 0.7 px": true,
+    "3 sharp pasted pages at most 3 points less than with one limit": false,
+    "4 at 1 px at least half as often as sharp": true
+   },
+   "passes": false,
+   "sharp pasted at the same false-alarm rate, one limit would catch": 0.362,
+   "soft by themselves: flagged, without a verdict, pages": [
+    0.036,
+    0.06,
+    67.0
+   ],
+   "made soft, the same measured softness": [
+    0.064,
+    0.088,
+    480.0
+   ],
+   "proved wrong": false,
+   "flagged unblurred: palest quarter, smallest writing": [
+    0.024,
+    0.006
+   ],
+   "no verdict under sharpness": [
+    0.08,
+    0.08,
+    0.08,
+    0.08
+   ],
+   "the limit of seed 0": [
+    {
+     "sharpness": 0.475,
+     "limit": -0.058
+    },
+    {
+     "sharpness": 0.416,
+     "limit": -0.042
+    },
+    {
+     "sharpness": 0.357,
+     "limit": 0.008
+    },
+    {
+     "sharpness": 0.29,
+     "limit": 0.106
+    },
+    {
+     "sharpness": 0.231,
+     "limit": 0.23
+    },
+    {
+     "sharpness": 0.164,
+     "limit": 0.41
+    },
+    {
+     "sharpness": 0.105,
+     "limit": 0.607
+    },
+    {
+     "sharpness": 0.039,
+     "limit": 0.869
+    }
+   ],
+   "one limit": {
+    "human flagged": {
+     "scan": {
+      "0.0": 0.039,
+      "0.4": 0.081,
+      "0.7": 0.222,
+      "1.0": 0.32,
+      "2.0": 0.538,
+      "1 disc": 0.317,
+      "1 small": 0.299
+     },
+     "phone": {
+      "0.0": 0.078,
+      "0.4": 0.1,
+      "0.7": 0.167,
+      "1.0": 0.282,
+      "2.0": 0.712,
+      "1 disc": 0.257,
+      "1 small": 0.28
+     }
+    },
+    "human pages with 4 lines that get a verdict": {
+     "0.0": 1.0,
+     "0.4": 1.0,
+     "0.7": 1.0,
+     "1.0": 1.0,
+     "2.0": 1.0,
+     "1 disc": 1.0,
+     "1 small": 1.0
+    },
+    "pasted caught, of those with 4 lines": {
+     "0.0": 0.558,
+     "0.4": 0.691,
+     "0.7": 0.788,
+     "1.0": 0.869,
+     "2.0": 0.883,
+     "1 disc": 0.851,
+     "1 small": 0.667
+    },
+    "Bongabdo flagged": {
+     "0.0": 0.077,
+     "0.4": 0.11,
+     "0.7": 0.229,
+     "1.0": 0.366,
+     "2.0": 0.601,
+     "1 disc": 0.34,
+     "1 small": 0.461
+    }
+   },
+   "one limit, no flag when soft": {
+    "human flagged": {
+     "scan": {
+      "0.0": 0.024,
+      "0.4": 0.057,
+      "0.7": 0.096,
+      "1.0": 0.087,
+      "2.0": 0.05,
+      "1 disc": 0.064,
+      "1 small": 0.024
+     },
+     "phone": {
+      "0.0": 0.027,
+      "0.4": 0.028,
+      "0.7": 0.047,
+      "1.0": 0.125,
+      "2.0": 0.204,
+      "1 disc": 0.061,
+      "1 small": 0.02
+     }
+    },
+    "human pages with 4 lines that get a verdict": {
+     "0.0": 0.966,
+     "0.4": 0.951,
+     "0.7": 0.866,
+     "1.0": 0.779,
+     "2.0": 0.425,
+     "1 disc": 0.756,
+     "1 small": 0.726
+    },
+    "pasted caught, of those with 4 lines": {
+     "0.0": 0.45,
+     "0.4": 0.503,
+     "0.7": 0.466,
+     "1.0": 0.388,
+     "2.0": 0.156,
+     "1 disc": 0.32,
+     "1 small": 0.133
+    },
+    "Bongabdo flagged": {
+     "0.0": 0.037,
+     "0.4": 0.041,
+     "0.7": 0.07,
+     "1.0": 0.048,
+     "2.0": 0.0,
+     "1 disc": 0.028,
+     "1 small": 0.013
+    }
+   },
+   "knows softness": {
+    "human flagged": {
+     "scan": {
+      "0.0": 0.02,
+      "0.4": 0.038,
+      "0.7": 0.079,
+      "1.0": 0.087,
+      "2.0": 0.077,
+      "1 disc": 0.047,
+      "1 small": 0.048
+     },
+     "phone": {
+      "0.0": 0.028,
+      "0.4": 0.032,
+      "0.7": 0.03,
+      "1.0": 0.083,
+      "2.0": 0.286,
+      "1 disc": 0.058,
+      "1 small": 0.028
+     }
+    },
+    "human pages with 4 lines that get a verdict": {
+     "0.0": 0.989,
+     "0.4": 0.989,
+     "0.7": 0.959,
+     "1.0": 0.96,
+     "2.0": 0.675,
+     "1 disc": 0.917,
+     "1 small": 0.853
+    },
+    "pasted caught, of those with 4 lines": {
+     "0.0": 0.475,
+     "0.4": 0.547,
+     "0.7": 0.567,
+     "1.0": 0.559,
+     "2.0": 0.5,
+     "1 disc": 0.513,
+     "1 small": 0.234
+    },
+    "Bongabdo flagged": {
+     "0.0": 0.041,
+     "0.4": 0.05,
+     "0.7": 0.056,
+     "1.0": 0.071,
+     "2.0": 0.3,
+     "1 disc": 0.061,
+     "1 small": 0.129
+    }
+   }
+  },
+  "control": {
+   "rules": {
+    "1 human pages at most 7%, every softness and kind": true,
+    "2 at least 80% keep a verdict at 0.7 px": true,
+    "3 sharp pasted pages at most 3 points less than with one limit": false,
+    "4 at 1 px at least half as often as sharp": true
+   },
+   "passes": false,
+   "sharp pasted at the same false-alarm rate, one limit would catch": 0.503,
+   "soft by themselves: flagged, without a verdict, pages": [
+    0.016,
+    0.06,
+    67.0
+   ],
+   "made soft, the same measured softness": [
+    0.014,
+    0.088,
+    480.0
+   ],
+   "proved wrong": false,
+   "flagged unblurred: palest quarter, smallest writing": [
+    0.003,
+    0.02
+   ],
+   "no verdict under sharpness": [
+    0.08,
+    0.08,
+    0.08,
+    0.08
+   ],
+   "the limit of seed 0": [
+    {
+     "sharpness": 0.475,
+     "limit": 0.564
+    },
+    {
+     "sharpness": 0.416,
+     "limit": 0.564
+    },
+    {
+     "sharpness": 0.357,
+     "limit": 0.564
+    },
+    {
+     "sharpness": 0.29,
+     "limit": 0.564
+    },
+    {
+     "sharpness": 0.231,
+     "limit": 0.564
+    },
+    {
+     "sharpness": 0.164,
+     "limit": 0.564
+    },
+    {
+     "sharpness": 0.105,
+     "limit": 0.564
+    },
+    {
+     "sharpness": 0.039,
+     "limit": 0.564
+    }
+   ],
+   "one limit": {
+    "human flagged": {
+     "scan": {
+      "0.0": 0.046,
+      "0.4": 0.067,
+      "0.7": 0.071,
+      "1.0": 0.055,
+      "2.0": 0.013,
+      "1 disc": 0.025,
+      "1 small": 0.0
+     },
+     "phone": {
+      "0.0": 0.038,
+      "0.4": 0.032,
+      "0.7": 0.028,
+      "1.0": 0.042,
+      "2.0": 0.05,
+      "1 disc": 0.047,
+      "1 small": 0.0
+     }
+    },
+    "human pages with 4 lines that get a verdict": {
+     "0.0": 1.0,
+     "0.4": 1.0,
+     "0.7": 1.0,
+     "1.0": 1.0,
+     "2.0": 1.0,
+     "1 disc": 1.0,
+     "1 small": 1.0
+    },
+    "pasted caught, of those with 4 lines": {
+     "0.0": 0.684,
+     "0.4": 0.628,
+     "0.7": 0.534,
+     "1.0": 0.413,
+     "2.0": 0.141,
+     "1 disc": 0.382,
+     "1 small": 0.077
+    },
+    "Bongabdo flagged": {
+     "0.0": 0.041,
+     "0.4": 0.045,
+     "0.7": 0.062,
+     "1.0": 0.054,
+     "2.0": 0.008,
+     "1 disc": 0.022,
+     "1 small": 0.007
+    }
+   },
+   "one limit, no flag when soft": {
+    "human flagged": {
+     "scan": {
+      "0.0": 0.042,
+      "0.4": 0.054,
+      "0.7": 0.048,
+      "1.0": 0.017,
+      "2.0": 0.013,
+      "1 disc": 0.0,
+      "1 small": 0.0
+     },
+     "phone": {
+      "0.0": 0.028,
+      "0.4": 0.023,
+      "0.7": 0.025,
+      "1.0": 0.026,
+      "2.0": 0.0,
+      "1 disc": 0.007,
+      "1 small": 0.0
+     }
+    },
+    "human pages with 4 lines that get a verdict": {
+     "0.0": 0.993,
+     "0.4": 0.988,
+     "0.7": 0.986,
+     "1.0": 0.972,
+     "2.0": 0.975,
+     "1 disc": 0.968,
+     "1 small": 1.0
+    },
+    "pasted caught, of those with 4 lines": {
+     "0.0": 0.618,
+     "0.4": 0.552,
+     "0.7": 0.409,
+     "1.0": 0.264,
+     "2.0": 0.062,
+     "1 disc": 0.207,
+     "1 small": 0.04
+    },
+    "Bongabdo flagged": {
+     "0.0": 0.036,
+     "0.4": 0.033,
+     "0.7": 0.027,
+     "1.0": 0.003,
+     "2.0": 0.0,
+     "1 disc": 0.005,
+     "1 small": 0.002
+    }
+   },
+   "knows softness": {
+    "human flagged": {
+     "scan": {
+      "0.0": 0.016,
+      "0.4": 0.026,
+      "0.7": 0.028,
+      "1.0": 0.019,
+      "2.0": 0.0,
+      "1 disc": 0.01,
+      "1 small": 0.0
+     },
+     "phone": {
+      "0.0": 0.014,
+      "0.4": 0.012,
+      "0.7": 0.013,
+      "1.0": 0.013,
+      "2.0": 0.0,
+      "1 disc": 0.026,
+      "1 small": 0.0
+     }
+    },
+    "human pages with 4 lines that get a verdict": {
+     "0.0": 0.989,
+     "0.4": 0.989,
+     "0.7": 0.959,
+     "1.0": 0.96,
+     "2.0": 0.675,
+     "1 disc": 0.917,
+     "1 small": 0.853
+    },
+    "pasted caught, of those with 4 lines": {
+     "0.0": 0.49,
+     "0.4": 0.46,
+     "0.7": 0.379,
+     "1.0": 0.272,
+     "2.0": 0.031,
+     "1 disc": 0.209,
+     "1 small": 0.038
+    },
+    "Bongabdo flagged": {
+     "0.0": 0.018,
+     "0.4": 0.02,
+     "0.7": 0.028,
+     "1.0": 0.019,
+     "2.0": 0.0,
+     "1 disc": 0.0,
+     "1 small": 0.004
+    }
+   }
+  },
+  "V9 untouched": {
+   "rules": {
+    "1 human pages at most 7%, every softness and kind": true,
+    "2 at least 80% keep a verdict at 0.7 px": true,
+    "3 sharp pasted pages at most 3 points less than with one limit": true,
+    "4 at 1 px at least half as often as sharp": false
+   },
+   "passes": false,
+   "sharp pasted at the same false-alarm rate, one limit would catch": 0.003,
+   "soft by themselves: flagged, without a verdict, pages": [
+    0.0,
+    0.06,
+    67.0
+   ],
+   "made soft, the same measured softness": [
+    0.021,
+    0.088,
+    480.0
+   ],
+   "proved wrong": false,
+   "flagged unblurred: palest quarter, smallest writing": [
+    0.0,
+    0.011
+   ],
+   "no verdict under sharpness": [
+    0.08
+   ],
+   "the limit of seed 0": [
+    {
+     "sharpness": 0.475,
+     "limit": -3.342
+    },
+    {
+     "sharpness": 0.416,
+     "limit": -1.785
+    },
+    {
+     "sharpness": 0.357,
+     "limit": -0.642
+    },
+    {
+     "sharpness": 0.29,
+     "limit": 0.149
+    },
+    {
+     "sharpness": 0.231,
+     "limit": 0.411
+    },
+    {
+     "sharpness": 0.164,
+     "limit": 0.415
+    },
+    {
+     "sharpness": 0.105,
+     "limit": 0.415
+    },
+    {
+     "sharpness": 0.039,
+     "limit": 0.415
+    }
+   ],
+   "one limit": {
+    "human flagged": {
+     "scan": {
+      "0.0": 0.094,
+      "0.4": 0.079,
+      "0.7": 0.272,
+      "1.0": 0.238,
+      "2.0": 0.1,
+      "1 disc": 0.128,
+      "1 small": 0.009
+     },
+     "phone": {
+      "0.0": 0.061,
+      "0.4": 0.073,
+      "0.7": 0.093,
+      "1.0": 0.151,
+      "2.0": 0.1,
+      "1 disc": 0.098,
+      "1 small": 0.02
+     }
+    },
+    "human pages with 4 lines that get a verdict": {
+     "0.0": 1.0,
+     "0.4": 1.0,
+     "0.7": 1.0,
+     "1.0": 1.0,
+     "2.0": 1.0,
+     "1 disc": 1.0,
+     "1 small": 1.0
+    },
+    "pasted caught, of those with 4 lines": {
+     "0.0": 0.027,
+     "0.4": 0.042,
+     "0.7": 0.091,
+     "1.0": 0.11,
+     "2.0": 0.188,
+     "1 disc": 0.124,
+     "1 small": 0.018
+    },
+    "Bongabdo flagged": {
+     "0.0": 0.009,
+     "0.4": 0.018,
+     "0.7": 0.019,
+     "1.0": 0.038,
+     "2.0": 0.0,
+     "1 disc": 0.01,
+     "1 small": 0.0
+    }
+   },
+   "one limit, no flag when soft": {
+    "human flagged": {
+     "scan": {
+      "0.0": 0.075,
+      "0.4": 0.044,
+      "0.7": 0.201,
+      "1.0": 0.073,
+      "2.0": 0.053,
+      "1 disc": 0.039,
+      "1 small": 0.0
+     },
+     "phone": {
+      "0.0": 0.023,
+      "0.4": 0.012,
+      "0.7": 0.039,
+      "1.0": 0.036,
+      "2.0": 0.0,
+      "1 disc": 0.029,
+      "1 small": 0.0
+     }
+    },
+    "human pages with 4 lines that get a verdict": {
+     "0.0": 0.97,
+     "0.4": 0.951,
+     "0.7": 0.927,
+     "1.0": 0.848,
+     "2.0": 0.925,
+     "1 disc": 0.917,
+     "1 small": 0.986
+    },
+    "pasted caught, of those with 4 lines": {
+     "0.0": 0.014,
+     "0.4": 0.031,
+     "0.7": 0.044,
+     "1.0": 0.031,
+     "2.0": 0.062,
+     "1 disc": 0.037,
+     "1 small": 0.0
+    },
+    "Bongabdo flagged": {
+     "0.0": 0.0,
+     "0.4": 0.0,
+     "0.7": 0.0,
+     "1.0": 0.0,
+     "2.0": 0.0,
+     "1 disc": 0.0,
+     "1 small": 0.0
+    }
+   },
+   "knows softness": {
+    "human flagged": {
+     "scan": {
+      "0.0": 0.021,
+      "0.4": 0.005,
+      "0.7": 0.028,
+      "1.0": 0.055,
+      "2.0": 0.0,
+      "1 disc": 0.047,
+      "1 small": 0.0
+     },
+     "phone": {
+      "0.0": 0.006,
+      "0.4": 0.0,
+      "0.7": 0.013,
+      "1.0": 0.008,
+      "2.0": 0.071,
+      "1 disc": 0.01,
+      "1 small": 0.0
+     }
+    },
+    "human pages with 4 lines that get a verdict": {
+     "0.0": 0.989,
+     "0.4": 0.989,
+     "0.7": 0.959,
+     "1.0": 0.96,
+     "2.0": 0.675,
+     "1 disc": 0.917,
+     "1 small": 0.853
+    },
+    "pasted caught, of those with 4 lines": {
+     "0.0": 0.049,
+     "0.4": 0.008,
+     "0.7": 0.016,
+     "1.0": 0.016,
+     "2.0": 0.031,
+     "1 disc": 0.018,
+     "1 small": 0.0
+    },
+    "Bongabdo flagged": {
+     "0.0": 0.0,
+     "0.4": 0.0,
+     "0.7": 0.0,
+     "1.0": 0.0,
+     "2.0": 0.0,
+     "1 disc": 0.0,
+     "1 small": 0.0
+    }
+   }
+  }
+ },
+ "pages with 4 lines": {
+  "human, scan": {
+   "0.0": 191,
+   "0.4": 189,
+   "0.7": 180,
+   "1.0": 151,
+   "2.0": 20,
+   "1 disc": 141,
+   "1 small": 117
+  },
+  "human, phone": {
+   "0.0": 179,
+   "0.4": 177,
+   "0.7": 162,
+   "1.0": 126,
+   "2.0": 20,
+   "1 disc": 112,
+   "1 small": 101
+  },
+  "pasted, scan": {
+   "0.0": 192,
+   "0.4": 188,
+   "0.7": 172,
+   "1.0": 140,
+   "2.0": 14,
+   "1 disc": 117,
+   "1 small": 81
+  },
+  "pasted, phone": {
+   "0.0": 173,
+   "0.4": 170,
+   "0.7": 147,
+   "1.0": 114,
+   "2.0": 18,
+   "1 disc": 100,
+   "1 small": 88
+  },
+  "bongabdo, as it is": {
+   "0.0": 111,
+   "0.4": 111,
+   "0.7": 108,
+   "1.0": 106,
+   "2.0": 62,
+   "1 disc": 103,
+   "1 small": 102
+  }
+ }
+}
