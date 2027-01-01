@@ -68,7 +68,7 @@ THE PC'S QUESTIONS, by simulation (400 repeats each)
      BUT MY 30 OF 95 WAS 32%, SAFE IN THE SIMULATION, AND FAILED ON REAL PAGES. The reason lies in the measuring. On the limit people's own pages: at 2 pixels only 32 of 190 still give 4 lines, and 10 of these 32 are measured as sharp as or sharper
      than the same page at 1 pixel. What the cutter still finds there are slices and odd pieces with sharp-looking edges. No cut-off catches a page whose softness is measured wrongly. So "too blurred" must look at the whole page before it
      is cut, not at the lines that survived. That measure does not exist yet; I have not built or tested one.
-  e. MY ADVICE, if the PC ever needs such a limit: the smooth model, unless the scores show a step; then classes. Centre: square curve. Spread: straight line. One tail from all pages together. Never lower for a softer page. No verdict under the sharpness that fewer than 30 people reach. Learn it from ALL your real practice
+  e. MY ADVICE, if the PC ever needs such a limit: the smooth model, unless the scores show a step; then classes. Centre: square curve. Spread: straight line. One tail from all pages together. Never lower for a softer page. No verdict where fewer than 30% of the people have a page that soft (see h; a fixed number is not safe). Learn it from ALL your real practice
      pages, each unblurred and at 0.4, 0.7 and 1 px and the two other softenings, one page a person, scans and photos in about equal numbers. For a goal of 1% have at least 300 people. Judge it on people it has not seen.
          from v18_soft_limit import learn, decide, table
          f = learn(sharpness, score, goal=.01, person=who);   decide(f, sharpness, score)  gives 1, 0 or nan;   table(f)  is the small table
@@ -77,4 +77,5 @@ THE PC'S QUESTIONS, by simulation (400 repeats each)
 LIMITS. 95 people behind the limit, too few by my own table. New pages of old writers. Made-up artificial pages, small heads on V9's fixed layers. Softness made by a program. A goal of 5%, not 1%: at 1% these 95 people could not have placed a limit at all.
 
 ADDED AFTER READING V18_Soft_Limit_Plan.txt (05:45). Same picture on real readers: soft real pages 17 to 2.5%, sharp AI pages 74 to 64%, sharp class at 0.3 to 0.6% instead of 1%. You dropped it for V18 by your rule, and with 168 people that is right: my
-table gives four classes under 2% in only 46 to 54 of 100 cases. One thing is worth keeping from both trials: the false alarms on soft pages sit in the LIMIT, not in the training. "Too blurred, no verdict" attacks exactly that place and needs no 600 people.
+table gives four classes under 2% in only 46 to 54 of 100 cases. CORRECTED: I had written that the false alarms on soft pages "sit in the limit, not in the training". That goes too far. On the PC, training on real pages
+blurred before cutting took them from 17.3 to 2.5% with the old limit, at no price (V18_Blur_Pages_Plan.txt). Both places matter. "Too blurred, no verdict" remains the cheapest protection and needs no 600 people.
