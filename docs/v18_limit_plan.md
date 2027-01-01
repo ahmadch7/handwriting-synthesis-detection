@@ -19,3 +19,25 @@ All but *one* are made monotone: never lower for a softer page.
 **Answers wanted:** a. people needed for one limit (exact formula, and when one page is blurred four ways); b. which way needs the fewest people, and how wrong it gets in the heavy world; c. how much AI catch is lost by bad luck of a too strict limit, in this world and with the PC's 140 saved page scores; d. starting from 168 people like the PC's half pool, 300 more as sharp scans, as soft photos, or half and half.
 
 **Proves it wrong:** at 300 people the best smooth way is no better than classes, or it flags more than 2% in a class on average.
+
+## Part 2, real scores: rules, before any of the new pages is opened
+
+The simulation (results/v18_limit_sim.json) chose the way: **model**. A smooth centre (square curve) and a smooth spread (line) of the human scores over measured softness, one tail from all standardised pages, never lower for a softer page. Its weakness there: many more scans than photos and a heavier tail on photos.
+
+**Readers** as they are, nothing is trained: today, real, both, match, control (four seeds each), and V9 untouched. Score = mean of the line scores, as its logit. **Softness** is MEASURED: `page_sharpness` of the lines the reader sees. The true blur is used nowhere in the limit.
+
+**Learned** on the 95 limit people only: human pages, scan and photo, as sent by chat, unblurred, 0.4, 0.7, 1 and 2 pixels, out of focus, made small and large again. Goal 5%, as in the blur trial. **No verdict** below the sharpness that fewer than 30 of the 95 people reach with any of their pages ("too blurred to judge").
+
+**Judged** on pages nobody has touched: of the 200 test writers another text (WOZ), and pasted letters made from the second copy of their letter with another text. New pages, not new people. Scans and photos, the same seven kinds of softness, as sent by chat. **New people:** Bongabdo, 111 pages by other writers in Bengali (CC BY 4.0), human side only, reported apart, no rule, because the script is foreign to every reader.
+
+Compared with (A) one limit for all, from the unblurred pages, and (B) the same plus "no flag on a blurred page" (sharpness under the median of the limit people's pages at 0.7 pixel).
+
+**Rules** for each reader, mean over the seeds, in percent of the pages with a verdict:
+1. Human pages flagged at most 7% at 0, 0.4, 0.7 and 1 pixel and for both other ways of softening, scans and photos each on their own (12 numbers, all must hold).
+2. At 0.7 pixel at least 80% of the human pages with 4 lines still get a verdict.
+3. Sharp pasted pages: caught at most 3 points less than with (A). Beside it the comparison at the same false-alarm rate reached on these pages.
+4. At 1 pixel pasted pages are caught at least half as often as sharp ones (no verdict = missed).
+
+**Proves it wrong:** unblurred pages that are soft by themselves (sharpness under the median of the limit people's 0.7-pixel pages: pencil, pale pen, small writing, a soft photo) are flagged at least 5 points more often than blurred pages of the same measured softness, or lose their verdict at least twice as often. At least 30 such pages, or it is not decided. Also shown: the palest quarter and the smallest-written quarter of the pages.
+
+**What I expect** (match / today / real): human pages at 1 pixel 5 / 6 / 3% flagged, pasted at 1 pixel 45 / 30 / 27%, sharp 52 / 45 / 74%. Rule 1 fails somewhere by a point or two, because 12 numbers must all hold and 95 people place a limit badly. Made small and large again is the likeliest place.
