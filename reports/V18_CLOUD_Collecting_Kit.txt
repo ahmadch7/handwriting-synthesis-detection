@@ -26,6 +26,7 @@ THE JUDGE
   V9 as it is online: main's weights (checksum inside), limit 0.6734, no second try, no blur check, although this branch's settings file has one.
   "freeze" writes the checksums of both detectors, settings, code, pictures and both tool folders. It refuses unless a, b, c, d, e, g, h, i, m and n have passed, each WITH ITS RESULT FILE, whose checksum is kept.
   Before the first score "run" opens and cuts every picture in every form, without a score. One that fails: stop, nothing has begun. An error later: "not finished", never "failed".
+  It refuses when the open branch is main, and prints the branch. It never pushes.
   The start goes into the repository by itself (RULE.started.json, committed before the first score). Somebody who throws the scores away gets no second try: the rule is refused for good. Tested.
   Range and floor count PEOPLE WITH AN ANSWER from that detector; both numbers are printed, at each blur too. 110 people of whom 11 got no answer are 99: no release.
   V18 may be a team: several ONNX files, page score = the plain average of their page scores. The site must then do the same. If it holds ONE file, that file must give the same average; point n checks it.
@@ -36,13 +37,18 @@ THE JUDGE
   After the run the people get new numbers by lot and the key to them is deleted: nobody can go back from a score to a person. So the promise on the sheet holds.
 
 THREE THINGS FOR YOU TO DECIDE OR CHECK
-  1. POINT k, "BLURRED BY 1 AND 2 PIXELS", NEVER SAID OF WHICH PICTURE. On 8 open scans, blurred by 2 pixels of a 1,024-pixel page, V9's cutter with the second try finds NO line on any of them. All
-     people would be "not flagged" because nobody gets an answer. CHANGED AFTER YOUR POINT 5: required are 1 and 2 pixels of a
-     1,024-pixel page, the scale of your blur look. 0.4 and 0.7 (about 1 and 2 pixels of a 300 dpi scan) are judged and reported, not required. People with an answer are printed at each step.
-     Please confirm before any V18 exists.
-     What a good detector must do with 150 people: if 1% of people are flagged at some required blur it passes 22 times in 100; 0.5%: 47; 0.2%: 74; 0.1%: 86.
-  2. NO ANSWER COUNTS AS NOT FLAGGED. A detector that answers rarely passes j and k easily. The rule has no line against that. The judge prints the number. I propose: at least 90 of 100 people
-     with an answer for the scan and for the photos. Not in the rule, because it is yours to change.
+  1. POINT k, DECIDED BY THE PC: nobody flagged at 0.4, 0.7, 1 and 2 pixels of a 1,024-pixel page, all four required. People with an answer are printed at each step. As sent by chat is only reported.
+  2. POINT p, NEW: at least 90 of 100 people get an answer from V18 for the scan, and at least 90 of 100 for the photos (one of the two is enough). Counted over all people, unblurred pictures. The number with an
+     answer on both photos is printed. Both points are in the judge, in the second count and in the rule text.
+     WHAT j, k AND p COST A GOOD DETECTOR (1 in 1,000 people flagged; docs/v18_rule_cost_plan.md, committed before the count; 20,000 made-up tests), passes in 100 tries:
+                                     j     k     j and k    p, scan   p, photos   j, k and p
+        friendly,  100 people       91    87      86          100        100          86
+        friendly,  150              87    82      80          100        100          80
+        cautious,  100              92    73      72           16         82          11
+        cautious,  150              88    63      61            9         85           6
+     POINT p IS THE DANGEROUS ONE, not k. "Cautious" takes the answer rates of your practice pages: 14% of the scans and web pages there have fewer than 4 lines. With that, p fails nine times in ten, however good V18 is.
+     To pass p safely the true rate must be about 94 of 100. The sheet asks for 10 to 15 lines, which helps. Before anything is frozen, look at how many of the FIRST 20 new people get 4 lines: the collecting script
+     counts that without a score ("hard pictures"). If it is under 19 of 20, mend the cutter or the sheet, not the rule.
   3. POINT e (BLIND TEST 3) STANDS IN "BEFORE". It opens only if all others hold; so run it last of that list.
 
 WHAT THE KIT CANNOT DO

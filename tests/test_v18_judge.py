@@ -14,17 +14,18 @@ import v18_recount  # noqa: E402
 RULE = {"v9": {"settings": {"page_threshold": .67}}, "v18": {"settings": {"page_threshold": .5}}, "tools": {"a": "", "b": ""}, "largest group": 8, "people sealed": 150}
 
 
-def rows(n=150, flagged=(), soft=(), a=40, b=32, none=(), mild=()):
-    out = [{"side": "real", "who": f"r{i:03d}", "kind": k, "blur": s, "v9": .1, "v18": None if i in none else .9 if (i in flagged and s == 0 and j == 1) or (i in soft and s == 2) or (i in mild and s in (.4, .7, "chat")) else .2} for i in range(n) for j, k in enumerate(("scan", "phone", "phone")) for s in J.BLURS]
+def rows(n=150, flagged=(), soft=(), a=40, b=32, none=(), mild=(), noscan=(), one=()):
+    out = [{"side": "real", "who": f"r{i:03d}", "slot": "photo" if j else "scan", "kind": k, "blur": s, "v9": .1, "v18": None if i in none or (i in noscan and j == 0) or (i in one and j == 2) else .9 if (i in flagged and s == 0 and j == 1) or (i in soft and s == 2) or (i in mild and s in (.4, .7, "chat")) else .2} for i in range(n) for j, k in enumerate(("scan", "phone", "phone")) for s in J.BLURS]
     return out + [{"side": "ai", "who": f"s{i:02d}", "kind": t, "blur": 0, "v9": .9 if i < 3 else None, "v18": .9 if i < c else None if i % 2 else .1} for t, c in (("a", a), ("b", b)) for i in range(80)]
 
 
 def test_the_rule_point_by_point():
     c = lambda R=RULE, **k: J.count(rows(**k), R); r = c(); assert r["verdict"] == "PASSED" and r["v9"]["caught"] == {"a": 3, "b": 3} and r["caught by one only"]["a"] == {"V18": 37, "V9": 0} and abs(r["v18"]["true rate up to"] - .0198) < 2e-4
-    for k, p in ((dict(flagged=[3]), "j"), (dict(soft=[3]), "k"), (dict(a=31), "l"), (dict(b=31), "o")): r = c(**k); assert r["verdict"] == "FAILED" and [x for x, ok in r["points"].items() if not ok] == [p]
+    for k, p in ((dict(flagged=[3]), "j"), (dict(soft=[3]), "k"), (dict(a=31), "l"), (dict(b=31), "o"), (dict(mild=[5]), "k"), (dict(noscan=range(16)), "p")): r = c(**k); assert r["verdict"] == "FAILED" and [x for x, ok in r["points"].items() if not ok] == [p]
     assert c(flagged=[1, 1, 2])["v18"]["people flagged"] == 2 and c(none=[4])["v18"]["people without any answer"] == 1          # people, not pictures
-    r = c(none=range(51)); assert "NO RELEASE" in r["verdict"] and r["v18"]["people with an answer"] == 99 and r["v18"]["true rate up to"] > r["v9"]["true rate up to"] and c(none=range(50))["verdict"] == "PASSED"          # no answer is no evidence
-    r = c(mild=[5]); assert r["verdict"] == "PASSED" and r["v18"]["people flagged by blur"] == {"0.4": 1, "0.7": 1, "1": 0, "2": 0, "chat": 1}          # reported, not required
+    r = c(none=range(51)); assert "NO RELEASE" in r["verdict"] and r["v18"]["people with an answer"] == 99 and r["v18"]["true rate up to"] > r["v9"]["true rate up to"]          # no answer is no evidence
+    r = c(noscan=range(15), one=range(40)); assert r["verdict"] == "PASSED" and r["v18"]["people with an answer, scan"] == 135 and r["v18"]["people with an answer, photos"] == 150 and r["v18"]["people with an answer on both photos"] == 110
+    r = c(mild=[5]); assert r["v18"]["people flagged by blur"] == {"0.4": 1, "0.7": 1, "1": 0, "2": 0, "chat": 1}
     assert "NO RELEASE" in c(n=99)["verdict"] and "NO RELEASE" in c(RULE | {"largest group": 11})["verdict"]
 
 
@@ -46,7 +47,10 @@ def test_first_points_come_first(tmp_path):
 
 def test_the_whole_way_once_with_a_power_cut(tmp_path, monkeypatch, capsys):
     import v18_collect
-    a, reg = J.rehearse(tmp_path, people=3, team=True); rule, store = Path(a[1]), Path(a[2]); keep = rule.read_bytes(); set18 = tmp_path / "v18.json"; old = set18.read_text()
+    import subprocess
+    a, reg = J.rehearse(tmp_path, people=3, team=True); git = ["git", "-C", str(tmp_path / "repo")]; subprocess.run([*git, "branch", "-m", "main"], check=True)
+    with pytest.raises(SystemExit, match="open branch is main"): J.main(a)          # main publishes the live site
+    subprocess.run([*git, "branch", "-m", "work"], check=True); rule, store = Path(a[1]), Path(a[2]); keep = rule.read_bytes(); set18 = tmp_path / "v18.json"; old = set18.read_text()
     set18.write_text(old.replace("0.9", "0.8"))
     with pytest.raises(SystemExit, match="not what was frozen: v18"): J.main(a)
     set18.write_text(old); rule.write_bytes(keep + b" ")
