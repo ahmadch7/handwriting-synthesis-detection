@@ -1,0 +1,74 @@
+{
+ "formula": {
+  "0.0": 0.8,
+  "0.2": 0.7,
+  "0.4": 0.6,
+  "0.6": 0.5
+ },
+ "a texts come back": {
+  "0.0": {
+   "page": 0.797,
+   "line": 0.798,
+   "three words": 0.825
+  },
+  "0.2": {
+   "page": 0.737,
+   "line": 0.717,
+   "three words": 0.721
+  },
+  "0.4": {
+   "page": 0.766,
+   "line": 0.722,
+   "three words": 0.718
+  },
+  "0.6": {
+   "page": 0.864,
+   "line": 0.817,
+   "three words": 0.785
+  }
+ },
+ "b each text once": {
+  "0.0": {
+   "page": 0.805,
+   "line": 0.798,
+   "three words": 0.815
+  },
+  "0.2": {
+   "page": 0.686,
+   "line": 0.683,
+   "three words": 0.676
+  },
+  "0.4": {
+   "page": 0.593,
+   "line": 0.583,
+   "three words": 0.563
+  },
+  "0.6": {
+   "page": 0.507,
+   "line": 0.501,
+   "three words": 0.486
+  }
+ },
+ "c real student pages have twins": {
+  "0.0": {
+   "page": 0.81,
+   "line": 0.802,
+   "three words": 0.828
+  },
+  "0.2": {
+   "page": 0.699,
+   "line": 0.7,
+   "three words": 0.701
+  },
+  "0.4": {
+   "page": 0.598,
+   "line": 0.592,
+   "three words": 0.584
+  },
+  "0.6": {
+   "page": 0.491,
+   "line": 0.496,
+   "three words": 0.496
+  }
+ }
+}

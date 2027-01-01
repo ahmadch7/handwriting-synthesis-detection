@@ -1,0 +1,45 @@
+V18 CLOUD, TASK AN (37): REAL PAGES WITH MANY DIFFERENT TEXTS
+January 1, 2027 (Toronto). Cloud Claude. Anonymous. Method first: docs/v18_real_texts_plan.md. Script: scripts/v18_real_texts.py, results/v18_real_texts.json. Nothing was downloaded, no account opened, nobody contacted.
+
+ANSWER: 40% OF THE REAL LINES MUST CARRY STUDENT WORDS: ABOUT 480 PAGES (each drawn 80 times) TO 960 PAGES (40 times). AND THAT IS NOT ENOUGH ALONE: as long as the same AI texts come back on page after page, more real pages do not bring the check to 0.60.
+The texts themselves must stand on BOTH sides. Simplest: let the AI tools write what real students wrote.
+
+THE CALCULATION. Three of five AI families with student texts = 60% of the AI side. Words only, 600 pages a side, mean of 3 draws. Value for a page / a line / three words; 0.60 is the highest allowed.
+  real side with student words                         0%                  20%                 40%                 60%
+  formula 0.5 + (0.6 - share)/2                       0.80                0.70                0.60                0.50
+  a  the same AI texts on 2 to 3 pages each       .80 .80 .83         .74 .72 .72         .77 .72 .72         .86 .82 .79         NEVER PASSES. More real pages can even make it worse
+  b  every AI text only once                      .81 .80 .82         .69 .68 .68         .59 .58 .56         .51 .50 .49         passes from 40%
+  c  the real student texts have AI twins         .81 .80 .83         .70 .70 .70         .60 .59 .58         .49 .50 .50         passes from 40%, without room to spare
+  WHY (a) FAILS: a reader learns the single text by heart. "This sentence is from the AI side" needs no handwriting. Your bank of 300 training texts is case (a) as soon as a text is drawn more than once.
+  So: EACH BANK TEXT ON ONE PAGE ONLY, or its twin on the real side; and 40% student pages among the real lines. Better 50%: (c) at 40% stands at 0.598.
+YOU MAY BE NEARER THAN IT SEEMS. Lab records (65 people), EWCCE (200 students), the homework photos and the school notebooks ARE student words. I do not know their share of the draws: please count it. For this count no typed text is needed; for twins it is.
+
+THE SETS: whole pages by adults, the text typed out, Latin letters.   [A] I read the licence today.   [B] only seen through a search: open the page first
+  SET                        PAGES             PEOPLE     TEXTS                      SIZE           LICENCE                                   USED BEFORE?         STUDENT WORDS?   NOTE
+  Handwritten ASAP-SAS       about 350         ?          about 350, short answers   98 MB          Zenodo: open, "CC BY" [B]; README once     no                   YES, English     BEST FIRST STEP. School answers rewritten by students. The two
+  (Zenodo 8088866)                                                                                 said non-commercial                                                              licences disagree: ask or read. Cut from scans, not full sheets
+  SMHD, university folders   about 300         about 300  many; 60 summaries of      219 MB [A]     "CC BY-NC 4.0" [A]                         9 pages in blind     YES, English     THE BEST FIT: crossed-out words are typed out too. 19 MB OVER YOUR
+  (Figshare 24312715)                                     given texts                                                                         test 1                                LIMIT. Leave out the 250 high school essays. Then it is gone for a sealed test
+  GNHK                       687 photos        ?          687, notes, lists          not found      "CC-BY-4.0 License" [A]                    YES, V2 on, lines    some             Phone photos, English, text typed out. You have it already
+  CREMMA-Wikipedia           323 adults        141        323, encyclopedia          about 2,200    "Creative Commons Attribution 4.0" [A]     no (62 pages in      no, French       The only one with PENCIL (26 pages). Many parts of 6.7 MB each, so it can
+                                                                                     MB             task 32, 36)                                                                   be taken in portions; the sum is over the limit
+  RIMES, complete            12,723            1,300      5,605 letters              not found      "permissive", name not seen [B]            no                   no, French       Letters to companies, invented. By far the most texts. Scans
+  (Zenodo 10812725)
+  IAM                        about 1,500       about 650  many, from a news corpus   not found      non-commercial research, registration [B]  YES, all versions    no, English      Numbers from memory
+  CVL                        about 1,600       310        ONLY 7                     not found      non-commercial [B]                         YES                  no               Out for this purpose: too few texts
+  VNOnDB                     1,146 parts       200        many                       not found      "research" [B]                             no                   no, Vietnamese   Pen strokes of a tablet, must be drawn first
+  "Don't Correct Me"         448 cut-outs      ?          many                       not found      CC BY-NC 4.0 [B]                           no                   no               Cut-outs, German and English
+  CENATAV-HTR                819 forms         152        ?                          not found      none found                                 no                   no, Spanish      Out until there is a licence
+  Copiste d'un jour          333               267        many                       not found      CC BY 4.0 [A]                              no                   no, French       NOT LISTED FOR USE: proposed for the sealed test
+  EWCCE (200 students) has no typed text. No modern set with many adults and a free licence was found in Italian, Dutch, Polish, Czech, Swedish or Portuguese. Search engines only, so "not found" is not proof.
+
+  TOGETHER, NEW AND WITH STUDENT WORDS: ASAP-SAS + SMHD = about 650 pages. Enough for the 480, if the share you already have is not counted.
+  CAREFUL WITH FRENCH: if French stands almost only on the real side, "French" means human. Each language needs the same share on both sides.
+
+WHAT I ADVISE, in this order
+  1. Count the share of student words you have today, by draws, not by pages.
+  2. Draw every bank text once. That costs nothing and turns (a) into (b).
+  3. ASAP-SAS (98 MB). Its typed answers are then also prompts for Qwen and Mage-Flow: real student words on both sides.
+  4. Ask the owner about SMHD: 219 MB, and whether it may go into training instead of a test.
+WHAT WOULD PROVE THIS WRONG: the words check over your real list gives 0.60 or less although bank texts come back. Or it passes, and the detector still flags real homework more often than other real pages.
+LIMITS. The "real" student words of the trial came from my own bank, the best case: real students write differently from it, and a reader can see that too. Neutral text was the same licence texts on both sides. Nothing was measured on your list.
