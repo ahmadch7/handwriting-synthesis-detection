@@ -32,7 +32,7 @@ def main(argv=None):
                 blurred.add(row["who"])
         mine[name] = (len(sharp), len(blurred), [caught[t] for t in tools])
     people = {row["who"] for row in raw["rows"] if row["side"] == "real"}
-    complete = all(sum(r["who"] == p for r in raw["rows"] if r["side"] == "real") == 15 for p in people) and all(sum(r["kind"] == t for r in raw["rows"]) == 80 for t in tools) and len(people) == rule["people"]
+    complete = all(sum(r["who"] == p for r in raw["rows"] if r["side"] == "real") == 15 for p in people) and all(sum(r["kind"] == t for r in raw["rows"]) == 80 for t in tools) and len(people) <= rule["people sealed"]
     theirs = {n: (first[n]["people flagged"], first[n]["people flagged, blurred"], [first[n]["caught"][t] for t in tools]) for n in mine}
     held = mine["v18"][0] == 0 and mine["v18"][1] == 0 and min(mine["v18"][2]) >= 32 and not any(r["error"] for r in raw["rows"])
     verdict = "PASSED" if held and len(people) >= 100 and rule["largest group"] <= 10 else "not passed"

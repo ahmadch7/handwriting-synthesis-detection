@@ -11,7 +11,7 @@ sys.path.insert(0, "scripts")
 import v18_judge as J  # noqa: E402
 import v18_recount  # noqa: E402
 
-RULE = {"v9": {"settings": {"page_threshold": .67}}, "v18": {"settings": {"page_threshold": .5}}, "tools": {"a": "", "b": ""}, "largest group": 8, "people": 150}
+RULE = {"v9": {"settings": {"page_threshold": .67}}, "v18": {"settings": {"page_threshold": .5}}, "tools": {"a": "", "b": ""}, "largest group": 8, "people sealed": 150}
 
 
 def rows(n=150, flagged=(), soft=(), a=40, b=32, none=()):
@@ -43,16 +43,18 @@ def test_first_points_come_first(tmp_path):
 
 
 def test_the_whole_way_once_with_a_power_cut(tmp_path, monkeypatch, capsys):
-    a, reg = J.rehearse(tmp_path, people=2); rule, store = Path(a[1]), Path(a[2]); keep = rule.read_bytes(); set18 = tmp_path / "v18.json"; old = set18.read_text()
+    import v18_collect
+    a, reg = J.rehearse(tmp_path, people=3); rule, store = Path(a[1]), Path(a[2]); keep = rule.read_bytes(); set18 = tmp_path / "v18.json"; old = set18.read_text()
     set18.write_text(old.replace("0.9", "0.8"))
     with pytest.raises(SystemExit, match="not what was frozen: v18"): J.main(a)
     set18.write_text(old); rule.write_bytes(keep + b" ")
     with pytest.raises(SystemExit, match="not committed, or was changed"): J.main(a)
     rule.write_bytes(keep); assert not (store / "judged").exists()          # nothing was judged so far
+    v18_collect.main(["delete", a[2], str(reg), "3"])          # somebody wants out after the rule was committed: the test goes on without them
     monkeypatch.setattr(J, "count", lambda *_: (_ for _ in ()).throw(KeyboardInterrupt()))
     with pytest.raises(KeyboardInterrupt): J.main(a)
     monkeypatch.undo(); raw = store / "judged/raw.part"; L = raw.read_text().split("\n"); raw.write_text("\n".join(L[:150]) + "\n" + L[150][:40]); capsys.readouterr()          # the power goes while a line is being written
-    r = J.main(a); out = capsys.readouterr().out; assert "50 of" not in out and r["people"] == 2 and "NO RELEASE" in r["verdict"]          # only the missing ones were scored again
+    r = J.main(a); out = capsys.readouterr().out; assert "50 of" not in out and r["people"] == 2 and r["deleted after sealing"] == 1 and r["pictures"] == {"scan": 2, "phone": 0, "way unknown": 4} and "NO RELEASE" in r["verdict"]          # only the missing ones were scored again
     assert v18_recount.main(a[1:3]); R = json.loads((store / "judged/raw.json").read_text())["rows"]; assert len(R) == 2 * 15 + 160 and {q["who"] for q in R if q["side"] == "real"} == {"r001", "r002"} and sorted(f.name for f in (store / "judged").iterdir()) == ["raw.json", "result.json", "started.json"]
     with pytest.raises(SystemExit, match="no second try"): J.main(a)
     R[-1]["v18"] = R[-2]["v18"] = .95; f = store / "judged/raw.json"; f.write_text(json.dumps(json.loads(f.read_text()) | {"rows": R})); assert not v18_recount.main(a[1:3])          # a changed score is found by the second count

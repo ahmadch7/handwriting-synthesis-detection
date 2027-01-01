@@ -2,8 +2,10 @@
 
 python scripts/v18_train.py cut   LIST.csv LINES --not-in PRACTICE.csv     pages -> lines, V9's cutter with the second try. Stop and start again at any time
 python scripts/v18_train.py table LINES [--leave-out F1] [...]             what a training would draw: counts and shares, no file names. Trains nothing
-python scripts/v18_train.py train LINES OUT --init V9.pt [--leave-out F1]  WITHOUT A SWITCH THIS IS TODAY'S RECIPE (the readers of December 31). Every change is a switch:
-      --balance family     fixed shares: every family alike, in it every source, then every person, then every page (--shares FILE changes them). Default "turns": the sources in turn, at most 2,500 lines of each
+python scripts/v18_train.py train LINES OUT --init V9.pt --own flux2 zimage [--leave-out F1]     WITHOUT A SWITCH THIS IS TODAY'S RECIPE (the readers of December 31). Changes:
+      --balance family     fixed shares: every family alike, in it every source, then every person, then every page (--shares FILE changes them)
+      --balance today      the default. 48,000 lines drawn once and used in each round, freely mixed: 26,000 real and 14,000 older AI lines, the sources in turn, at most 2,500 of each; 8,000 lines of the
+                           run's own image tools (the sources named with --own), a plain draw. AI lines count 26/22. Every reader draws other lines.    turns, lines: two more ways, for comparison
       --blur real | both   lines from pages blurred by 0 to 1.2 pixels     --worst   the AI family with the highest loss counts more
       --res-aug .3  --grey-aug .3  --ema .999 (0 = the last step itself)  --lr 2e-4  --lr-down round | step
 
@@ -28,6 +30,7 @@ CLOSED = re.compile(r"blind|locked|sealed", re.I)
 NOT_ALLOWED = re.compile(r"google|gemini|nano.?banana|imagen(?![a-z])|openai|dall.?e(?![a-z])|(?<![a-z])(?:chat)?gpt", re.I)
 SMALL, VIEWS, PER, SOFT, WIDTH = 1024, 3, 8, 1.2, 256          # pages under 1,024 pixels are left out on both sides; once as it is, twice as sent by chat; 8 lines a view
 COLUMNS = ("path", "side", "family", "source", "person", "what", "kind"); KEPT = ("side", "family", "source", "person", "what", "kind", "known")
+TODAY = (26000, 14000, 8000)          # of 48,000: real, older AI, the run's own image tools
 CAP, OFTEN = 2500, 20          # today's readers took at most 2,500 lines of a source; a line drawn more often than 20 times is learned by heart
 TOOLS = {"FLUX.1 or Z-Image (one decoder)": r"flux(?![ ._-]?2)|z[ ._-]?image", "FLUX.2": r"flux[ ._-]?2", "Qwen": r"qwen", "Mage": r"(?<![a-z])mage(?![a-z])", "Stable Diffusion": r"stable[ ._-]?diffusion|(?<![a-z])sd(?:xl|[ ._-]?[123])", "Seedream": r"seedream", "HiDream": r"hidream"}
 
@@ -89,17 +92,20 @@ def cutter():
 
 
 def overlap(rows, others):
-    """(files, people) of the training list that are also in another list. Files: the same place or the same bytes. People: the same source and person."""
+    """(files, people, real sources with the same name) of the training list that are also in another list. Files: the same place or the same bytes. People: the same source and person."""
     look = lambda f: hashlib.sha256(Path(f).read_bytes()).digest(); fs = [x["path"] for x in others]; there = {os.path.realpath(f) for f in fs}; size = {os.path.getsize(f) for f in fs}; twin = {look(f) for f in fs}; who = lambda r: (r["source"].lower(), r["person"].lower())
-    return sum(os.path.realpath(r["path"]) in there or (os.path.getsize(r["path"]) in size and look(r["path"]) in twin) for r in rows), len({who(r) for r in rows if r["known"]} & {who(r) for r in others if r["known"]})
+    shared = {r["source"].lower() for r in rows if r["side"] == "real"} & {r["source"].lower() for r in others if r["side"] == "real"}
+    return sum(os.path.realpath(r["path"]) in there or (os.path.getsize(r["path"]) in size and look(r["path"]) in twin) for r in rows), len({who(r) for r in rows if r["known"]} & {who(r) for r in others if r["known"]}), sorted(shared)
 
 
 def cut(o):
     rows, out = read_list(o.list), Path(o.lines); allowed = one_family_a_tool(rows, o.same_tool_ok); compared = []
     for f in o.not_in:
-        other = read_list(f); n, m = overlap(rows, other)
+        other = read_list(f); n, m, same = overlap(rows, other)
         if n or m: raise SystemExit(f"stopped: {n} training files and {m} people of the training are also in a list of --not-in")
-        compared.append({"list": hashlib.sha256(Path(f).read_bytes()).hexdigest()[:16], "pages": len(other), "person unknown": sum(not x["known"] for x in other)}); print("compared with a list:", compared[-1])
+        print(f"real sources with the same name in both lists: {len(same)}", same)
+        if not same and any(x["side"] == "real" for x in other) and not o.other_names_ok: raise SystemExit("stopped: no real source has the same name in both lists, so the same people cannot be found. Write the names alike, or --other-names-ok if the collections really are different")
+        compared.append({"list": hashlib.sha256(Path(f).read_bytes()).hexdigest()[:16], "pages": len(other), "real sources in both": len(same), "person unknown": sum(not x["known"] for x in other)}); print("compared with a list:", compared[-1])
     print(f"person unknown: {sum(not r['known'] for r in rows)} of {len(rows)} training pages" + ("" if compared else " | NOT COMPARED with any practice list: train will refuse these lines"))
     [(out / d).mkdir(parents=True, exist_ok=True) for d in ("lines", "pages")]; s = {"cutter": cutter(), "views": VIEWS, "per": PER, "soft": SOFT, "small": SMALL}; f = out / "settings.json"
     if f.exists() and {k: v for k, v in json.loads(f.read_text()).items() if k in s} != s: raise SystemExit("stopped: these lines were cut with other settings or other code; use a new folder")
@@ -130,12 +136,13 @@ def slots(share, n):
 class Draw:
     """batch(step): which line, for every place of the batch. A function of the settings, the seed and the step alone."""
 
-    def __init__(self, pages, seed, steps, batch=64, balance="turns", leave_out=(), shares=None, rounds=4):
+    def __init__(self, pages, seed, steps, batch=64, balance="turns", leave_out=(), shares=None, rounds=4, own=()):
         known = {p["family"] for p in pages}; lost = set(leave_out) - known
         if lost: raise SystemExit(f"stopped: no such family in the lines: {sorted(lost)}. There are {sorted(known)}")
         shares = shares or {}; wrong = set(shares) - {"families", "sources"} | set(shares.get("families", {})) - known | set(shares.get("sources", {})) - {p["source"] for p in pages}
         if wrong: raise SystemExit(f"stopped: the share file names what is not in the lines: {sorted(wrong)}")
-        pages = [p for p in pages if p["family"] not in leave_out]; self.seed, self.half, self.balance, self.tree, self.plan, self.share, self.pages, self.steps = seed, batch // 2, balance, {}, {}, {}, {}, steps
+        pages = [p for p in pages if p["family"] not in leave_out]; self.seed, self.half, self.balance, self.tree, self.plan, self.share, self.pages, self.steps, self.extra = seed, batch // 2, balance, {}, {}, {}, {}, steps, 1.
+        if balance == "today": self.today(pages, set(own), steps * batch, rounds); return
         for side in ("real", "ai"):
             T = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
             for p in pages:
@@ -156,9 +163,30 @@ class Draw:
             fam = slots(F, steps * self.half); it = {f: iter(slots(Q[f], fam.count(f))) for f in F}; self.plan[side] = [(f, next(it[f])) for f in fam]; t = sum(F.values()); self.share |= {(side, f, s): F[f] / t * v / sum(Q[f].values()) for f in F for s, v in Q[f].items()}
             self.pages[side] = {p["key"]: self.share[side, f, s] * (len(p["lines"]) / sum(len(x["lines"]) for ps in q.values() for x in ps) if balance == "lines" else 1 / len(q) / len(ps)) for f, S in T.items() for s, q in S.items() for ps in q.values() for p in ps}
             self.tree[side] = {(f, s): [q[k] for k in sorted(q)] if balance == "family" else [[p] for k in sorted(q) for p in q[k] for _ in p["lines"]] for f, S in T.items() for s, q in S.items()}          # by lines: a page counts as often as it has lines
-        self.family_share = {side: {f: sum(v for (a, b, _), v in self.share.items() if (a, b) == (side, f)) for f in {k[1] for k in self.share if k[0] == side}} for side in ("real", "ai")}
+        self.fam()
+
+    def today(self, pages, own, total, rounds):
+        """As scripts/v18_left_out.py on the PC feeds its readers."""
+        lost = own - {p["source"] for p in pages if p["side"] == "ai"}
+        if lost or not own: raise SystemExit(f"stopped: --balance today needs --own with the sources of the run's image tools" + (f"; not in the lines: {sorted(lost)}" if lost else ""))
+        if total % rounds: raise SystemExit("stopped: lines and rounds do not divide evenly")
+        size = total // rounds; want = [size * k // sum(TODAY) for k in TODAY[1:]]; want = [size - sum(want), *want]; pool = []; rnd = random.Random(f"{self.seed}-today"); lines = defaultdict(list); [lines[p["side"], p["family"], p["source"]].append((p, *l)) for p in sorted(pages, key=lambda p: p["key"]) for l in p["lines"]]
+        for n, name, test in ((want[0], "real", lambda k: k[0] == "real"), (want[1], "older AI", lambda k: k[0] == "ai" and k[2] not in own)):
+            heap = [rnd.sample(lines[k], min(CAP, len(lines[k]))) for k in sorted(lines) if test(k)]; got = [h[i] for i in range(CAP) for h in heap if i < len(h)]
+            if len(got) < n: raise SystemExit(f"stopped: {len(got)} {name} lines are there (at most {CAP} of a source), {n} are needed. Take a smaller --per-round")
+            pool += got[:n]
+        tools = [x for k in sorted(lines) if k[0] == "ai" and k[2] in own for x in lines[k]]; pool += rnd.sample(tools * -(-want[2] // len(tools)), want[2]); self.extra = want[0] / (want[1] + want[2]); self.pool = want; order = []
+        for k in range(rounds): x = pool[:]; random.Random(f"{self.seed}-round-{k}").shuffle(x); order += x
+        self.plan = order
+        for side in ("real", "ai"): mine = [p for p, *_ in pool if p["side"] == side]; c, w = Counter((side, p["family"], p["source"]) for p in mine), Counter(p["key"] for p in mine); self.share |= {k: v / len(mine) for k, v in c.items()}; self.pages[side] = {k: v / len(mine) for k, v in w.items()}
+        self.fam()
+
+    def fam(self): self.family_share = {side: {f: sum(v for (a, b, _), v in self.share.items() if (a, b) == (side, f)) for f in {k[1] for k in self.share if k[0] == side}} for side in ("real", "ai")}
+
+    def side_lines(self, side): return self.steps * self.half if self.balance != "today" else self.steps * self.half * 2 * (self.pool[0] if side == "real" else self.pool[1] + self.pool[2]) // sum(self.pool)
 
     def batch(self, step):
+        if self.balance == "today": n = 2 * self.half; return [(p["side"], p["family"], p["source"], p, v, j, z, random.Random(f"{self.seed}-{step}-{i}").randrange(1 << 60)) for i, (p, v, j, z) in enumerate(self.plan[step * n:(step + 1) * n])]
         out = []
         for side in ("real", "ai"):
             for i in range(self.half):
@@ -190,7 +218,7 @@ class Batches:
 
     def __init__(self, draw, root, blur, grey_aug, families, res_aug=.3): self.draw, self.root, self.blur, self.grey_aug, self.families, self.res_aug = draw, Path(root), blur, grey_aug, families, res_aug
 
-    def __len__(self): return len(self.draw.plan["ai"]) // self.draw.half
+    def __len__(self): return self.draw.steps
 
     def __getitem__(self, step):
         cv2.setNumThreads(1); d = self.draw.batch(step); return np.stack([picture(q, self.root, self.blur, self.grey_aug, self.res_aug) for q in d])[:, None], np.array([q[0] == "ai" for q in d], np.float32), np.array([self.families.index(q[1]) if q[0] == "ai" else -1 for q in d])
@@ -221,7 +249,7 @@ def lines_hash(pages, lines): return hashlib.sha256(json.dumps([[p[k] for k in (
 
 def settings(o, pages):
     return {"lines": lines_hash(pages, o.lines), "init": hashlib.sha256(Path(o.init).read_bytes()).hexdigest()[:16], "steps": o.steps or o.per_round * o.rounds // o.batch, "batch": o.batch, "lr": o.lr, "weight_decay": o.weight_decay, "balance": o.balance, "leave_out": sorted(o.leave_out), "blur": o.blur,
-            "worst": o.worst, "grey_aug": o.grey_aug, "res_aug": o.res_aug, "ema": o.ema, "lr_down": o.lr_down, "rounds": o.rounds, "shares": json.loads(Path(o.shares).read_text()) if o.shares else None, "code": hashlib.sha256(Path(__file__).read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:16]}
+            "worst": o.worst, "grey_aug": o.grey_aug, "res_aug": o.res_aug, "ema": o.ema, "lr_down": o.lr_down, "own": sorted(o.own), "rounds": o.rounds, "shares": json.loads(Path(o.shares).read_text()) if o.shares else None, "code": hashlib.sha256(Path(__file__).read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:16]}
 
 
 def reader(o, k, pages, build=None, stop_at=None):
@@ -233,7 +261,7 @@ def reader(o, k, pages, build=None, stop_at=None):
         if json.loads(note.read_text())["settings"] != s: raise SystemExit("stopped: a reader with other settings is in this folder; use a new one")
         print(f"reader {k} is finished already"); return final
     if build is None: from hwsd.detector.model import build_detector; build = lambda: build_detector(pretrained=False)
-    torch.manual_seed(k); torch.backends.cudnn.deterministic, torch.backends.cudnn.benchmark = True, False; dev = o.device if o.device != "auto" else "cuda" if torch.cuda.is_available() else "cpu"; steps = s["steps"]; draw = Draw(pages, k, steps, o.batch, o.balance, o.leave_out, s["shares"], o.rounds); worst = Worst(draw.family_share["ai"], o.worst)
+    torch.manual_seed(k); torch.backends.cudnn.deterministic, torch.backends.cudnn.benchmark = True, False; dev = o.device if o.device != "auto" else "cuda" if torch.cuda.is_available() else "cpu"; steps = s["steps"]; draw = Draw(pages, k, steps, o.batch, o.balance, o.leave_out, s["shares"], o.rounds, o.own); worst = Worst(draw.family_share["ai"], o.worst)
     net = build().to(dev); A = torch.optim.swa_utils; average = lambda: A.AveragedModel(net, multi_avg_fn=A.get_ema_multi_avg_fn(o.ema), use_buffers=True) if o.ema else None; opt = torch.optim.AdamW(net.parameters(), lr=o.lr, weight_decay=o.weight_decay); sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=steps if o.lr_down == "step" else o.rounds); each = -(-steps // o.rounds); scaler = torch.amp.GradScaler(enabled=dev == "cuda"); start = 0
     if half.exists():
         h = torch.load(half, map_location=dev, weights_only=False)
@@ -245,7 +273,7 @@ def reader(o, k, pages, build=None, stop_at=None):
     asked = []; before = signal.signal(signal.SIGINT, lambda *_: asked.append(1))          # Ctrl-C is obeyed after a whole step, so that the saved state is one the training really had
     try:
         for x, y, fam in dl:
-            x, y, fam = torch.as_tensor(x).to(dev), torch.as_tensor(y).to(dev), np.asarray(fam); w = np.where(fam >= 0, worst.weights()[fam], 1.)
+            x, y, fam = torch.as_tensor(x).to(dev), torch.as_tensor(y).to(dev), np.asarray(fam); w = np.where(fam >= 0, draw.extra * worst.weights()[fam], 1.)
             with torch.autocast(dev, enabled=dev == "cuda"): l = torch.nn.functional.binary_cross_entropy_with_logits(net(x).squeeze(1), y, reduction="none")
             loss = (l * torch.as_tensor(w, dtype=l.dtype, device=dev)).mean()
             if not torch.isfinite(loss): raise RuntimeError(f"the loss is not a number at step {n}")
@@ -261,11 +289,11 @@ def reader(o, k, pages, build=None, stop_at=None):
 
 def table(o):
     """Counts and shares. "draws a line" is the column to look at: a line that is drawn 50 times is learned by heart."""
-    pages, every = load(o.lines); steps = o.steps or o.per_round * o.rounds // o.batch; d = Draw(pages, 0, steps, o.batch, o.balance, o.leave_out, json.loads(Path(o.shares).read_text()) if o.shares else None, o.rounds); rows = []; why = defaultdict(Counter); [why[p["side"], p["family"], p["source"]].update([p["why"] or "cut"]) for p in every]
+    pages, every = load(o.lines); steps = o.steps or o.per_round * o.rounds // o.batch; d = Draw(pages, 0, steps, o.batch, o.balance, o.leave_out, json.loads(Path(o.shares).read_text()) if o.shares else None, o.rounds, o.own); rows = []; why = defaultdict(Counter); [why[p["side"], p["family"], p["source"]].update([p["why"] or "cut"]) for p in every]
     for (side, f, s), v in sorted(d.share.items()):
-        ps = [p for p in pages if (p["side"], p["family"], p["source"]) == (side, f, s)]; n = sum(len(p["lines"]) for p in ps); used = min(n, CAP) if o.balance == "turns" else n; rows.append({"side": side, "family": f, "source": s, "pages": len(ps), "people": len({p["person"] for p in ps if p["known"]}), "person unknown": sum(not p["known"] for p in ps), "lines": n, "share of the side": round(v, 4), "draws a line": round(v * steps * o.batch / 2 / used, 1), "not used": dict(why[side, f, s] - Counter({"cut": len(ps)}))})
+        ps = [p for p in pages if (p["side"], p["family"], p["source"]) == (side, f, s)]; n = sum(len(p["lines"]) for p in ps); older = o.balance == "turns" or o.balance == "today" and s not in o.own; used = min(n, CAP) if older else n; rows.append({"side": side, "family": f, "source": s, "pages": len(ps), "people": len({p["person"] for p in ps if p["known"]}), "person unknown": sum(not p["known"] for p in ps), "lines": n, "share of the side": round(v, 4), "draws a line": round(v * d.side_lines(side) / used, 1), "not used": dict(why[side, f, s] - Counter({"cut": len(ps)}))})
     for r in rows: print("  ".join(f"{k}: {v}" for k, v in r.items() if v not in ({}, 0)))
-    by = {p["key"]: p for p in pages}; info = {"often": [r["source"] for r in rows if r["draws a line"] > OFTEN]}
+    by = {p["key"]: p for p in pages}; info = {"often": [r["source"] for r in rows if r["draws a line"] > OFTEN], "lines": {s: d.side_lines(s) for s in ("real", "ai")}}
     for side, w in d.pages.items():
         who = Counter(); [who.update({(by[k]["source"], by[k]["person"]): v}) for k, v in w.items()]; part = lambda test: round(sum(v for k, v in w.items() if test(by[k])), 3); info[side] = {"one page at most": round(max(w.values()), 4), "one person at most": round(max(who.values()), 4), "phone photos": part(lambda p: p["kind"] == "phone"), "kind not given": part(lambda p: not p["kind"]), "single old lines (blurred after cutting, pages before)": part(lambda p: p["what"] == "line")}
         print(f"{side}, shares of the lines drawn:", "  ".join(f"{k}: {v:.1%}" for k, v in info[side].items()))
@@ -283,9 +311,9 @@ def may_train(o):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest="do", required=True); c = sub.add_parser("cut"); c.add_argument("list"); c.add_argument("lines"); c.add_argument("--workers", type=int, default=10); c.add_argument("--not-in", nargs="*", default=[], help="lists of practice and limit pages, same columns: no file and no person may be in both"); c.add_argument("--same-tool-ok", nargs="*", default=[], help="names of tools that may stand in two families")
+    ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest="do", required=True); c = sub.add_parser("cut"); c.add_argument("list"); c.add_argument("lines"); c.add_argument("--workers", type=int, default=10); c.add_argument("--not-in", nargs="*", default=[], help="lists of practice and limit pages, same columns: no file and no person may be in both"); c.add_argument("--other-names-ok", action="store_true"); c.add_argument("--same-tool-ok", nargs="*", default=[], help="names of tools that may stand in two families")
     for what in ("table", "train"):
-        q = sub.add_parser(what); q.add_argument("lines"); q.add_argument("--leave-out", nargs="*", default=[]); q.add_argument("--balance", choices=["turns", "family", "lines"], default="turns"); q.add_argument("--blur", choices=["off", "real", "both"], default="off"); q.add_argument("--worst", action="store_true"); q.add_argument("--shares")
+        q = sub.add_parser(what); q.add_argument("lines"); q.add_argument("--leave-out", nargs="*", default=[]); q.add_argument("--balance", choices=["today", "turns", "family", "lines"], default="today"); q.add_argument("--own", nargs="*", default=[], help="sources that are the run's own image tools, for --balance today"); q.add_argument("--blur", choices=["off", "real", "both"], default="off"); q.add_argument("--worst", action="store_true"); q.add_argument("--shares")
         q.add_argument("--batch", type=int, default=64); q.add_argument("--per-round", type=int, default=48000); q.add_argument("--rounds", type=int, default=4); q.add_argument("--steps", type=int, default=0, help="instead of lines and rounds")
         if what == "train": q.add_argument("out"); q.add_argument("--init", required=True); q.add_argument("--readers", type=int, default=2); q.add_argument("--lr", type=float, default=2e-4); q.add_argument("--lr-down", choices=["round", "step"], default="round"); q.add_argument("--ema", type=float, default=.999); q.add_argument("--res-aug", type=float, default=.3); q.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto"); q.add_argument("--repeat-ok", action="store_true"); q.add_argument("--least-phone", type=float); q.add_argument("--weight-decay", type=float, default=1e-4); q.add_argument("--grey-aug", type=float, default=.3); q.add_argument("--workers", type=int, default=6); q.add_argument("--save", type=int, default=200)
     o = ap.parse_args(argv)

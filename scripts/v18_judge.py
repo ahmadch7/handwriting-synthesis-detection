@@ -18,7 +18,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent; sys.path[:0] = [str(HERE), str(HERE.parent / "src")]
 V9_SETTINGS = {"page_threshold": 0.6733651922293105, "min_lines": 4}          # exactly what main has: no second try, no blur check
 V9_FILE, V9_SHA = HERE.parent / "src/hwsd/weights/detector_pages.onnx", "cc30fd0fd57ed90d"
-FIRST, PROMPTS, NEEDED, FLOOR, MAX_GROUP, BLURS = "abcdeghimn", 80, 32, 100, 10, (0, .4, .7, 1, 2)
+KINDS = ("scan", "phone", "way unknown"); FIRST, PROMPTS, NEEDED, FLOOR, MAX_GROUP, BLURS = "abcdeghimn", 80, 32, 100, 10, (0, .4, .7, 1, 2)
 RULE = {"j": "0 people flagged by V18, a person counts as flagged if the scan or one of the two phone photos is", "k": "0 people flagged by V18 on the same pictures blurred by 0.4, 0.7, 1 and 2 pixels (of a picture with 1,024 pixels on its longer side; 0.4 and 0.7 are about 1 and 2 pixels of a 300 dpi scan, and at 2 hardly any real page has a readable line left)", "l": f"first never-seen tool: at least {NEEDED} of {PROMPTS} pages caught by V18", "o": f"second never-seen tool: at least {NEEDED} of {PROMPTS}",
         "no answer": "a real picture without an answer is not flagged and is reported, an AI picture without an answer is missed", "people": f"fewer than {FLOOR} people, or more than {MAX_GROUP} from one group: a first look, never a release", "pass": "j, k, l and o all hold. One try"}
 CODE = ["scripts/v18_judge.py", "src/hwsd/detector/infer.py", "src/hwsd/detector/lines.py", "src/hwsd/preprocess/pipeline.py"]
@@ -46,11 +46,12 @@ def frozen(o):
     s = Path(o.store); m = s / "manifest.json"
     if not m.exists(): stop("the store is not sealed (v18_collect.py seal)")
     M = json.loads(m.read_text()); now = {f.name: sha(f.read_bytes()) for f in (s / "pictures").glob("*")}
-    if now != M["files"]: stop("the pictures are not the ones that were sealed")
+    g = s / "deleted after sealing.json"; gone = json.loads(g.read_text()) if g.exists() else []
+    if now != {f: h for f, h in M["files"].items() if f.split("_")[0] not in gone}: stop("the pictures are not the ones that were sealed")
     if not sha(V9_FILE.read_bytes()).startswith(V9_SHA): stop("this is not the V9 that is online")
     w, j = map(Path, o.v18); J = json.loads(j.read_text())
     if not {"page_threshold", "min_lines"} <= set(J) or J["min_lines"] < 4: stop("V18's settings need page_threshold and min_lines (at least 4)")
-    T = tools_of(o); return {"rule": RULE, "v9": {"weights": sha(V9_FILE.read_bytes()), "settings": V9_SETTINGS}, "v18": {"weights": sha(w.read_bytes()), "settings": J}, "code": {c: text_sha(HERE.parent / c) for c in CODE}, "store": sha(m.read_bytes()), "people": len({f.split("_")[0] for f in M["files"]}), "largest group": M["largest group"],
+    T = tools_of(o); return {"rule": RULE, "v9": {"weights": sha(V9_FILE.read_bytes()), "settings": V9_SETTINGS}, "v18": {"weights": sha(w.read_bytes()), "settings": J}, "code": {c: text_sha(HERE.parent / c) for c in CODE}, "store": sha(m.read_bytes()), "people sealed": len({f.split("_")[0] for f in M["files"]}), "largest group": M["largest group"],
                              "tools": {n: sha("".join(f"{k}{sha(fs[k].read_bytes())}" for k in sorted(fs)).encode()) for n, fs in T.items()}}
 
 
@@ -105,7 +106,8 @@ def run(o):
         try: q = json.loads(x); done[q["at"]] = q
         except ValueError: pass          # the line that a power cut broke
     code = lambda t: sha(f"{salt.read_text()}|{t}".encode())[:16]; jobs = []
-    for f in sorted((s / "pictures").glob("*")): n, kind = f.stem.split("_"); jobs.append((code(f.name), {"side": "real", "who": code(n), "kind": "scan" if kind == "scan" else "phone"}, str(f), BLURS))
+    way = json.loads((s / "manifest.json").read_text())["way"]          # a "scan" made with a phone is a photo; a photo without camera data came some unknown way (chat, app)
+    for f in sorted((s / "pictures").glob("*")): n, kind = f.stem.split("_"); jobs.append((code(f.name), {"side": "real", "who": code(n), "kind": "scan" if way[f.name] == "scanner" else "phone" if way[f.name] == "camera" else "way unknown"}, str(f), BLURS))
     for t, fs in tools_of(o).items(): jobs += [(code(t + k), {"side": "ai", "who": k, "kind": t}, str(f), (0,)) for k, f in sorted(fs.items())]
     todo = [j for j in jobs if j[0] not in done]; random.Random(0).shuffle(todo)
     with open(raw, "a", encoding="utf-8") as h, ProcessPoolExecutor(o.workers, mp_context=multiprocessing.get_context("spawn"), initializer=start, initargs=(list(map(str, o.v18)),)) as ex:
@@ -129,18 +131,18 @@ def upper(k, n, level=.95):
 
 
 def count(rows, R):
-    lim = {"v9": R["v9"]["settings"]["page_threshold"], "v18": R["v18"]["settings"]["page_threshold"]}; hit = lambda q, v: q[v] is not None and q[v] >= lim[v]; real = [q for q in rows if q["side"] == "real"]; n = len({q["who"] for q in real}); who = lambda v, test: len({q["who"] for q in real if test(q) and hit(q, v)}); out = {"people": n, "largest group": R["largest group"], "errors": sum(q["error"] for q in rows)}
+    lim = {"v9": R["v9"]["settings"]["page_threshold"], "v18": R["v18"]["settings"]["page_threshold"]}; hit = lambda q, v: q[v] is not None and q[v] >= lim[v]; real = [q for q in rows if q["side"] == "real"]; n = len({q["who"] for q in real}); who = lambda v, test: len({q["who"] for q in real if test(q) and hit(q, v)}); out = {"people": n, "deleted after sealing": R["people sealed"] - n, "people with such a picture": {k: len({q["who"] for q in real if q["kind"] == k}) for k in KINDS}, "pictures": {k: sum(q["kind"] == k and q["blur"] == 0 for q in real) for k in KINDS}, "largest group": R["largest group"], "errors": sum(q["error"] for q in rows)}
     for v in lim:
-        sharp, soft = who(v, lambda q: q["blur"] == 0), who(v, lambda q: q["blur"] > 0); out[v] = {"people flagged": sharp, "by scan": who(v, lambda q: q["blur"] == 0 and q["kind"] == "scan"), "by phone photo": who(v, lambda q: q["blur"] == 0 and q["kind"] == "phone"), "people flagged, blurred": soft, "people flagged by blur": {str(b): who(v, lambda q: q["blur"] == b) for b in BLURS[1:]}, "people with an answer by blur": {str(b): len({q["who"] for q in real if q["blur"] == b and q[v] is not None}) for b in BLURS}, "true rate up to": round(upper(sharp, n), 4),
-                  "pictures without an answer": {f"{k}, blur {b}": sum(q[v] is None for q in real if q["kind"] == k and q["blur"] == b) for k in ("scan", "phone") for b in BLURS}, "people without any answer": n - len({q["who"] for q in real if q["blur"] == 0 and q[v] is not None}), "caught": {t: sum(hit(q, v) for q in rows if q["side"] == "ai" and q["kind"] == t) for t in R["tools"]}}
+        sharp, soft = who(v, lambda q: q["blur"] == 0), who(v, lambda q: q["blur"] > 0); out[v] = {"people flagged": sharp, "by scan": who(v, lambda q: q["blur"] == 0 and q["kind"] == "scan"), "by phone photo": who(v, lambda q: q["blur"] == 0 and q["kind"] == "phone"), "by a picture that came an unknown way": who(v, lambda q: q["blur"] == 0 and q["kind"] == "way unknown"), "people flagged, blurred": soft, "people flagged by blur": {str(b): who(v, lambda q: q["blur"] == b) for b in BLURS[1:]}, "people with an answer by blur": {str(b): len({q["who"] for q in real if q["blur"] == b and q[v] is not None}) for b in BLURS}, "true rate up to": round(upper(sharp, n), 4),
+                  "pictures without an answer": {f"{k}, blur {b}": sum(q[v] is None for q in real if q["kind"] == k and q["blur"] == b) for k in KINDS for b in BLURS}, "people without any answer": n - len({q["who"] for q in real if q["blur"] == 0 and q[v] is not None}), "caught": {t: sum(hit(q, v) for q in rows if q["side"] == "ai" and q["kind"] == t) for t in R["tools"]}}
     out["caught by one only"] = {t: {"V18": sum(hit(q, "v18") and not hit(q, "v9") for q in rows if q["kind"] == t), "V9": sum(hit(q, "v9") and not hit(q, "v18") for q in rows if q["kind"] == t)} for t in R["tools"]}
     c = list(out["v18"]["caught"].values()); out["points"] = {"j": out["v18"]["people flagged"] == 0, "k": out["v18"]["people flagged, blurred"] == 0, "l": c[0] >= NEEDED, "o": c[1] >= NEEDED}; good = all(out["points"].values()) and out["errors"] == 0; enough = n >= FLOOR and R["largest group"] <= MAX_GROUP
     out["verdict"] = "PASSED" if good and enough else "FIRST LOOK ONLY, NO RELEASE: " + ("every point held, but" if good else "points failed, and") + " there are too few people or too many from one group" if not enough else "FAILED"; return out
 
 
 def report(r):
-    L = [f"{r['verdict']}", f"{r['people']} people, one scan and two phone photos each. Errors while reading: {r['errors']}", f"{'':38}{'V9 online':>12}{'V18':>10}   needed"]; row = lambda t, f, need="": L.append(f"{t:38}{f(r['v9']):>12}{f(r['v18']):>10}   {need}")
-    row("j  people flagged", lambda x: x["people flagged"], "0"); row("     by the scan", lambda x: x["by scan"]); row("     by a phone photo", lambda x: x["by phone photo"]); row("k  people flagged, blurred", lambda x: x["people flagged, blurred"], "0"); [row(f"     by {b} pixels, flagged / answered", lambda x: f"{x['people flagged by blur'][str(b)]} / {x['people with an answer by blur'][str(b)]}") for b in BLURS[1:]]; row("   people without any answer", lambda x: x["people without any answer"])
+    L = [f"{r['verdict']}", f"{r['people']} people, three pictures each; {r['deleted after sealing']} deleted on request after sealing. Errors while reading: {r['errors']}", f"{'':38}{'V9 online':>12}{'V18':>10}   needed"]; row = lambda t, f, need="": L.append(f"{t:38}{f(r['v9']):>12}{f(r['v18']):>10}   {need}")
+    row("j  people flagged", lambda x: x["people flagged"], "0"); row("     by the scan", lambda x: x["by scan"]); row("     by a phone photo", lambda x: x["by phone photo"]); row("     by a picture, way unknown", lambda x: x["by a picture that came an unknown way"]); row("k  people flagged, blurred", lambda x: x["people flagged, blurred"], "0"); [row(f"     by {b} pixels, flagged / answered", lambda x: f"{x['people flagged by blur'][str(b)]} / {x['people with an answer by blur'][str(b)]}") for b in BLURS[1:]]; [row(f"   no answer, {k}, of {r['pictures'][k]}", lambda x: x["pictures without an answer"][f"{k}, blur 0"]) for k in KINDS if r["pictures"][k]]; row("   people without any answer", lambda x: x["people without any answer"])
     for p, t in zip("lo", r["v18"]["caught"]): row(f"{p}  {t[:24]}, caught of {PROMPTS}", lambda x: x["caught"][t], str(NEEDED))
     u = r["v18"]["true rate up to"]; L.append(f"V18 flagged {r['v18']['people flagged']} of {r['people']} people. Even so, as many as " + (f"1 in {int(1 / u)}" if u < .5 else "every second") + " of people like these could be flagged (95% sure it is not more)" + (f". People came in groups (up to {r['largest group']}), so the true range is wider." if r["largest group"] > 1 else ".")); return "\n".join(L)
 
@@ -160,7 +162,7 @@ def rehearse(d, people=4, v18_limit=.9, before=None, workers=4):
     import csv
 
     import v18_collect as C
-    d = Path(d); reg, store, inc = d / "key" / "register.csv", d / "pages" / "sealed_people", d / "incoming"; C.main(["register", str(reg), "--people", str(people)]); R = list(csv.reader(open(reg, encoding="utf-8-sig"))); csv.writer(open(reg, "w", encoding="utf-8-sig", newline="")).writerows([R[0]] + [[x[0], f"invented {x[0]}", f"class {i // 2}", "yes", "yes", "yes", ""] for i, x in enumerate(R[1:])])
+    d = Path(d); reg, store, inc = d / "key" / "register.csv", d / "pages" / "sealed_people", d / "incoming"; C.main(["register", str(reg), "--people", str(people)]); R = list(csv.reader(open(reg, encoding="utf-8-sig"))); csv.writer(open(reg, "w", encoding="utf-8-sig", newline="")).writerows([R[0]] + [[x[0], f"invented {x[0]}", f"class {i // 2}", "yes", "yes", "yes", "", ""] for i, x in enumerate(R[1:])])
     for i in range(people):
         p = inc / f"{i + 1:03d}"; p.mkdir(parents=True); g = invented(i); cv2.imwrite(str(p / "scan.png"), g); [cv2.imwrite(str(p / f"IMG_{j}.jpg"), np.clip(g * (.8 + .1 * j), 0, 255).astype(np.uint8), [1, 80 + j]) for j in (1, 2)]
     if C.main(["add", str(inc), str(store), str(reg)]) != people: stop("the rehearsal pages were not all taken")

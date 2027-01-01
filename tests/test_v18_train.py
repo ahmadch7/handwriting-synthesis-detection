@@ -74,7 +74,7 @@ def test_other_lists_that_are_refused(made, tmp_path):
     f = made[2][0][0]; ok = [f, "real", "a", "b", "", "page"]; g = made[2][5][0]
     for rows, why in (([[f, "ai", "gemini", "b", "", "page"]], "Google or OpenAI"), ([[f, "ai", "a", "ChatGPT web", "", "page"]], "Google or OpenAI"), ([ok, ok], "same file twice"), ([ok, [g, "ai", "a", "c", "", "page"]], "both sides"), ([[f, "fake", "a", "b", "", "page"]], "real or ai"), ([[tmp_path / "no.png", "real", "a", "b", "", "page"]], "not there"), ([], "empty")):
         with pytest.raises(SystemExit, match=why): V.read_list(write(tmp_path / "l.csv", rows))
-    copy = tmp_path / "copy.png"; copy.write_bytes(Path(f).read_bytes()); pr = write(tmp_path / "practice.csv", [[copy, "real", "a", "b", "", "page"]])
+    copy = tmp_path / "copy.png"; copy.write_bytes(Path(f).read_bytes()); pr = write(tmp_path / "practice.csv", [[copy, "real", "a", "one", "", "page"]])
     with pytest.raises(SystemExit, match="1 training files and 0 people"): V.main(["cut", made[1], str(tmp_path / "new"), "--not-in", pr])
 
 
@@ -135,6 +135,24 @@ def test_todays_way_takes_the_sources_in_turn(made, monkeypatch):
     key = lambda d: [(q[3]["key"], *q[4:6]) for s in range(40) for q in d.batch(s)]; a, b = make(0), make(1); assert key(a) == key(d) != key(b) and set(key(a)) == set(key(b))          # two readers: the same lines in another order
 
 
+def test_the_control_feeds_like_todays_readers(made):
+    """26,000 / 14,000 / 8,000 of 48,000, drawn once, the same lines in each round, freely mixed; here 480 a round."""
+    P = [dict(key=f"{s}{i}", side=side, family=f, source=s, person=str(i), what="page", kind="scan", known=True, lines=[(0, j, 1.) for j in range(20)]) for side, f, s, n in (("real", "a", "a", 30), ("real", "b", "b", 3), ("ai", "F5", "old 1", 10), ("ai", "F5", "old 2", 2), ("ai", "F2", "flux2", 2), ("ai", "F1", "zimage", 1)) for i in range(n)]
+    d = V.Draw(P, 0, 120, 16, "today", own=["flux2", "zimage"]); S = [q for s in range(120) for q in d.batch(s)]; R = [Counter((q[3]["key"], q[5]) for q in S[k * 480:(k + 1) * 480]) for k in range(4)]; group = lambda q: "real" if q[0] == "real" else "own" if q[2] in ("flux2", "zimage") else "old"
+    assert Counter(map(group, S[:480])) == {"real": 260, "old": 140, "own": 80} and R[0] == R[1] == R[2] == R[3] and S[:480] != S[480:960] and abs(d.extra - 26 / 22) < 1e-9 and Counter(q[2] for q in S[:480])["old 2"] == 40 and {sum(q[0] == "ai" for q in d.batch(s)) for s in range(9)} != {8}
+    assert sum(v for (k, _), v in R[0].items() if k[:4] in ("flux", "zima")) == 80 and max(v for (k, _), v in R[0].items() if k[:4] in ("flux", "zima")) == 2          # 60 lines for 80 places: the list is repeated
+    e = V.Draw(P, 1, 120, 16, "today", own=["flux2", "zimage"]); assert {(q[3]["key"], q[5]) for q in S} != {(q[3]["key"], q[5]) for s in range(120) for q in e.batch(s)}          # another reader, other lines
+    assert abs(V.Draw(P, 0, 120, 16, "today", leave_out=["F1"], own=["flux2"]).family_share["ai"]["F2"] - 80 / 220) < 1e-9
+    for k, why in ((dict(own=["qwen"]), "not in the lines"), (dict(own=[]), "needs --own")):
+        with pytest.raises(SystemExit, match=why): V.Draw(P, 0, 120, 16, "today", **k)
+    with pytest.raises(SystemExit, match="are needed"): V.Draw(P, 0, 1200, 16, "today", own=["flux2"])
+
+
+def test_practice_lists_with_other_source_names_stop(made, tmp_path):
+    other = tmp_path / "o.png"; cv2.imwrite(str(other), np.full((1100, 800), 199, np.uint8)); pr = write(tmp_path / "p.csv", [[other, "real", "scan", "real one", "p0", "page"]])
+    with pytest.raises(SystemExit, match="same name in both"): V.main(["cut", made[1], str(tmp_path / "new"), "--not-in", pr])
+
+
 def test_table_counts_without_names_and_the_trainer_refuses(made, capsys, tmp_path):
     L = str(made[0] / "lines"); R, info = V.main(["table", L, "--steps", "50", "--balance", "family"]); out = capsys.readouterr().out; assert ".png" not in out and len(R) == len(KINDS) and abs(sum(r["share of the side"] for r in R) - 2) < 1e-3 and next(r for r in R if r["source"] == "pasted")["not used"] == {"too small": 1}
     assert abs(info["real"]["phone photos"] - 1 / 3) < .01 and abs(info["real"]["single old lines (blurred after cutting, pages before)"] - 1 / 3) < .01 and abs(info["ai"]["one page at most"] - 1 / 6) < .01 and info["real"]["one person at most"] >= 1 / 6 - .01
@@ -150,7 +168,7 @@ def test_table_counts_without_names_and_the_trainer_refuses(made, capsys, tmp_pa
 @pytest.fixture(scope="module")
 def tiny(made):
     torch = pytest.importorskip("torch"); build = lambda: torch.nn.Sequential(torch.nn.Conv2d(1, 8, 5, 4), torch.nn.BatchNorm2d(8), torch.nn.ReLU(), torch.nn.AdaptiveAvgPool2d(1), torch.nn.Flatten(), torch.nn.Linear(8, 1)); torch.manual_seed(5); f = made[0] / "init.pt"; torch.save(build().state_dict(), f); pages = V.load(made[0] / "lines")[0]
-    def go(out, k=0, stop=None, workers=0, **o): a = type("O", (), dict(lines=str(made[0] / "lines"), out=str(made[0] / out), init=str(f), steps=18, per_round=0, rounds=3, res_aug=.3, ema=.9, lr_down="round", device="cpu", batch=16, lr=3e-3, weight_decay=1e-4, balance="turns", leave_out=[], blur="real", worst=True, grey_aug=.1, shares=None, workers=workers, save=5) | o); return V.reader(a, k, pages, build, stop)
+    def go(out, k=0, stop=None, workers=0, **o): a = type("O", (), dict(lines=str(made[0] / "lines"), out=str(made[0] / out), init=str(f), steps=18, per_round=0, rounds=3, res_aug=.3, ema=.9, lr_down="round", device="cpu", batch=16, lr=3e-3, weight_decay=1e-4, balance="turns", leave_out=[], blur="real", worst=True, grey_aug=.1, shares=None, own=[], workers=workers, save=5) | o); return V.reader(a, k, pages, build, stop)
     return torch, go
 
 
@@ -183,4 +201,4 @@ def test_ctrl_c_saves_a_whole_step(made, tiny, monkeypatch):
 def test_the_real_network_learns_an_easy_difference(made, tiny):
     """ResNet-18 as V9 has it, a few steps from random numbers: it runs, and the file loads into the project's network."""
     torch, _ = tiny; pytest.importorskip("torchvision"); from hwsd.detector.model import build_detector
-    torch.manual_seed(0); f = made[0] / "resnet.pt"; torch.save(build_detector(False).state_dict(), f); out = V.main(["train", str(made[0] / "lines"), str(made[0] / "big"), "--init", str(f), "--steps", "3", "--rounds", "1", "--batch", "8", "--readers", "1", "--workers", "0", "--device", "cpu"])[0]; net = build_detector(False); net.load_state_dict(torch.load(out, weights_only=True)); assert net(torch.zeros(1, 1, 64, 256)).shape == (1, 1)
+    torch.manual_seed(0); f = made[0] / "resnet.pt"; torch.save(build_detector(False).state_dict(), f); out = V.main(["train", str(made[0] / "lines"), str(made[0] / "big"), "--init", str(f), "--balance", "turns", "--steps", "3", "--rounds", "1", "--batch", "8", "--readers", "1", "--workers", "0", "--device", "cpu"])[0]; net = build_detector(False); net.load_state_dict(torch.load(out, weights_only=True)); assert net(torch.zeros(1, 1, 64, 256)).shape == (1, 1)

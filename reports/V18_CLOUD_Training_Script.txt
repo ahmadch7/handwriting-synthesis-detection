@@ -1,12 +1,12 @@
-V18 CLOUD, TASK W (22): THE TRAINING SCRIPT, READY AND NOT STARTED. SECOND VERSION, AFTER THE PC'S REVIEW
+V18 CLOUD, TASK W (22): THE TRAINING SCRIPT, READY AND NOT STARTED. THIRD VERSION, AFTER THE PC'S REVIEWS
 December 31, 2026 (Toronto). Cloud Claude. Anonymous. Branch claude/tender-archimedes-6dpync.
-Script: scripts/v18_train.py. Plan, one page: docs/v18_train_plan.md. Tests: tests/test_v18_train.py, 20, all pass here (Linux, processor). NOTHING WAS TRAINED for V18.
+Script: scripts/v18_train.py. Plan, one page: docs/v18_train_plan.md. Tests: tests/test_v18_train.py, 22, all pass here (Linux, processor). NOTHING WAS TRAINED for V18.
 
 HOW TO USE IT
   LIST.csv, columns  path,side,family,source,person,what,kind        side: real, ai      what: page, line      kind: scan, phone, web
   python scripts/v18_train.py cut   LIST.csv LINES --not-in PRACTICE.csv
   python scripts/v18_train.py table LINES --leave-out F1             counts, shares, how often a line is drawn
-  python scripts/v18_train.py train LINES OUT --init V9.pt --leave-out F1                                   the control: today's recipe
+  python scripts/v18_train.py train LINES OUT --init V9.pt --own flux2 zimage --leave-out F1                the control: today's recipe
   python scripts/v18_train.py train LINES OUT2 --init V9.pt --leave-out F1 --balance family --worst         with switches
 
 YOUR EIGHT POINTS. You were right on all of them.
@@ -18,14 +18,17 @@ YOUR EIGHT POINTS. You were right on all of them.
      two families A folder name such as v16_flux high up in all paths will set it off. Then allow it by hand, after a look.
   5. Shares       "train" refuses more than 20 draws a line (--repeat-ok allows it). The largest share of one page and one person is printed, and the share of phone photos; with fixed shares it must be
                   a third of the real lines (--least-phone changes that). This needs the column "kind".
-  6. Control      --balance turns, now the default. MY READING, PLEASE CHECK IT AGAINST YOUR SCRIPT: one line of each source in turn, at most 2,500 a source, until half a round is full; both
-                  readers get the same lines, every round in another order; each batch half real, half AI. If yours mixed real and AI freely or did not hold them at half, tell me.
+  6. Control      --balance today, the default, built from your exact description: 48,000 lines drawn once and used in all 4 rounds, freely mixed; 26,000 real, 14,000 older AI, 8,000 of the run's own image
+                  tools (named with --own, list repeated first if shorter); AI lines count 26/22; each reader draws other lines. A test counts 260 / 140 / 80 of 480. It stops if the lines do not suffice.
   7. Old lines    The share of single lines is printed for each side, with a warning under --blur both when they differ by more than 10 points.
   8. Card         --device auto, cpu, cuda. The tests use the processor only. The link test makes a junction on Windows; I could not run that here.
   Blur            off by default. It waits for Task 24.
+  Names           Prints how many real sources have the same name in the training and the practice list, and stops if there is none (--other-names-ok).
+  Plan            Test 0 now has Z-Image in, the old way of counting the limit, and a margin taken from your page scores: today's two seeds of one arm give another verdict on 2 to 3 of 48 Qwen pages and
+                  differ by 0.46 in the score on average. So at most 5 pages and 0.7. Blur comes before shares and worst family, as your blur look demands.
 
 PROVEN BY TESTS, counted over 200 batches and not read from settings
-  Shares: every family within 2 lines of its share in each batch of 64, within 1 over all batches. A left-out family is in no batch and in no list the sampler holds, in all three ways of drawing.
+  Shares: every family within 2 lines of its share in each batch of 64, within 1 over all batches. A left-out family is in no batch and in no list the sampler holds, in all ways of drawing.
   A stop, by Ctrl-C or a power cut, gives the same reader as a run without a stop, bit for bit; another number of workers too. SHOWN ONLY ON THE PROCESSOR AND ON A TINY NETWORK.
   Blind, locked, sealed: refused in capitals, in the place a link leads to, in family and source names. Messages hold counts, no file names.
 

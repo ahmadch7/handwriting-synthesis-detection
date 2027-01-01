@@ -1,25 +1,33 @@
-V18 CLOUD, TASK X (23): THE KIT FOR THE SEALED TEST
+V18 CLOUD, TASK X (23): THE KIT FOR THE SEALED TEST. SECOND VERSION, AFTER THE PC'S REVIEW (your points 5 to 11 are in)
 December 31, 2026 (Toronto). Cloud Claude. Anonymous. Branch claude/tender-archimedes-6dpync. No real page was used, sealed/prompts.json was not opened.
 
 WHAT IS THERE
-  docs/v18_collect_guide.md     for the owner: ten steps
+  docs/v18_collect_guide.md     for the owner: first three decisions, then ten steps
   collect/example.pdf           how sheet and consent form look. scripts/v18_sheets.py makes 160 different ones on the owner's computer, so that name and contact never reach the public repository.
                                 40 topics in 4 ways (homework answer, lesson notes, letter to a friend, numbered points), on 3 papers with 4 pens. One page each, checked for all 160 on Letter and A4.
   scripts/v18_collect.py        register, add, status, delete, seal
   scripts/v18_judge.py          freeze, run, dry          scripts/v18_recount.py   the second count, written apart
-  tests                         15 for collecting, 5 for the judge, all pass. "python scripts/v18_judge.py dry" goes the whole way on invented pages, about 2 minutes.
+  tests                         13 for collecting, 5 for the judge, all pass. "python scripts/v18_judge.py dry" goes the whole way on invented pages, about 2 minutes.
 
 THE COLLECTOR
   Takes a person only with consent, age or parent, "never gave pages before", a contact and a group in the register, and exactly one scan and two photos.
-  Sends a picture back if: under 1,600 pixels, fewer than 4 lines, nothing sharp on it, HEIC, PDF, broken, or in the store already. What was sent back is counted and belongs into the result.
+  YOUR POINT 6 WAS THE MOST IMPORTANT ONE, and the task text itself had asked for the opposite ("checks size, blur, at least 4 lines"). Now the FIRST pictures are taken as they come. Small, blurred and nearly
+  empty ones are counted, not refused. Asked for again only: HEIC, PDF, broken, wrong number of files, the same picture twice. Each is counted once a person and picture.
+  How a picture was made is read from its camera data and kept: a "scan" with exposure data is judged as a photo, a photo without any as "way unknown" (chat or app).
   Takes out place, time, phone, author, comments, colour profiles and second pictures behind the end of the file. It checks that NO PIXEL changed. Only how the phone was held stays.
   Prints numbers and reasons, never a name, a file name or anything written. The phone model and the group are kept as letters that nobody can read back.
-  Refuses a store or a register in OneDrive, Dropbox and so on, in a code repository, or both in one place.
+  Refuses an incoming folder, a store or a register in OneDrive, Dropbox and so on, in a code repository, or both in one place.
+
+THE SHEET
+  E-mail is described honestly: both providers keep a copy until the e-mail is deleted. Cable or stick comes first. The owner must choose --who adults or pupils-too; there is no default. --training-box adds
+  a box that is not ticked beforehand. Checked again: one page for all 160 sheets and forms, with both choices, on Letter and A4.
 
 THE JUDGE
   V9 as it is online: main's weights (checksum inside), limit 0.6734, no second try, no blur check, although this branch's settings file has one.
   "freeze" writes the checksums of both detectors, settings, code, pictures and both tool folders. It refuses unless a, b, c, d, e, g, h, i, m and n have passed.
   "run" refuses without the committed rule, if anything changed, and a second time. After a power cut it goes on where it was. It shows nothing before the end.
+  Somebody can still have pages deleted after sealing or after the commit: the sealed list stays as it was (numbers and checksums), a second list says who left, and the result says how many.
+  People, scans, phone photos, pictures of unknown origin and "no answer" are counted apart.
   After the run the people get new numbers by lot and the key to them is deleted: nobody can go back from a score to a person. So the promise on the sheet holds.
 
 THREE THINGS FOR YOU TO DECIDE OR CHECK
@@ -34,7 +42,7 @@ WHAT THE KIT CANNOT DO
   It cannot see a name that somebody wrote ON the page, and nobody should look. The sheet asks for none.
   It does not notice a page photographed sideways. Such a picture is judged as it came, as on the site.
   It cannot prevent somebody from copying the store and trying twice. It only makes that a deliberate act.
-  Sending back bad pictures makes the test a little easier than life. Only hopeless pictures are refused, and they are counted.
+  A scanner app on a phone can leave out the camera data; then a "scan" made with a phone looks like a scanner's.
   HEIC is refused, not converted, because converting changes pixels. iPhone owners are told how to switch.
   The consent text is not legal advice. Tried on Linux only.
 

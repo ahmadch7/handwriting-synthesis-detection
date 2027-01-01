@@ -1,7 +1,8 @@
 """Task X: the sheets to hand out. One page a person, every person another task, and a consent form with the same number.
 
-python scripts/v18_sheets.py OUT.html --name "Your name" --contact "how people reach you" --until "31 December 2027" [--people 160] [--first 1]
+python scripts/v18_sheets.py OUT.html --name "Your name" --contact "how people reach you" --until "31 December 2027" --who adults | pupils-too [--training-box] [--people 160] [--first 1]
 
+Two things only the owner can decide, so they have no default or are off:  --who: only adults, or also pupils with a parent's signature.  --training-box: a separate box, not ticked beforehand, that allows training after the test.
 Open OUT.html in a browser and print it (or print to PDF). It is made on this computer, so that your name and contact never get into the public repository."""
 import argparse, html
 from pathlib import Path
@@ -30,7 +31,7 @@ STYLE = """@page{margin:13mm 17mm}body{font:10.6pt/1.33 Arial,Helvetica,sans-ser
 .no{float:right;border:1.2pt solid #111;padding:1.5mm 4mm;font-size:13pt;font-weight:bold}.task{border:1.2pt solid #111;padding:3mm 4mm;margin:2mm 0 3mm}.task b{font-size:12.5pt}.line{border-bottom:.8pt solid #111;display:inline-block;height:7mm}.small{font-size:9.6pt}.box{display:inline-block;width:4mm;height:4mm;border:1pt solid #111;margin-right:2mm;vertical-align:-.6mm}"""
 
 
-def sheet(i, name, contact, until):
+def sheet(i, name, contact, until, training=False):
     t, points, way, paper, pen = task(i); e = html.escape
     return f"""<section><div class="no">Number {i:03d}</div><h1>One handwritten page, please</h1>
 <p>We are testing a computer program that tries to tell real handwriting from pictures made by AI. It must never accuse a real person. To check that, we need pages from people it has never seen. Thank you for helping.</p>
@@ -42,31 +43,32 @@ def sheet(i, name, contact, until):
 <h2>3. One scan</h2>
 <p>Scan the page with a real scanner or copier and save it as JPG or PNG (not PDF), at 300 dpi if you can choose. No scanner? Give us the sheet of paper, we scan it and give it back or destroy it, as you like.</p>
 <h2>4. Send the three pictures</h2>
-<p>To {e(name)}: {e(contact)}. Send the original files, by cable, USB stick or as e-mail attachments. Please not by chat, it makes pictures small. Tell us your number, {i:03d}. Please put the word "scan" into the name of the scan.</p>
+<p>To {e(name)}: {e(contact)}. Best by cable or USB stick. By e-mail only if you are fine with this: your e-mail provider and ours keep a copy until the e-mail is deleted. Send the original files, please not by chat, it makes pictures small. Say your number, {i:03d}, and put the word "scan" into the name of the scan. Send the first pictures you took, also if they are not perfect.</p>
 <h2>What happens with your page</h2>
-<ul class="small"><li>It stays private: on one computer, not in the cloud, not published, not sold, not given to anybody. We delete your e-mail.</li><li>A program looks at it in one test. It is not used to train the program. We are interested in the handwriting, not in what you wrote.</li><li>Place, time and phone data are removed from the pictures. Your name is kept apart from them, in another place.</li><li>Only counts are published, such as "0 of 150 people were wrongly flagged". Nobody can recognise you in them.</li><li><b>Want it deleted?</b> Tell us your number at any time, without a reason. Your pictures, your paper and your line in the list are then deleted. After the test has been run its counts stay, they hold nothing about you.</li><li>Everything is deleted by {e(until)} at the latest. Saying no, or stopping, has no disadvantage of any kind.</li></ul></section>"""
+<ul class="small"><li>It stays private: we keep it on one computer, not in the cloud. It is not published, not sold, not given to anybody. If you sent an e-mail, we delete ours and you can delete yours.</li><li>A program looks at it in one test. It is not used to train the program{", unless you tick the extra box on the form" if training else ""}. We are interested in the handwriting, not in what you wrote.</li><li>Place, time and phone data are removed from the pictures. Your name is kept apart from them, in another place.</li><li>Only counts are published, such as "0 of 150 people were wrongly flagged". Nobody can recognise you in them.</li><li><b>Want it deleted?</b> Tell us your number at any time, without a reason. Your pictures, your paper and your line in the list are then deleted. After the test has been run its counts stay, they hold nothing about you.</li><li>Everything is deleted by {e(until)} at the latest. Saying no, or stopping, has no disadvantage of any kind.</li></ul></section>"""
 
 
-def consent(i, name, contact, until):
+def consent(i, name, contact, until, pupils=True, training=False):
     e = html.escape; f = lambda w: f'<span class="line" style="width:{w}mm"></span>'
     return f"""<section><div class="no">Number {i:03d}</div><h1>Consent</h1>
 <p>Project: a program that tells real handwriting from pictures made by AI. Responsible: {e(name)}, {e(contact)}.</p>
 <h2>What I give</h2><p>One page that I wrote by hand, as one scan and two photos.</p>
-<h2>What it is used for</h2><p>Only to test whether the program wrongly takes real handwriting for AI. It is not used to train a program. It is not used to find out who I am, what I am like, or how well I did the task.</p>
-<h2>Who sees it</h2><p>Only the people who run the test, and only if it is needed, for example to scan the paper. It is stored on one computer, not in the cloud, and is not given to anybody. Results are published as counts only.</p>
+<h2>What it is used for</h2><p>Only to test whether the program wrongly takes real handwriting for AI. {"It is not used to train a program, unless I tick the last box below." if training else "It is not used to train a program."} It is not used to find out who I am, what I am like, or how well I did the task.</p>
+<h2>Who sees it</h2><p>Only the people who run the test, and only if it is needed, for example to scan the paper. It is kept on one computer, not in the cloud, and is not given to anybody. (If I send it by e-mail, the e-mail providers hold a copy until the e-mail is deleted.) Results are published as counts only.</p>
 <h2>How long</h2><p>Until the test is finished, at the latest until {e(until)}. Then the pictures, the paper and the list with my name are deleted.</p>
 <h2>My rights</h2><p>I take part of my own free will. I can say no, and I can stop at any time without giving a reason and without any disadvantage. I can ask what is stored about me. If I give my number, everything is deleted. Once the test has been run, its counts cannot be changed any more, but they hold nothing that points to me.</p>
 <p style="margin-top:5mm"><span class="box"></span>I have read this page or somebody read it to me, and my questions were answered.</p><p><span class="box"></span>I wrote the page myself. There is nothing private about me or others on it.</p><p><span class="box"></span>I have never given handwriting to this project before.</p><p><span class="box"></span>I agree that my page is used as described here.</p>
-<p><span class="box"></span>I am 18 or older. <span class="small">(If not: a parent or guardian must sign as well, and the young person must want to take part too.)</span></p>
-<p style="margin-top:7mm">Name {f(70)} &nbsp; Date {f(35)}</p><p>Signature {f(88)}</p><p style="margin-top:5mm">Only if younger than 18, parent or guardian:</p><p>Name {f(70)} &nbsp; Signature {f(60)}</p>
+{'<p><span class="box"></span>I am 18 or older. <span class="small">(If not: a parent or guardian must sign as well, and the young person must want to take part too.)</span></p>' if pupils else '<p><span class="box"></span>I am 18 or older. <span class="small">(Only adults can take part.)</span></p>'}
+{'<p><b>Extra, only if you like:</b> <span class="box"></span>After the test my page may also be used to train the program. <span class="small">(Leave it empty and nothing changes for you. What a program has learned cannot be taken out again.)</span></p>' if training else ''}
+<p style="margin-top:7mm">Name {f(70)} &nbsp; Date {f(35)}</p><p>Signature {f(88)}</p>{f'<p style="margin-top:5mm">Only if younger than 18, parent or guardian:</p><p>Name {f(70)} &nbsp; Signature {f(60)}</p>' if pupils else ''}
 <p class="small" style="margin-top:6mm">One signed copy is for you, one for us. Ours is kept apart from the pictures.</p></section>"""
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(); ap.add_argument("out"); ap.add_argument("--name", required=True); ap.add_argument("--contact", required=True); ap.add_argument("--until", required=True); ap.add_argument("--people", type=int, default=160); ap.add_argument("--first", type=int, default=1); o = ap.parse_args(argv); out = Path(o.out).resolve()
+    ap = argparse.ArgumentParser(); ap.add_argument("out"); ap.add_argument("--name", required=True); ap.add_argument("--contact", required=True); ap.add_argument("--until", required=True); ap.add_argument("--who", choices=["adults", "pupils-too"], required=True); ap.add_argument("--training-box", action="store_true"); ap.add_argument("--people", type=int, default=160); ap.add_argument("--first", type=int, default=1); o = ap.parse_args(argv); out = Path(o.out).resolve()
     if any((a / ".git").exists() for a in out.parents) and "[" not in o.name: raise SystemExit("stopped: this would put your name and contact into a code repository. Choose a folder outside it")
     if not 1 <= o.first <= o.first + o.people - 1 <= 160: raise SystemExit("stopped: there are 160 different tasks, numbers 1 to 160")
-    out.write_text(f"<!doctype html><html lang=en><meta charset=utf-8><title>Handwriting sheets</title><style>{STYLE}</style><body>" + "".join(sheet(i, o.name, o.contact, o.until) + consent(i, o.name, o.contact, o.until) for i in range(o.first, o.first + o.people)) + "</body></html>", encoding="utf-8"); print(f"{o.people} sheets and {o.people} consent forms in {out.name}. Open it in a browser and print")
+    out.write_text(f"<!doctype html><html lang=en><meta charset=utf-8><title>Handwriting sheets</title><style>{STYLE}</style><body>" + "".join(sheet(i, o.name, o.contact, o.until, o.training_box) + consent(i, o.name, o.contact, o.until, o.who == "pupils-too", o.training_box) for i in range(o.first, o.first + o.people)) + "</body></html>", encoding="utf-8"); print(f"{o.people} sheets and {o.people} consent forms in {out.name}. Open it in a browser and print")
 
 
 if __name__ == "__main__":
