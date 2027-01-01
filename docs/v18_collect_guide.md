@@ -10,8 +10,8 @@ This guide and the consent form are written with care, but they are **not legal 
 
 ## Step by step
 
-Everything happens on your computer. Two folders, in two different places, **not in OneDrive and not in the project folder**:
-`D:\hwsd_key\` for the register (who has which number) and `D:\hwsd_pages\sealed_people\` for the pictures.
+Everything happens on your computer. Three folders, in different places, **not in OneDrive and not in the project folder** (many PCs copy Desktop and Documents to OneDrive without asking; the scripts refuse OneDrive, Dropbox and the like):
+`D:\hwsd_key\` for the register (who has which number) `D:\hwsd_in\` for what people send, and `D:\hwsd_pages\sealed_people\` for the pictures that are kept.
 
 1. **Print the sheets.** One page a person with a task of their own, and a consent form with the same number.
    `python scripts/v18_sheets.py D:\hwsd_key\sheets.html --name "..." --contact "..." --until "31 December 2027" --who adults`, open the file in a browser, print. An example is in `collect/example.pdf`.
@@ -22,9 +22,9 @@ Everything happens on your computer. Two folders, in two different places, **not
 5. **Add them.** `python scripts/v18_collect.py add D:\hwsd_in D:\hwsd_pages\sealed_people D:\hwsd_key\register.csv`. As often as you like.
    `+ 017: taken`, or `- 017:` and the reason (a file is missing, broken, HEIC or PDF). Small, blurred or hard pictures are taken on purpose: **do not ask for better ones**, or the test looks safer than real life. Delete the incoming folder of everybody with a `+`.
 6. **How far are we?** `python scripts/v18_collect.py status D:\hwsd_pages\sealed_people`. 150 are wanted, 100 are the least.
-7. **Somebody wants out?** `python scripts/v18_collect.py delete D:\hwsd_pages\sealed_people D:\hwsd_key\register.csv 17`, then do what it says: register, paper, e-mail, backup. This also works after sealing.
+7. **Somebody wants out?** `python scripts/v18_collect.py delete D:\hwsd_pages\sealed_people D:\hwsd_key\register.csv 17`, then do what it says: register, paper, e-mail, backup. This also works after sealing and after the rule was committed: the test then runs without that person and says so. Only while the test is running, finish it first.
 8. **Seal**, when nobody is missing: `python scripts/v18_collect.py seal D:\hwsd_pages\sealed_people`.
-9. **The test** is run by Claude Code on the PC, once, when V18 has passed all earlier points: `scripts/v18_judge.py` (freeze, commit, run), then `scripts/v18_recount.py` by a second agent.
+9. **The test** is run by Claude Code on the PC, once, when V18 has passed all earlier points: `scripts/v18_judge.py` (freeze, commit, run; the script commits its own start, so there is no second try), then `scripts/v18_recount.py` by a second agent.
 10. **On the last day you promised**, delete the pictures, the paper and the register.
 
 **Please do not** look through the pages, show them to Claude or ChatGPT, or try V9 or V18 on them before the test. One look and they are no longer a sealed test.

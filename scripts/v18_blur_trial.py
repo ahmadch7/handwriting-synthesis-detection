@@ -92,17 +92,17 @@ def as_soft_photo(w, kind, b):
 
 
 def look():
-    """Which share of the pages must be softened, and by how much, to look like the real spread: human lines 10% under 0.16 and median 0.37, FLUX.1 lines 0.08 and 0.30 (measured on the PC)."""
-    W = [w for w in people()["train"] if (DIR / "pages" / f"{w}_pasted.png").exists()][:24]; J = [(w, k, l) for w in W for k in KINDS for l in LOOKS]
-    with ProcessPoolExecutor(4, mp_context=multiprocessing.get_context("spawn")) as ex: R = dict(zip(J, ex.map(soft_lines, J, chunksize=4)))
-    G = {(side, i): np.array([s for (w, k, l), v in R.items() if (k == "human") == (side == "human") for s in v[i]]) for side in ("human", "ai") for i in range(len(GRID))}; q = lambda v: (round(float(np.percentile(v, 10)), 3), round(float(np.median(v)), 3)); res = {"lines at each blur, softest tenth under and median": {f"{s}, {GRID[i]} px": q(v) for (s, i), v in G.items()}, "kinds unblurred": {f"{k} {l}": q([s for (w, a, b), v in R.items() if (a, b) == (k, l) for s in v[0]]) for k in KINDS for l in LOOKS}}
-    for side, goal in (("human", (.16, .37)), ("ai", (.08, .30))):
-        best = None
-        for share in np.arange(0, 1.01, .05):
-            for top in (.7, 1., 1.4, 2.):
-                n = 1 + GRID.index(top); parts = [(1 - share + share * .5 / (n - 1), G[side, 0])] + [(share * (1 if i < n - 1 else .5) / (n - 1), G[side, i]) for i in range(1, n)]; v, c = np.concatenate([p[1] for p in parts]), np.concatenate([np.full(len(p[1]), p[0] / len(p[1])) for p in parts]); o = np.argsort(v); cum = np.cumsum(c[o]) / c.sum(); got = v[o][np.searchsorted(cum, (.1, .5))]; e = abs(got[0] - goal[0]) + .5 * abs(got[1] - goal[1]); best = min(best or (9,), (round(float(e), 4), round(float(share), 2), top, *np.round(got, 3).tolist()))
-        res[f"chosen for {side}: error, share of pages softened, up to px, softest tenth, median"] = best
-    print(json.dumps(res, indent=1)); (DIR / "softness.json").write_text(json.dumps(res, indent=1))
+    """How many artificial pages must be softened, and by how much, so that they stand to the human ones as the PC's FLUX.1 lines do to its real ones: softest tenth 0.08 / 0.16, median 0.30 / 0.37, an AI line
+    softer than a real one in 62 of 100 pairs. The human pages stay as they are: their softest tenth is 0.16 by itself."""
+    f = DIR / "softness_raw.json"; W = [w for w in people()["train"] if (DIR / "pages" / f"{w}_pasted.png").exists()][:24]; J = [(w, k, l) for w in W for k in KINDS for l in LOOKS]
+    if not f.exists():
+        with ProcessPoolExecutor(4, mp_context=multiprocessing.get_context("spawn")) as ex: f.write_text(json.dumps(list(ex.map(soft_lines, J, chunksize=1))))
+    R = dict(zip(J, json.loads(f.read_text()))); G = {(side, i): np.array([s for (w, k, l), v in R.items() if (k == "human") == (side == "human") for s in v[i]]) for side in ("human", "ai") for i in range(len(GRID))}; q = lambda v: [round(float(np.percentile(v, 10)), 3), round(float(np.median(v)), 3)]
+    h = G["human", 0]; res = {"lines at each blur, softest tenth under and median": {f"{s}, {GRID[i]} px": q(v) for (s, i), v in G.items()}, "kinds unblurred": {f"{k} {l}": q([s for (w, a, b), v in R.items() if (a, b) == (k, l) for s in v[0]]) for k in KINDS for l in LOOKS}}; goal = (.08 / .16 * np.percentile(h, 10), .30 / .37 * np.median(h), .62); best = (9,)
+    for share in np.arange(0, 1.01, .05):
+        for top in (.7, 1., 1.4, 2.):
+            n = 1 + GRID.index(top); w = np.array([0.] + [1.] * (n - 2) + [.5]); w = share * w / w.sum(); w[0] = 1 - share; v, c = np.concatenate([G["ai", i] for i in range(n)]), np.concatenate([np.full(len(G["ai", i]), w[i] / len(G["ai", i])) for i in range(n)]); o = np.argsort(v); got = v[o][np.searchsorted(np.cumsum(c[o]), (.1, .5))]; softer = float((c * (v[:, None] < h[None]).mean(1)).sum()); e = abs(got[0] - goal[0]) / .05 + abs(got[1] - goal[1]) / .05 + abs(softer - goal[2]) / .05; best = min(best, (round(float(e), 3), round(float(share), 2), top, *np.round(got, 3).tolist(), round(softer, 3)))
+    res["goal: softest tenth, median, AI softer"], res["chosen for ai: error, share of pages softened, up to px, softest tenth, median, AI softer"] = np.round(goal, 3).tolist(), best; print(json.dumps(res, indent=1)); (DIR / "softness.json").write_text(json.dumps(res, indent=1))
 
 
 # ---- training lines, cut by the real script
@@ -120,7 +120,7 @@ def one_window(f):
 
 def lists():
     import v18_train as V
-    S = json.loads((DIR / "softness.json").read_text())["chosen for ai: error, share of pages softened, up to px, softest tenth, median"]; P = people(); ok = {k: [w for w in v if all((DIR / "pages" / f"{w}_{x}.png").exists() for x in KINDS)] for k, v in P.items()}; (DIR / "train").mkdir(exist_ok=True); print({k: len(v) for k, v in ok.items()})
+    S = json.loads((DIR / "softness.json").read_text())["chosen for ai: error, share of pages softened, up to px, softest tenth, median, AI softer"]; P = people(); ok = {k: [w for w in v if all((DIR / "pages" / f"{w}_{x}.png").exists() for x in KINDS)] for k, v in P.items()}; (DIR / "train").mkdir(exist_ok=True); print({k: len(v) for k, v in ok.items()})
     J = [(w, k, l, soft, S[1], S[2]) for w in ok["train"] for l in LOOKS for k, soft in (("human", False), ("copy", True), ("copy", False), ("pasted", True), ("pasted", False))]; ctx = multiprocessing.get_context("spawn")
     with ProcessPoolExecutor(4, mp_context=ctx) as ex: rows = list(ex.map(train_page, J, chunksize=8))
     for name, rr in (("list", rows), ("others", [[str(DIR / "pages" / f"{w}_human.png"), "real", "human", "csafe", w, "page", "scan"] for w in ok["limit"] + ok["test"]])): csv.writer(open(DIR / f"{name}.csv", "w", newline="")).writerows([V.COLUMNS, *rr])

@@ -1,4 +1,4 @@
-V18 CLOUD, TASK X (23): THE KIT FOR THE SEALED TEST. SECOND VERSION, AFTER THE PC'S REVIEW (your points 5 to 11 are in)
+V18 CLOUD, TASK X (23): THE KIT FOR THE SEALED TEST. THIRD VERSION, AFTER THE PC'S REVIEWS of 19:10 and 19:25. Renamed: the old file name held a closed word
 December 31, 2026 (Toronto). Cloud Claude. Anonymous. Branch claude/tender-archimedes-6dpync. No real page was used, sealed/prompts.json was not opened.
 
 WHAT IS THERE
@@ -24,7 +24,12 @@ THE SHEET
 
 THE JUDGE
   V9 as it is online: main's weights (checksum inside), limit 0.6734, no second try, no blur check, although this branch's settings file has one.
-  "freeze" writes the checksums of both detectors, settings, code, pictures and both tool folders. It refuses unless a, b, c, d, e, g, h, i, m and n have passed.
+  "freeze" writes the checksums of both detectors, settings, code, pictures and both tool folders. It refuses unless a, b, c, d, e, g, h, i, m and n have passed, each WITH ITS RESULT FILE, whose checksum is kept.
+  Before the first score "run" opens and cuts every picture in every form, without a score. One that fails: stop, nothing has begun. An error later: "not finished", never "failed".
+  The start goes into the repository by itself (RULE.started.json, committed before the first score). Somebody who throws the scores away gets no second try: the rule is refused for good. Tested.
+  Range and floor count PEOPLE WITH AN ANSWER from that detector; both numbers are printed, at each blur too. 110 people of whom 11 got no answer are 99: no release.
+  V18 may be a team: several ONNX files, page score = the plain average of their page scores. The site must then do the same. If it holds ONE file, that file must give the same average; point n checks it.
+  Both sides are also judged once "as sent by chat". Only reported.
   "run" refuses without the committed rule, if anything changed, and a second time. After a power cut it goes on where it was. It shows nothing before the end.
   Somebody can still have pages deleted after sealing or after the commit: the sealed list stays as it was (numbers and checksums), a second list says who left, and the result says how many.
   People, scans, phone photos, pictures of unknown origin and "no answer" are counted apart.
@@ -32,8 +37,10 @@ THE JUDGE
 
 THREE THINGS FOR YOU TO DECIDE OR CHECK
   1. POINT k, "BLURRED BY 1 AND 2 PIXELS", NEVER SAID OF WHICH PICTURE. On 8 open scans, blurred by 2 pixels of a 1,024-pixel page, V9's cutter with the second try finds NO line on any of them. All
-     people would be "not flagged" because nobody gets an answer. I therefore judge 0.4, 0.7, 1 and 2 pixels; 0 flagged at each. 0.4 and 0.7 are about 1 and 2 pixels of a 300 dpi scan. That only makes
-     the rule stricter. The report prints how many people got an answer at each step. THE SAME WILL HIT TASK 24: its "2 px" on real pages.
+     people would be "not flagged" because nobody gets an answer. CHANGED AFTER YOUR POINT 5: required are 1 and 2 pixels of a
+     1,024-pixel page, the scale of your blur look. 0.4 and 0.7 (about 1 and 2 pixels of a 300 dpi scan) are judged and reported, not required. People with an answer are printed at each step.
+     Please confirm before any V18 exists.
+     What a good detector must do with 150 people: if 1% of people are flagged at some required blur it passes 22 times in 100; 0.5%: 47; 0.2%: 74; 0.1%: 86.
   2. NO ANSWER COUNTS AS NOT FLAGGED. A detector that answers rarely passes j and k easily. The rule has no line against that. The judge prints the number. I propose: at least 90 of 100 people
      with an answer for the scan and for the photos. Not in the rule, because it is yours to change.
   3. POINT e (BLIND TEST 3) STANDS IN "BEFORE". It opens only if all others hold; so run it last of that list.
