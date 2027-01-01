@@ -1,0 +1,32 @@
+{
+ "coefficients": [
+  -0.37041216419233924,
+  -2.164100280221738,
+  0.25915296226746737,
+  0.5674698563043034,
+  -0.7356953861868901,
+  -0.9530023340734295,
+  -0.2451570852873203,
+  0.02336621354092395,
+  -0.9443816272649264,
+  -0.1307067271268647,
+  -0.09828243706151996,
+  0.28601182218585747,
+  0.11238966190567536,
+  -0.27950938730309766,
+  -0.3447880137751486
+ ],
+ "pages": 4212,
+ "people": 180,
+ "cannot measure": 108,
+ "on people left out of the fit: blurred by 1 or more called, at 5% of sharp": 0.994,
+ "sharp scans, sharp photos called": [
+  0.037,
+  0.078
+ ],
+ "line": 0.89,
+ "on the 95 people of the line: worst share of sharp pages called, worst share of blurred pages called": [
+  0.048,
+  0.911
+ ]
+}

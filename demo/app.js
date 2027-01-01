@@ -437,6 +437,35 @@ function strokeSharpness(d, w, h = H) {
 }
 const pageSharpness = rs => { const v = rs.map(r => strokeSharpness(r.img, r.lw)).filter(s => s !== null); return v.length ? median(v) : null; };
 
+// scripts/v18_page_softness.py: how soft the whole page is, before anything is cut, in pixels of a 1,024-pixel page; null: cannot measure.
+// SWITCHED OFF: used only when the model's .json brings "page_softness": { coefficients, line }. The live model has none.
+function pageSoftness(cv, gray, coef) {
+  const Z = new Set(), M = m => { Z.add(m); return m; }, F = cv.CV_32F, one = new cv.Size(0, 0), sq = n => M(cv.Mat.ones(n, n, cv.CV_8U)), odd = v => Math.floor(v) | 1, med = v => { const s = Float64Array.from(v).sort(), n = s.length; return n % 2 ? s[n >> 1] : (s[n / 2 - 1] + s[n / 2]) / 2; };
+  try {
+    if (Math.min(gray.rows, gray.cols) < 64) return null;
+    const k = 1600 / Math.max(gray.rows, gray.cols); let g8 = gray; if (k < 1) { g8 = M(new cv.Mat()); cv.resize(gray, g8, new cv.Size(pyRound(gray.cols * k), pyRound(gray.rows * k)), 0, 0, cv.INTER_AREA); }
+    const big = Math.max(g8.rows, g8.cols), u = 1024 / big, s8 = M(new cv.Mat()), g = M(new cv.Mat()), N = g8.rows * g8.cols; cv.GaussianBlur(g8, s8, one, .6); s8.convertTo(g, F);
+    const d = M(new cv.Mat()), n = odd(30 / 1600 * big), c8 = M(new cv.Mat()); cv.morphologyEx(s8, c8, cv.MORPH_CLOSE, sq(n)); cv.subtract(c8, s8, c8); c8.convertTo(d, F);
+    const w = odd(80 / 1600 * big), a = M(new cv.Mat()), b = M(new cv.Mat()), dd = M(new cv.Mat()); cv.multiply(d, d, dd); cv.boxFilter(d, a, -1, new cv.Size(w, w)); cv.boxFilter(dd, b, -1, new cv.Size(w, w));
+    const D = d.data32F.slice(), A = a.data32F.slice(), B = b.data32F.slice(), dark = [];          // copies: a view dies when OpenCV needs more memory
+    for (let i = 0; i < N; i++) { if (!(A[i] * A[i] < .45 * (B[i] + 1))) D[i] = 0; else if (D[i] > 12) dark.push(D[i]); }
+    if (dark.length < 200) return null;
+    d.data32F.set(D);
+    const top = Float32Array.from(dark).sort()[Math.floor(.9 * (dark.length - 1))], sobel = m => { const x = M(new cv.Mat()), y = M(new cv.Mat()); cv.Sobel(m, x, F, 1, 0, 3, .125); cv.Sobel(m, y, F, 0, 1, 3, .125); return [x.data32F.slice(), y.data32F.slice()]; };
+    const [gx, gy] = sobel(g), G = M(new cv.Mat(g.rows, g.cols, F)), Gd = M(new cv.Mat()), P = M(new cv.Mat()), three = sq(3), ink = M(new cv.Mat(g.rows, g.cols, cv.CV_8U)), wid = M(new cv.Mat()), wd = M(new cv.Mat());
+    const q = new Float32Array(N), on = new Uint8Array(N); for (let i = 0; i < N; i++) { q[i] = Math.sqrt(gx[i] * gx[i] + gy[i] * gy[i]); on[i] = D[i] > .5 * top ? 1 : 0; } G.data32F.set(q); ink.data.set(on);
+    cv.dilate(G, Gd, three); cv.dilate(d, P, sq(7)); cv.distanceTransform(ink, wid, cv.DIST_L2, 3); cv.dilate(wid, wd, three);
+    const at = [], ridge = [], p = P.data32F.slice(), m = Gd.data32F.slice(), W = wid.data32F.slice(), V = wd.data32F.slice(); for (let i = 0; i < N; i++) { if (q[i] > 2 && p[i] > .5 * top && q[i] >= m[i] - 1e-4) at.push(i); if (W[i] > 0 && W[i] >= V[i] - 1e-4) ridge.push(W[i]); }
+    if (at.length < 300 || !ridge.length) return null;
+    const six = Array.from({ length: 6 }, () => [[], [], []]), way = at.map(i => pyRound(((Math.atan2(gy[i], gx[i]) * 180 / Math.PI) % 180 + 180) % 180 / 30) % 6); at.forEach((i, j) => six[way[j]][0].push(q[i] / p[i]));
+    [1.5, 3].forEach((s, r) => { const h = M(new cv.Mat()); cv.GaussianBlur(g, h, one, s); const [hx, hy] = sobel(h); at.forEach((i, j) => six[way[j]][r + 1].push(Math.sqrt(hx[i] * hx[i] + hy[i] * hy[i]) / q[i])); });
+    let best = null; for (const v of six) if (v[0].length >= 40) { const o = v.map(med); if (!best || o[0] < best[0]) best = o; }
+    if (!best) return null;
+    const x = [best[0] / u, best[1], best[2], Math.max(med(ridge) * 2 * u, .3)].map(Math.log), f = [1, ...x]; for (let i = 0; i < 4; i++) for (let j = i; j < 4; j++) f.push(x[i] * x[j]);
+    return Math.exp(Math.min(Math.log(4), Math.max(Math.log(.2), f.reduce((s, v, i) => s + v * coef[i], 0))));
+  } finally { Z.forEach(z => z.delete()); }
+}
+
 function jet(v) { // ~ cv2.COLORMAP_JET
   const r = Math.min(Math.max(1.5 - Math.abs(4*v - 3), 0), 1), g = Math.min(Math.max(1.5 - Math.abs(4*v - 2), 0), 1), b = Math.min(Math.max(1.5 - Math.abs(4*v - 1), 0), 1);
   return [r*255, g*255, b*255];
@@ -596,7 +625,7 @@ function load(which) {
   (async () => {
     ort.env.wasm.numThreads = 1; ort.env.wasm.wasmPaths = new URL("vendor/ort/", document.baseURI).href;
     const [meta, bytes] = await Promise.all([fetch(WEIGHTS + m.file + ".json").then(r => r.json()), download(WEIGHTS + m.file + ".onnx", m.dl), getCv()]);
-    m.threshold = meta.page_threshold ?? meta.threshold_1pct_fpr_from_val; m.lineMark = meta.line_mark ?? m.threshold; m.rescue = !!meta.rescue; m.minSharp = meta.min_sharpness ?? 0; m.level = !!meta.level; m.realHoles = !!meta.real_holes; m.paper = !!meta.paper;
+    m.threshold = meta.page_threshold ?? meta.threshold_1pct_fpr_from_val; m.lineMark = meta.line_mark ?? m.threshold; m.rescue = !!meta.rescue; m.minSharp = meta.min_sharpness ?? 0; m.level = !!meta.level; m.realHoles = !!meta.real_holes; m.paper = !!meta.paper; m.softness = meta.page_softness ?? null;
     m.session = await ort.InferenceSession.create(bytes, { executionProviders: ["wasm"] });
   })().catch(e => { m.error = e; m.loading = false; console.error(e); });
 }
@@ -629,7 +658,8 @@ function findLines(cv, cnv, job) {
   if (oneLine && gray.cols / gray.rows > 250) { gray.delete(); throw new Error("This image is too long and thin to be a line of handwriting."); }
   let lo = 255, hi = 0; for (const v of gray.data) { if (v < lo) lo = v; if (v > hi) hi = v; }
   const blank = hi - lo < 25; job.photoLine = !blank && oneLine && !onWhitePaper(cv, gray);
-  const lines = blank || job.photoLine ? [] : oneLine ? [gray.clone()] : pageLines(cv, gray);          // blank paper has no lines
+  const soft = MODELS.page.softness, how = soft && !blank && !oneLine ? pageSoftness(cv, gray, soft.coefficients) : null; job.tooSoft = how !== null && how > soft.line;
+  const lines = blank || job.photoLine || job.tooSoft ? [] : oneLine ? [gray.clone()] : pageLines(cv, gray);          // blank paper has no lines
   gray.delete(); return lines;
 }
 
@@ -645,7 +675,7 @@ async function scorePages(job, count, getCanvas, which = "page") {
       avgMp = canvas.width * canvas.height / 1e6; const step = avgMp * speed.mp, perPage = i ? winTotal / i : 70;
       await progress(`Finding the lines on ${name(i)}`, spent(), step * (count - i) + (winTotal + perPage * (count - i)) * speed.win, step); stop();
       const t = performance.now(), lines = findLines(cv, canvas, job); learn("mp", (performance.now() - t) / avgMp);
-      winTotal += lines.reduce((a, l) => a + windowsIn(l.cols), 0); pages.push({ name: `Page ${i + 1}`, canvas, lines, results: [] });
+      winTotal += lines.reduce((a, l) => a + windowsIn(l.cols), 0); pages.push({ name: `Page ${i + 1}`, canvas, lines, results: [], tooSoft: job.tooSoft });
     }
     for (const [i, p] of pages.entries()) for (const [k, ln] of p.lines.entries()) {
       const n = windowsIn(ln.cols), t = performance.now();
@@ -656,7 +686,7 @@ async function scorePages(job, count, getCanvas, which = "page") {
   const enough = pages.filter(p => p.results.length >= (which === "page" ? MIN_LINES : 1));   // too little handwriting: no score
   enough.forEach(p => { p.score = p.results.reduce((a, r) => a + r.score, 0) / p.results.length; if (which === "page") p.sharp = pageSharpness(p.results); });
   const soft = p => which === "page" && p.score >= threshold && p.sharp !== null && p.sharp < MODELS.page.minSharp, found = enough.filter(p => !soft(p));
-  job.blurred = enough.filter(soft).map(p => p.name); last = { sharp: enough.map(p => p.sharp) };   // a flag on a blurred page is withheld
+  job.blurred = pages.filter(p => p.tooSoft || enough.includes(p) && soft(p)).map(p => p.name); last = { sharp: enough.map(p => p.sharp) };   // a flag on a blurred page is withheld
   job.short = !enough.length && pages.some(p => p.results.length);
   return found;
 }
