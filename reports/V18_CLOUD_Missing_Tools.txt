@@ -13,6 +13,26 @@ SHORT ANSWER
       trained to resemble that of FLUX.2 (F2). If "unrelated" is meant strictly, NOTHING I found fits. My choice: take it, and watch F2 and F4 together.
   NOBODY has shown a handwritten full page from either tool. Try Mage-Flow with 3 practice prompts before making 120 pages.
 
+ADDED JANUARY 1, 2027: HUGGING FACE AND ARXIV ARE OPEN NOW, SO THE FOUR CHECKS FOR THE PC ARE DONE HERE. The choice stays the same. Where the text below says GUESS or "could not confirm" on
+these points, this block counts. Only file lists, model pages and the two papers were read, no weights.
+  1. HiDream file: CONFIRMED. moonbox-dev/HiDream-O1-Image-GGUF, hidream-o1-image-Q4_K_M.gguf, 5,526,538,080 bytes, checksum begins fdeddf33607b3ae4. It is made from the FULL model, not Dev
+     (the page names HiDream-O1-Image, revision 0b0901d99f, 50 steps, guidance 5), licence MIT, built for stable-diffusion.cpp. Its weights are 6.6% off the original on average; Q5_K_M is 3.4%,
+     Q6_K 1.7%, Q8_0 0.5%. The page has no picture test, so the white-speck check (condition 2 and 3) is still needed.
+  2. HiDream data: the paper names NO other image tool for its text-to-picture data ("public web corpora and internally licensed collections"). Part of its EDITING data is from "public editing
+     datasets", and such sets often hold pictures made by other tools (GUESS). The 8B model was started from Qwen3-VL-8B-Instruct, a model that reads pictures. Still no reason against it.
+  3. Mage decoder: NOT started from FLUX.2 weights. The paper says it was trained "from scratch", first as a picture compressor, and is built differently. But the relation is closer than I
+     wrote: it is "distilled from the FLUX.2-VAE latent space", learned to turn FLUX.2's hidden pictures into pixels, and the two decoders can be swapped for each other with similar results.
+     By my own condition (F4 = F2 only if started from FLUX.2 weights) it stays in. Point b below, F2 left out with and without Mage-Flow, is now a MUST, not "if time allows".
+  4. Mage files: MICROSOFT'S OWN PAGES ARE GONE. microsoft/Mage-Flow-Base, Mage-Flow and Mage-Flow-Turbo answer "not found or not allowed" and a search of Microsoft's models shows none of them, while
+     its Mage-VL pages still work. I found no reason given. GitHub still links to them and still says MIT. stable-diffusion.cpp now points to Comfy-Org/Mage-Flow (marked MIT):
+        mage_flow_base_bf16.safetensors   8,231,536,784 bytes, checksum begins 689b8aa28b5736cd      Base, 30 steps
+        mage_flow_bf16.safetensors        8,231,536,784 bytes, checksum begins 04431abbc3acd1a5      20 steps
+        mage_flow_vae_bf16.safetensors      345,053,056 bytes, checksum begins 34e076dc1e8a1532
+     Text reader: Qwen/Qwen3-VL-4B-Instruct-GGUF, Qwen3VL-4B-Instruct-Q4_K_M.gguf, 2.50 GB. No packed Base file was found, so it has to be packed on the PC.
+     These are copies by others. Write file, size and checksum into the commit, and say on the site "Mage-Flow, files from Comfy-Org". Keep your copy: it may disappear too.
+  5. Mage data: about 10 billion pairs "from large-scale open-source datasets", plus made-up text pictures in many fonts. No other image tool is named for text-to-picture.
+  6. Stable Diffusion 3.5 Medium: exists, but asks for a login and agreement to its licence, so I could not read the licence file.
+
 F6: HIDREAM-O1-IMAGE
   Maker, licence     HiDream-ai. "The code in this repository and the HiDream-O1-Image models are licensed under MIT License".                VERIFIED [1]
   Decoder            None: "no VAE, no disjoint text encoder". It draws pixels in squares of 32 x 32 (PATCH_SIZE = 32).                       VERIFIED [1][2]
