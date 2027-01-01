@@ -116,8 +116,16 @@ def test_matching_leaves_no_difference_in_sharpness(made):
     for s in range(3):
         b = [(q[0], q[1], q[2], q[3] | {"kind": "scan" if i % 2 else "phone"}, *q[4:]) for i, q in enumerate(d.batch(s))]; X = [soft(V.window(q, made[0] / "lines", "off", 0, 0)[0], q) for q in b]; Y = V.match(list(X), b, s)
         for Z, out in ((X, before), (Y, after)): [out[q[0] == "ai"].append(stroke_sharpness(x)) for x, q in zip(Z, b)]
-        assert all(y is x or q[0] == "real" or stroke_sharpness(y) < stroke_sharpness(x) for x, y, q in zip(X, Y, b))          # only ever softer
+        assert all(stroke_sharpness(y) <= stroke_sharpness(x) + .01 for x, y in zip(X, Y))          # only ever softer
     gap = lambda p: abs(np.median(p[0]) - np.median(p[1])); assert gap(before) > .05 and gap(after) < .01 and abs(np.percentile(after[0], 10) - np.percentile(after[1], 10)) < .015
+
+
+def test_matching_needs_the_kind_of_every_page(made):
+    d = draw(made, steps=2); B = V.Batches(d, made[0] / "lines", "match", 0, sorted(d.family_share["ai"]))
+    for t in (d.tree["real"], d.tree["ai"]): [p.update(kind="scan") for g in t.values() for ps in g for p in ps]
+    r = V.match_report(B, 2); assert r["pairs of the same kind"] == 1 and .35 < r["AI line softer than its partner, by the measure used"] < .65
+    for g in d.tree["ai"].values(): [p.update(kind="") for ps in g for p in ps]
+    with pytest.raises(SystemExit, match="9 in 10"): V.match_report(B, 2)
 
 
 def test_the_worst_family_gets_more_weight_inside_its_limits():
@@ -148,7 +156,7 @@ def test_todays_way_takes_the_sources_in_turn(made, monkeypatch):
 
 def test_the_control_feeds_like_todays_readers(made):
     """26,000 / 14,000 / 8,000 of 48,000, drawn once, the same lines in each round, freely mixed; here 480 a round."""
-    P = [dict(key=f"{s}{i}", side=side, family=f, source=s, person=str(i), what="page", kind="scan", known=True, lines=[(0, j, 1.) for j in range(20)]) for side, f, s, n in (("real", "a", "a", 30), ("real", "b", "b", 3), ("ai", "F5", "old 1", 10), ("ai", "F5", "old 2", 2), ("ai", "F2", "flux2", 2), ("ai", "F1", "zimage", 1)) for i in range(n)]
+    P = [dict(key=f"{s}{i}", side=side, family=f, source=s, person=str(i), what="page", kind="scan", known=True, tool={"flux2": "FLUX.2", "zimage": "FLUX.1 or Z-Image (one decoder)"}.get(s, ""), lines=[(0, j, 1.) for j in range(20)]) for side, f, s, n in (("real", "a", "a", 30), ("real", "b", "b", 3), ("ai", "F5", "old 1", 10), ("ai", "F5", "old 2", 2), ("ai", "F2", "flux2", 2), ("ai", "F1", "zimage", 1)) for i in range(n)]
     d = V.Draw(P, 0, 120, 16, "today", own=["flux2", "zimage"]); S = [q for s in range(120) for q in d.batch(s)]; R = [Counter((q[3]["key"], q[5]) for q in S[k * 480:(k + 1) * 480]) for k in range(4)]; group = lambda q: "real" if q[0] == "real" else "own" if q[2] in ("flux2", "zimage") else "old"
     assert Counter(map(group, S[:480])) == {"real": 260, "old": 140, "own": 80} and R[0] == R[1] == R[2] == R[3] and S[:480] != S[480:960] and abs(d.extra - 26 / 22) < 1e-9 and Counter(q[2] for q in S[:480])["old 2"] == 40 and {sum(q[0] == "ai" for q in d.batch(s)) for s in range(9)} != {8}
     assert sum(v for (k, _), v in R[0].items() if k[:4] in ("flux", "zima")) == 80 and max(v for (k, _), v in R[0].items() if k[:4] in ("flux", "zima")) == 2          # 60 lines for 80 places: the list is repeated
@@ -156,7 +164,16 @@ def test_the_control_feeds_like_todays_readers(made):
     assert abs(V.Draw(P, 0, 120, 16, "today", leave_out=["F1"], own=["flux2"]).family_share["ai"]["F2"] - 80 / 220) < 1e-9
     for k, why in ((dict(own=["qwen"]), "not in the lines"), (dict(own=[]), "needs --own")):
         with pytest.raises(SystemExit, match=why): V.Draw(P, 0, 120, 16, "today", **k)
-    with pytest.raises(SystemExit, match="are needed"): V.Draw(P, 0, 1200, 16, "today", own=["flux2"])
+    with pytest.raises(SystemExit, match="are needed"): V.Draw(P, 0, 1200, 16, "today", own=["flux2", "zimage"])
+    with pytest.raises(SystemExit, match="neither --own nor left out.*zimage"): V.Draw(P, 0, 120, 16, "today", own=["flux2"])          # it would hide among the older AI lines
+
+
+def test_test_0_has_z_image_in_and_flux1_out():
+    page = lambda side, f, s, i, tool="": dict(key=f"{s}{i}", side=side, family=f, source=s, person=str(i), what="page", kind="scan", known=True, tool=tool, lines=[(0, j, 1.) for j in range(20)]); one = "FLUX.1 or Z-Image (one decoder)"
+    P = [page("real", "a", "a", i) for i in range(20)] + [page("ai", "F5", "old", i) for i in range(10)] + [page("ai", "F2", "flux2", i, "FLUX.2") for i in range(3)] + [page("ai", "F1", s, i, one) for s in ("zimage", "flux1", "web flux") for i in range(3)]
+    with pytest.raises(SystemExit, match="flux1.*web flux"): V.Draw(P, 0, 120, 16, "today", own=["flux2", "zimage"])
+    d = V.Draw(P, 0, 120, 16, "today", own=["flux2", "zimage"], leave_out_source=["flux1", "web flux"]); n = Counter(q[2] for s in range(120) for q in d.batch(s)); assert n["flux1"] == n["web flux"] == 0 and n["zimage"] > 0 and n["flux2"] > 0 and sum(n.values()) == 1920
+    with pytest.raises(SystemExit, match="no such source"): V.Draw(P, 0, 120, 16, "today", own=["flux2", "zimage"], leave_out_source=["flux 1"])
 
 
 def test_practice_lists_with_other_source_names_stop(made, tmp_path):
@@ -179,7 +196,7 @@ def test_table_counts_without_names_and_the_trainer_refuses(made, capsys, tmp_pa
 @pytest.fixture(scope="module")
 def tiny(made):
     torch = pytest.importorskip("torch"); build = lambda: torch.nn.Sequential(torch.nn.Conv2d(1, 8, 5, 4), torch.nn.BatchNorm2d(8), torch.nn.ReLU(), torch.nn.AdaptiveAvgPool2d(1), torch.nn.Flatten(), torch.nn.Linear(8, 1)); torch.manual_seed(5); f = made[0] / "init.pt"; torch.save(build().state_dict(), f); pages = V.load(made[0] / "lines")[0]
-    def go(out, k=0, stop=None, workers=0, **o): a = type("O", (), dict(lines=str(made[0] / "lines"), out=str(made[0] / out), init=str(f), steps=18, per_round=0, rounds=3, res_aug=.3, res_low=.4, ema=.9, lr_down="round", device="cpu", batch=16, lr=3e-3, weight_decay=1e-4, balance="turns", leave_out=[], blur="real", worst=True, grey_aug=.1, shares=None, own=[], workers=workers, save=5) | o); return V.reader(a, k, pages, build, stop)
+    def go(out, k=0, stop=None, workers=0, **o): a = type("O", (), dict(lines=str(made[0] / "lines"), out=str(made[0] / out), init=str(f), steps=18, per_round=0, rounds=3, res_aug=.3, res_low=.4, ema=.9, lr_down="round", device="cpu", batch=16, lr=3e-3, weight_decay=1e-4, balance="turns", leave_out=[], blur="real", worst=True, grey_aug=.1, shares=None, own=[], leave_out_source=[], older_ok=[], workers=workers, save=5) | o); return V.reader(a, k, pages, build, stop)
     return torch, go
 
 

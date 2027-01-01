@@ -2,11 +2,12 @@
 
 python scripts/v18_train.py cut   LIST.csv LINES --not-in PRACTICE.csv     pages -> lines, V9's cutter with the second try. Stop and start again at any time
 python scripts/v18_train.py table LINES [--leave-out F1] [...]             what a training would draw: counts and shares, no file names. Trains nothing
-python scripts/v18_train.py train LINES OUT --init V9.pt --own flux2 zimage [--leave-out F1]     WITHOUT A SWITCH THIS IS TODAY'S RECIPE (the readers of December 31). Changes:
+python scripts/v18_train.py train LINES OUT --init V9.pt --own flux2 zimage --leave-out-source flux1 "web flux"     WITHOUT A SWITCH THIS IS TODAY'S RECIPE (the readers of December 31). Changes:
       --balance family     fixed shares: every family alike, in it every source, then every person, then every page (--shares FILE changes them)
       --balance today      the default. 48,000 lines drawn once and used in each round, freely mixed: 26,000 real and 14,000 older AI lines, the sources in turn, at most 2,500 of each; 8,000 lines of the
                            run's own image tools (the sources named with --own), a plain draw. AI lines count 26/22. Every reader draws other lines.    turns, lines: two more ways, for comparison
-      --blur real | both   lines from pages blurred by 0 to 1.2 pixels; match: both, and in every batch the two sides are made equally sharp, scan against scan, photo against photo     --worst   the AI family with the highest loss counts more
+      --leave-out F1       a whole family; --leave-out-source flux1   one source (test 0 only: a tool whose relatives stay in is not really unseen)
+      --blur real | both   lines from pages blurred by 0 to 1.2 pixels; match: both, and in every batch the two sides are made equally sharp, scan against scan, photo against photo (the column kind must say how an AI page LOOKS)     --worst   the AI family with the highest loss counts more
       --res-aug .3  --grey-aug .3  --ema .999 (0 = the last step itself)  --lr 2e-4  --lr-down round | step
 
 LIST.csv, columns  path,side,family,source,person,what,kind
@@ -29,7 +30,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve
 CLOSED = re.compile(r"blind|locked|sealed", re.I)
 NOT_ALLOWED = re.compile(r"google|gemini|nano.?banana|imagen(?![a-z])|openai|dall.?e(?![a-z])|(?<![a-z])(?:chat)?gpt", re.I)
 SMALL, VIEWS, PER, SOFT, WIDTH = 1024, 3, 8, 1.2, 256          # pages under 1,024 pixels are left out on both sides; once as it is, twice as sent by chat; 8 lines a view
-COLUMNS = ("path", "side", "family", "source", "person", "what", "kind"); KEPT = ("side", "family", "source", "person", "what", "kind", "known")
+COLUMNS = ("path", "side", "family", "source", "person", "what", "kind"); KEPT = ("side", "family", "source", "person", "what", "kind", "known", "tool")
 TODAY = (26000, 14000, 8000)          # of 48,000: real, older AI, the run's own image tools
 CAP, OFTEN = 2500, 20          # today's readers took at most 2,500 lines of a source; a line drawn more often than 20 times is learned by heart
 TOOLS = {"FLUX.1 or Z-Image (one decoder)": r"flux(?![ ._-]?2)|z[ ._-]?image", "FLUX.2": r"flux[ ._-]?2", "Qwen": r"qwen", "Mage": r"(?<![a-z])mage(?![a-z])", "Stable Diffusion": r"stable[ ._-]?diffusion|(?<![a-z])sd(?:xl|[ ._-]?[123])", "Seedream": r"seedream", "HiDream": r"hidream"}
@@ -44,7 +45,7 @@ def read_list(f):
     where = [f"{r['path']} {os.path.realpath(r['path'])}" for r in rows]          # the real place too: folders on the PC are links
     bad("blind, locked or sealed in the path, or in the place a link leads to", sum(bool(CLOSED.search(f"{w} {r['family']} {r['source']}")) for r, w in zip(rows, where))); bad("decoder copies, closed for V18", sum(bool(re.search(r"decoder.{0,3}cop", f"{r['family']} {r['source']}", re.I)) for r in rows)); bad("kind must be scan, phone, web or empty", sum(r["kind"] not in ("scan", "phone", "web", "") for r in rows)); bad("AI pages of Google or OpenAI", sum(r["side"] == "ai" and bool(NOT_ALLOWED.search(f"{w} {r['family']} {r['source']}")) for r, w in zip(rows, where)))
     bad("the same file twice", len(rows) - len({os.path.realpath(r["path"]) for r in rows})); bad("a family is on both sides", len({r["family"] for r in rows if r["side"] == "ai"} & {r["family"] for r in rows if r["side"] == "real"})); bad("the file is not there", sum(not os.path.exists(r["path"]) for r in rows))
-    for r in rows: r["key"] = hashlib.sha256(Path(r["path"]).as_posix().encode()).hexdigest()[:16]; r["known"] = bool(r["person"]); r["person"] = r["person"] or r["key"]
+    for r in rows: r["key"] = hashlib.sha256(Path(r["path"]).as_posix().encode()).hexdigest()[:16]; r["known"] = bool(r["person"]); r["tool"] = next((t for t, x in TOOLS.items() if r["side"] == "ai" and re.search(x, f"{r['source']} {r['path']} {os.path.realpath(r['path'])}", re.I)), ""); r["person"] = r["person"] or r["key"]
     return rows
 
 
@@ -136,12 +137,14 @@ def slots(share, n):
 class Draw:
     """batch(step): which line, for every place of the batch. A function of the settings, the seed and the step alone."""
 
-    def __init__(self, pages, seed, steps, batch=64, balance="turns", leave_out=(), shares=None, rounds=4, own=()):
+    def __init__(self, pages, seed, steps, batch=64, balance="turns", leave_out=(), shares=None, rounds=4, own=(), leave_out_source=(), older_ok=()):
         known = {p["family"] for p in pages}; lost = set(leave_out) - known
         if lost: raise SystemExit(f"stopped: no such family in the lines: {sorted(lost)}. There are {sorted(known)}")
         shares = shares or {}; wrong = set(shares) - {"families", "sources"} | set(shares.get("families", {})) - known | set(shares.get("sources", {})) - {p["source"] for p in pages}
         if wrong: raise SystemExit(f"stopped: the share file names what is not in the lines: {sorted(wrong)}")
-        pages = [p for p in pages if p["family"] not in leave_out]; self.seed, self.half, self.balance, self.tree, self.plan, self.share, self.pages, self.steps, self.extra = seed, batch // 2, balance, {}, {}, {}, {}, steps, 1.
+        lost = set(leave_out_source) - {p["source"] for p in pages}
+        if lost: raise SystemExit(f"stopped: no such source in the lines: {sorted(lost)}")
+        pages = [p for p in pages if p["family"] not in leave_out and p["source"] not in leave_out_source]; self.older_ok = set(older_ok); self.seed, self.half, self.balance, self.tree, self.plan, self.share, self.pages, self.steps, self.extra = seed, batch // 2, balance, {}, {}, {}, {}, steps, 1.
         if balance == "today": self.today(pages, set(own), steps * batch, rounds); return
         for side in ("real", "ai"):
             T = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
@@ -169,6 +172,8 @@ class Draw:
         """As scripts/v18_left_out.py on the PC feeds its readers."""
         lost = own - {p["source"] for p in pages if p["side"] == "ai"}
         if lost or not own: raise SystemExit(f"stopped: --balance today needs --own with the sources of the run's image tools" + (f"; not in the lines: {sorted(lost)}" if lost else ""))
+        hidden = sorted({f"{p['source']} ({p['tool']})" for p in pages if p["side"] == "ai" and p["tool"] and p["source"] not in own | self.older_ok})
+        if hidden: raise SystemExit(f"stopped: image tools that are neither --own nor left out would be fed as older AI lines: {hidden}. Name them in --own, leave them out (--leave-out-source), or allow them with --older-ok")
         if total % rounds: raise SystemExit("stopped: lines and rounds do not divide evenly")
         size = total // rounds; want = [size * k // sum(TODAY) for k in TODAY[1:]]; want = [size - sum(want), *want]; pool = []; rnd = random.Random(f"{self.seed}-today"); lines = defaultdict(list); [lines[p["side"], p["family"], p["source"]].append((p, *l)) for p in sorted(pages, key=lambda p: p["key"]) for l in p["lines"]]
         for n, name, test in ((want[0], "real", lambda k: k[0] == "real"), (want[1], "older AI", lambda k: k[0] == "ai" and k[2] not in own)):
@@ -221,26 +226,58 @@ def finish(x, r):
 def picture(*a): return finish(*window(*a))
 
 
-def soften_to(x, goal):
-    """The least blur that brings a line down to this sharpness (stroke_sharpness, as in the blur check)."""
+def soften(x, s, how="gauss"):
+    """Three ways to lose sharpness, about equally strong at the same s (pixels): a Gaussian, an out-of-focus disc, and a picture made small and large again."""
+    if s <= .05: return x
+    if how == "gauss": return cv2.GaussianBlur(x, (0, 0), s)
+    if how == "disc": r = 2 * s; n = int(np.ceil(r)); y, z = np.mgrid[-n:n + 1, -n:n + 1]; k = np.clip(r + .5 - np.hypot(y, z), 0, 1); return cv2.filter2D(x, -1, k / k.sum(), borderType=cv2.BORDER_REPLICATE)
+    f = 1 / max(3.46 * s, 1.); h, w = x.shape; return cv2.resize(cv2.resize(x, (max(4, round(w * f)), max(4, round(h * f))), interpolation=cv2.INTER_AREA), (w, h), interpolation=cv2.INTER_CUBIC)
+
+
+def soften_to(x, goal, how="gauss"):
+    """The least softening that brings a line down to this sharpness (stroke_sharpness, as in the blur check)."""
     from hwsd.detector.lines import stroke_sharpness
     lo, hi = 0., 8.
-    for _ in range(7): m = (lo + hi) / 2; s = stroke_sharpness(cv2.GaussianBlur(x, (0, 0), m)); lo, hi = (m, hi) if s is not None and s > goal else (lo, m)
-    return cv2.GaussianBlur(x, (0, 0), hi)
+    for _ in range(7): m = (lo + hi) / 2; s = stroke_sharpness(soften(x, m, how)); lo, hi = (m, hi) if s is not None and s > goal else (lo, m)
+    return soften(x, hi, how)
 
 
-def match(X, d, seed):
+WAYS = ("gauss", "disc", "small")
+
+
+def match(X, d, seed, tell=None):
     """Every AI line gets a real line of the same kind of picture (scan, phone, web), and the SHARPER of the two is softened until both are equally sharp. So in every batch and inside every kind
-    both sides have the same spread, and softness says nothing. Lines without a partner of their kind take one of another kind; lines left over are brought to the sharpness of some pair."""
+    both sides have the same spread, and softness says nothing. The way of softening is drawn for each line, and afterwards half of the pairs get a further softening, the same for both lines: if mostly
+    one side needed softening, "has been softened" must not become a sign of that side. Lines without a partner of their kind take one of another kind; lines left over are brought to the sharpness of some pair.
+    tell: a list that gets, for each pair, (same kind, which side was softened, sharpness of both)."""
     from hwsd.detector.lines import stroke_sharpness
     r = random.Random(seed); S = [stroke_sharpness(x) for x in X]; groups = defaultdict(lambda: ([], [])); [groups[q[3]["kind"]][q[0] == "ai"].append(i) for i, q in enumerate(d) if S[i] is not None]; pairs, rest = [], ([], [])
     for k in sorted(groups): a, b = groups[k]; r.shuffle(a); r.shuffle(b); n = min(len(a), len(b)); pairs += zip(a[:n], b[:n]); rest[0].extend(a[n:]); rest[1].extend(b[n:])
     n = min(map(len, rest)); pairs += zip(rest[0][:n], rest[1][:n]); goals = [min(S[a], S[b]) for a, b in pairs]
-    for (a, b), g in zip(pairs, goals): i = a if S[a] > S[b] else b; X[i] = soften_to(X[i], g) if S[i] > g else X[i]
+    for (a, b), g in zip(pairs, goals):
+        i = a if S[a] > S[b] else b; X[i] = soften_to(X[i], g, r.choice(WAYS)) if S[i] > g else X[i]; more, s, way = r.random() < .5, r.uniform(.3, 1.2), r.choice(WAYS)
+        if tell is not None: tell.append((d[a][3]["kind"] == d[b][3]["kind"], "real" if i == a else "ai", a, b, more))
+        if more: X[a], X[b] = soften(X[a], s, way), soften(X[b], s, way)
     for i in rest[0][n:] + rest[1][n:]:
         g = r.choice(goals) if goals else S[i]
-        if S[i] > g: X[i] = soften_to(X[i], g)
+        if S[i] > g: X[i] = soften_to(X[i], g, r.choice(WAYS))
     return X
+
+
+def fine_detail(x):
+    """A second measure of sharpness that the matching does not use: the share of the energy of the brightness steps in the upper half of the frequencies along the line."""
+    e = (np.abs(np.fft.rfft(np.diff(x.astype(np.float32), axis=1), axis=1)) ** 2).sum(0); return float(e[len(e) // 2:].sum() / max(e.sum(), 1e-9))
+
+
+def match_report(batches, steps=30):
+    """What the matching does to the batches of this training. Stops if the kinds of the AI pages are not known or do not meet their like."""
+    from hwsd.detector.lines import stroke_sharpness
+    same, side, own, second = [], Counter(), [], []
+    for s in range(min(steps, len(batches))):
+        d = batches.draw.batch(s); X = match([window(q, batches.root, "both", batches.grey_aug, batches.res_aug, batches.res_low)[0] for q in d], d, f"{batches.draw.seed}-{s}-match", T := []); same += [t[0] for t in T]; side.update(t[1] for t in T); softer = lambda f, a, b: (f(X[b]) < f(X[a])) + .5 * (f(X[b]) == f(X[a])); own += [softer(lambda x: stroke_sharpness(x) or 0, a, b) for _, _, a, b, _ in T]; second += [softer(fine_detail, a, b) for _, _, a, b, _ in T]
+    out = {"pairs of the same kind": round(float(np.mean(same)), 3), "share of pairs in which the real line was softened": round(side["real"] / len(same), 3), "AI line softer than its partner, by the measure used": round(float(np.mean(own)), 3), "by fine detail": round(float(np.mean(second)), 3)}; print("matching:", out)
+    if out["pairs of the same kind"] < .9: raise SystemExit("stopped: fewer than 9 in 10 pairs are of the same kind of picture. Give every AI page its kind, by how it LOOKS (phone: a photo of a page; scan: flat), and shares that fit")
+    return out
 
 
 class Batches:
@@ -279,7 +316,7 @@ def lines_hash(pages, lines): return hashlib.sha256(json.dumps([[p[k] for k in (
 
 def settings(o, pages):
     return {"lines": lines_hash(pages, o.lines), "init": hashlib.sha256(Path(o.init).read_bytes()).hexdigest()[:16], "steps": o.steps or o.per_round * o.rounds // o.batch, "batch": o.batch, "lr": o.lr, "weight_decay": o.weight_decay, "balance": o.balance, "leave_out": sorted(o.leave_out), "blur": o.blur,
-            "worst": o.worst, "grey_aug": o.grey_aug, "res_aug": o.res_aug, "res_low": o.res_low, "ema": o.ema, "lr_down": o.lr_down, "own": sorted(o.own), "rounds": o.rounds, "shares": json.loads(Path(o.shares).read_text()) if o.shares else None, "code": hashlib.sha256(Path(__file__).read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:16]}
+            "worst": o.worst, "grey_aug": o.grey_aug, "res_aug": o.res_aug, "res_low": o.res_low, "ema": o.ema, "lr_down": o.lr_down, "own": sorted(o.own), "leave_out_source": sorted(o.leave_out_source), "older_ok": sorted(o.older_ok), "rounds": o.rounds, "shares": json.loads(Path(o.shares).read_text()) if o.shares else None, "code": hashlib.sha256(Path(__file__).read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:16]}
 
 
 def reader(o, k, pages, build=None, stop_at=None):
@@ -291,7 +328,7 @@ def reader(o, k, pages, build=None, stop_at=None):
         if json.loads(note.read_text())["settings"] != s: raise SystemExit("stopped: a reader with other settings is in this folder; use a new one")
         print(f"reader {k} is finished already"); return final
     if build is None: from hwsd.detector.model import build_detector; build = lambda: build_detector(pretrained=False)
-    torch.manual_seed(k); torch.backends.cudnn.deterministic, torch.backends.cudnn.benchmark = True, False; dev = o.device if o.device != "auto" else "cuda" if torch.cuda.is_available() else "cpu"; steps = s["steps"]; draw = Draw(pages, k, steps, o.batch, o.balance, o.leave_out, s["shares"], o.rounds, o.own); worst = Worst(draw.family_share["ai"], o.worst)
+    torch.manual_seed(k); torch.backends.cudnn.deterministic, torch.backends.cudnn.benchmark = True, False; dev = o.device if o.device != "auto" else "cuda" if torch.cuda.is_available() else "cpu"; steps = s["steps"]; draw = Draw(pages, k, steps, o.batch, o.balance, o.leave_out, s["shares"], o.rounds, o.own, o.leave_out_source, o.older_ok); worst = Worst(draw.family_share["ai"], o.worst)
     net = build().to(dev); A = torch.optim.swa_utils; average = lambda: A.AveragedModel(net, multi_avg_fn=A.get_ema_multi_avg_fn(o.ema), use_buffers=True) if o.ema else None; opt = torch.optim.AdamW(net.parameters(), lr=o.lr, weight_decay=o.weight_decay); sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=steps if o.lr_down == "step" else o.rounds); each = -(-steps // o.rounds); scaler = torch.amp.GradScaler(enabled=dev == "cuda"); start = 0
     if half.exists():
         h = torch.load(half, map_location=dev, weights_only=False)
@@ -299,7 +336,7 @@ def reader(o, k, pages, build=None, stop_at=None):
         net.load_state_dict(h["net"]); avg = average(); avg and avg.load_state_dict(h["avg"]); torch.set_rng_state(h["random"].cpu()); opt.load_state_dict(h["opt"]); sched.load_state_dict(h["sched"]); scaler.load_state_dict(h["scaler"]); worst.loss, worst.step, start = h["loss"], h["step"], h["step"]; print(f"reader {k}: going on at step {start} of {steps}")
     else: net.load_state_dict(torch.load(o.init, map_location=dev, weights_only=True)); avg = average()
     def keep(n): t = half.with_suffix(".part"); torch.save({"settings": s, "net": net.state_dict(), "avg": avg.state_dict() if avg else None, "random": torch.get_rng_state(), "opt": opt.state_dict(), "sched": sched.state_dict(), "scaler": scaler.state_dict(), "loss": worst.loss, "step": n}, t); os.replace(t, half)
-    data = Batches(draw, o.lines, o.blur, o.grey_aug, worst.names, o.res_aug, o.res_low); dl = DataLoader(Subset(data, range(start, steps)), batch_size=None, num_workers=o.workers, pin_memory=dev == "cuda"); net.train(); t0, n = time.time(), start
+    data = Batches(draw, o.lines, o.blur, o.grey_aug, worst.names, o.res_aug, o.res_low); dl = DataLoader(Subset(data, range(start, steps)), batch_size=None, num_workers=o.workers, pin_memory=dev == "cuda"); net.train(); o.blur == "match" and not start and match_report(data); t0, n = time.time(), start
     asked = []; before = signal.signal(signal.SIGINT, lambda *_: asked.append(1))          # Ctrl-C is obeyed after a whole step, so that the saved state is one the training really had
     try:
         for x, y, fam in dl:
@@ -319,7 +356,7 @@ def reader(o, k, pages, build=None, stop_at=None):
 
 def table(o):
     """Counts and shares. "draws a line" is the column to look at: a line that is drawn 50 times is learned by heart."""
-    pages, every = load(o.lines); steps = o.steps or o.per_round * o.rounds // o.batch; d = Draw(pages, 0, steps, o.batch, o.balance, o.leave_out, json.loads(Path(o.shares).read_text()) if o.shares else None, o.rounds, o.own); rows = []; why = defaultdict(Counter); [why[p["side"], p["family"], p["source"]].update([p["why"] or "cut"]) for p in every]
+    pages, every = load(o.lines); steps = o.steps or o.per_round * o.rounds // o.batch; d = Draw(pages, 0, steps, o.batch, o.balance, o.leave_out, json.loads(Path(o.shares).read_text()) if o.shares else None, o.rounds, o.own, o.leave_out_source, o.older_ok); rows = []; why = defaultdict(Counter); [why[p["side"], p["family"], p["source"]].update([p["why"] or "cut"]) for p in every]
     for (side, f, s), v in sorted(d.share.items()):
         ps = [p for p in pages if (p["side"], p["family"], p["source"]) == (side, f, s)]; n = sum(len(p["lines"]) for p in ps); older = o.balance == "turns" or o.balance == "today" and s not in o.own; used = min(n, CAP) if older else n; rows.append({"side": side, "family": f, "source": s, "pages": len(ps), "people": len({p["person"] for p in ps if p["known"]}), "person unknown": sum(not p["known"] for p in ps), "lines": n, "share of the side": round(v, 4), "draws a line": round(v * d.side_lines(side) / used, 1), "not used": dict(why[side, f, s] - Counter({"cut": len(ps)}))})
     for r in rows: print("  ".join(f"{k}: {v}" for k, v in r.items() if v not in ({}, 0)))
@@ -343,7 +380,7 @@ def may_train(o):
 def main(argv=None):
     ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest="do", required=True); c = sub.add_parser("cut"); c.add_argument("list"); c.add_argument("lines"); c.add_argument("--workers", type=int, default=10); c.add_argument("--not-in", nargs="*", default=[], help="lists of practice and limit pages, same columns: no file and no person may be in both"); c.add_argument("--other-names-ok", action="store_true"); c.add_argument("--same-tool-ok", nargs="*", default=[], help="names of tools that may stand in two families")
     for what in ("table", "train"):
-        q = sub.add_parser(what); q.add_argument("lines"); q.add_argument("--leave-out", nargs="*", default=[]); q.add_argument("--balance", choices=["today", "turns", "family", "lines"], default="today"); q.add_argument("--own", nargs="*", default=[], help="sources that are the run's own image tools, for --balance today"); q.add_argument("--blur", choices=["off", "real", "both", "match"], default="off"); q.add_argument("--worst", action="store_true"); q.add_argument("--shares")
+        q = sub.add_parser(what); q.add_argument("lines"); q.add_argument("--leave-out", nargs="*", default=[]); q.add_argument("--leave-out-source", nargs="*", default=[]); q.add_argument("--older-ok", nargs="*", default=[]); q.add_argument("--balance", choices=["today", "turns", "family", "lines"], default="today"); q.add_argument("--own", nargs="*", default=[], help="sources that are the run's own image tools, for --balance today"); q.add_argument("--blur", choices=["off", "real", "both", "match"], default="off"); q.add_argument("--worst", action="store_true"); q.add_argument("--shares")
         q.add_argument("--batch", type=int, default=64); q.add_argument("--per-round", type=int, default=48000); q.add_argument("--rounds", type=int, default=4); q.add_argument("--steps", type=int, default=0, help="instead of lines and rounds")
         if what == "train": q.add_argument("out"); q.add_argument("--init", required=True); q.add_argument("--readers", type=int, default=2); q.add_argument("--lr", type=float, default=2e-4); q.add_argument("--lr-down", choices=["round", "step"], default="round"); q.add_argument("--ema", type=float, default=.999); q.add_argument("--res-aug", type=float, default=.3); q.add_argument("--res-low", type=float, default=.4, help="how far down the resolution may go; the upper end is 0.8"); q.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto"); q.add_argument("--repeat-ok", action="store_true"); q.add_argument("--least-phone", type=float); q.add_argument("--weight-decay", type=float, default=1e-4); q.add_argument("--grey-aug", type=float, default=.3); q.add_argument("--workers", type=int, default=6); q.add_argument("--save", type=int, default=200)
     o = ap.parse_args(argv)

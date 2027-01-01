@@ -1,12 +1,12 @@
 V18 CLOUD, TASK W (22): THE TRAINING SCRIPT, READY AND NOT STARTED. THIRD VERSION, AFTER THE PC'S REVIEWS
 December 31, 2026 (Toronto). Cloud Claude. Anonymous. Branch claude/tender-archimedes-6dpync.
-Script: scripts/v18_train.py. Plan, one page: docs/v18_train_plan.md. Tests: tests/test_v18_train.py, 22, all pass here (Linux, processor). NOTHING WAS TRAINED for V18.
+Script: scripts/v18_train.py. Plan, one page: docs/v18_train_plan.md. Tests: tests/test_v18_train.py, 25, all pass here (Linux, processor). NOTHING WAS TRAINED for V18.
 
 HOW TO USE IT
   LIST.csv, columns  path,side,family,source,person,what,kind        side: real, ai      what: page, line      kind: scan, phone, web
   python scripts/v18_train.py cut   LIST.csv LINES --not-in PRACTICE.csv
   python scripts/v18_train.py table LINES --leave-out F1             counts, shares, how often a line is drawn
-  python scripts/v18_train.py train LINES OUT --init V9.pt --own flux2 zimage --leave-out F1                the control: today's recipe
+  python scripts/v18_train.py train LINES OUT --init V9.pt --own flux2 zimage --leave-out-source flux1 "web flux"       test 0: today's run A
   python scripts/v18_train.py train LINES OUT2 --init V9.pt --leave-out F1 --balance family --worst         with switches
 
 YOUR EIGHT POINTS. You were right on all of them.
@@ -26,6 +26,8 @@ YOUR EIGHT POINTS. You were right on all of them.
   Names           Prints how many real sources have the same name in the training and the practice list, and stops if there is none (--other-names-ok).
   Plan            Test 0 now has Z-Image in, the old way of counting the limit, and a margin taken from your page scores: today's two seeds of one arm give another verdict on 2 to 3 of 48 Qwen pages and
                   differ by 0.46 in the score on average. So at most 5 pages and 0.7. Blur comes before shares and worst family, as your blur look demands.
+  Test 0          YOUR REVIEW OF 19:33 WAS RIGHT: my command could not run, and without it FLUX.1 would have hidden among the older AI lines. New: --leave-out-source, and a stop when an image tool (by its name
+                  in source or path) is neither in --own nor left out. A test counts FLUX.1 and web FLUX = 0 over all batches with Z-Image in.
 
 PROVEN BY TESTS, counted over 200 batches and not read from settings
   Shares: every family within 2 lines of its share in each batch of 64, within 1 over all batches. A left-out family is in no batch and in no list the sampler holds, in all ways of drawing.

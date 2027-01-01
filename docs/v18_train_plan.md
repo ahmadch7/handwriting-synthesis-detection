@@ -6,7 +6,7 @@ January 1, 2027, third version, after the PC's reviews; before any of these trai
 
 | | Test | Arms | Goes in if |
 |---|---|---|---|
-| 0 | **Is the script right?** | Today's run A: `--own flux2 zimage`, FLUX.1 and web FLUX out, **Z-Image in** | Against the scores of today's readers A on the 48 Qwen pages, page by page: another verdict on at most 5 pages and a mean difference of at most 0.7 (today's two seeds: 2 to 3 pages, 0.46). Web FLUX (30%) and FLUX.1 (42%) within 8 points. Old limit: all 441 real pages counted. If not: find the mistake, run nothing else. |
+| 0 | **Is the script right?** | Today's run A: `--own flux2 zimage --leave-out-source flux1 "web flux"`: **Z-Image in**, FLUX.1 and web FLUX out | Against the scores of today's readers A on the 48 Qwen pages, page by page: another verdict on at most 5 pages and a mean difference of at most 0.7 (today's two seeds: 2 to 3 pages, 0.46). Web FLUX (30%) and FLUX.1 (42%) within 8 points. Old limit: all 441 real pages counted. If not: find the mistake, run nothing else. |
 | - | **New baseline** | FA: F1 out (FLUX.1, Z-Image, web FLUX). FC: F3 out (Qwen and all it drew or redrew) | No test. From here on the limit is 1% of the **answered** real pages. |
 | 1 | **Blur** | the one arm Task 24 picks | On answered practice pages blurred by 0.7 and 1 pixel: flagged at most 2% of scans and web pages, at most 5% of phone photos. Gain not under -3 points. AI pages blurred by 1 pixel: at most 10 points less than sharp ones. |
 | 2 | **Fixed shares** | `--balance family` | Gain at least 5 points, 90% range above 0, web FLUX not lower, no more real phone photos flagged. |
