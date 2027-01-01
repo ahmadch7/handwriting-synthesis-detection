@@ -86,3 +86,5 @@ data/blind3_key/
 
 # V18 human study: CSAFE pages (CC BY 4.0), re-download with scripts/v18_csafe_fetch.py
 data/csafe/
+data/csafe_new/
+data/bongabdo/
