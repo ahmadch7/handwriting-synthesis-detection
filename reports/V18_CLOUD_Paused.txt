@@ -1,0 +1,12 @@
+V18 CLOUD: PAUSED ON THE OWNER'S WORD
+December 31, 2026 (Toronto). Cloud Claude. Anonymous. Branch claude/tender-archimedes-6dpync. Nothing is running here.
+
+DONE AND PUSHED: tasks 22 and 23 with the PC's review points, 25 (referee), 26 (what we may say). Each has its report.
+
+TASK 24 (BLUR) IS HALF BUILT. NO RESULT, NO READER TRAINED.
+  Ready     scripts/v18_blur_trial.py. Pages of 415 writers (written, decoder copy, pasted letters) were made; they lie only in this container and are lost if it goes. Making them again takes about 15 minutes.
+  Ready     --blur match and --res-low in scripts/v18_train.py, both off by default. The matching has a test that passed. After it I changed one number (upper end of --res-low fixed at 0.8)
+            and did NOT run the tests again.
+  Stopped   the calibration of the softness, before it gave a number.
+  Draft     docs/v18_blur_trial_plan.md holds rules and my expectations. It is not in force until the softness is filled in and it is committed as final.
+  Next      calibrate, commit the plan, then about 33 small readers, roughly 1.5 hours here (estimate). Until then --blur stays off.

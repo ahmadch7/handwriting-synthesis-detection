@@ -204,7 +204,7 @@ def window(d, root, blur, grey_aug, res_aug, res_low=.4):
     if x is None: raise RuntimeError("a line picture is missing or broken; cut again in a new folder")
     k = r.uniform(0, SOFT) * z          # drawn always, so that the switch changes nothing else
     if soft and p["what"] == "line" and k > .05: x = cv2.GaussianBlur(x, (0, 0), k * x.shape[0] / 64)
-    x = random_resolution(random_stroke_width(normalize_text_height(camera_capture_grey(x, r, grey_aug)), r), r, res_aug, res_low, 2 * res_low); w = x.shape[1]
+    x = random_resolution(random_stroke_width(normalize_text_height(camera_capture_grey(x, r, grey_aug)), r), r, res_aug, res_low, .8); w = x.shape[1]
     if w >= WIDTH: a = r.randint(0, w - WIDTH); x = x[:, a:a + WIDTH]
     else: x = np.concatenate([x, np.full((64, WIDTH - w), 255, np.uint8)], 1)
     return x, r
@@ -345,7 +345,7 @@ def main(argv=None):
     for what in ("table", "train"):
         q = sub.add_parser(what); q.add_argument("lines"); q.add_argument("--leave-out", nargs="*", default=[]); q.add_argument("--balance", choices=["today", "turns", "family", "lines"], default="today"); q.add_argument("--own", nargs="*", default=[], help="sources that are the run's own image tools, for --balance today"); q.add_argument("--blur", choices=["off", "real", "both", "match"], default="off"); q.add_argument("--worst", action="store_true"); q.add_argument("--shares")
         q.add_argument("--batch", type=int, default=64); q.add_argument("--per-round", type=int, default=48000); q.add_argument("--rounds", type=int, default=4); q.add_argument("--steps", type=int, default=0, help="instead of lines and rounds")
-        if what == "train": q.add_argument("out"); q.add_argument("--init", required=True); q.add_argument("--readers", type=int, default=2); q.add_argument("--lr", type=float, default=2e-4); q.add_argument("--lr-down", choices=["round", "step"], default="round"); q.add_argument("--ema", type=float, default=.999); q.add_argument("--res-aug", type=float, default=.3); q.add_argument("--res-low", type=float, default=.4, help="lines lose resolution down to this share, at most twice of it is kept"); q.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto"); q.add_argument("--repeat-ok", action="store_true"); q.add_argument("--least-phone", type=float); q.add_argument("--weight-decay", type=float, default=1e-4); q.add_argument("--grey-aug", type=float, default=.3); q.add_argument("--workers", type=int, default=6); q.add_argument("--save", type=int, default=200)
+        if what == "train": q.add_argument("out"); q.add_argument("--init", required=True); q.add_argument("--readers", type=int, default=2); q.add_argument("--lr", type=float, default=2e-4); q.add_argument("--lr-down", choices=["round", "step"], default="round"); q.add_argument("--ema", type=float, default=.999); q.add_argument("--res-aug", type=float, default=.3); q.add_argument("--res-low", type=float, default=.4, help="how far down the resolution may go; the upper end is 0.8"); q.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto"); q.add_argument("--repeat-ok", action="store_true"); q.add_argument("--least-phone", type=float); q.add_argument("--weight-decay", type=float, default=1e-4); q.add_argument("--grey-aug", type=float, default=.3); q.add_argument("--workers", type=int, default=6); q.add_argument("--save", type=int, default=200)
     o = ap.parse_args(argv)
     if o.do != "cut" and o.batch % 2: ap.error("--batch must be even: half real, half AI")
     if o.do == "cut": return cut(o)
