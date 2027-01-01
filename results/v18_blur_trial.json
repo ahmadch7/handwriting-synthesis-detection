@@ -1,0 +1,3445 @@
+{
+ "people": {
+  "limit": 95,
+  "test": 200
+ },
+ "pages with an answer of 200": {
+  "human, scan": {
+   "0.0": 191,
+   "0.4": 185,
+   "0.7": 181,
+   "1.0": 152,
+   "2.0": 13,
+   "1 disc": 138,
+   "1 small": 123
+  },
+  "human, phone": {
+   "0.0": 179,
+   "0.4": 171,
+   "0.7": 157,
+   "1.0": 137,
+   "2.0": 22,
+   "1 disc": 126,
+   "1 small": 121
+  },
+  "copy, scan": {
+   "0.0": 195,
+   "0.4": 194,
+   "0.7": 187,
+   "1.0": 171,
+   "2.0": 46,
+   "1 disc": 164,
+   "1 small": 155
+  },
+  "copy, phone": {
+   "0.0": 186,
+   "0.4": 182,
+   "0.7": 175,
+   "1.0": 160,
+   "2.0": 49,
+   "1 disc": 149,
+   "1 small": 146
+  },
+  "pasted, scan": {
+   "0.0": 194,
+   "0.4": 189,
+   "0.7": 181,
+   "1.0": 149,
+   "2.0": 12,
+   "1 disc": 124,
+   "1 small": 96
+  },
+  "pasted, phone": {
+   "0.0": 168,
+   "0.4": 165,
+   "0.7": 151,
+   "1.0": 126,
+   "2.0": 16,
+   "1 disc": 115,
+   "1 small": 104
+  }
+ },
+ "softness": {
+  "lines at each blur, softest tenth under and median": {
+   "human, 0 px": [
+    0.16,
+    0.271
+   ],
+   "human, 0.35 px": [
+    0.144,
+    0.249
+   ],
+   "human, 0.7 px": [
+    0.112,
+    0.204
+   ],
+   "human, 1.0 px": [
+    0.093,
+    0.173
+   ],
+   "human, 1.4 px": [
+    0.049,
+    0.111
+   ],
+   "human, 2.0 px": [
+    0.05,
+    0.112
+   ],
+   "ai, 0 px": [
+    0.164,
+    0.274
+   ],
+   "ai, 0.35 px": [
+    0.153,
+    0.253
+   ],
+   "ai, 0.7 px": [
+    0.115,
+    0.198
+   ],
+   "ai, 1.0 px": [
+    0.08,
+    0.16
+   ],
+   "ai, 1.4 px": [
+    0.055,
+    0.112
+   ],
+   "ai, 2.0 px": [
+    0.043,
+    0.114
+   ]
+  },
+  "kinds unblurred": {
+   "human scan": [
+    0.19,
+    0.291
+   ],
+   "human phone": [
+    0.136,
+    0.243
+   ],
+   "copy scan": [
+    0.177,
+    0.271
+   ],
+   "copy phone": [
+    0.135,
+    0.229
+   ],
+   "pasted scan": [
+    0.213,
+    0.325
+   ],
+   "pasted phone": [
+    0.153,
+    0.262
+   ]
+  },
+  "goal: softest tenth, median, AI softer": [
+   0.08,
+   0.219,
+   0.62
+  ],
+  "chosen for ai: error, share of pages softened, up to px, softest tenth, median, AI softer": [
+   0.0,
+   0.7,
+   2.0,
+   0.068,
+   0.193,
+   0.616
+  ],
+  "first choice, from pages weighed by lines": [
+   0.47,
+   0.5,
+   2.0,
+   0.097,
+   0.223,
+   0.623
+  ],
+  "corrected": "measured on the lines as cut, every page weighing the same: human 0.118 / 0.236, goal 0.059 / 0.191 / 0.62"
+ },
+ "what softness alone tells in training": {
+  "control": {
+   "all": {
+    "AI softer than human": 0.476,
+    "human, softest tenth and median": [
+     0.1,
+     0.226
+    ],
+    "AI": [
+     0.11,
+     0.235
+    ]
+   },
+   "scan": 0.449,
+   "phone": 0.501,
+   "by fine detail, a measure the matching does not use": 0.463
+  },
+  "today": {
+   "all": {
+    "AI softer than human": 0.552,
+    "human, softest tenth and median": [
+     0.1,
+     0.226
+    ],
+    "AI": [
+     0.073,
+     0.207
+    ]
+   },
+   "scan": 0.568,
+   "phone": 0.533,
+   "by fine detail, a measure the matching does not use": 0.433
+  },
+  "few pages": {
+   "all": {
+    "AI softer than human": 0.522,
+    "human, softest tenth and median": [
+     0.1,
+     0.226
+    ],
+    "AI": [
+     0.074,
+     0.219
+    ]
+   },
+   "scan": 0.487,
+   "phone": 0.557,
+   "by fine detail, a measure the matching does not use": 0.473
+  },
+  "stronger loss": {
+   "all": {
+    "AI softer than human": 0.556,
+    "human, softest tenth and median": [
+     0.094,
+     0.216
+    ],
+    "AI": [
+     0.07,
+     0.197
+    ]
+   },
+   "scan": 0.574,
+   "phone": 0.535,
+   "by fine detail, a measure the matching does not use": 0.455
+  },
+  "real": {
+   "all": {
+    "AI softer than human": 0.461,
+    "human, softest tenth and median": [
+     0.059,
+     0.194
+    ],
+    "AI": [
+     0.073,
+     0.207
+    ]
+   },
+   "scan": 0.456,
+   "phone": 0.464,
+   "by fine detail, a measure the matching does not use": 0.48
+  },
+  "both": {
+   "all": {
+    "AI softer than human": 0.524,
+    "human, softest tenth and median": [
+     0.059,
+     0.194
+    ],
+    "AI": [
+     0.048,
+     0.186
+    ]
+   },
+   "scan": 0.536,
+   "phone": 0.513,
+   "by fine detail, a measure the matching does not use": 0.462
+  },
+  "match": {
+   "all": {
+    "AI softer than human": 0.489,
+    "human, softest tenth and median": [
+     0.043,
+     0.138
+    ],
+    "AI": [
+     0.04,
+     0.138
+    ]
+   },
+   "scan": 0.476,
+   "phone": 0.501,
+   "by fine detail, a measure the matching does not use": 0.458,
+   "pairs": {
+    "pairs of the same kind": 0.998,
+    "share of pairs in which the real line was softened": 0.501,
+    "AI line softer than its partner, by the measure used": 0.507,
+    "by fine detail": 0.464
+   }
+  }
+ },
+ "arms": {
+  "control": {
+   "readers": 4,
+   "rules": {
+    "cured": true,
+    "price": false,
+    "door": false
+   },
+   "numbers, 90% range over people": {
+    "human flagged at 1 px": [
+     0.025,
+     0.007,
+     0.054
+    ],
+    "human flagged at 2 px": [
+     0.0,
+     0.0,
+     0.028
+    ],
+    "AI caught, mean of 0 to 1 px": [
+     0.428,
+     0.352,
+     0.508
+    ],
+    "less than today": [
+     0.132,
+     -0.009,
+     0.21
+    ],
+    "AI caught sharp": [
+     0.495,
+     0.412,
+     0.566
+    ],
+    "sharp, less than today": [
+     -0.158,
+     -0.288,
+     -0.07
+    ],
+    "lost at 1 px against sharp": [
+     0.214,
+     0.174,
+     0.249
+    ],
+    "lost when out of focus": [
+     0.284,
+     0.239,
+     0.319
+    ],
+    "lost when made small and large again": [
+     0.468,
+     0.392,
+     0.515
+    ]
+   },
+   "each seed passes": [
+    [
+     "cured"
+    ],
+    [
+     "cured"
+    ],
+    [
+     "cured"
+    ],
+    [
+     "cured"
+    ]
+   ],
+   "as sent by chat": {
+    "human scan 0.0 px": 0.042,
+    "human scan 0.4 px": 0.027,
+    "human scan 0.7 px": 0.066,
+    "human scan 1.0 px": 0.025,
+    "human scan 2.0 px": 0.0,
+    "human scan 1 disc px": 0.024,
+    "human scan 1 small px": 0.0,
+    "human phone 0.0 px": 0.022,
+    "human phone 0.4 px": 0.032,
+    "human phone 0.7 px": 0.038,
+    "human phone 1.0 px": 0.026,
+    "human phone 2.0 px": 0.0,
+    "human phone 1 disc px": 0.014,
+    "human phone 1 small px": 0.002,
+    "human all 0.0 px": 0.032,
+    "human all 0.4 px": 0.029,
+    "human all 0.7 px": 0.053,
+    "human all 1.0 px": 0.025,
+    "human all 2.0 px": 0.0,
+    "human all 1 disc px": 0.019,
+    "human all 1 small px": 0.001,
+    "copy all 0.0 px": 0.255,
+    "copy all 0.4 px": 0.255,
+    "copy all 0.7 px": 0.217,
+    "copy all 1.0 px": 0.116,
+    "copy all 2.0 px": 0.0,
+    "copy all 1 disc px": 0.054,
+    "copy all 1 small px": 0.001,
+    "pasted all 0.0 px": 0.735,
+    "pasted all 0.4 px": 0.753,
+    "pasted all 0.7 px": 0.651,
+    "pasted all 1.0 px": 0.446,
+    "pasted all 2.0 px": 0.188,
+    "pasted all 1 disc px": 0.367,
+    "pasted all 1 small px": 0.054
+   },
+   "raw": {
+    "human scan 0.0 px": 0.078,
+    "human scan 0.4 px": 0.087,
+    "human scan 0.7 px": 0.088,
+    "human scan 1.0 px": 0.054,
+    "human scan 2.0 px": 0.0,
+    "human phone 0.0 px": 0.024,
+    "human phone 0.4 px": 0.033,
+    "human phone 0.7 px": 0.053,
+    "human phone 1.0 px": 0.037,
+    "human phone 2.0 px": 0.0,
+    "human all 0.0 px": 0.051,
+    "human all 0.4 px": 0.061,
+    "human all 0.7 px": 0.072,
+    "human all 1.0 px": 0.046,
+    "human all 2.0 px": 0.0,
+    "copy all 0.0 px": 0.384,
+    "copy all 0.4 px": 0.397,
+    "copy all 0.7 px": 0.366,
+    "copy all 1.0 px": 0.2,
+    "copy all 2.0 px": 0.002,
+    "pasted all 0.0 px": 0.733,
+    "pasted all 0.4 px": 0.734,
+    "pasted all 0.7 px": 0.694,
+    "pasted all 1.0 px": 0.483,
+    "pasted all 2.0 px": 0.164
+   },
+   "jpeg 75": {
+    "human scan 0.0 px": 0.054,
+    "human scan 0.4 px": 0.06,
+    "human scan 0.7 px": 0.06,
+    "human scan 1.0 px": 0.045,
+    "human scan 2.0 px": 0.0,
+    "human phone 0.0 px": 0.038,
+    "human phone 0.4 px": 0.028,
+    "human phone 0.7 px": 0.044,
+    "human phone 1.0 px": 0.023,
+    "human phone 2.0 px": 0.0,
+    "human all 0.0 px": 0.046,
+    "human all 0.4 px": 0.044,
+    "human all 0.7 px": 0.052,
+    "human all 1.0 px": 0.035,
+    "human all 2.0 px": 0.0,
+    "copy all 0.0 px": 0.359,
+    "copy all 0.4 px": 0.361,
+    "copy all 0.7 px": 0.33,
+    "copy all 1.0 px": 0.171,
+    "copy all 2.0 px": 0.0,
+    "pasted all 0.0 px": 0.744,
+    "pasted all 0.4 px": 0.733,
+    "pasted all 0.7 px": 0.703,
+    "pasted all 1.0 px": 0.503,
+    "pasted all 2.0 px": 0.141
+   },
+   "limit from a mix of blurs, as sent by chat (only reported)": {
+    "human scan 0.0 px": 0.031,
+    "human scan 0.4 px": 0.027,
+    "human scan 0.7 px": 0.051,
+    "human scan 1.0 px": 0.02,
+    "human scan 2.0 px": 0.0,
+    "human scan 1 disc px": 0.02,
+    "human scan 1 small px": 0.0,
+    "human phone 0.0 px": 0.015,
+    "human phone 0.4 px": 0.029,
+    "human phone 0.7 px": 0.033,
+    "human phone 1.0 px": 0.022,
+    "human phone 2.0 px": 0.0,
+    "human phone 1 disc px": 0.006,
+    "human phone 1 small px": 0.002,
+    "human all 0.0 px": 0.024,
+    "human all 0.4 px": 0.028,
+    "human all 0.7 px": 0.043,
+    "human all 1.0 px": 0.021,
+    "human all 2.0 px": 0.0,
+    "human all 1 disc px": 0.013,
+    "human all 1 small px": 0.001,
+    "copy all 0.0 px": 0.241,
+    "copy all 0.4 px": 0.232,
+    "copy all 0.7 px": 0.204,
+    "copy all 1.0 px": 0.103,
+    "copy all 2.0 px": 0.0,
+    "copy all 1 disc px": 0.046,
+    "copy all 1 small px": 0.001,
+    "pasted all 0.0 px": 0.699,
+    "pasted all 0.4 px": 0.735,
+    "pasted all 0.7 px": 0.617,
+    "pasted all 1.0 px": 0.418,
+    "pasted all 2.0 px": 0.17,
+    "pasted all 1 disc px": 0.333,
+    "pasted all 1 small px": 0.045
+   }
+  },
+  "today": {
+   "readers": 4,
+   "rules": {
+    "cured": false,
+    "price": true,
+    "door": true
+   },
+   "numbers, 90% range over people": {
+    "human flagged at 1 px": [
+     0.502,
+     0.37,
+     0.583
+    ],
+    "human flagged at 2 px": [
+     0.9,
+     0.784,
+     0.97
+    ],
+    "AI caught, mean of 0 to 1 px": [
+     0.56,
+     0.448,
+     0.62
+    ],
+    "less than today": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "AI caught sharp": [
+     0.337,
+     0.227,
+     0.401
+    ],
+    "sharp, less than today": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "lost at 1 px against sharp": [
+     -0.474,
+     -0.506,
+     -0.432
+    ],
+    "lost when out of focus": [
+     -0.461,
+     -0.499,
+     -0.416
+    ],
+    "lost when made small and large again": [
+     -0.277,
+     -0.325,
+     -0.229
+    ]
+   },
+   "each seed passes": [
+    [
+     "price",
+     "door"
+    ],
+    [
+     "price",
+     "door"
+    ],
+    [
+     "price",
+     "door"
+    ],
+    [
+     "price",
+     "door"
+    ]
+   ],
+   "as sent by chat": {
+    "human scan 0.0 px": 0.039,
+    "human scan 0.4 px": 0.05,
+    "human scan 0.7 px": 0.268,
+    "human scan 1.0 px": 0.561,
+    "human scan 2.0 px": 0.942,
+    "human scan 1 disc px": 0.611,
+    "human scan 1 small px": 0.539,
+    "human phone 0.0 px": 0.089,
+    "human phone 0.4 px": 0.136,
+    "human phone 0.7 px": 0.256,
+    "human phone 1.0 px": 0.436,
+    "human phone 2.0 px": 0.875,
+    "human phone 1 disc px": 0.514,
+    "human phone 1 small px": 0.498,
+    "human all 0.0 px": 0.064,
+    "human all 0.4 px": 0.091,
+    "human all 0.7 px": 0.263,
+    "human all 1.0 px": 0.502,
+    "human all 2.0 px": 0.9,
+    "human all 1 disc px": 0.564,
+    "human all 1 small px": 0.518,
+    "copy all 0.0 px": 0.182,
+    "copy all 0.4 px": 0.267,
+    "copy all 0.7 px": 0.479,
+    "copy all 1.0 px": 0.687,
+    "copy all 2.0 px": 0.971,
+    "copy all 1 disc px": 0.663,
+    "copy all 1 small px": 0.513,
+    "pasted all 0.0 px": 0.492,
+    "pasted all 0.4 px": 0.653,
+    "pasted all 0.7 px": 0.787,
+    "pasted all 1.0 px": 0.934,
+    "pasted all 2.0 px": 1.0,
+    "pasted all 1 disc px": 0.932,
+    "pasted all 1 small px": 0.714
+   },
+   "raw": {
+    "human scan 0.0 px": 0.015,
+    "human scan 0.4 px": 0.077,
+    "human scan 0.7 px": 0.388,
+    "human scan 1.0 px": 0.794,
+    "human scan 2.0 px": 1.0,
+    "human phone 0.0 px": 0.082,
+    "human phone 0.4 px": 0.183,
+    "human phone 0.7 px": 0.36,
+    "human phone 1.0 px": 0.656,
+    "human phone 2.0 px": 1.0,
+    "human all 0.0 px": 0.047,
+    "human all 0.4 px": 0.129,
+    "human all 0.7 px": 0.375,
+    "human all 1.0 px": 0.731,
+    "human all 2.0 px": 1.0,
+    "copy all 0.0 px": 0.241,
+    "copy all 0.4 px": 0.376,
+    "copy all 0.7 px": 0.656,
+    "copy all 1.0 px": 0.834,
+    "copy all 2.0 px": 1.0,
+    "pasted all 0.0 px": 0.557,
+    "pasted all 0.4 px": 0.741,
+    "pasted all 0.7 px": 0.915,
+    "pasted all 1.0 px": 0.983,
+    "pasted all 2.0 px": 1.0
+   },
+   "jpeg 75": {
+    "human scan 0.0 px": 0.014,
+    "human scan 0.4 px": 0.069,
+    "human scan 0.7 px": 0.391,
+    "human scan 1.0 px": 0.795,
+    "human scan 2.0 px": 1.0,
+    "human phone 0.0 px": 0.115,
+    "human phone 0.4 px": 0.182,
+    "human phone 0.7 px": 0.342,
+    "human phone 1.0 px": 0.696,
+    "human phone 2.0 px": 1.0,
+    "human all 0.0 px": 0.063,
+    "human all 0.4 px": 0.124,
+    "human all 0.7 px": 0.368,
+    "human all 1.0 px": 0.75,
+    "human all 2.0 px": 1.0,
+    "copy all 0.0 px": 0.252,
+    "copy all 0.4 px": 0.419,
+    "copy all 0.7 px": 0.683,
+    "copy all 1.0 px": 0.845,
+    "copy all 2.0 px": 0.995,
+    "pasted all 0.0 px": 0.594,
+    "pasted all 0.4 px": 0.768,
+    "pasted all 0.7 px": 0.926,
+    "pasted all 1.0 px": 0.99,
+    "pasted all 2.0 px": 1.0
+   },
+   "limit from a mix of blurs, as sent by chat (only reported)": {
+    "human scan 0.0 px": 0.004,
+    "human scan 0.4 px": 0.012,
+    "human scan 0.7 px": 0.073,
+    "human scan 1.0 px": 0.189,
+    "human scan 2.0 px": 0.769,
+    "human scan 1 disc px": 0.214,
+    "human scan 1 small px": 0.246,
+    "human phone 0.0 px": 0.017,
+    "human phone 0.4 px": 0.035,
+    "human phone 0.7 px": 0.056,
+    "human phone 1.0 px": 0.115,
+    "human phone 2.0 px": 0.614,
+    "human phone 1 disc px": 0.151,
+    "human phone 1 small px": 0.163,
+    "human all 0.0 px": 0.01,
+    "human all 0.4 px": 0.023,
+    "human all 0.7 px": 0.065,
+    "human all 1.0 px": 0.154,
+    "human all 2.0 px": 0.671,
+    "human all 1 disc px": 0.184,
+    "human all 1 small px": 0.205,
+    "copy all 0.0 px": 0.039,
+    "copy all 0.4 px": 0.067,
+    "copy all 0.7 px": 0.165,
+    "copy all 1.0 px": 0.282,
+    "copy all 2.0 px": 0.834,
+    "copy all 1 disc px": 0.292,
+    "copy all 1 small px": 0.226,
+    "pasted all 0.0 px": 0.169,
+    "pasted all 0.4 px": 0.275,
+    "pasted all 0.7 px": 0.448,
+    "pasted all 1.0 px": 0.569,
+    "pasted all 2.0 px": 0.866,
+    "pasted all 1 disc px": 0.601,
+    "pasted all 1 small px": 0.372
+   }
+  },
+  "few pages": {
+   "readers": 4,
+   "rules": {
+    "cured": false,
+    "price": false,
+    "door": true
+   },
+   "numbers, 90% range over people": {
+    "human flagged at 1 px": [
+     0.375,
+     0.25,
+     0.475
+    ],
+    "human flagged at 2 px": [
+     0.85,
+     0.695,
+     0.947
+    ],
+    "AI caught, mean of 0 to 1 px": [
+     0.46,
+     0.357,
+     0.543
+    ],
+    "less than today": [
+     0.1,
+     0.034,
+     0.151
+    ],
+    "AI caught sharp": [
+     0.283,
+     0.195,
+     0.355
+    ],
+    "sharp, less than today": [
+     0.054,
+     0.0,
+     0.096
+    ],
+    "lost at 1 px against sharp": [
+     -0.403,
+     -0.438,
+     -0.339
+    ],
+    "lost when out of focus": [
+     -0.407,
+     -0.443,
+     -0.356
+    ],
+    "lost when made small and large again": [
+     -0.301,
+     -0.349,
+     -0.255
+    ]
+   },
+   "each seed passes": [
+    [
+     "price",
+     "door"
+    ],
+    [
+     "door"
+    ],
+    [
+     "door"
+    ],
+    [
+     "door"
+    ]
+   ],
+   "as sent by chat": {
+    "human scan 0.0 px": 0.043,
+    "human scan 0.4 px": 0.039,
+    "human scan 0.7 px": 0.141,
+    "human scan 1.0 px": 0.393,
+    "human scan 2.0 px": 0.923,
+    "human scan 1 disc px": 0.467,
+    "human scan 1 small px": 0.522,
+    "human phone 0.0 px": 0.077,
+    "human phone 0.4 px": 0.105,
+    "human phone 0.7 px": 0.204,
+    "human phone 1.0 px": 0.356,
+    "human phone 2.0 px": 0.807,
+    "human phone 1 disc px": 0.373,
+    "human phone 1 small px": 0.459,
+    "human all 0.0 px": 0.059,
+    "human all 0.4 px": 0.071,
+    "human all 0.7 px": 0.17,
+    "human all 1.0 px": 0.375,
+    "human all 2.0 px": 0.85,
+    "human all 1 disc px": 0.422,
+    "human all 1 small px": 0.491,
+    "copy all 0.0 px": 0.114,
+    "copy all 0.4 px": 0.16,
+    "copy all 0.7 px": 0.298,
+    "copy all 1.0 px": 0.503,
+    "copy all 2.0 px": 0.955,
+    "copy all 1 disc px": 0.503,
+    "copy all 1 small px": 0.471,
+    "pasted all 0.0 px": 0.452,
+    "pasted all 0.4 px": 0.585,
+    "pasted all 0.7 px": 0.7,
+    "pasted all 1.0 px": 0.869,
+    "pasted all 2.0 px": 0.982,
+    "pasted all 1 disc px": 0.878,
+    "pasted all 1 small px": 0.697
+   },
+   "raw": {
+    "human scan 0.0 px": 0.016,
+    "human scan 0.4 px": 0.062,
+    "human scan 0.7 px": 0.233,
+    "human scan 1.0 px": 0.567,
+    "human scan 2.0 px": 0.958,
+    "human phone 0.0 px": 0.053,
+    "human phone 0.4 px": 0.111,
+    "human phone 0.7 px": 0.249,
+    "human phone 1.0 px": 0.443,
+    "human phone 2.0 px": 0.989,
+    "human all 0.0 px": 0.034,
+    "human all 0.4 px": 0.086,
+    "human all 0.7 px": 0.24,
+    "human all 1.0 px": 0.51,
+    "human all 2.0 px": 0.975,
+    "copy all 0.0 px": 0.2,
+    "copy all 0.4 px": 0.262,
+    "copy all 0.7 px": 0.45,
+    "copy all 1.0 px": 0.66,
+    "copy all 2.0 px": 0.991,
+    "pasted all 0.0 px": 0.486,
+    "pasted all 0.4 px": 0.628,
+    "pasted all 0.7 px": 0.813,
+    "pasted all 1.0 px": 0.94,
+    "pasted all 2.0 px": 1.0
+   },
+   "jpeg 75": {
+    "human scan 0.0 px": 0.024,
+    "human scan 0.4 px": 0.068,
+    "human scan 0.7 px": 0.274,
+    "human scan 1.0 px": 0.605,
+    "human scan 2.0 px": 0.972,
+    "human phone 0.0 px": 0.092,
+    "human phone 0.4 px": 0.125,
+    "human phone 0.7 px": 0.279,
+    "human phone 1.0 px": 0.552,
+    "human phone 2.0 px": 0.989,
+    "human all 0.0 px": 0.057,
+    "human all 0.4 px": 0.095,
+    "human all 0.7 px": 0.277,
+    "human all 1.0 px": 0.581,
+    "human all 2.0 px": 0.982,
+    "copy all 0.0 px": 0.222,
+    "copy all 0.4 px": 0.315,
+    "copy all 0.7 px": 0.51,
+    "copy all 1.0 px": 0.702,
+    "copy all 2.0 px": 0.993,
+    "pasted all 0.0 px": 0.558,
+    "pasted all 0.4 px": 0.694,
+    "pasted all 0.7 px": 0.864,
+    "pasted all 1.0 px": 0.953,
+    "pasted all 2.0 px": 1.0
+   },
+   "limit from a mix of blurs, as sent by chat (only reported)": {
+    "human scan 0.0 px": 0.013,
+    "human scan 0.4 px": 0.019,
+    "human scan 0.7 px": 0.059,
+    "human scan 1.0 px": 0.153,
+    "human scan 2.0 px": 0.75,
+    "human scan 1 disc px": 0.194,
+    "human scan 1 small px": 0.368,
+    "human phone 0.0 px": 0.027,
+    "human phone 0.4 px": 0.039,
+    "human phone 0.7 px": 0.072,
+    "human phone 1.0 px": 0.139,
+    "human phone 2.0 px": 0.625,
+    "human phone 1 disc px": 0.183,
+    "human phone 1 small px": 0.244,
+    "human all 0.0 px": 0.02,
+    "human all 0.4 px": 0.029,
+    "human all 0.7 px": 0.065,
+    "human all 1.0 px": 0.146,
+    "human all 2.0 px": 0.671,
+    "human all 1 disc px": 0.188,
+    "human all 1 small px": 0.306,
+    "copy all 0.0 px": 0.047,
+    "copy all 0.4 px": 0.058,
+    "copy all 0.7 px": 0.127,
+    "copy all 1.0 px": 0.222,
+    "copy all 2.0 px": 0.818,
+    "copy all 1 disc px": 0.251,
+    "copy all 1 small px": 0.3,
+    "pasted all 0.0 px": 0.22,
+    "pasted all 0.4 px": 0.328,
+    "pasted all 0.7 px": 0.454,
+    "pasted all 1.0 px": 0.591,
+    "pasted all 2.0 px": 0.92,
+    "pasted all 1 disc px": 0.599,
+    "pasted all 1 small px": 0.498
+   }
+  },
+  "stronger loss": {
+   "readers": 4,
+   "rules": {
+    "cured": false,
+    "price": true,
+    "door": true
+   },
+   "numbers, 90% range over people": {
+    "human flagged at 1 px": [
+     0.472,
+     0.352,
+     0.581
+    ],
+    "human flagged at 2 px": [
+     0.9,
+     0.79,
+     0.973
+    ],
+    "AI caught, mean of 0 to 1 px": [
+     0.573,
+     0.477,
+     0.633
+    ],
+    "less than today": [
+     -0.013,
+     -0.041,
+     0.008
+    ],
+    "AI caught sharp": [
+     0.352,
+     0.259,
+     0.421
+    ],
+    "sharp, less than today": [
+     -0.015,
+     -0.047,
+     0.005
+    ],
+    "lost at 1 px against sharp": [
+     -0.461,
+     -0.49,
+     -0.417
+    ],
+    "lost when out of focus": [
+     -0.443,
+     -0.476,
+     -0.401
+    ],
+    "lost when made small and large again": [
+     -0.242,
+     -0.282,
+     -0.193
+    ]
+   },
+   "each seed passes": [
+    [
+     "price",
+     "door"
+    ],
+    [
+     "price",
+     "door"
+    ],
+    [
+     "price",
+     "door"
+    ],
+    [
+     "price",
+     "door"
+    ]
+   ],
+   "as sent by chat": {
+    "human scan 0.0 px": 0.046,
+    "human scan 0.4 px": 0.054,
+    "human scan 0.7 px": 0.268,
+    "human scan 1.0 px": 0.533,
+    "human scan 2.0 px": 0.923,
+    "human scan 1 disc px": 0.585,
+    "human scan 1 small px": 0.492,
+    "human phone 0.0 px": 0.087,
+    "human phone 0.4 px": 0.13,
+    "human phone 0.7 px": 0.248,
+    "human phone 1.0 px": 0.405,
+    "human phone 2.0 px": 0.886,
+    "human phone 1 disc px": 0.446,
+    "human phone 1 small px": 0.417,
+    "human all 0.0 px": 0.066,
+    "human all 0.4 px": 0.091,
+    "human all 0.7 px": 0.259,
+    "human all 1.0 px": 0.472,
+    "human all 2.0 px": 0.9,
+    "human all 1 disc px": 0.519,
+    "human all 1 small px": 0.455,
+    "copy all 0.0 px": 0.18,
+    "copy all 0.4 px": 0.271,
+    "copy all 0.7 px": 0.479,
+    "copy all 1.0 px": 0.679,
+    "copy all 2.0 px": 0.968,
+    "copy all 1 disc px": 0.657,
+    "copy all 1 small px": 0.479,
+    "pasted all 0.0 px": 0.524,
+    "pasted all 0.4 px": 0.689,
+    "pasted all 0.7 px": 0.813,
+    "pasted all 1.0 px": 0.947,
+    "pasted all 2.0 px": 1.0,
+    "pasted all 1 disc px": 0.934,
+    "pasted all 1 small px": 0.709
+   },
+   "raw": {
+    "human scan 0.0 px": 0.02,
+    "human scan 0.4 px": 0.092,
+    "human scan 0.7 px": 0.472,
+    "human scan 1.0 px": 0.815,
+    "human scan 2.0 px": 1.0,
+    "human phone 0.0 px": 0.079,
+    "human phone 0.4 px": 0.198,
+    "human phone 0.7 px": 0.384,
+    "human phone 1.0 px": 0.648,
+    "human phone 2.0 px": 1.0,
+    "human all 0.0 px": 0.049,
+    "human all 0.4 px": 0.144,
+    "human all 0.7 px": 0.431,
+    "human all 1.0 px": 0.738,
+    "human all 2.0 px": 1.0,
+    "copy all 0.0 px": 0.259,
+    "copy all 0.4 px": 0.41,
+    "copy all 0.7 px": 0.685,
+    "copy all 1.0 px": 0.853,
+    "copy all 2.0 px": 1.0,
+    "pasted all 0.0 px": 0.605,
+    "pasted all 0.4 px": 0.781,
+    "pasted all 0.7 px": 0.938,
+    "pasted all 1.0 px": 0.99,
+    "pasted all 2.0 px": 1.0
+   },
+   "jpeg 75": {
+    "human scan 0.0 px": 0.016,
+    "human scan 0.4 px": 0.075,
+    "human scan 0.7 px": 0.454,
+    "human scan 1.0 px": 0.817,
+    "human scan 2.0 px": 1.0,
+    "human phone 0.0 px": 0.131,
+    "human phone 0.4 px": 0.193,
+    "human phone 0.7 px": 0.358,
+    "human phone 1.0 px": 0.681,
+    "human phone 2.0 px": 1.0,
+    "human all 0.0 px": 0.072,
+    "human all 0.4 px": 0.132,
+    "human all 0.7 px": 0.409,
+    "human all 1.0 px": 0.755,
+    "human all 2.0 px": 1.0,
+    "copy all 0.0 px": 0.263,
+    "copy all 0.4 px": 0.439,
+    "copy all 0.7 px": 0.705,
+    "copy all 1.0 px": 0.848,
+    "copy all 2.0 px": 0.998,
+    "pasted all 0.0 px": 0.62,
+    "pasted all 0.4 px": 0.789,
+    "pasted all 0.7 px": 0.943,
+    "pasted all 1.0 px": 0.997,
+    "pasted all 2.0 px": 1.0
+   },
+   "limit from a mix of blurs, as sent by chat (only reported)": {
+    "human scan 0.0 px": 0.007,
+    "human scan 0.4 px": 0.012,
+    "human scan 0.7 px": 0.069,
+    "human scan 1.0 px": 0.174,
+    "human scan 2.0 px": 0.731,
+    "human scan 1 disc px": 0.223,
+    "human scan 1 small px": 0.207,
+    "human phone 0.0 px": 0.014,
+    "human phone 0.4 px": 0.028,
+    "human phone 0.7 px": 0.053,
+    "human phone 1.0 px": 0.109,
+    "human phone 2.0 px": 0.602,
+    "human phone 1 disc px": 0.135,
+    "human phone 1 small px": 0.126,
+    "human all 0.0 px": 0.01,
+    "human all 0.4 px": 0.02,
+    "human all 0.7 px": 0.061,
+    "human all 1.0 px": 0.144,
+    "human all 2.0 px": 0.65,
+    "human all 1 disc px": 0.181,
+    "human all 1 small px": 0.167,
+    "copy all 0.0 px": 0.049,
+    "copy all 0.4 px": 0.078,
+    "copy all 0.7 px": 0.178,
+    "copy all 1.0 px": 0.289,
+    "copy all 2.0 px": 0.811,
+    "copy all 1 disc px": 0.29,
+    "copy all 1 small px": 0.207,
+    "pasted all 0.0 px": 0.21,
+    "pasted all 0.4 px": 0.333,
+    "pasted all 0.7 px": 0.482,
+    "pasted all 1.0 px": 0.594,
+    "pasted all 2.0 px": 0.893,
+    "pasted all 1 disc px": 0.616,
+    "pasted all 1 small px": 0.37
+   }
+  },
+  "real": {
+   "readers": 4,
+   "rules": {
+    "cured": true,
+    "price": false,
+    "door": false
+   },
+   "numbers, 90% range over people": {
+    "human flagged at 1 px": [
+     0.01,
+     0.002,
+     0.028
+    ],
+    "human flagged at 2 px": [
+     0.064,
+     0.016,
+     0.167
+    ],
+    "AI caught, mean of 0 to 1 px": [
+     0.38,
+     0.326,
+     0.451
+    ],
+    "less than today": [
+     0.18,
+     0.051,
+     0.248
+    ],
+    "AI caught sharp": [
+     0.474,
+     0.416,
+     0.541
+    ],
+    "sharp, less than today": [
+     -0.137,
+     -0.267,
+     -0.068
+    ],
+    "lost at 1 px against sharp": [
+     0.234,
+     0.197,
+     0.269
+    ],
+    "lost when out of focus": [
+     0.301,
+     0.268,
+     0.335
+    ],
+    "lost when made small and large again": [
+     0.329,
+     0.294,
+     0.362
+    ]
+   },
+   "each seed passes": [
+    [
+     "cured"
+    ],
+    [
+     "cured"
+    ],
+    [
+     "cured"
+    ],
+    [
+     "cured"
+    ]
+   ],
+   "as sent by chat": {
+    "human scan 0.0 px": 0.038,
+    "human scan 0.4 px": 0.024,
+    "human scan 0.7 px": 0.036,
+    "human scan 1.0 px": 0.013,
+    "human scan 2.0 px": 0.058,
+    "human scan 1 disc px": 0.009,
+    "human scan 1 small px": 0.03,
+    "human phone 0.0 px": 0.052,
+    "human phone 0.4 px": 0.042,
+    "human phone 0.7 px": 0.033,
+    "human phone 1.0 px": 0.007,
+    "human phone 2.0 px": 0.068,
+    "human phone 1 disc px": 0.02,
+    "human phone 1 small px": 0.043,
+    "human all 0.0 px": 0.045,
+    "human all 0.4 px": 0.033,
+    "human all 0.7 px": 0.035,
+    "human all 1.0 px": 0.01,
+    "human all 2.0 px": 0.064,
+    "human all 1 disc px": 0.014,
+    "human all 1 small px": 0.037,
+    "copy all 0.0 px": 0.186,
+    "copy all 0.4 px": 0.148,
+    "copy all 0.7 px": 0.135,
+    "copy all 1.0 px": 0.103,
+    "copy all 2.0 px": 0.147,
+    "copy all 1 disc px": 0.073,
+    "copy all 1 small px": 0.072,
+    "pasted all 0.0 px": 0.762,
+    "pasted all 0.4 px": 0.749,
+    "pasted all 0.7 px": 0.583,
+    "pasted all 1.0 px": 0.378,
+    "pasted all 2.0 px": 0.33,
+    "pasted all 1 disc px": 0.273,
+    "pasted all 1 small px": 0.217
+   },
+   "raw": {
+    "human scan 0.0 px": 0.065,
+    "human scan 0.4 px": 0.039,
+    "human scan 0.7 px": 0.017,
+    "human scan 1.0 px": 0.001,
+    "human scan 2.0 px": 0.083,
+    "human phone 0.0 px": 0.024,
+    "human phone 0.4 px": 0.007,
+    "human phone 0.7 px": 0.007,
+    "human phone 1.0 px": 0.013,
+    "human phone 2.0 px": 0.0,
+    "human all 0.0 px": 0.045,
+    "human all 0.4 px": 0.023,
+    "human all 0.7 px": 0.012,
+    "human all 1.0 px": 0.007,
+    "human all 2.0 px": 0.038,
+    "copy all 0.0 px": 0.217,
+    "copy all 0.4 px": 0.151,
+    "copy all 0.7 px": 0.087,
+    "copy all 1.0 px": 0.073,
+    "copy all 2.0 px": 0.062,
+    "pasted all 0.0 px": 0.71,
+    "pasted all 0.4 px": 0.63,
+    "pasted all 0.7 px": 0.478,
+    "pasted all 1.0 px": 0.301,
+    "pasted all 2.0 px": 0.195
+   },
+   "jpeg 75": {
+    "human scan 0.0 px": 0.06,
+    "human scan 0.4 px": 0.019,
+    "human scan 0.7 px": 0.023,
+    "human scan 1.0 px": 0.001,
+    "human scan 2.0 px": 0.097,
+    "human phone 0.0 px": 0.029,
+    "human phone 0.4 px": 0.012,
+    "human phone 0.7 px": 0.017,
+    "human phone 1.0 px": 0.013,
+    "human phone 2.0 px": 0.0,
+    "human all 0.0 px": 0.045,
+    "human all 0.4 px": 0.015,
+    "human all 0.7 px": 0.02,
+    "human all 1.0 px": 0.007,
+    "human all 2.0 px": 0.043,
+    "copy all 0.0 px": 0.21,
+    "copy all 0.4 px": 0.156,
+    "copy all 0.7 px": 0.094,
+    "copy all 1.0 px": 0.071,
+    "copy all 2.0 px": 0.094,
+    "pasted all 0.0 px": 0.734,
+    "pasted all 0.4 px": 0.664,
+    "pasted all 0.7 px": 0.53,
+    "pasted all 1.0 px": 0.351,
+    "pasted all 2.0 px": 0.227
+   },
+   "limit from a mix of blurs, as sent by chat (only reported)": {
+    "human scan 0.0 px": 0.034,
+    "human scan 0.4 px": 0.012,
+    "human scan 0.7 px": 0.03,
+    "human scan 1.0 px": 0.008,
+    "human scan 2.0 px": 0.038,
+    "human scan 1 disc px": 0.007,
+    "human scan 1 small px": 0.026,
+    "human phone 0.0 px": 0.032,
+    "human phone 0.4 px": 0.016,
+    "human phone 0.7 px": 0.024,
+    "human phone 1.0 px": 0.004,
+    "human phone 2.0 px": 0.057,
+    "human phone 1 disc px": 0.012,
+    "human phone 1 small px": 0.039,
+    "human all 0.0 px": 0.033,
+    "human all 0.4 px": 0.014,
+    "human all 0.7 px": 0.027,
+    "human all 1.0 px": 0.006,
+    "human all 2.0 px": 0.05,
+    "human all 1 disc px": 0.009,
+    "human all 1 small px": 0.033,
+    "copy all 0.0 px": 0.156,
+    "copy all 0.4 px": 0.124,
+    "copy all 0.7 px": 0.117,
+    "copy all 1.0 px": 0.082,
+    "copy all 2.0 px": 0.126,
+    "copy all 1 disc px": 0.06,
+    "copy all 1 small px": 0.055,
+    "pasted all 0.0 px": 0.728,
+    "pasted all 0.4 px": 0.705,
+    "pasted all 0.7 px": 0.539,
+    "pasted all 1.0 px": 0.335,
+    "pasted all 2.0 px": 0.304,
+    "pasted all 1 disc px": 0.231,
+    "pasted all 1 small px": 0.175
+   }
+  },
+  "both": {
+   "readers": 4,
+   "rules": {
+    "cured": false,
+    "price": false,
+    "door": true
+   },
+   "numbers, 90% range over people": {
+    "human flagged at 1 px": [
+     0.222,
+     0.123,
+     0.355
+    ],
+    "human flagged at 2 px": [
+     0.707,
+     0.475,
+     0.868
+    ],
+    "AI caught, mean of 0 to 1 px": [
+     0.447,
+     0.355,
+     0.542
+    ],
+    "less than today": [
+     0.113,
+     0.002,
+     0.177
+    ],
+    "AI caught sharp": [
+     0.3,
+     0.225,
+     0.386
+    ],
+    "sharp, less than today": [
+     0.037,
+     -0.067,
+     0.088
+    ],
+    "lost at 1 px against sharp": [
+     -0.308,
+     -0.348,
+     -0.247
+    ],
+    "lost when out of focus": [
+     -0.296,
+     -0.343,
+     -0.229
+    ],
+    "lost when made small and large again": [
+     -0.313,
+     -0.351,
+     -0.238
+    ]
+   },
+   "each seed passes": [
+    [
+     "door"
+    ],
+    [
+     "door"
+    ],
+    [
+     "door"
+    ],
+    [
+     "door"
+    ]
+   ],
+   "as sent by chat": {
+    "human scan 0.0 px": 0.041,
+    "human scan 0.4 px": 0.042,
+    "human scan 0.7 px": 0.122,
+    "human scan 1.0 px": 0.23,
+    "human scan 2.0 px": 0.731,
+    "human scan 1 disc px": 0.245,
+    "human scan 1 small px": 0.415,
+    "human phone 0.0 px": 0.067,
+    "human phone 0.4 px": 0.06,
+    "human phone 0.7 px": 0.116,
+    "human phone 1.0 px": 0.214,
+    "human phone 2.0 px": 0.693,
+    "human phone 1 disc px": 0.252,
+    "human phone 1 small px": 0.434,
+    "human all 0.0 px": 0.053,
+    "human all 0.4 px": 0.051,
+    "human all 0.7 px": 0.119,
+    "human all 1.0 px": 0.222,
+    "human all 2.0 px": 0.707,
+    "human all 1 disc px": 0.248,
+    "human all 1 small px": 0.424,
+    "copy all 0.0 px": 0.106,
+    "copy all 0.4 px": 0.139,
+    "copy all 0.7 px": 0.247,
+    "copy all 1.0 px": 0.406,
+    "copy all 2.0 px": 0.797,
+    "copy all 1 disc px": 0.384,
+    "copy all 1 small px": 0.502,
+    "pasted all 0.0 px": 0.494,
+    "pasted all 0.4 px": 0.636,
+    "pasted all 0.7 px": 0.735,
+    "pasted all 1.0 px": 0.809,
+    "pasted all 2.0 px": 0.964,
+    "pasted all 1 disc px": 0.806,
+    "pasted all 1 small px": 0.724
+   },
+   "raw": {
+    "human scan 0.0 px": 0.018,
+    "human scan 0.4 px": 0.051,
+    "human scan 0.7 px": 0.138,
+    "human scan 1.0 px": 0.494,
+    "human scan 2.0 px": 0.861,
+    "human phone 0.0 px": 0.075,
+    "human phone 0.4 px": 0.108,
+    "human phone 0.7 px": 0.207,
+    "human phone 1.0 px": 0.388,
+    "human phone 2.0 px": 0.909,
+    "human all 0.0 px": 0.046,
+    "human all 0.4 px": 0.079,
+    "human all 0.7 px": 0.17,
+    "human all 1.0 px": 0.445,
+    "human all 2.0 px": 0.887,
+    "copy all 0.0 px": 0.16,
+    "copy all 0.4 px": 0.252,
+    "copy all 0.7 px": 0.414,
+    "copy all 1.0 px": 0.626,
+    "copy all 2.0 px": 0.926,
+    "pasted all 0.0 px": 0.549,
+    "pasted all 0.4 px": 0.705,
+    "pasted all 0.7 px": 0.858,
+    "pasted all 1.0 px": 0.941,
+    "pasted all 2.0 px": 1.0
+   },
+   "jpeg 75": {
+    "human scan 0.0 px": 0.028,
+    "human scan 0.4 px": 0.058,
+    "human scan 0.7 px": 0.199,
+    "human scan 1.0 px": 0.511,
+    "human scan 2.0 px": 0.944,
+    "human phone 0.0 px": 0.102,
+    "human phone 0.4 px": 0.121,
+    "human phone 0.7 px": 0.251,
+    "human phone 1.0 px": 0.443,
+    "human phone 2.0 px": 0.935,
+    "human all 0.0 px": 0.064,
+    "human all 0.4 px": 0.088,
+    "human all 0.7 px": 0.223,
+    "human all 1.0 px": 0.48,
+    "human all 2.0 px": 0.939,
+    "copy all 0.0 px": 0.193,
+    "copy all 0.4 px": 0.315,
+    "copy all 0.7 px": 0.485,
+    "copy all 1.0 px": 0.656,
+    "copy all 2.0 px": 0.943,
+    "pasted all 0.0 px": 0.636,
+    "pasted all 0.4 px": 0.776,
+    "pasted all 0.7 px": 0.896,
+    "pasted all 1.0 px": 0.951,
+    "pasted all 2.0 px": 1.0
+   },
+   "limit from a mix of blurs, as sent by chat (only reported)": {
+    "human scan 0.0 px": 0.004,
+    "human scan 0.4 px": 0.004,
+    "human scan 0.7 px": 0.029,
+    "human scan 1.0 px": 0.051,
+    "human scan 2.0 px": 0.404,
+    "human scan 1 disc px": 0.047,
+    "human scan 1 small px": 0.167,
+    "human phone 0.0 px": 0.01,
+    "human phone 0.4 px": 0.026,
+    "human phone 0.7 px": 0.035,
+    "human phone 1.0 px": 0.068,
+    "human phone 2.0 px": 0.352,
+    "human phone 1 disc px": 0.101,
+    "human phone 1 small px": 0.151,
+    "human all 0.0 px": 0.007,
+    "human all 0.4 px": 0.015,
+    "human all 0.7 px": 0.032,
+    "human all 1.0 px": 0.059,
+    "human all 2.0 px": 0.371,
+    "human all 1 disc px": 0.073,
+    "human all 1 small px": 0.159,
+    "copy all 0.0 px": 0.034,
+    "copy all 0.4 px": 0.049,
+    "copy all 0.7 px": 0.111,
+    "copy all 1.0 px": 0.179,
+    "copy all 2.0 px": 0.568,
+    "copy all 1 disc px": 0.148,
+    "copy all 1 small px": 0.219,
+    "pasted all 0.0 px": 0.294,
+    "pasted all 0.4 px": 0.402,
+    "pasted all 0.7 px": 0.511,
+    "pasted all 1.0 px": 0.505,
+    "pasted all 2.0 px": 0.607,
+    "pasted all 1 disc px": 0.491,
+    "pasted all 1 small px": 0.412
+   }
+  },
+  "match": {
+   "readers": 4,
+   "rules": {
+    "cured": false,
+    "price": false,
+    "door": true
+   },
+   "numbers, 90% range over people": {
+    "human flagged at 1 px": [
+     0.202,
+     0.141,
+     0.294
+    ],
+    "human flagged at 2 px": [
+     0.557,
+     0.387,
+     0.719
+    ],
+    "AI caught, mean of 0 to 1 px": [
+     0.485,
+     0.428,
+     0.553
+    ],
+    "less than today": [
+     0.075,
+     -0.041,
+     0.124
+    ],
+    "AI caught sharp": [
+     0.342,
+     0.288,
+     0.408
+    ],
+    "sharp, less than today": [
+     -0.006,
+     -0.118,
+     0.041
+    ],
+    "lost at 1 px against sharp": [
+     -0.279,
+     -0.313,
+     -0.247
+    ],
+    "lost when out of focus": [
+     -0.244,
+     -0.283,
+     -0.205
+    ],
+    "lost when made small and large again": [
+     -0.172,
+     -0.216,
+     -0.121
+    ]
+   },
+   "each seed passes": [
+    [
+     "door"
+    ],
+    [
+     "door"
+    ],
+    [
+     "door"
+    ],
+    [
+     "price",
+     "door"
+    ]
+   ],
+   "as sent by chat": {
+    "human scan 0.0 px": 0.042,
+    "human scan 0.4 px": 0.065,
+    "human scan 0.7 px": 0.155,
+    "human scan 1.0 px": 0.24,
+    "human scan 2.0 px": 0.577,
+    "human scan 1 disc px": 0.25,
+    "human scan 1 small px": 0.303,
+    "human phone 0.0 px": 0.066,
+    "human phone 0.4 px": 0.098,
+    "human phone 0.7 px": 0.145,
+    "human phone 1.0 px": 0.161,
+    "human phone 2.0 px": 0.545,
+    "human phone 1 disc px": 0.2,
+    "human phone 1 small px": 0.231,
+    "human all 0.0 px": 0.053,
+    "human all 0.4 px": 0.081,
+    "human all 0.7 px": 0.15,
+    "human all 1.0 px": 0.202,
+    "human all 2.0 px": 0.557,
+    "human all 1 disc px": 0.226,
+    "human all 1 small px": 0.267,
+    "copy all 0.0 px": 0.13,
+    "copy all 0.4 px": 0.161,
+    "copy all 0.7 px": 0.271,
+    "copy all 1.0 px": 0.367,
+    "copy all 2.0 px": 0.634,
+    "copy all 1 disc px": 0.316,
+    "copy all 1 small px": 0.311,
+    "pasted all 0.0 px": 0.555,
+    "pasted all 0.4 px": 0.713,
+    "pasted all 0.7 px": 0.809,
+    "pasted all 1.0 px": 0.876,
+    "pasted all 2.0 px": 0.946,
+    "pasted all 1 disc px": 0.856,
+    "pasted all 1 small px": 0.718
+   },
+   "raw": {
+    "human scan 0.0 px": 0.033,
+    "human scan 0.4 px": 0.087,
+    "human scan 0.7 px": 0.202,
+    "human scan 1.0 px": 0.455,
+    "human scan 2.0 px": 0.736,
+    "human phone 0.0 px": 0.083,
+    "human phone 0.4 px": 0.13,
+    "human phone 0.7 px": 0.214,
+    "human phone 1.0 px": 0.337,
+    "human phone 2.0 px": 0.784,
+    "human all 0.0 px": 0.057,
+    "human all 0.4 px": 0.108,
+    "human all 0.7 px": 0.208,
+    "human all 1.0 px": 0.401,
+    "human all 2.0 px": 0.763,
+    "copy all 0.0 px": 0.184,
+    "copy all 0.4 px": 0.267,
+    "copy all 0.7 px": 0.438,
+    "copy all 1.0 px": 0.586,
+    "copy all 2.0 px": 0.789,
+    "pasted all 0.0 px": 0.607,
+    "pasted all 0.4 px": 0.736,
+    "pasted all 0.7 px": 0.89,
+    "pasted all 1.0 px": 0.956,
+    "pasted all 2.0 px": 0.992
+   },
+   "jpeg 75": {
+    "human scan 0.0 px": 0.034,
+    "human scan 0.4 px": 0.082,
+    "human scan 0.7 px": 0.205,
+    "human scan 1.0 px": 0.463,
+    "human scan 2.0 px": 0.875,
+    "human phone 0.0 px": 0.11,
+    "human phone 0.4 px": 0.134,
+    "human phone 0.7 px": 0.227,
+    "human phone 1.0 px": 0.341,
+    "human phone 2.0 px": 0.728,
+    "human all 0.0 px": 0.071,
+    "human all 0.4 px": 0.108,
+    "human all 0.7 px": 0.215,
+    "human all 1.0 px": 0.407,
+    "human all 2.0 px": 0.793,
+    "copy all 0.0 px": 0.18,
+    "copy all 0.4 px": 0.287,
+    "copy all 0.7 px": 0.442,
+    "copy all 1.0 px": 0.562,
+    "copy all 2.0 px": 0.837,
+    "pasted all 0.0 px": 0.602,
+    "pasted all 0.4 px": 0.751,
+    "pasted all 0.7 px": 0.891,
+    "pasted all 1.0 px": 0.945,
+    "pasted all 2.0 px": 1.0
+   },
+   "limit from a mix of blurs, as sent by chat (only reported)": {
+    "human scan 0.0 px": 0.008,
+    "human scan 0.4 px": 0.009,
+    "human scan 0.7 px": 0.035,
+    "human scan 1.0 px": 0.082,
+    "human scan 2.0 px": 0.231,
+    "human scan 1 disc px": 0.089,
+    "human scan 1 small px": 0.1,
+    "human phone 0.0 px": 0.017,
+    "human phone 0.4 px": 0.028,
+    "human phone 0.7 px": 0.051,
+    "human phone 1.0 px": 0.058,
+    "human phone 2.0 px": 0.307,
+    "human phone 1 disc px": 0.085,
+    "human phone 1 small px": 0.091,
+    "human all 0.0 px": 0.012,
+    "human all 0.4 px": 0.018,
+    "human all 0.7 px": 0.042,
+    "human all 1.0 px": 0.071,
+    "human all 2.0 px": 0.279,
+    "human all 1 disc px": 0.087,
+    "human all 1 small px": 0.095,
+    "copy all 0.0 px": 0.052,
+    "copy all 0.4 px": 0.07,
+    "copy all 0.7 px": 0.126,
+    "copy all 1.0 px": 0.181,
+    "copy all 2.0 px": 0.439,
+    "copy all 1 disc px": 0.131,
+    "copy all 1 small px": 0.125,
+    "pasted all 0.0 px": 0.381,
+    "pasted all 0.4 px": 0.533,
+    "pasted all 0.7 px": 0.652,
+    "pasted all 1.0 px": 0.693,
+    "pasted all 2.0 px": 0.741,
+    "pasted all 1 disc px": 0.658,
+    "pasted all 1 small px": 0.486
+   }
+  },
+  "today without pasted": {
+   "readers": 4,
+   "rules": {
+    "cured": false,
+    "price": true,
+    "door": true
+   },
+   "numbers, 90% range over people": {
+    "human flagged at 1 px": [
+     0.555,
+     0.317,
+     0.689
+    ],
+    "human flagged at 2 px": [
+     0.936,
+     0.806,
+     0.986
+    ],
+    "AI caught, mean of 0 to 1 px": [
+     0.321,
+     0.191,
+     0.404
+    ],
+    "less than today": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "AI caught sharp": [
+     0.142,
+     0.071,
+     0.197
+    ],
+    "sharp, less than today": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "lost at 1 px against sharp": [
+     -0.45,
+     -0.522,
+     -0.321
+    ],
+    "lost when out of focus": [
+     -0.461,
+     -0.537,
+     -0.345
+    ],
+    "lost when made small and large again": [
+     -0.379,
+     -0.455,
+     -0.291
+    ]
+   },
+   "each seed passes": [
+    [
+     "price",
+     "door"
+    ],
+    [
+     "price",
+     "door"
+    ],
+    [
+     "price",
+     "door"
+    ],
+    [
+     "price",
+     "door"
+    ]
+   ],
+   "as sent by chat": {
+    "human scan 0.0 px": 0.045,
+    "human scan 0.4 px": 0.059,
+    "human scan 0.7 px": 0.291,
+    "human scan 1.0 px": 0.615,
+    "human scan 2.0 px": 1.0,
+    "human scan 1 disc px": 0.654,
+    "human scan 1 small px": 0.561,
+    "human phone 0.0 px": 0.087,
+    "human phone 0.4 px": 0.127,
+    "human phone 0.7 px": 0.268,
+    "human phone 1.0 px": 0.489,
+    "human phone 2.0 px": 0.898,
+    "human phone 1 disc px": 0.546,
+    "human phone 1 small px": 0.51,
+    "human all 0.0 px": 0.065,
+    "human all 0.4 px": 0.092,
+    "human all 0.7 px": 0.28,
+    "human all 1.0 px": 0.555,
+    "human all 2.0 px": 0.936,
+    "human all 1 disc px": 0.602,
+    "human all 1 small px": 0.536,
+    "copy all 0.0 px": 0.255,
+    "copy all 0.4 px": 0.342,
+    "copy all 0.7 px": 0.541,
+    "copy all 1.0 px": 0.717,
+    "copy all 2.0 px": 0.987,
+    "copy all 1 disc px": 0.685,
+    "copy all 1 small px": 0.547,
+    "pasted all 0.0 px": 0.03,
+    "pasted all 0.4 px": 0.047,
+    "pasted all 0.7 px": 0.173,
+    "pasted all 1.0 px": 0.467,
+    "pasted all 2.0 px": 0.955,
+    "pasted all 1 disc px": 0.522,
+    "pasted all 1 small px": 0.496
+   },
+   "raw": {
+    "human scan 0.0 px": 0.003,
+    "human scan 0.4 px": 0.034,
+    "human scan 0.7 px": 0.398,
+    "human scan 1.0 px": 0.835,
+    "human scan 2.0 px": 1.0,
+    "human phone 0.0 px": 0.072,
+    "human phone 0.4 px": 0.159,
+    "human phone 0.7 px": 0.341,
+    "human phone 1.0 px": 0.703,
+    "human phone 2.0 px": 1.0,
+    "human all 0.0 px": 0.037,
+    "human all 0.4 px": 0.094,
+    "human all 0.7 px": 0.371,
+    "human all 1.0 px": 0.775,
+    "human all 2.0 px": 1.0,
+    "copy all 0.0 px": 0.332,
+    "copy all 0.4 px": 0.458,
+    "copy all 0.7 px": 0.698,
+    "copy all 1.0 px": 0.855,
+    "copy all 2.0 px": 1.0,
+    "pasted all 0.0 px": 0.03,
+    "pasted all 0.4 px": 0.06,
+    "pasted all 0.7 px": 0.269,
+    "pasted all 1.0 px": 0.665,
+    "pasted all 2.0 px": 1.0
+   },
+   "jpeg 75": {
+    "human scan 0.0 px": 0.003,
+    "human scan 0.4 px": 0.016,
+    "human scan 0.7 px": 0.306,
+    "human scan 1.0 px": 0.817,
+    "human scan 2.0 px": 1.0,
+    "human phone 0.0 px": 0.073,
+    "human phone 0.4 px": 0.129,
+    "human phone 0.7 px": 0.304,
+    "human phone 1.0 px": 0.666,
+    "human phone 2.0 px": 1.0,
+    "human all 0.0 px": 0.037,
+    "human all 0.4 px": 0.071,
+    "human all 0.7 px": 0.305,
+    "human all 1.0 px": 0.748,
+    "human all 2.0 px": 1.0,
+    "copy all 0.0 px": 0.32,
+    "copy all 0.4 px": 0.428,
+    "copy all 0.7 px": 0.683,
+    "copy all 1.0 px": 0.842,
+    "copy all 2.0 px": 1.0,
+    "pasted all 0.0 px": 0.028,
+    "pasted all 0.4 px": 0.051,
+    "pasted all 0.7 px": 0.193,
+    "pasted all 1.0 px": 0.587,
+    "pasted all 2.0 px": 1.0
+   },
+   "limit from a mix of blurs, as sent by chat (only reported)": {
+    "human scan 0.0 px": 0.005,
+    "human scan 0.4 px": 0.015,
+    "human scan 0.7 px": 0.059,
+    "human scan 1.0 px": 0.164,
+    "human scan 2.0 px": 0.808,
+    "human scan 1 disc px": 0.176,
+    "human scan 1 small px": 0.226,
+    "human phone 0.0 px": 0.015,
+    "human phone 0.4 px": 0.015,
+    "human phone 0.7 px": 0.041,
+    "human phone 1.0 px": 0.126,
+    "human phone 2.0 px": 0.636,
+    "human phone 1 disc px": 0.121,
+    "human phone 1 small px": 0.143,
+    "human all 0.0 px": 0.01,
+    "human all 0.4 px": 0.015,
+    "human all 0.7 px": 0.051,
+    "human all 1.0 px": 0.146,
+    "human all 2.0 px": 0.7,
+    "human all 1 disc px": 0.15,
+    "human all 1 small px": 0.184,
+    "copy all 0.0 px": 0.061,
+    "copy all 0.4 px": 0.108,
+    "copy all 0.7 px": 0.206,
+    "copy all 1.0 px": 0.329,
+    "copy all 2.0 px": 0.839,
+    "copy all 1 disc px": 0.315,
+    "copy all 1 small px": 0.217,
+    "pasted all 0.0 px": 0.0,
+    "pasted all 0.4 px": 0.003,
+    "pasted all 0.7 px": 0.027,
+    "pasted all 1.0 px": 0.092,
+    "pasted all 2.0 px": 0.509,
+    "pasted all 1 disc px": 0.116,
+    "pasted all 1 small px": 0.161
+   }
+  },
+  "real without pasted": {
+   "readers": 4,
+   "rules": {
+    "cured": false,
+    "price": false,
+    "door": true
+   },
+   "numbers, 90% range over people": {
+    "human flagged at 1 px": [
+     0.052,
+     0.031,
+     0.102
+    ],
+    "human flagged at 2 px": [
+     0.243,
+     0.136,
+     0.404
+    ],
+    "AI caught, mean of 0 to 1 px": [
+     0.142,
+     0.115,
+     0.183
+    ],
+    "less than today": [
+     0.18,
+     0.051,
+     0.252
+    ],
+    "AI caught sharp": [
+     0.171,
+     0.142,
+     0.212
+    ],
+    "sharp, less than today": [
+     -0.028,
+     -0.101,
+     0.018
+    ],
+    "lost at 1 px against sharp": [
+     0.049,
+     0.026,
+     0.068
+    ],
+    "lost when out of focus": [
+     0.071,
+     0.051,
+     0.091
+    ],
+    "lost when made small and large again": [
+     0.056,
+     0.017,
+     0.076
+    ]
+   },
+   "each seed passes": [
+    [
+     "door"
+    ],
+    [
+     "door"
+    ],
+    [
+     "door"
+    ],
+    [
+     "door"
+    ]
+   ],
+   "as sent by chat": {
+    "human scan 0.0 px": 0.038,
+    "human scan 0.4 px": 0.034,
+    "human scan 0.7 px": 0.048,
+    "human scan 1.0 px": 0.058,
+    "human scan 2.0 px": 0.212,
+    "human scan 1 disc px": 0.058,
+    "human scan 1 small px": 0.075,
+    "human phone 0.0 px": 0.06,
+    "human phone 0.4 px": 0.05,
+    "human phone 0.7 px": 0.049,
+    "human phone 1.0 px": 0.046,
+    "human phone 2.0 px": 0.261,
+    "human phone 1 disc px": 0.081,
+    "human phone 1 small px": 0.103,
+    "human all 0.0 px": 0.049,
+    "human all 0.4 px": 0.041,
+    "human all 0.7 px": 0.049,
+    "human all 1.0 px": 0.052,
+    "human all 2.0 px": 0.243,
+    "human all 1 disc px": 0.069,
+    "human all 1 small px": 0.089,
+    "copy all 0.0 px": 0.329,
+    "copy all 0.4 px": 0.263,
+    "copy all 0.7 px": 0.26,
+    "copy all 1.0 px": 0.233,
+    "copy all 2.0 px": 0.342,
+    "copy all 1 disc px": 0.19,
+    "copy all 1 small px": 0.195,
+    "pasted all 0.0 px": 0.012,
+    "pasted all 0.4 px": 0.007,
+    "pasted all 0.7 px": 0.017,
+    "pasted all 1.0 px": 0.012,
+    "pasted all 2.0 px": 0.125,
+    "pasted all 1 disc px": 0.009,
+    "pasted all 1 small px": 0.035
+   },
+   "raw": {
+    "human scan 0.0 px": 0.039,
+    "human scan 0.4 px": 0.024,
+    "human scan 0.7 px": 0.017,
+    "human scan 1.0 px": 0.041,
+    "human scan 2.0 px": 0.167,
+    "human phone 0.0 px": 0.034,
+    "human phone 0.4 px": 0.024,
+    "human phone 0.7 px": 0.043,
+    "human phone 1.0 px": 0.044,
+    "human phone 2.0 px": 0.205,
+    "human all 0.0 px": 0.037,
+    "human all 0.4 px": 0.024,
+    "human all 0.7 px": 0.029,
+    "human all 1.0 px": 0.042,
+    "human all 2.0 px": 0.188,
+    "copy all 0.0 px": 0.444,
+    "copy all 0.4 px": 0.346,
+    "copy all 0.7 px": 0.233,
+    "copy all 1.0 px": 0.217,
+    "copy all 2.0 px": 0.299,
+    "pasted all 0.0 px": 0.026,
+    "pasted all 0.4 px": 0.005,
+    "pasted all 0.7 px": 0.006,
+    "pasted all 1.0 px": 0.01,
+    "pasted all 2.0 px": 0.078
+   },
+   "jpeg 75": {
+    "human scan 0.0 px": 0.034,
+    "human scan 0.4 px": 0.013,
+    "human scan 0.7 px": 0.019,
+    "human scan 1.0 px": 0.048,
+    "human scan 2.0 px": 0.236,
+    "human phone 0.0 px": 0.033,
+    "human phone 0.4 px": 0.031,
+    "human phone 0.7 px": 0.062,
+    "human phone 1.0 px": 0.067,
+    "human phone 2.0 px": 0.293,
+    "human all 0.0 px": 0.033,
+    "human all 0.4 px": 0.021,
+    "human all 0.7 px": 0.04,
+    "human all 1.0 px": 0.057,
+    "human all 2.0 px": 0.268,
+    "copy all 0.0 px": 0.46,
+    "copy all 0.4 px": 0.363,
+    "copy all 0.7 px": 0.259,
+    "copy all 1.0 px": 0.25,
+    "copy all 2.0 px": 0.362,
+    "pasted all 0.0 px": 0.022,
+    "pasted all 0.4 px": 0.009,
+    "pasted all 0.7 px": 0.007,
+    "pasted all 1.0 px": 0.014,
+    "pasted all 2.0 px": 0.07
+   },
+   "limit from a mix of blurs, as sent by chat (only reported)": {
+    "human scan 0.0 px": 0.033,
+    "human scan 0.4 px": 0.022,
+    "human scan 0.7 px": 0.029,
+    "human scan 1.0 px": 0.048,
+    "human scan 2.0 px": 0.173,
+    "human scan 1 disc px": 0.045,
+    "human scan 1 small px": 0.039,
+    "human phone 0.0 px": 0.042,
+    "human phone 0.4 px": 0.028,
+    "human phone 0.7 px": 0.033,
+    "human phone 1.0 px": 0.027,
+    "human phone 2.0 px": 0.227,
+    "human phone 1 disc px": 0.038,
+    "human phone 1 small px": 0.068,
+    "human all 0.0 px": 0.037,
+    "human all 0.4 px": 0.025,
+    "human all 0.7 px": 0.031,
+    "human all 1.0 px": 0.038,
+    "human all 2.0 px": 0.207,
+    "human all 1 disc px": 0.042,
+    "human all 1 small px": 0.053,
+    "copy all 0.0 px": 0.274,
+    "copy all 0.4 px": 0.227,
+    "copy all 0.7 px": 0.211,
+    "copy all 1.0 px": 0.187,
+    "copy all 2.0 px": 0.274,
+    "copy all 1 disc px": 0.148,
+    "copy all 1 small px": 0.142,
+    "pasted all 0.0 px": 0.008,
+    "pasted all 0.4 px": 0.004,
+    "pasted all 0.7 px": 0.008,
+    "pasted all 1.0 px": 0.002,
+    "pasted all 2.0 px": 0.125,
+    "pasted all 1 disc px": 0.001,
+    "pasted all 1 small px": 0.016
+   }
+  },
+  "both without pasted": {
+   "readers": 4,
+   "rules": {
+    "cured": false,
+    "price": false,
+    "door": true
+   },
+   "numbers, 90% range over people": {
+    "human flagged at 1 px": [
+     0.298,
+     0.217,
+     0.395
+    ],
+    "human flagged at 2 px": [
+     0.807,
+     0.68,
+     0.93
+    ],
+    "AI caught, mean of 0 to 1 px": [
+     0.21,
+     0.161,
+     0.262
+    ],
+    "less than today": [
+     0.112,
+     0.015,
+     0.166
+    ],
+    "AI caught sharp": [
+     0.111,
+     0.081,
+     0.148
+    ],
+    "sharp, less than today": [
+     0.031,
+     -0.022,
+     0.065
+    ],
+    "lost at 1 px against sharp": [
+     -0.261,
+     -0.314,
+     -0.204
+    ],
+    "lost when out of focus": [
+     -0.298,
+     -0.361,
+     -0.229
+    ],
+    "lost when made small and large again": [
+     -0.44,
+     -0.503,
+     -0.358
+    ]
+   },
+   "each seed passes": [
+    [
+     "door"
+    ],
+    [
+     "door"
+    ],
+    [
+     "door"
+    ],
+    [
+     "door"
+    ]
+   ],
+   "as sent by chat": {
+    "human scan 0.0 px": 0.038,
+    "human scan 0.4 px": 0.046,
+    "human scan 0.7 px": 0.113,
+    "human scan 1.0 px": 0.294,
+    "human scan 2.0 px": 0.846,
+    "human scan 1 disc px": 0.341,
+    "human scan 1 small px": 0.543,
+    "human phone 0.0 px": 0.075,
+    "human phone 0.4 px": 0.076,
+    "human phone 0.7 px": 0.172,
+    "human phone 1.0 px": 0.303,
+    "human phone 2.0 px": 0.784,
+    "human phone 1 disc px": 0.357,
+    "human phone 1 small px": 0.541,
+    "human all 0.0 px": 0.056,
+    "human all 0.4 px": 0.06,
+    "human all 0.7 px": 0.141,
+    "human all 1.0 px": 0.298,
+    "human all 2.0 px": 0.807,
+    "human all 1 disc px": 0.348,
+    "human all 1 small px": 0.542,
+    "copy all 0.0 px": 0.202,
+    "copy all 0.4 px": 0.236,
+    "copy all 0.7 px": 0.38,
+    "copy all 1.0 px": 0.553,
+    "copy all 2.0 px": 0.932,
+    "copy all 1 disc px": 0.559,
+    "copy all 1 small px": 0.653,
+    "pasted all 0.0 px": 0.021,
+    "pasted all 0.4 px": 0.02,
+    "pasted all 0.7 px": 0.076,
+    "pasted all 1.0 px": 0.192,
+    "pasted all 2.0 px": 0.723,
+    "pasted all 1 disc px": 0.26,
+    "pasted all 1 small px": 0.45
+   },
+   "raw": {
+    "human scan 0.0 px": 0.003,
+    "human scan 0.4 px": 0.031,
+    "human scan 0.7 px": 0.169,
+    "human scan 1.0 px": 0.592,
+    "human scan 2.0 px": 0.972,
+    "human phone 0.0 px": 0.083,
+    "human phone 0.4 px": 0.123,
+    "human phone 0.7 px": 0.254,
+    "human phone 1.0 px": 0.552,
+    "human phone 2.0 px": 0.989,
+    "human all 0.0 px": 0.042,
+    "human all 0.4 px": 0.076,
+    "human all 0.7 px": 0.209,
+    "human all 1.0 px": 0.574,
+    "human all 2.0 px": 0.981,
+    "copy all 0.0 px": 0.342,
+    "copy all 0.4 px": 0.421,
+    "copy all 0.7 px": 0.587,
+    "copy all 1.0 px": 0.769,
+    "copy all 2.0 px": 0.988,
+    "pasted all 0.0 px": 0.026,
+    "pasted all 0.4 px": 0.042,
+    "pasted all 0.7 px": 0.138,
+    "pasted all 1.0 px": 0.436,
+    "pasted all 2.0 px": 0.914
+   },
+   "jpeg 75": {
+    "human scan 0.0 px": 0.001,
+    "human scan 0.4 px": 0.019,
+    "human scan 0.7 px": 0.146,
+    "human scan 1.0 px": 0.536,
+    "human scan 2.0 px": 0.972,
+    "human phone 0.0 px": 0.069,
+    "human phone 0.4 px": 0.101,
+    "human phone 0.7 px": 0.234,
+    "human phone 1.0 px": 0.508,
+    "human phone 2.0 px": 0.957,
+    "human all 0.0 px": 0.035,
+    "human all 0.4 px": 0.059,
+    "human all 0.7 px": 0.187,
+    "human all 1.0 px": 0.523,
+    "human all 2.0 px": 0.963,
+    "copy all 0.0 px": 0.334,
+    "copy all 0.4 px": 0.396,
+    "copy all 0.7 px": 0.558,
+    "copy all 1.0 px": 0.731,
+    "copy all 2.0 px": 0.979,
+    "pasted all 0.0 px": 0.03,
+    "pasted all 0.4 px": 0.046,
+    "pasted all 0.7 px": 0.117,
+    "pasted all 1.0 px": 0.383,
+    "pasted all 2.0 px": 0.898
+   },
+   "limit from a mix of blurs, as sent by chat (only reported)": {
+    "human scan 0.0 px": 0.01,
+    "human scan 0.4 px": 0.019,
+    "human scan 0.7 px": 0.03,
+    "human scan 1.0 px": 0.079,
+    "human scan 2.0 px": 0.538,
+    "human scan 1 disc px": 0.103,
+    "human scan 1 small px": 0.252,
+    "human phone 0.0 px": 0.018,
+    "human phone 0.4 px": 0.019,
+    "human phone 0.7 px": 0.033,
+    "human phone 1.0 px": 0.082,
+    "human phone 2.0 px": 0.557,
+    "human phone 1 disc px": 0.113,
+    "human phone 1 small px": 0.269,
+    "human all 0.0 px": 0.014,
+    "human all 0.4 px": 0.019,
+    "human all 0.7 px": 0.032,
+    "human all 1.0 px": 0.08,
+    "human all 2.0 px": 0.55,
+    "human all 1 disc px": 0.108,
+    "human all 1 small px": 0.26,
+    "copy all 0.0 px": 0.081,
+    "copy all 0.4 px": 0.103,
+    "copy all 0.7 px": 0.178,
+    "copy all 1.0 px": 0.274,
+    "copy all 2.0 px": 0.718,
+    "copy all 1 disc px": 0.255,
+    "copy all 1 small px": 0.348,
+    "pasted all 0.0 px": 0.0,
+    "pasted all 0.4 px": 0.001,
+    "pasted all 0.7 px": 0.011,
+    "pasted all 1.0 px": 0.031,
+    "pasted all 2.0 px": 0.384,
+    "pasted all 1 disc px": 0.054,
+    "pasted all 1 small px": 0.19
+   }
+  },
+  "match without pasted": {
+   "readers": 4,
+   "rules": {
+    "cured": false,
+    "price": false,
+    "door": true
+   },
+   "numbers, 90% range over people": {
+    "human flagged at 1 px": [
+     0.189,
+     0.126,
+     0.276
+    ],
+    "human flagged at 2 px": [
+     0.657,
+     0.494,
+     0.787
+    ],
+    "AI caught, mean of 0 to 1 px": [
+     0.194,
+     0.156,
+     0.242
+    ],
+    "less than today": [
+     0.128,
+     0.022,
+     0.196
+    ],
+    "AI caught sharp": [
+     0.122,
+     0.096,
+     0.162
+    ],
+    "sharp, less than today": [
+     0.021,
+     -0.036,
+     0.06
+    ],
+    "lost at 1 px against sharp": [
+     -0.167,
+     -0.207,
+     -0.126
+    ],
+    "lost when out of focus": [
+     -0.185,
+     -0.231,
+     -0.133
+    ],
+    "lost when made small and large again": [
+     -0.174,
+     -0.228,
+     -0.111
+    ]
+   },
+   "each seed passes": [
+    [
+     "door"
+    ],
+    [
+     "door"
+    ],
+    [
+     "door"
+    ],
+    [
+     "door"
+    ]
+   ],
+   "as sent by chat": {
+    "human scan 0.0 px": 0.045,
+    "human scan 0.4 px": 0.049,
+    "human scan 0.7 px": 0.13,
+    "human scan 1.0 px": 0.196,
+    "human scan 2.0 px": 0.75,
+    "human scan 1 disc px": 0.217,
+    "human scan 1 small px": 0.274,
+    "human phone 0.0 px": 0.068,
+    "human phone 0.4 px": 0.07,
+    "human phone 0.7 px": 0.116,
+    "human phone 1.0 px": 0.181,
+    "human phone 2.0 px": 0.602,
+    "human phone 1 disc px": 0.204,
+    "human phone 1 small px": 0.252,
+    "human all 0.0 px": 0.056,
+    "human all 0.4 px": 0.059,
+    "human all 0.7 px": 0.124,
+    "human all 1.0 px": 0.189,
+    "human all 2.0 px": 0.657,
+    "human all 1 disc px": 0.211,
+    "human all 1 small px": 0.263,
+    "copy all 0.0 px": 0.232,
+    "copy all 0.4 px": 0.282,
+    "copy all 0.7 px": 0.384,
+    "copy all 1.0 px": 0.458,
+    "copy all 2.0 px": 0.842,
+    "copy all 1 disc px": 0.447,
+    "copy all 1 small px": 0.355,
+    "pasted all 0.0 px": 0.011,
+    "pasted all 0.4 px": 0.013,
+    "pasted all 0.7 px": 0.05,
+    "pasted all 1.0 px": 0.119,
+    "pasted all 2.0 px": 0.366,
+    "pasted all 1 disc px": 0.165,
+    "pasted all 1 small px": 0.236
+   },
+   "raw": {
+    "human scan 0.0 px": 0.039,
+    "human scan 0.4 px": 0.045,
+    "human scan 0.7 px": 0.106,
+    "human scan 1.0 px": 0.307,
+    "human scan 2.0 px": 0.722,
+    "human phone 0.0 px": 0.057,
+    "human phone 0.4 px": 0.066,
+    "human phone 0.7 px": 0.126,
+    "human phone 1.0 px": 0.279,
+    "human phone 2.0 px": 0.898,
+    "human all 0.0 px": 0.047,
+    "human all 0.4 px": 0.055,
+    "human all 0.7 px": 0.115,
+    "human all 1.0 px": 0.294,
+    "human all 2.0 px": 0.819,
+    "copy all 0.0 px": 0.357,
+    "copy all 0.4 px": 0.39,
+    "copy all 0.7 px": 0.477,
+    "copy all 1.0 px": 0.561,
+    "copy all 2.0 px": 0.859,
+    "pasted all 0.0 px": 0.012,
+    "pasted all 0.4 px": 0.018,
+    "pasted all 0.7 px": 0.053,
+    "pasted all 1.0 px": 0.165,
+    "pasted all 2.0 px": 0.445
+   },
+   "jpeg 75": {
+    "human scan 0.0 px": 0.037,
+    "human scan 0.4 px": 0.044,
+    "human scan 0.7 px": 0.09,
+    "human scan 1.0 px": 0.27,
+    "human scan 2.0 px": 0.819,
+    "human phone 0.0 px": 0.051,
+    "human phone 0.4 px": 0.066,
+    "human phone 0.7 px": 0.131,
+    "human phone 1.0 px": 0.267,
+    "human phone 2.0 px": 0.739,
+    "human all 0.0 px": 0.044,
+    "human all 0.4 px": 0.055,
+    "human all 0.7 px": 0.109,
+    "human all 1.0 px": 0.268,
+    "human all 2.0 px": 0.774,
+    "copy all 0.0 px": 0.346,
+    "copy all 0.4 px": 0.363,
+    "copy all 0.7 px": 0.446,
+    "copy all 1.0 px": 0.514,
+    "copy all 2.0 px": 0.826,
+    "pasted all 0.0 px": 0.009,
+    "pasted all 0.4 px": 0.018,
+    "pasted all 0.7 px": 0.042,
+    "pasted all 1.0 px": 0.138,
+    "pasted all 2.0 px": 0.492
+   },
+   "limit from a mix of blurs, as sent by chat (only reported)": {
+    "human scan 0.0 px": 0.014,
+    "human scan 0.4 px": 0.014,
+    "human scan 0.7 px": 0.032,
+    "human scan 1.0 px": 0.058,
+    "human scan 2.0 px": 0.442,
+    "human scan 1 disc px": 0.078,
+    "human scan 1 small px": 0.091,
+    "human phone 0.0 px": 0.018,
+    "human phone 0.4 px": 0.02,
+    "human phone 0.7 px": 0.041,
+    "human phone 1.0 px": 0.077,
+    "human phone 2.0 px": 0.364,
+    "human phone 1 disc px": 0.081,
+    "human phone 1 small px": 0.074,
+    "human all 0.0 px": 0.016,
+    "human all 0.4 px": 0.017,
+    "human all 0.7 px": 0.036,
+    "human all 1.0 px": 0.067,
+    "human all 2.0 px": 0.393,
+    "human all 1 disc px": 0.08,
+    "human all 1 small px": 0.083,
+    "copy all 0.0 px": 0.134,
+    "copy all 0.4 px": 0.147,
+    "copy all 0.7 px": 0.207,
+    "copy all 1.0 px": 0.264,
+    "copy all 2.0 px": 0.5,
+    "copy all 1 disc px": 0.224,
+    "copy all 1 small px": 0.144,
+    "pasted all 0.0 px": 0.002,
+    "pasted all 0.4 px": 0.001,
+    "pasted all 0.7 px": 0.011,
+    "pasted all 1.0 px": 0.015,
+    "pasted all 2.0 px": 0.196,
+    "pasted all 1 disc px": 0.035,
+    "pasted all 1 small px": 0.079
+   }
+  },
+  "both with V9's last stages trained": {
+   "readers": 1,
+   "rules": {
+    "cured": false,
+    "price": false,
+    "door": true
+   },
+   "numbers, 90% range over people": {
+    "human flagged at 1 px": [
+     0.204,
+     0.113,
+     0.316
+    ],
+    "human flagged at 2 px": [
+     0.714,
+     0.411,
+     0.833
+    ],
+    "AI caught, mean of 0 to 1 px": [
+     0.537,
+     0.468,
+     0.606
+    ],
+    "less than today": [
+     0.071,
+     -0.043,
+     0.134
+    ],
+    "AI caught sharp": [
+     0.439,
+     0.375,
+     0.507
+    ],
+    "sharp, less than today": [
+     -0.014,
+     -0.131,
+     0.051
+    ],
+    "lost at 1 px against sharp": [
+     -0.208,
+     -0.243,
+     -0.145
+    ],
+    "lost when out of focus": [
+     -0.19,
+     -0.243,
+     -0.121
+    ],
+    "lost when made small and large again": [
+     -0.244,
+     -0.279,
+     -0.149
+    ]
+   },
+   "each seed passes": [
+    [
+     "door"
+    ]
+   ],
+   "as sent by chat": {
+    "human scan 0.0 px": 0.052,
+    "human scan 0.4 px": 0.065,
+    "human scan 0.7 px": 0.133,
+    "human scan 1.0 px": 0.197,
+    "human scan 2.0 px": 0.692,
+    "human scan 1 disc px": 0.232,
+    "human scan 1 small px": 0.382,
+    "human phone 0.0 px": 0.056,
+    "human phone 0.4 px": 0.064,
+    "human phone 0.7 px": 0.14,
+    "human phone 1.0 px": 0.212,
+    "human phone 2.0 px": 0.727,
+    "human phone 1 disc px": 0.23,
+    "human phone 1 small px": 0.388,
+    "human all 0.0 px": 0.054,
+    "human all 0.4 px": 0.065,
+    "human all 0.7 px": 0.136,
+    "human all 1.0 px": 0.204,
+    "human all 2.0 px": 0.714,
+    "human all 1 disc px": 0.231,
+    "human all 1 small px": 0.385,
+    "copy all 0.0 px": 0.115,
+    "copy all 0.4 px": 0.149,
+    "copy all 0.7 px": 0.235,
+    "copy all 1.0 px": 0.375,
+    "copy all 2.0 px": 0.726,
+    "copy all 1 disc px": 0.332,
+    "copy all 1 small px": 0.485,
+    "pasted all 0.0 px": 0.762,
+    "pasted all 0.4 px": 0.836,
+    "pasted all 0.7 px": 0.907,
+    "pasted all 1.0 px": 0.92,
+    "pasted all 2.0 px": 1.0,
+    "pasted all 1 disc px": 0.925,
+    "pasted all 1 small px": 0.88
+   },
+   "raw": {
+    "human scan 0.0 px": 0.035,
+    "human scan 0.4 px": 0.065,
+    "human scan 0.7 px": 0.206,
+    "human scan 1.0 px": 0.472,
+    "human scan 2.0 px": 0.722,
+    "human phone 0.0 px": 0.084,
+    "human phone 0.4 px": 0.122,
+    "human phone 0.7 px": 0.237,
+    "human phone 1.0 px": 0.342,
+    "human phone 2.0 px": 0.909,
+    "human all 0.0 px": 0.059,
+    "human all 0.4 px": 0.093,
+    "human all 0.7 px": 0.221,
+    "human all 1.0 px": 0.412,
+    "human all 2.0 px": 0.825,
+    "copy all 0.0 px": 0.212,
+    "copy all 0.4 px": 0.287,
+    "copy all 0.7 px": 0.475,
+    "copy all 1.0 px": 0.613,
+    "copy all 2.0 px": 0.926,
+    "pasted all 0.0 px": 0.817,
+    "pasted all 0.4 px": 0.89,
+    "pasted all 0.7 px": 0.95,
+    "pasted all 1.0 px": 0.981,
+    "pasted all 2.0 px": 1.0
+   },
+   "jpeg 75": {
+    "human scan 0.0 px": 0.04,
+    "human scan 0.4 px": 0.06,
+    "human scan 0.7 px": 0.174,
+    "human scan 1.0 px": 0.42,
+    "human scan 2.0 px": 0.833,
+    "human phone 0.0 px": 0.099,
+    "human phone 0.4 px": 0.122,
+    "human phone 0.7 px": 0.221,
+    "human phone 1.0 px": 0.349,
+    "human phone 2.0 px": 0.913,
+    "human all 0.0 px": 0.069,
+    "human all 0.4 px": 0.09,
+    "human all 0.7 px": 0.196,
+    "human all 1.0 px": 0.388,
+    "human all 2.0 px": 0.878,
+    "copy all 0.0 px": 0.173,
+    "copy all 0.4 px": 0.274,
+    "copy all 0.7 px": 0.406,
+    "copy all 1.0 px": 0.582,
+    "copy all 2.0 px": 0.927,
+    "pasted all 0.0 px": 0.829,
+    "pasted all 0.4 px": 0.88,
+    "pasted all 0.7 px": 0.956,
+    "pasted all 1.0 px": 0.978,
+    "pasted all 2.0 px": 1.0
+   },
+   "limit from a mix of blurs, as sent by chat (only reported)": {
+    "human scan 0.0 px": 0.016,
+    "human scan 0.4 px": 0.005,
+    "human scan 0.7 px": 0.044,
+    "human scan 1.0 px": 0.066,
+    "human scan 2.0 px": 0.308,
+    "human scan 1 disc px": 0.065,
+    "human scan 1 small px": 0.179,
+    "human phone 0.0 px": 0.022,
+    "human phone 0.4 px": 0.047,
+    "human phone 0.7 px": 0.051,
+    "human phone 1.0 px": 0.08,
+    "human phone 2.0 px": 0.364,
+    "human phone 1 disc px": 0.111,
+    "human phone 1 small px": 0.14,
+    "human all 0.0 px": 0.019,
+    "human all 0.4 px": 0.025,
+    "human all 0.7 px": 0.047,
+    "human all 1.0 px": 0.073,
+    "human all 2.0 px": 0.343,
+    "human all 1 disc px": 0.087,
+    "human all 1 small px": 0.16,
+    "copy all 0.0 px": 0.037,
+    "copy all 0.4 px": 0.061,
+    "copy all 0.7 px": 0.102,
+    "copy all 1.0 px": 0.157,
+    "copy all 2.0 px": 0.505,
+    "copy all 1 disc px": 0.134,
+    "copy all 1 small px": 0.189,
+    "pasted all 0.0 px": 0.602,
+    "pasted all 0.4 px": 0.701,
+    "pasted all 0.7 px": 0.777,
+    "pasted all 1.0 px": 0.676,
+    "pasted all 2.0 px": 0.893,
+    "pasted all 1 disc px": 0.699,
+    "pasted all 1 small px": 0.585
+   }
+  },
+  "match with V9's last stages trained": {
+   "readers": 1,
+   "rules": {
+    "cured": false,
+    "price": true,
+    "door": true
+   },
+   "numbers, 90% range over people": {
+    "human flagged at 1 px": [
+     0.256,
+     0.156,
+     0.358
+    ],
+    "human flagged at 2 px": [
+     0.543,
+     0.395,
+     0.724
+    ],
+    "AI caught, mean of 0 to 1 px": [
+     0.559,
+     0.487,
+     0.613
+    ],
+    "less than today": [
+     0.049,
+     -0.069,
+     0.103
+    ],
+    "AI caught sharp": [
+     0.45,
+     0.384,
+     0.513
+    ],
+    "sharp, less than today": [
+     -0.025,
+     -0.14,
+     0.037
+    ],
+    "lost at 1 px against sharp": [
+     -0.22,
+     -0.252,
+     -0.173
+    ],
+    "lost when out of focus": [
+     -0.201,
+     -0.232,
+     -0.157
+    ],
+    "lost when made small and large again": [
+     -0.197,
+     -0.232,
+     -0.125
+    ]
+   },
+   "each seed passes": [
+    [
+     "price",
+     "door"
+    ]
+   ],
+   "as sent by chat": {
+    "human scan 0.0 px": 0.052,
+    "human scan 0.4 px": 0.081,
+    "human scan 0.7 px": 0.21,
+    "human scan 1.0 px": 0.263,
+    "human scan 2.0 px": 0.615,
+    "human scan 1 disc px": 0.283,
+    "human scan 1 small px": 0.333,
+    "human phone 0.0 px": 0.073,
+    "human phone 0.4 px": 0.123,
+    "human phone 0.7 px": 0.178,
+    "human phone 1.0 px": 0.248,
+    "human phone 2.0 px": 0.5,
+    "human phone 1 disc px": 0.246,
+    "human phone 1 small px": 0.248,
+    "human all 0.0 px": 0.062,
+    "human all 0.4 px": 0.101,
+    "human all 0.7 px": 0.195,
+    "human all 1.0 px": 0.256,
+    "human all 2.0 px": 0.543,
+    "human all 1 disc px": 0.265,
+    "human all 1 small px": 0.291,
+    "copy all 0.0 px": 0.131,
+    "copy all 0.4 px": 0.17,
+    "copy all 0.7 px": 0.246,
+    "copy all 1.0 px": 0.375,
+    "copy all 2.0 px": 0.663,
+    "copy all 1 disc px": 0.326,
+    "copy all 1 small px": 0.369,
+    "pasted all 0.0 px": 0.768,
+    "pasted all 0.4 px": 0.879,
+    "pasted all 0.7 px": 0.937,
+    "pasted all 1.0 px": 0.964,
+    "pasted all 2.0 px": 1.0,
+    "pasted all 1 disc px": 0.975,
+    "pasted all 1 small px": 0.925
+   },
+   "raw": {
+    "human scan 0.0 px": 0.055,
+    "human scan 0.4 px": 0.125,
+    "human scan 0.7 px": 0.32,
+    "human scan 1.0 px": 0.625,
+    "human scan 2.0 px": 0.722,
+    "human phone 0.0 px": 0.153,
+    "human phone 0.4 px": 0.201,
+    "human phone 0.7 px": 0.301,
+    "human phone 1.0 px": 0.497,
+    "human phone 2.0 px": 0.955,
+    "human all 0.0 px": 0.103,
+    "human all 0.4 px": 0.162,
+    "human all 0.7 px": 0.311,
+    "human all 1.0 px": 0.566,
+    "human all 2.0 px": 0.85,
+    "copy all 0.0 px": 0.24,
+    "copy all 0.4 px": 0.336,
+    "copy all 0.7 px": 0.53,
+    "copy all 1.0 px": 0.669,
+    "copy all 2.0 px": 0.917,
+    "pasted all 0.0 px": 0.866,
+    "pasted all 0.4 px": 0.924,
+    "pasted all 0.7 px": 0.986,
+    "pasted all 1.0 px": 0.991,
+    "pasted all 2.0 px": 1.0
+   },
+   "jpeg 75": {
+    "human scan 0.0 px": 0.06,
+    "human scan 0.4 px": 0.115,
+    "human scan 0.7 px": 0.277,
+    "human scan 1.0 px": 0.528,
+    "human scan 2.0 px": 0.833,
+    "human phone 0.0 px": 0.141,
+    "human phone 0.4 px": 0.165,
+    "human phone 0.7 px": 0.256,
+    "human phone 1.0 px": 0.443,
+    "human phone 2.0 px": 0.913,
+    "human all 0.0 px": 0.1,
+    "human all 0.4 px": 0.139,
+    "human all 0.7 px": 0.267,
+    "human all 1.0 px": 0.489,
+    "human all 2.0 px": 0.878,
+    "copy all 0.0 px": 0.19,
+    "copy all 0.4 px": 0.282,
+    "copy all 0.7 px": 0.461,
+    "copy all 1.0 px": 0.587,
+    "copy all 2.0 px": 0.899,
+    "pasted all 0.0 px": 0.796,
+    "pasted all 0.4 px": 0.901,
+    "pasted all 0.7 px": 0.97,
+    "pasted all 1.0 px": 0.994,
+    "pasted all 2.0 px": 1.0
+   },
+   "limit from a mix of blurs, as sent by chat (only reported)": {
+    "human scan 0.0 px": 0.016,
+    "human scan 0.4 px": 0.027,
+    "human scan 0.7 px": 0.061,
+    "human scan 1.0 px": 0.092,
+    "human scan 2.0 px": 0.385,
+    "human scan 1 disc px": 0.101,
+    "human scan 1 small px": 0.089,
+    "human phone 0.0 px": 0.011,
+    "human phone 0.4 px": 0.035,
+    "human phone 0.7 px": 0.051,
+    "human phone 1.0 px": 0.109,
+    "human phone 2.0 px": 0.136,
+    "human phone 1 disc px": 0.095,
+    "human phone 1 small px": 0.091,
+    "human all 0.0 px": 0.014,
+    "human all 0.4 px": 0.031,
+    "human all 0.7 px": 0.056,
+    "human all 1.0 px": 0.1,
+    "human all 2.0 px": 0.229,
+    "human all 1 disc px": 0.098,
+    "human all 1 small px": 0.09,
+    "copy all 0.0 px": 0.039,
+    "copy all 0.4 px": 0.085,
+    "copy all 0.7 px": 0.102,
+    "copy all 1.0 px": 0.163,
+    "copy all 2.0 px": 0.358,
+    "copy all 1 disc px": 0.125,
+    "copy all 1 small px": 0.093,
+    "pasted all 0.0 px": 0.605,
+    "pasted all 0.4 px": 0.743,
+    "pasted all 0.7 px": 0.837,
+    "pasted all 1.0 px": 0.818,
+    "pasted all 2.0 px": 0.893,
+    "pasted all 1 disc px": 0.849,
+    "pasted all 1 small px": 0.63
+   }
+  },
+  "real with V9's last stages trained": {
+   "readers": 1,
+   "rules": {
+    "cured": true,
+    "price": false,
+    "door": false
+   },
+   "numbers, 90% range over people": {
+    "human flagged at 1 px": [
+     0.007,
+     0.0,
+     0.024
+    ],
+    "human flagged at 2 px": [
+     0.0,
+     0.0,
+     0.05
+    ],
+    "AI caught, mean of 0 to 1 px": [
+     0.395,
+     0.338,
+     0.449
+    ],
+    "less than today": [
+     0.214,
+     0.074,
+     0.286
+    ],
+    "AI caught sharp": [
+     0.473,
+     0.412,
+     0.526
+    ],
+    "sharp, less than today": [
+     -0.049,
+     -0.182,
+     0.034
+    ],
+    "lost at 1 px against sharp": [
+     0.216,
+     0.175,
+     0.252
+    ],
+    "lost when out of focus": [
+     0.257,
+     0.212,
+     0.289
+    ],
+    "lost when made small and large again": [
+     0.316,
+     0.274,
+     0.353
+    ]
+   },
+   "each seed passes": [
+    [
+     "cured"
+    ]
+   ],
+   "as sent by chat": {
+    "human scan 0.0 px": 0.042,
+    "human scan 0.4 px": 0.027,
+    "human scan 0.7 px": 0.017,
+    "human scan 1.0 px": 0.007,
+    "human scan 2.0 px": 0.0,
+    "human scan 1 disc px": 0.007,
+    "human scan 1 small px": 0.024,
+    "human phone 0.0 px": 0.017,
+    "human phone 0.4 px": 0.012,
+    "human phone 0.7 px": 0.032,
+    "human phone 1.0 px": 0.007,
+    "human phone 2.0 px": 0.0,
+    "human phone 1 disc px": 0.008,
+    "human phone 1 small px": 0.041,
+    "human all 0.0 px": 0.03,
+    "human all 0.4 px": 0.02,
+    "human all 0.7 px": 0.024,
+    "human all 1.0 px": 0.007,
+    "human all 2.0 px": 0.0,
+    "human all 1 disc px": 0.008,
+    "human all 1 small px": 0.033,
+    "copy all 0.0 px": 0.129,
+    "copy all 0.4 px": 0.101,
+    "copy all 0.7 px": 0.094,
+    "copy all 1.0 px": 0.063,
+    "copy all 2.0 px": 0.105,
+    "copy all 1 disc px": 0.048,
+    "copy all 1 small px": 0.03,
+    "pasted all 0.0 px": 0.818,
+    "pasted all 0.4 px": 0.811,
+    "pasted all 0.7 px": 0.69,
+    "pasted all 1.0 px": 0.451,
+    "pasted all 2.0 px": 0.464,
+    "pasted all 1 disc px": 0.385,
+    "pasted all 1 small px": 0.285
+   },
+   "raw": {
+    "human scan 0.0 px": 0.035,
+    "human scan 0.4 px": 0.03,
+    "human scan 0.7 px": 0.015,
+    "human scan 1.0 px": 0.0,
+    "human scan 2.0 px": 0.0,
+    "human phone 0.0 px": 0.016,
+    "human phone 0.4 px": 0.0,
+    "human phone 0.7 px": 0.017,
+    "human phone 1.0 px": 0.007,
+    "human phone 2.0 px": 0.0,
+    "human all 0.0 px": 0.026,
+    "human all 0.4 px": 0.015,
+    "human all 0.7 px": 0.016,
+    "human all 1.0 px": 0.003,
+    "human all 2.0 px": 0.0,
+    "copy all 0.0 px": 0.152,
+    "copy all 0.4 px": 0.1,
+    "copy all 0.7 px": 0.057,
+    "copy all 1.0 px": 0.058,
+    "copy all 2.0 px": 0.074,
+    "pasted all 0.0 px": 0.783,
+    "pasted all 0.4 px": 0.743,
+    "pasted all 0.7 px": 0.644,
+    "pasted all 1.0 px": 0.465,
+    "pasted all 2.0 px": 0.438
+   },
+   "jpeg 75": {
+    "human scan 0.0 px": 0.055,
+    "human scan 0.4 px": 0.035,
+    "human scan 0.7 px": 0.021,
+    "human scan 1.0 px": 0.011,
+    "human scan 2.0 px": 0.056,
+    "human phone 0.0 px": 0.026,
+    "human phone 0.4 px": 0.011,
+    "human phone 0.7 px": 0.017,
+    "human phone 1.0 px": 0.007,
+    "human phone 2.0 px": 0.0,
+    "human all 0.0 px": 0.041,
+    "human all 0.4 px": 0.023,
+    "human all 0.7 px": 0.019,
+    "human all 1.0 px": 0.009,
+    "human all 2.0 px": 0.024,
+    "copy all 0.0 px": 0.142,
+    "copy all 0.4 px": 0.108,
+    "copy all 0.7 px": 0.065,
+    "copy all 1.0 px": 0.055,
+    "copy all 2.0 px": 0.073,
+    "pasted all 0.0 px": 0.796,
+    "pasted all 0.4 px": 0.777,
+    "pasted all 0.7 px": 0.707,
+    "pasted all 1.0 px": 0.502,
+    "pasted all 2.0 px": 0.438
+   },
+   "limit from a mix of blurs, as sent by chat (only reported)": {
+    "human scan 0.0 px": 0.042,
+    "human scan 0.4 px": 0.027,
+    "human scan 0.7 px": 0.017,
+    "human scan 1.0 px": 0.007,
+    "human scan 2.0 px": 0.0,
+    "human scan 1 disc px": 0.007,
+    "human scan 1 small px": 0.024,
+    "human phone 0.0 px": 0.017,
+    "human phone 0.4 px": 0.006,
+    "human phone 0.7 px": 0.032,
+    "human phone 1.0 px": 0.007,
+    "human phone 2.0 px": 0.0,
+    "human phone 1 disc px": 0.008,
+    "human phone 1 small px": 0.041,
+    "human all 0.0 px": 0.03,
+    "human all 0.4 px": 0.017,
+    "human all 0.7 px": 0.024,
+    "human all 1.0 px": 0.007,
+    "human all 2.0 px": 0.0,
+    "human all 1 disc px": 0.008,
+    "human all 1 small px": 0.033,
+    "copy all 0.0 px": 0.129,
+    "copy all 0.4 px": 0.098,
+    "copy all 0.7 px": 0.094,
+    "copy all 1.0 px": 0.063,
+    "copy all 2.0 px": 0.095,
+    "copy all 1 disc px": 0.048,
+    "copy all 1 small px": 0.03,
+    "pasted all 0.0 px": 0.815,
+    "pasted all 0.4 px": 0.808,
+    "pasted all 0.7 px": 0.69,
+    "pasted all 1.0 px": 0.444,
+    "pasted all 2.0 px": 0.429,
+    "pasted all 1 disc px": 0.385,
+    "pasted all 1 small px": 0.275
+   }
+  },
+  "today with V9's last stages trained": {
+   "readers": 1,
+   "rules": {
+    "cured": false,
+    "price": true,
+    "door": true
+   },
+   "numbers, 90% range over people": {
+    "human flagged at 1 px": [
+     0.439,
+     0.243,
+     0.539
+    ],
+    "human flagged at 2 px": [
+     0.914,
+     0.731,
+     1.0
+    ],
+    "AI caught, mean of 0 to 1 px": [
+     0.608,
+     0.482,
+     0.665
+    ],
+    "less than today": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "AI caught sharp": [
+     0.425,
+     0.294,
+     0.49
+    ],
+    "sharp, less than today": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "lost at 1 px against sharp": [
+     -0.386,
+     -0.416,
+     -0.343
+    ],
+    "lost when out of focus": [
+     -0.376,
+     -0.411,
+     -0.326
+    ],
+    "lost when made small and large again": [
+     -0.219,
+     -0.267,
+     -0.173
+    ]
+   },
+   "each seed passes": [
+    [
+     "price",
+     "door"
+    ]
+   ],
+   "as sent by chat": {
+    "human scan 0.0 px": 0.047,
+    "human scan 0.4 px": 0.059,
+    "human scan 0.7 px": 0.254,
+    "human scan 1.0 px": 0.467,
+    "human scan 2.0 px": 1.0,
+    "human scan 1 disc px": 0.5,
+    "human scan 1 small px": 0.496,
+    "human phone 0.0 px": 0.073,
+    "human phone 0.4 px": 0.099,
+    "human phone 0.7 px": 0.261,
+    "human phone 1.0 px": 0.409,
+    "human phone 2.0 px": 0.864,
+    "human phone 1 disc px": 0.437,
+    "human phone 1 small px": 0.446,
+    "human all 0.0 px": 0.059,
+    "human all 0.4 px": 0.079,
+    "human all 0.7 px": 0.257,
+    "human all 1.0 px": 0.439,
+    "human all 2.0 px": 0.914,
+    "human all 1 disc px": 0.47,
+    "human all 1 small px": 0.471,
+    "copy all 0.0 px": 0.189,
+    "copy all 0.4 px": 0.253,
+    "copy all 0.7 px": 0.453,
+    "copy all 1.0 px": 0.665,
+    "copy all 2.0 px": 0.979,
+    "copy all 1 disc px": 0.639,
+    "copy all 1 small px": 0.502,
+    "pasted all 0.0 px": 0.66,
+    "pasted all 0.4 px": 0.794,
+    "pasted all 0.7 px": 0.895,
+    "pasted all 1.0 px": 0.956,
+    "pasted all 2.0 px": 1.0,
+    "pasted all 1 disc px": 0.962,
+    "pasted all 1 small px": 0.785
+   },
+   "raw": {
+    "human scan 0.0 px": 0.02,
+    "human scan 0.4 px": 0.075,
+    "human scan 0.7 px": 0.366,
+    "human scan 1.0 px": 0.767,
+    "human scan 2.0 px": 1.0,
+    "human phone 0.0 px": 0.079,
+    "human phone 0.4 px": 0.175,
+    "human phone 0.7 px": 0.376,
+    "human phone 1.0 px": 0.651,
+    "human phone 2.0 px": 1.0,
+    "human all 0.0 px": 0.049,
+    "human all 0.4 px": 0.123,
+    "human all 0.7 px": 0.371,
+    "human all 1.0 px": 0.714,
+    "human all 2.0 px": 1.0,
+    "copy all 0.0 px": 0.28,
+    "copy all 0.4 px": 0.415,
+    "copy all 0.7 px": 0.666,
+    "copy all 1.0 px": 0.845,
+    "copy all 2.0 px": 1.0,
+    "pasted all 0.0 px": 0.775,
+    "pasted all 0.4 px": 0.88,
+    "pasted all 0.7 px": 0.975,
+    "pasted all 1.0 px": 0.994,
+    "pasted all 2.0 px": 1.0
+   },
+   "jpeg 75": {
+    "human scan 0.0 px": 0.025,
+    "human scan 0.4 px": 0.085,
+    "human scan 0.7 px": 0.369,
+    "human scan 1.0 px": 0.75,
+    "human scan 2.0 px": 1.0,
+    "human phone 0.0 px": 0.105,
+    "human phone 0.4 px": 0.181,
+    "human phone 0.7 px": 0.291,
+    "human phone 1.0 px": 0.631,
+    "human phone 2.0 px": 1.0,
+    "human all 0.0 px": 0.064,
+    "human all 0.4 px": 0.131,
+    "human all 0.7 px": 0.332,
+    "human all 1.0 px": 0.695,
+    "human all 2.0 px": 1.0,
+    "copy all 0.0 px": 0.246,
+    "copy all 0.4 px": 0.423,
+    "copy all 0.7 px": 0.665,
+    "copy all 1.0 px": 0.823,
+    "copy all 2.0 px": 1.0,
+    "pasted all 0.0 px": 0.791,
+    "pasted all 0.4 px": 0.882,
+    "pasted all 0.7 px": 0.972,
+    "pasted all 1.0 px": 0.997,
+    "pasted all 2.0 px": 1.0
+   },
+   "limit from a mix of blurs, as sent by chat (only reported)": {
+    "human scan 0.0 px": 0.005,
+    "human scan 0.4 px": 0.016,
+    "human scan 0.7 px": 0.055,
+    "human scan 1.0 px": 0.138,
+    "human scan 2.0 px": 0.692,
+    "human scan 1 disc px": 0.196,
+    "human scan 1 small px": 0.22,
+    "human phone 0.0 px": 0.006,
+    "human phone 0.4 px": 0.023,
+    "human phone 0.7 px": 0.045,
+    "human phone 1.0 px": 0.117,
+    "human phone 2.0 px": 0.545,
+    "human phone 1 disc px": 0.135,
+    "human phone 1 small px": 0.14,
+    "human all 0.0 px": 0.005,
+    "human all 0.4 px": 0.02,
+    "human all 0.7 px": 0.05,
+    "human all 1.0 px": 0.128,
+    "human all 2.0 px": 0.6,
+    "human all 1 disc px": 0.167,
+    "human all 1 small px": 0.18,
+    "copy all 0.0 px": 0.039,
+    "copy all 0.4 px": 0.08,
+    "copy all 0.7 px": 0.146,
+    "copy all 1.0 px": 0.287,
+    "copy all 2.0 px": 0.705,
+    "copy all 1 disc px": 0.256,
+    "copy all 1 small px": 0.193,
+    "pasted all 0.0 px": 0.356,
+    "pasted all 0.4 px": 0.492,
+    "pasted all 0.7 px": 0.614,
+    "pasted all 1.0 px": 0.676,
+    "pasted all 2.0 px": 0.786,
+    "pasted all 1 disc px": 0.686,
+    "pasted all 1 small px": 0.405
+   }
+  },
+  "V9 untouched": {
+   "readers": 1,
+   "rules": {
+    "cured": false,
+    "price": false,
+    "door": false
+   },
+   "numbers, 90% range over people": {
+    "human flagged at 1 px": [
+     0.221,
+     0.109,
+     0.315
+    ],
+    "human flagged at 2 px": [
+     0.086,
+     0.027,
+     0.25
+    ],
+    "AI caught, mean of 0 to 1 px": [
+     0.191,
+     0.096,
+     0.267
+    ],
+    "less than today": [
+     0.369,
+     0.242,
+     0.445
+    ],
+    "AI caught sharp": [
+     0.125,
+     0.06,
+     0.197
+    ],
+    "sharp, less than today": [
+     0.212,
+     0.091,
+     0.277
+    ],
+    "lost at 1 px against sharp": [
+     -0.096,
+     -0.138,
+     -0.048
+    ],
+    "lost when out of focus": [
+     -0.037,
+     -0.103,
+     0.005
+    ],
+    "lost when made small and large again": [
+     0.107,
+     0.058,
+     0.16
+    ]
+   },
+   "each seed passes": [
+    []
+   ],
+   "as sent by chat": {
+    "human scan 0.0 px": 0.157,
+    "human scan 0.4 px": 0.211,
+    "human scan 0.7 px": 0.271,
+    "human scan 1.0 px": 0.237,
+    "human scan 2.0 px": 0.077,
+    "human scan 1 disc px": 0.188,
+    "human scan 1 small px": 0.008,
+    "human phone 0.0 px": 0.106,
+    "human phone 0.4 px": 0.105,
+    "human phone 0.7 px": 0.146,
+    "human phone 1.0 px": 0.204,
+    "human phone 2.0 px": 0.091,
+    "human phone 1 disc px": 0.111,
+    "human phone 1 small px": 0.025,
+    "human all 0.0 px": 0.132,
+    "human all 0.4 px": 0.16,
+    "human all 0.7 px": 0.213,
+    "human all 1.0 px": 0.221,
+    "human all 2.0 px": 0.086,
+    "human all 1 disc px": 0.152,
+    "human all 1 small px": 0.016,
+    "copy all 0.0 px": 0.184,
+    "copy all 0.4 px": 0.261,
+    "copy all 0.7 px": 0.323,
+    "copy all 1.0 px": 0.293,
+    "copy all 2.0 px": 0.032,
+    "copy all 1 disc px": 0.182,
+    "copy all 1 small px": 0.017,
+    "pasted all 0.0 px": 0.066,
+    "pasted all 0.4 px": 0.093,
+    "pasted all 0.7 px": 0.16,
+    "pasted all 1.0 px": 0.149,
+    "pasted all 2.0 px": 0.214,
+    "pasted all 1 disc px": 0.142,
+    "pasted all 1 small px": 0.02
+   },
+   "raw": {
+    "human scan 0.0 px": 0.055,
+    "human scan 0.4 px": 0.16,
+    "human scan 0.7 px": 0.443,
+    "human scan 1.0 px": 0.403,
+    "human scan 2.0 px": 0.111,
+    "human phone 0.0 px": 0.079,
+    "human phone 0.4 px": 0.122,
+    "human phone 0.7 px": 0.202,
+    "human phone 1.0 px": 0.302,
+    "human phone 2.0 px": 0.182,
+    "human all 0.0 px": 0.067,
+    "human all 0.4 px": 0.141,
+    "human all 0.7 px": 0.33,
+    "human all 1.0 px": 0.357,
+    "human all 2.0 px": 0.15,
+    "copy all 0.0 px": 0.258,
+    "copy all 0.4 px": 0.331,
+    "copy all 0.7 px": 0.475,
+    "copy all 1.0 px": 0.456,
+    "copy all 2.0 px": 0.065,
+    "pasted all 0.0 px": 0.041,
+    "pasted all 0.4 px": 0.094,
+    "pasted all 0.7 px": 0.217,
+    "pasted all 1.0 px": 0.278,
+    "pasted all 2.0 px": 0.25
+   },
+   "jpeg 75": {
+    "human scan 0.0 px": 0.105,
+    "human scan 0.4 px": 0.18,
+    "human scan 0.7 px": 0.451,
+    "human scan 1.0 px": 0.438,
+    "human scan 2.0 px": 0.222,
+    "human phone 0.0 px": 0.068,
+    "human phone 0.4 px": 0.117,
+    "human phone 0.7 px": 0.203,
+    "human phone 1.0 px": 0.295,
+    "human phone 2.0 px": 0.174,
+    "human all 0.0 px": 0.087,
+    "human all 0.4 px": 0.149,
+    "human all 0.7 px": 0.335,
+    "human all 1.0 px": 0.372,
+    "human all 2.0 px": 0.195,
+    "copy all 0.0 px": 0.246,
+    "copy all 0.4 px": 0.351,
+    "copy all 0.7 px": 0.471,
+    "copy all 1.0 px": 0.44,
+    "copy all 2.0 px": 0.055,
+    "pasted all 0.0 px": 0.054,
+    "pasted all 0.4 px": 0.126,
+    "pasted all 0.7 px": 0.207,
+    "pasted all 1.0 px": 0.298,
+    "pasted all 2.0 px": 0.25
+   },
+   "limit from a mix of blurs, as sent by chat (only reported)": {
+    "human scan 0.0 px": 0.058,
+    "human scan 0.4 px": 0.059,
+    "human scan 0.7 px": 0.116,
+    "human scan 1.0 px": 0.105,
+    "human scan 2.0 px": 0.077,
+    "human scan 1 disc px": 0.094,
+    "human scan 1 small px": 0.0,
+    "human phone 0.0 px": 0.022,
+    "human phone 0.4 px": 0.018,
+    "human phone 0.7 px": 0.102,
+    "human phone 1.0 px": 0.088,
+    "human phone 2.0 px": 0.045,
+    "human phone 1 disc px": 0.032,
+    "human phone 1 small px": 0.0,
+    "human all 0.0 px": 0.041,
+    "human all 0.4 px": 0.039,
+    "human all 0.7 px": 0.109,
+    "human all 1.0 px": 0.097,
+    "human all 2.0 px": 0.057,
+    "human all 1 disc px": 0.064,
+    "human all 1 small px": 0.0,
+    "copy all 0.0 px": 0.079,
+    "copy all 0.4 px": 0.12,
+    "copy all 0.7 px": 0.155,
+    "copy all 1.0 px": 0.121,
+    "copy all 2.0 px": 0.0,
+    "copy all 1 disc px": 0.07,
+    "copy all 1 small px": 0.003,
+    "pasted all 0.0 px": 0.025,
+    "pasted all 0.4 px": 0.037,
+    "pasted all 0.7 px": 0.048,
+    "pasted all 1.0 px": 0.084,
+    "pasted all 2.0 px": 0.143,
+    "pasted all 1 disc px": 0.05,
+    "pasted all 1 small px": 0.0
+   }
+  }
+ },
+ "reading": {
+  "the mistake was rebuilt (today's recipe flags at least 15% at 1 px)": true,
+  "arms that pass all three": [],
+  "proposed": "no blur switch"
+ },
+ "second reading, fixed before any number was seen": {
+  "kinds that can decide (control catches at least 30% of the sharp pages)": [
+   "pasted"
+  ],
+  "human pages with an answer at 2 px": 35,
+  "arms": {
+   "real": {
+    "cured at 1 px": true,
+    "cured at 2 px": true,
+    "price": false,
+    "door": false,
+    "holds for pasted letters it never saw": false,
+    "passes": false
+   },
+   "both": {
+    "cured at 1 px": false,
+    "cured at 2 px": false,
+    "price": true,
+    "door": true,
+    "holds for pasted letters it never saw": false,
+    "passes": false
+   },
+   "match": {
+    "cured at 1 px": false,
+    "cured at 2 px": false,
+    "price": true,
+    "door": true,
+    "holds for pasted letters it never saw": false,
+    "really matched": true,
+    "passes": false
+   }
+  },
+  "chosen": "none"
+ },
+ "both readings": "the same: no blur switch"
+}
