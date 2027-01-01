@@ -1,0 +1,716 @@
+{
+ "people": 474,
+ "raters agree (share of people, both say or both do not say)": {
+  "capitals": 1.0,
+  "neat": 0.939,
+  "irregular": 0.926,
+  "joined": 0.968,
+  "separate": 0.941
+ },
+ "kinds": {
+  "all": {
+   "people": 474,
+   "scan": {
+    "with an answer": 472,
+    "flagged": 0,
+    "range_95": [
+     0.0,
+     0.008
+    ],
+    "among the 5% with the highest score": 24,
+    "expected": 23.6,
+    "range of that share": [
+     0.033,
+     0.075
+    ],
+    "chance by luck": 1.0,
+    "reading": ""
+   },
+   "pencil": {
+    "with an answer": 8,
+    "flagged": 0,
+    "range_95": [
+     0.0,
+     0.369
+    ],
+    "among the 5% with the highest score": 0,
+    "expected": 0.4,
+    "range of that share": [
+     0.0,
+     0.369
+    ],
+    "chance by luck": 1.0,
+    "reading": "too few to say"
+   },
+   "phone photo": {
+    "with an answer": 334,
+    "flagged": 0,
+    "range_95": [
+     0.0,
+     0.011
+    ],
+    "among the 5% with the highest score": 17,
+    "expected": 16.7,
+    "range of that share": [
+     0.03,
+     0.08
+    ],
+    "chance by luck": 1.0,
+    "reading": ""
+   },
+   "blurred by 0.7 pixel": {
+    "with an answer": 282,
+    "flagged": 32,
+    "range_95": [
+     0.079,
+     0.156
+    ],
+    "among the 5% with the highest score": 14,
+    "expected": 14.1,
+    "range of that share": [
+     0.027,
+     0.082
+    ],
+    "chance by luck": 1.0,
+    "reading": ""
+   },
+   "blurred by 1 pixel": {
+    "with an answer": 106,
+    "flagged": 33,
+    "range_95": [
+     0.225,
+     0.409
+    ],
+    "among the 5% with the highest score": 5,
+    "expected": 5.3,
+    "range of that share": [
+     0.015,
+     0.107
+    ],
+    "chance by luck": 1.0,
+    "reading": ""
+   }
+  },
+  "aged 18 to 24": {
+   "people": 240,
+   "scan": {
+    "with an answer": 238,
+    "flagged": 0,
+    "range_95": [
+     0.0,
+     0.015
+    ],
+    "among the 5% with the highest score": 19,
+    "expected": 11.9,
+    "range of that share": [
+     0.049,
+     0.122
+    ],
+    "chance by luck": 0.0054,
+    "reading": "a hint"
+   },
+   "pencil": {
+    "with an answer": 6,
+    "flagged": 0,
+    "range_95": [
+     0.0,
+     0.459
+    ],
+    "among the 5% with the highest score": 0,
+    "expected": 0.3,
+    "range of that share": [
+     0.0,
+     0.459
+    ],
+    "chance by luck": 1.0,
+    "reading": "too few to say"
+   },
+   "phone photo": {
+    "with an answer": 162,
+    "flagged": 0,
+    "range_95": [
+     0.0,
+     0.023
+    ],
+    "among the 5% with the highest score": 8,
+    "expected": 8.1,
+    "range of that share": [
+     0.022,
+     0.095
+    ],
+    "chance by luck": 1.0,
+    "reading": "no sign here"
+   },
+   "blurred by 0.7 pixel": {
+    "with an answer": 135,
+    "flagged": 16,
+    "range_95": [
+     0.069,
+     0.185
+    ],
+    "among the 5% with the highest score": 7,
+    "expected": 6.8,
+    "range of that share": [
+     0.021,
+     0.104
+    ],
+    "chance by luck": 1.0,
+    "reading": "no sign here"
+   },
+   "blurred by 1 pixel": {
+    "with an answer": 46,
+    "flagged": 15,
+    "range_95": [
+     0.195,
+     0.48
+    ],
+    "among the 5% with the highest score": 4,
+    "expected": 2.3,
+    "range of that share": [
+     0.024,
+     0.208
+    ],
+    "chance by luck": 0.164,
+    "reading": "no sign here"
+   }
+  },
+  "left-handed": {
+   "people": 48,
+   "scan": {
+    "with an answer": 47,
+    "flagged": 0,
+    "range_95": [
+     0.0,
+     0.075
+    ],
+    "among the 5% with the highest score": 3,
+    "expected": 2.4,
+    "range of that share": [
+     0.013,
+     0.175
+    ],
+    "chance by luck": 0.7221,
+    "reading": "no sign here"
+   },
+   "pencil": {
+    "with an answer": 2,
+    "flagged": 0,
+    "range_95": [
+     0.0,
+     0.842
+    ],
+    "among the 5% with the highest score": 0,
+    "expected": 0.1,
+    "range of that share": [
+     0.0,
+     0.842
+    ],
+    "chance by luck": 1.0,
+    "reading": "too few to say"
+   },
+   "phone photo": {
+    "with an answer": 35,
+    "flagged": 0,
+    "range_95": [
+     0.0,
+     0.1
+    ],
+    "among the 5% with the highest score": 2,
+    "expected": 1.8,
+    "range of that share": [
+     0.007,
+     0.192
+    ],
+    "chance by luck": 0.6952,
+    "reading": "no sign here"
+   },
+   "blurred by 0.7 pixel": {
+    "with an answer": 20,
+    "flagged": 3,
+    "range_95": [
+     0.032,
+     0.379
+    ],
+    "among the 5% with the highest score": 2,
+    "expected": 1.0,
+    "range of that share": [
+     0.012,
+     0.317
+    ],
+    "chance by luck": 0.2605,
+    "reading": "too few to say"
+   },
+   "blurred by 1 pixel": {
+    "with an answer": 7,
+    "flagged": 3,
+    "range_95": [
+     0.099,
+     0.816
+    ],
+    "among the 5% with the highest score": 1,
+    "expected": 0.4,
+    "range of that share": [
+     0.004,
+     0.579
+    ],
+    "chance by luck": 0.2942,
+    "reading": "too few to say"
+   }
+  },
+  "third grade outside the USA": {
+   "people": 49,
+   "scan": {
+    "with an answer": 49,
+    "flagged": 0,
+    "range_95": [
+     0.0,
+     0.073
+    ],
+    "among the 5% with the highest score": 3,
+    "expected": 2.5,
+    "range of that share": [
+     0.013,
+     0.169
+    ],
+    "chance by luck": 0.7282,
+    "reading": "no sign here"
+   },
+   "pencil": {
+    "with an answer": 2,
+    "flagged": 0,
+    "range_95": [
+     0.0,
+     0.842
+    ],
+    "among the 5% with the highest score": 0,
+    "expected": 0.1,
+    "range of that share": [
+     0.0,
+     0.842
+    ],
+    "chance by luck": 1.0,
+    "reading": "too few to say"
+   },
+   "phone photo": {
+    "with an answer": 36,
+    "flagged": 0,
+    "range_95": [
+     0.0,
+     0.097
+    ],
+    "among the 5% with the highest score": 4,
+    "expected": 1.8,
+    "range of that share": [
+     0.031,
+     0.261
+    ],
+    "chance by luck": 0.0972,
+    "reading": "no sign here"
+   },
+   "blurred by 0.7 pixel": {
+    "with an answer": 32,
+    "flagged": 4,
+    "range_95": [
+     0.035,
+     0.29
+    ],
+    "among the 5% with the highest score": 2,
+    "expected": 1.6,
+    "range of that share": [
+     0.008,
+     0.208
+    ],
+    "chance by luck": 0.6645,
+    "reading": "no sign here"
+   },
+   "blurred by 1 pixel": {
+    "with an answer": 13,
+    "flagged": 5,
+    "range_95": [
+     0.139,
+     0.684
+    ],
+    "among the 5% with the highest score": 0,
+    "expected": 0.7,
+    "range of that share": [
+     0.0,
+     0.247
+    ],
+    "chance by luck": 1.0,
+    "reading": "too few to say"
+   }
+  },
+  "prints in capitals": {
+   "people": 11,
+   "scan": {
+    "with an answer": 11,
+    "flagged": 0,
+    "range_95": [
+     0.0,
+     0.285
+    ],
+    "among the 5% with the highest score": 0,
+    "expected": 0.6,
+    "range of that share": [
+     0.0,
+     0.285
+    ],
+    "chance by luck": 1.0,
+    "reading": "too few to say"
+   },
+   "phone photo": {
+    "with an answer": 8,
+    "flagged": 0,
+    "range_95": [
+     0.0,
+     0.369
+    ],
+    "among the 5% with the highest score": 0,
+    "expected": 0.4,
+    "range of that share": [
+     0.0,
+     0.369
+    ],
+    "chance by luck": 1.0,
+    "reading": "too few to say"
+   },
+   "blurred by 0.7 pixel": {
+    "with an answer": 7,
+    "flagged": 0,
+    "range_95": [
+     0.0,
+     0.41
+    ],
+    "among the 5% with the highest score": 0,
+    "expected": 0.4,
+    "range of that share": [
+     0.0,
+     0.41
+    ],
+    "chance by luck": 1.0,
+    "reading": "too few to say"
+   },
+   "blurred by 1 pixel": {
+    "with an answer": 4,
+    "flagged": 0,
+    "range_95": [
+     0.0,
+     0.602
+    ],
+    "among the 5% with the highest score": 0,
+    "expected": 0.2,
+    "range of that share": [
+     0.0,
+     0.602
+    ],
+    "chance by luck": 1.0,
+    "reading": "too few to say"
+   }
+  },
+  "very neat": {
+   "people": 29,
+   "scan": {
+    "with an answer": 29,
+    "flagged": 0,
+    "range_95": [
+     0.0,
+     0.119
+    ],
+    "among the 5% with the highest score": 6,
+    "expected": 1.5,
+    "range of that share": [
+     0.08,
+     0.397
+    ],
+    "chance by luck": 0.002,
+    "reading": "too few to say"
+   },
+   "phone photo": {
+    "with an answer": 17,
+    "flagged": 0,
+    "range_95": [
+     0.0,
+     0.195
+    ],
+    "among the 5% with the highest score": 2,
+    "expected": 0.9,
+    "range of that share": [
+     0.015,
+     0.364
+    ],
+    "chance by luck": 0.2115,
+    "reading": "too few to say"
+   },
+   "blurred by 0.7 pixel": {
+    "with an answer": 16,
+    "flagged": 7,
+    "range_95": [
+     0.198,
+     0.701
+    ],
+    "among the 5% with the highest score": 5,
+    "expected": 0.8,
+    "range of that share": [
+     0.11,
+     0.587
+    ],
+    "chance by luck": 0.0004,
+    "reading": "too few to say"
+   },
+   "blurred by 1 pixel": {
+    "with an answer": 11,
+    "flagged": 5,
+    "range_95": [
+     0.167,
+     0.766
+    ],
+    "among the 5% with the highest score": 3,
+    "expected": 0.6,
+    "range of that share": [
+     0.06,
+     0.61
+    ],
+    "chance by luck": 0.0076,
+    "reading": "too few to say"
+   }
+  },
+  "hard to read or very irregular": {
+   "people": 42,
+   "scan": {
+    "with an answer": 41,
+    "flagged": 0,
+    "range_95": [
+     0.0,
+     0.086
+    ],
+    "among the 5% with the highest score": 0,
+    "expected": 2.1,
+    "range of that share": [
+     0.0,
+     0.086
+    ],
+    "chance by luck": 0.252,
+    "reading": "no sign here"
+   },
+   "pencil": {
+    "with an answer": 2,
+    "flagged": 0,
+    "range_95": [
+     0.0,
+     0.842
+    ],
+    "among the 5% with the highest score": 0,
+    "expected": 0.1,
+    "range of that share": [
+     0.0,
+     0.842
+    ],
+    "chance by luck": 1.0,
+    "reading": "too few to say"
+   },
+   "phone photo": {
+    "with an answer": 29,
+    "flagged": 0,
+    "range_95": [
+     0.0,
+     0.119
+    ],
+    "among the 5% with the highest score": 0,
+    "expected": 1.5,
+    "range of that share": [
+     0.0,
+     0.119
+    ],
+    "chance by luck": 0.3798,
+    "reading": "too few to say"
+   },
+   "blurred by 0.7 pixel": {
+    "with an answer": 23,
+    "flagged": 0,
+    "range_95": [
+     0.0,
+     0.148
+    ],
+    "among the 5% with the highest score": 0,
+    "expected": 1.2,
+    "range of that share": [
+     0.0,
+     0.148
+    ],
+    "chance by luck": 0.6139,
+    "reading": "too few to say"
+   },
+   "blurred by 1 pixel": {
+    "with an answer": 10,
+    "flagged": 3,
+    "range_95": [
+     0.067,
+     0.652
+    ],
+    "among the 5% with the highest score": 0,
+    "expected": 0.5,
+    "range of that share": [
+     0.0,
+     0.308
+    ],
+    "chance by luck": 1.0,
+    "reading": "too few to say"
+   }
+  },
+  "joined writing": {
+   "people": 54,
+   "scan": {
+    "with an answer": 54,
+    "flagged": 0,
+    "range_95": [
+     0.0,
+     0.066
+    ],
+    "among the 5% with the highest score": 0,
+    "expected": 2.7,
+    "range of that share": [
+     0.0,
+     0.066
+    ],
+    "chance by luck": 0.0946,
+    "reading": "no sign here"
+   },
+   "phone photo": {
+    "with an answer": 38,
+    "flagged": 0,
+    "range_95": [
+     0.0,
+     0.093
+    ],
+    "among the 5% with the highest score": 3,
+    "expected": 1.9,
+    "range of that share": [
+     0.017,
+     0.214
+    ],
+    "chance by luck": 0.4242,
+    "reading": "no sign here"
+   },
+   "blurred by 0.7 pixel": {
+    "with an answer": 35,
+    "flagged": 1,
+    "range_95": [
+     0.001,
+     0.149
+    ],
+    "among the 5% with the highest score": 0,
+    "expected": 1.8,
+    "range of that share": [
+     0.0,
+     0.1
+    ],
+    "chance by luck": 0.2295,
+    "reading": "no sign here"
+   },
+   "blurred by 1 pixel": {
+    "with an answer": 15,
+    "flagged": 3,
+    "range_95": [
+     0.043,
+     0.481
+    ],
+    "among the 5% with the highest score": 1,
+    "expected": 0.8,
+    "range of that share": [
+     0.002,
+     0.319
+    ],
+    "chance by luck": 0.5411,
+    "reading": "too few to say"
+   }
+  },
+  "separate letters": {
+   "people": 321,
+   "scan": {
+    "with an answer": 320,
+    "flagged": 0,
+    "range_95": [
+     0.0,
+     0.011
+    ],
+    "among the 5% with the highest score": 23,
+    "expected": 16.0,
+    "range of that share": [
+     0.046,
+     0.106
+    ],
+    "chance by luck": 0.0013,
+    "reading": "STANDS OUT"
+   },
+   "pencil": {
+    "with an answer": 5,
+    "flagged": 0,
+    "range_95": [
+     0.0,
+     0.522
+    ],
+    "among the 5% with the highest score": 0,
+    "expected": 0.2,
+    "range of that share": [
+     0.0,
+     0.522
+    ],
+    "chance by luck": 1.0,
+    "reading": "too few to say"
+   },
+   "phone photo": {
+    "with an answer": 218,
+    "flagged": 0,
+    "range_95": [
+     0.0,
+     0.017
+    ],
+    "among the 5% with the highest score": 11,
+    "expected": 10.9,
+    "range of that share": [
+     0.025,
+     0.088
+    ],
+    "chance by luck": 1.0,
+    "reading": "no sign here"
+   },
+   "blurred by 0.7 pixel": {
+    "with an answer": 181,
+    "flagged": 27,
+    "range_95": [
+     0.101,
+     0.21
+    ],
+    "among the 5% with the highest score": 13,
+    "expected": 9.1,
+    "range of that share": [
+     0.039,
+     0.12
+    ],
+    "chance by luck": 0.0218,
+    "reading": "a hint"
+   },
+   "blurred by 1 pixel": {
+    "with an answer": 63,
+    "flagged": 20,
+    "range_95": [
+     0.206,
+     0.447
+    ],
+    "among the 5% with the highest score": 4,
+    "expected": 3.2,
+    "range of that share": [
+     0.018,
+     0.155
+    ],
+    "chance by luck": 0.6462,
+    "reading": "no sign here"
+   }
+  }
+ },
+ "needed": {
+  "0 flagged shows at most 1 in 50 (95% sure)": 149,
+  "0 flagged shows at most 1 in 33": 99,
+  "to notice 5% against 1% in the others, 8 of 10 tries": 200
+ }
+}

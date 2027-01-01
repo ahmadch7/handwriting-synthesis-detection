@@ -1,0 +1,45 @@
+V18 CLOUD, TASK AG (30c): WHICH REAL STUDENTS WOULD BE ACCUSED WRONGLY?
+January 1, 2027 (Toronto). Cloud Claude. Anonymous. Plan committed before a score was seen: docs/v18_wrongly_accused_plan.md. Script: scripts/v18_wrongly_accused.py. Numbers, groups only: results/v18_wrongly_accused.json.
+V9 exactly as it is online. 474 adults in the USA, one page each, ball pen, copied from a printed text. Not a fresh test: nearly all of them have been used in this project.
+
+ANSWER: NOT A KIND OF PERSON, BUT A KIND OF PICTURE. Sharp pages: nobody. SLIGHTLY BLURRED PAGES: ONE PERSON IN NINE, AND WITH A LITTLE MORE BLUR ONE IN THREE. Neat writers are hit first.
+
+  THE SAME 474 PEOPLE                    got an answer    flagged     95% range
+  scan, sharp                                 472            0         up to 1 in 130
+  stand-in phone photo (made by program)      334            0         up to 1 in 90
+  scan blurred by 0.7 pixel                   282           32         8 to 16 of 100
+  scan blurred by 1 pixel                     106           33         23 to 41 of 100
+  made to look like pencil                      8            0         NO ANSWER for 466 of 474: V9 cannot read these pages
+  The pixels are those of a 1,024-pixel page: what an unsteady hand or a dirty lens does. Sharp pages are far from the limit (highest score 0.35, limit 0.67).
+  THIS IS HOW THE LIVE SITE ANSWERS TODAY. The check "too blurred to judge" exists and waits for the owner's word. After these numbers I advise to switch it on; Task 29 is building a better one.
+
+  KIND OF WRITER                people    flagged, sharp scan    blurred 0.7: flagged of answered    READING (rules from before)
+  very neat                       29       0 (up to 12 of 100)      7 of 16                          "too few to say", one person short of my line. But 6 of them are among the 24 highest scores (1.5 expected)
+  separate letters (print)       321       0 (up to 1 in 90)       27 of 181                         STANDS OUT: 23 of the 24 highest scores (16 expected, luck 1 in 800)
+  joined writing                  54       0 (up to 7 of 100)       1 of 35                          no sign
+  hard to read, very irregular    42       0 (up to 9 of 100)       0 of 23                          no sign; if anything lower. NOT a diagnosis, only a stand-in for writing difficulties
+  aged 18 to 24                  240       0 (up to 1 in 65)       16 of 135                         a hint: 19 of the 24 highest (12 expected). Young people print more
+  left-handed                     48       0 (up to 8 of 100)       3 of 20                          no sign
+  third grade outside the USA     49       0 (up to 7 of 100)       4 of 32                          no sign. Nobody was asked about language
+  prints in capitals              11       0 (up to 29 of 100)      0 of 7                           too few to say
+  Bengali writers, other script   49       0 (up to 7 of 100)       not counted here                 no sign
+  Two raters sorted the handwriting without knowing a score; they agreed on 93 to 100% of the people.
+  MY GUESS WAS WRONG twice: I expected 5 to 10% at 1 pixel (31% came), and I wrote that neat writers are NOT the ones who stand out. They are.
+
+  NOBODY KNOWS: students with dysgraphia or dyslexia; second-language writers as such; notes written on a tablet; real pencil; pages copied from a board; maths pages with few words (under 4 lines V9 gives no answer); children.
+  WHAT TO COLLECT FOR A FAIR CHECK, for each kind: 149 people without a single flag show "at most 1 in 50"; 99 show "at most 1 in 33". To notice that a kind is flagged 5 times as often as the others (5% against 1%): 200 people. So
+  take the kinds that matter most first: neat print on a phone photo, pencil, tablet. 50 people of each would already find a gross fault.
+
+WHAT A SCHOOL MAY BE TOLD, five sentences
+  1. This tool looks at a picture of handwriting and can be wrong about real students.
+  2. In our tests no sharp page of 474 adults was flagged, but slightly blurred pages of real people were flagged often.
+  3. Neat, printed handwriting comes closest to a wrong flag.
+  4. Nobody has tested it on children, on students with writing difficulties, or on tablet notes.
+  5. It misses most AI pages we tried, so "no flag" says nothing.
+WHAT A SCHOOL MUST NEVER DO WITH A RESULT
+  Never use it alone for a grade, a warning or a hearing. Never ask the student to prove innocence. Never test one student only, or only those who are suspected. Never use a blurred picture, and never try pictures until one is flagged.
+  A flag is at most a reason to look at drafts and earlier work, and to talk. Regulators and makers of TEXT detectors say the same (sources: docs/v18_sources_special.md, part 7). For handwriting pictures no study was found, by anybody.
+
+ALSO FOUND: the writers w0406 and w0468 of CSAFE carry THE IDENTICAL FILE for the first page (session 1, letter, copy 1). The only such pair among 1,615 pages here. PC: please check that they are not on two sides of a split.
+
+LIMITS. Adults, not students. Blur, photo and pencil are made by program. The raters are AI helpers, and saw three lines of each page. Three survey columns were read (age group, hand, third grade in the USA); nothing about single people is stored in the repository.
