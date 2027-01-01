@@ -15,3 +15,7 @@ January 1, 2027. Script: `scripts/v18_rule_cost.py`. 20,000 made-up tests each, 
 The cautious answer rates are those of the PC's practice pages (35 of 189 phone photos and 20 of 146 scans and web pages had fewer than 4 lines). The sheet asks for 10 to 15 lines, so the truth should lie between. Blur values are guesses; the blur trial (Task 24) has no result yet.
 
 **Points.** j: nobody flagged on sharp pictures. k: nobody flagged at any of the four blurs. p: at least 90 of 100 people have an answer for the scan, and at least 90 of 100 for the photos (one of the two is enough). Shown one by one and together. Also for a detector ten times better (1 in 10,000), to see which point costs most.
+
+## Correction, January 1, 2027, before the second count
+
+The 86% for scans was built on a wrong number. The PC looked: all 20 unread scans hold ONE short sentence; of the 126 scans and web pages with a full text, 126 got an answer. New cautious case: scan **97%** (0 of 126 missing allows up to 2.4% missing), photos as before (81%), everything else unchanged. The first count stays in the results, marked.
