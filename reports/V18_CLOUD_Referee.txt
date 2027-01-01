@@ -1,0 +1,38 @@
+V18 CLOUD, TASK Z (25): THE REFEREE'S REPORT ON OUR NEWEST CLAIMS
+December 31, 2026 (Toronto). Cloud Claude. Anonymous. Rules: docs/v18_referee_plan.md, committed before counting. Script: scripts/v18_referee.py. Numbers: results/v18_referee.json.
+Ranges over TEXTS, each text one observation. Said openly: I had seen the averages and had looked at the 24 homework scores while checking the file, before the rules were committed.
+
+  CLAIM                                      RANGE THAT COUNTS     VERDICT     THE SENTENCE THAT MAY STAY
+  Neat AI homework is caught, 98%            80 to 100%            WEAKENED    "Most of 12 neat homework texts by Qwen, our prompts, are caught."
+  Messy AI homework is caught, 81%           59 to 94%             WEAKENED    "More than half of 12 messy ones are caught."
+  Messy is harder, 17 points                 0 to 40 points        FALLS       "We could not tell. The 24 messy notebook pages point the other way (-5)."
+  Qwen, 8 steps, 83%: carries over           64 to 95%             WEAKENED    "Carries over at least in part" (over 40%). Over 70% is not shown.
+  Full steps, 74%                            52 to 92%             WEAKENED    "More than half of 15 texts are caught."
+  Few steps do not explain Qwen              gap -14 to +32        WEAKENED    "They do not explain all of it." A loss of 20 to 30 points is possible.
+  V9 online catches none of such pages       0 to 7%               WEAKENED    "0 of 72 pages, 48 texts, one tool, our prompts." Not "none", and not "AI pages".
+  Today's readers beat V9, same 1% limit     at least 68 points    STANDS      "At the same limit our readers catch 92% of these 72 pages, V9 4%."
+  1% false alarms, said of phone photos      up to 6 to 8%         FALLS       "About 1 in 50 phone photos at our limit; up to 1 in 12 is possible."
+  Almost nothing is left of a real decoder   AUC 0.43 to 0.71      FALLS       "31 pages did not show enough to go on." The decision to stop stays.
+  Redrawn pasted pages are caught, 95%       77 to 100%            WEAKENED    "Most of 24 are caught."
+
+WAS THE REFEREE FAIR? Not at first. With 12 texts a 95% range calls a TRUE 85% claim "falls" in 35% of cases; I had promised 10%. By the rule it was narrowed: 80% for 12 texts, 90% for 15, 95% from 24 texts on.
+  FOR "HARDER" NO RANGE WORKS WITH 12 PAIRS: at 95% a true gap of 17 points is missed in 43% of cases, at 60% a gap that is not there is "seen" in 18%. The test could not have answered its question.
+
+  a. HOMEWORK. Four readers are one reader seen four times (their scores agree at 0.97). If messy and neat were equally hard, 12 pairs pass our 15-point line by luck in 1 of 8 cases. Messy pages in training are
+     still cheap; do it, but do not call it a finding.
+  b. V9. The upper end is 7%, not 4 to 5%, because the 72 pages hold 48 texts. What makes the gap between 0 and 92%: V9's strict limit costs it 3 pages, no more. The cutter: at most 7 pages. Nearly all of it is the
+     detector. Next to the 0 belongs our number WITHOUT a false alarm: 45 to 67 of 72 (63 to 93%). Even that is kind to us: V9's limit had to hold on 2,478 real pages, ours on 441.
+  c. FALSE ALARMS. 3 or 4 of 154 answered phone photos is 2.1%: 0.5 to 5.8% if every page is another person, up to 8% with two pages a person, up to 13% with four. NOBODY HAS COUNTED THE PEOPLE. Please do.
+     The limit should be set on phone photos alone, answered pages only, one page a person. Highest real page as the limit: 149 people for "under 2%", 299 for "under 1%". With one over: 236 and 473.
+     A new collection makes it worse: if collections differ by half of the spread inside one, a 1% limit becomes 3.7% or more in 1 of 10 new collections.
+  d. DECODER COPIES. The error of an AUC with 31 pages is 0.07. 0.70 is just inside the range. FLUX.1 alone: 0.54 to 0.81. "Closed by the rule" is right, "nothing left" is not. No third look.
+  e. MANY LOOKS. From the status file I count about 15 decisions on the same real pages since December 30 and 9 with the same four readers (Qwen, cutter hint, full steps, homework, messy, redrawn, V9, cutter
+     test, blur). If nothing were true, the best of 15 gaps would still be 6 points, and over 10 in 1 of 10 cases. This rests on guesses about how alike the looks are. THE CUTTER HINT (+6.8, line 5) WAS SUCH A WINNER: its
+     own test turned it round. Lines of 5 points on these pages are too low. What would change: nothing that was decided, except that "messy homework is needed" becomes "harmless and cheap".
+  f. TO SAY "CATCHES AI HOMEWORK" WITHOUT "OURS": 40 new texts, written and prompted by at least 10 people who have never seen our prompts, each drawn by two tools no reader was trained on. 80 pages. With 85% caught the lower
+     end is then 70%. And the other half of the sentence needs real homework as phone photos, 150 people.
+  g. DO THE READERS KNOW OUR PROMPTS INSTEAD OF AI? Not ruled out: practice and training prompts are built from the same lists of pens, papers, light. A hint: own FLUX pages were caught at about 95%, FLUX pages from the
+     web at 15 to 30%. The test: 40 pairs, the same text and tool, once our prompt, once a prompt by somebody else. 15 points less: it is our style.
+     RANGES, if pages of one text agree at 0.3 or 0.6: 11 or 21% wider than over pages for the 48 Qwen pages, 14 or 26% for the 24 messy ones, 5 or 10% for full steps. Measured: 0.55 and 0.43.
+
+THE THREE CHEAPEST THINGS THAT WOULD SETTLE MOST: count the people behind the 154 phone photos (free). 40 pairs with other people's prompts (one evening of drawing). Real homework photos.

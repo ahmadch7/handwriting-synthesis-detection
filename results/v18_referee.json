@@ -1,0 +1,410 @@
+{
+ "rates": {
+  "neat homework": {
+   "pages": 12,
+   "texts": 12,
+   "caught": 0.979,
+   "mean over texts": 0.979,
+   "each reader": [
+    1.0,
+    1.0,
+    1.0,
+    0.917
+   ],
+   "range_95 over texts": [
+    0.702,
+    1.0
+   ],
+   "level that keeps the plan's promises": 0.8,
+   "its errors": {
+    "true 'most' (0.85) FALLS": 0.08,
+    "true 'nearly all' (0.98) FALLS": 0.0,
+    "false 'nearly all' (0.88) STANDS": 0.0,
+    "false 'most' (0.64) STANDS": 0.021
+   },
+   "range used for the verdict": [
+    0.795,
+    1.0
+   ],
+   "pages drawn again, 95% (too narrow)": [
+    0.938,
+    1.0
+   ],
+   "pages of a text alike": null
+  },
+  "messy homework": {
+   "pages": 12,
+   "texts": 12,
+   "caught": 0.812,
+   "mean over texts": 0.812,
+   "each reader": [
+    0.833,
+    0.833,
+    0.75,
+    0.833
+   ],
+   "range_95 over texts": [
+    0.493,
+    0.972
+   ],
+   "level that keeps the plan's promises": 0.8,
+   "its errors": {
+    "true 'most' (0.85) FALLS": 0.076,
+    "true 'nearly all' (0.98) FALLS": 0.0,
+    "false 'nearly all' (0.88) STANDS": 0.0,
+    "false 'most' (0.64) STANDS": 0.02
+   },
+   "range used for the verdict": [
+    0.591,
+    0.943
+   ],
+   "pages drawn again, 95% (too narrow)": [
+    0.583,
+    1.0
+   ],
+   "pages of a text alike": null
+  },
+  "qwen, 8 steps": {
+   "pages": 48,
+   "texts": 27,
+   "caught": 0.828,
+   "mean over texts": 0.829,
+   "each reader": [
+    0.854,
+    0.833,
+    0.792,
+    0.833
+   ],
+   "range_95 over texts": [
+    0.635,
+    0.945
+   ],
+   "level that keeps the plan's promises": 0.95,
+   "its errors": {
+    "true 'most' (0.85) FALLS": 0.006,
+    "true 'nearly all' (0.98) FALLS": 0.0,
+    "false 'nearly all' (0.88) STANDS": 0.0,
+    "false 'most' (0.64) STANDS": 0.002
+   },
+   "range used for the verdict": [
+    0.635,
+    0.945
+   ],
+   "pages drawn again, 95% (too narrow)": [
+    0.729,
+    0.911
+   ],
+   "pages of a text alike": 0.55
+  },
+  "qwen, full steps": {
+   "pages": 20,
+   "texts": 15,
+   "caught": 0.738,
+   "mean over texts": 0.767,
+   "each reader": [
+    0.7,
+    0.65,
+    0.8,
+    0.8
+   ],
+   "range_95 over texts": [
+    0.483,
+    0.94
+   ],
+   "level that keeps the plan's promises": 0.9,
+   "its errors": {
+    "true 'most' (0.85) FALLS": 0.082,
+    "true 'nearly all' (0.98) FALLS": 0.0,
+    "false 'nearly all' (0.88) STANDS": 0.0,
+    "false 'most' (0.64) STANDS": 0.003
+   },
+   "range used for the verdict": [
+    0.524,
+    0.924
+   ],
+   "pages drawn again, 95% (too narrow)": [
+    0.562,
+    0.9
+   ],
+   "pages of a text alike": null
+  },
+  "messy notebook": {
+   "pages": 24,
+   "texts": 12,
+   "caught": 0.927,
+   "mean over texts": 0.954,
+   "each reader": [
+    0.958,
+    0.958,
+    0.917,
+    0.875
+   ],
+   "range_95 over texts": [
+    0.666,
+    1.0
+   ],
+   "level that keeps the plan's promises": 0.85,
+   "its errors": {
+    "true 'most' (0.85) FALLS": 0.095,
+    "true 'nearly all' (0.98) FALLS": 0.0,
+    "false 'nearly all' (0.88) STANDS": 0.0,
+    "false 'most' (0.64) STANDS": 0.003
+   },
+   "range used for the verdict": [
+    0.74,
+    0.999
+   ],
+   "pages drawn again, 95% (too narrow)": [
+    0.823,
+    1.0
+   ],
+   "pages of a text alike": 0.43
+  },
+  "redrawn": {
+   "pages": 24,
+   "texts": 24,
+   "caught": 0.948,
+   "mean over texts": 0.948,
+   "each reader": [
+    0.917,
+    0.958,
+    0.958,
+    0.958
+   ],
+   "range_95 over texts": [
+    0.773,
+    0.998
+   ],
+   "level that keeps the plan's promises": 0.95,
+   "its errors": {
+    "true 'most' (0.85) FALLS": 0.025,
+    "true 'nearly all' (0.98) FALLS": 0.0,
+    "false 'nearly all' (0.88) STANDS": 0.0,
+    "false 'most' (0.64) STANDS": 0.002
+   },
+   "range used for the verdict": [
+    0.773,
+    0.998
+   ],
+   "pages drawn again, 95% (too narrow)": [
+    0.854,
+    1.0
+   ],
+   "pages of a text alike": null
+  }
+ },
+ "gaps": {
+  "neat homework minus messy homework": {
+   "pairs": 12,
+   "gap": 0.167,
+   "range_95": [
+    0.0,
+    0.396
+   ],
+   "range_90": [
+    0.0,
+    0.354
+   ],
+   "a gap at least this large by luck": 0.125,
+   "15 points or more by luck": 0.125
+  },
+  "8 steps minus full steps, same prompts": {
+   "pairs": 15,
+   "gap": 0.083,
+   "range_95": [
+    -0.142,
+    0.317
+   ],
+   "range_90": [
+    -0.1,
+    0.275
+   ],
+   "a gap at least this large by luck": 0.268,
+   "15 points or more by luck": 0.094
+  },
+  "neat notebook minus messy notebook, same prompts": {
+   "pairs": 12,
+   "gap": -0.051,
+   "range_95": [
+    -0.167,
+    0.017
+   ],
+   "range_90": [
+    -0.142,
+    0.008
+   ],
+   "a gap at least this large by luck": 0.875,
+   "15 points or more by luck": 0.0
+  }
+ },
+ "V9": {
+  "texts behind the 72 pages": 48,
+  "online, 0 of 72, upper end over texts": 0.074,
+  "at the same 1% limit, 3 of 72, range over texts": [
+   0.005,
+   0.143
+  ],
+  "today's readers at 1%, the 72 pages": 0.924,
+  "today's readers without a false alarm on 441 pages": [
+   0.931,
+   0.792,
+   0.625,
+   0.833
+  ],
+  "gap at the same limit, lowest end over texts": 0.684
+ },
+ "false alarms": {
+  "phone photos, mean 3.25 of 154 answered": {
+   "each page its own person": [
+    0.005,
+    0.058
+   ],
+   "two pages a person": [
+    0.002,
+    0.083
+   ],
+   "four pages a person": [
+    0.0,
+    0.13
+   ]
+  },
+  "scans and web pages, 0 of 126": [
+   0.0,
+   0.029
+  ],
+  "all answered, 4 of 386": [
+   0.003,
+   0.026
+  ],
+  "phone photos, rate at the limit": 0.0211
+ },
+ "decoder copies": {
+  "worst mean AUC": {
+   "auc": 0.57,
+   "pages a side": 31,
+   "error": 0.073,
+   "range_95": [
+    0.427,
+    0.713
+   ]
+  },
+  "FLUX.1 alone, sharp pages": {
+   "auc": 0.67,
+   "pages a side": 31,
+   "error": 0.069,
+   "range_95": [
+    0.535,
+    0.805
+   ]
+  },
+  "31 pages, which true AUC gives 0.57 or less 1 time in 20": 0.68
+ },
+ "verdicts": {
+  "neat homework caught (98%)": {
+   "unfavourable end": 0.795,
+   "verdict": "WEAKENED"
+  },
+  "messy homework caught (81%)": {
+   "unfavourable end": 0.591,
+   "verdict": "WEAKENED"
+  },
+  "messy homework is harder (17 points)": {
+   "unfavourable end": 0.0,
+   "verdict": "FALLS"
+  },
+  "Qwen carries over (83%)": {
+   "unfavourable end": 0.635,
+   "verdict": "WEAKENED"
+  },
+  "full steps: unrelated tools are caught (74%)": {
+   "unfavourable end": 0.524,
+   "verdict": "WEAKENED"
+  },
+  "few steps do not explain it": {
+   "unfavourable end": 0.317,
+   "verdict": "WEAKENED"
+  },
+  "V9 online catches none of such pages": {
+   "unfavourable end": 0.074,
+   "verdict": "WEAKENED"
+  },
+  "today's readers beat V9 at the same limit": {
+   "unfavourable end": 0.684,
+   "verdict": "STANDS"
+  },
+  "1% false alarms, phone photos": {
+   "unfavourable end": 0.083,
+   "verdict": "FALLS"
+  },
+  "almost nothing left of a real decoder": {
+   "unfavourable end": 0.713,
+   "verdict": "FALLS"
+  },
+  "redrawn pasted pages caught (95%)": {
+   "unfavourable end": 0.773,
+   "verdict": "WEAKENED"
+  }
+ },
+ "12 pairs: can any range decide 'harder'?": {
+  "range 95%": {
+   "true gap of 17 called FALLS": 0.425,
+   "no gap, called more than FALLS": 0.025
+  },
+  "range 90%": {
+   "true gap of 17 called FALLS": 0.238,
+   "no gap, called more than FALLS": 0.062
+  },
+  "range 80%": {
+   "true gap of 17 called FALLS": 0.25,
+   "no gap, called more than FALLS": 0.093
+  },
+  "range 60%": {
+   "true gap of 17 called FALLS": 0.098,
+   "no gap, called more than FALLS": 0.183
+  }
+ },
+ "limit": {
+  "people with one answered page each, so that 95 times in 100 the true rate stays under q when j - 1 of them may lie over the limit": {
+   "q 1%, 0 over": 299,
+   "q 1%, 1 over": 473,
+   "q 1%, 3 over": 773,
+   "q 2%, 0 over": 149,
+   "q 2%, 1 over": 236,
+   "q 2%, 3 over": 386,
+   "q 3%, 0 over": 99,
+   "q 3%, 1 over": 157,
+   "q 3%, 3 over": 257
+  },
+  "limit from 5 collections (385 pages, 3 over), true rate in a SIXTH collection": {
+   "shift 0.0": {
+    "median": 0.0096,
+    "1 in 10 is above": 0.0173
+   },
+   "shift 0.3": {
+    "median": 0.0075,
+    "1 in 10 is above": 0.0258
+   },
+   "shift 0.5": {
+    "median": 0.0051,
+    "1 in 10 is above": 0.0384
+   }
+  }
+ },
+ "best of many looks by luck": {
+  "10 looks": {
+   "one gap, typical error": 0.048,
+   "best of them by luck, median": 0.052,
+   "1 time in 10 above": 0.102
+  },
+  "15 looks": {
+   "one gap, typical error": 0.047,
+   "best of them by luck, median": 0.058,
+   "1 time in 10 above": 0.108
+  },
+  "20 looks": {
+   "one gap, typical error": 0.046,
+   "best of them by luck, median": 0.061,
+   "1 time in 10 above": 0.108
+  }
+ }
+}
