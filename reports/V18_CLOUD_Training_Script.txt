@@ -1,35 +1,32 @@
-V18 CLOUD, TASK W: THE TRAINING SCRIPT, READY AND NOT STARTED
-December 31, 2026 (Toronto), 19:30. Cloud Claude. Anonymous. Branch claude/tender-archimedes-6dpync.
-Script: scripts/v18_train.py. Plan, one page: docs/v18_train_plan.md. Tests: tests/test_v18_train.py, 17, all pass. NOTHING WAS TRAINED for V18.
+V18 CLOUD, TASK W (22): THE TRAINING SCRIPT, READY AND NOT STARTED. SECOND VERSION, AFTER THE PC'S REVIEW
+December 31, 2026 (Toronto). Cloud Claude. Anonymous. Branch claude/tender-archimedes-6dpync.
+Script: scripts/v18_train.py. Plan, one page: docs/v18_train_plan.md. Tests: tests/test_v18_train.py, 20, all pass here (Linux, processor). NOTHING WAS TRAINED for V18.
 
 HOW TO USE IT
-  LIST.csv with the columns  path,side,family,source,person,what      side: real or ai      what: page, or line for the older line pictures
+  LIST.csv, columns  path,side,family,source,person,what,kind        side: real, ai      what: page, line      kind: scan, phone, web
   python scripts/v18_train.py cut   LIST.csv LINES --not-in PRACTICE.csv
-  python scripts/v18_train.py table LINES --leave-out F1                 look at this first: counts, shares, and how often each line is drawn
-  python scripts/v18_train.py train LINES OUT --init V9.pt --leave-out F1 --balance family --blur real --worst
+  python scripts/v18_train.py table LINES --leave-out F1             counts, shares, how often a line is drawn
+  python scripts/v18_train.py train LINES OUT --init V9.pt --leave-out F1                                   the control: today's recipe
+  python scripts/v18_train.py train LINES OUT2 --init V9.pt --leave-out F1 --balance family --worst         with switches
 
-WHAT YOU ASKED FOR, AND HOW IT IS PROVEN
-  Fixed shares                 In every batch of 64 each family is within 2 lines of its share, over a whole training within 1. Inside a family every source, then every person, then every page.
-  Blur as a switch             --blur off | real | both. Cutting stores every line twice, sharp and from the blurred page, at the SAME places. So the arms of a test use the same lines, and the
-                               blurred page was blurred BEFORE it was "sent by chat", as in reality. The switch changes nothing else, pixel for pixel.
-  Worst family                 --worst. Each AI family's weight follows its loss, between half and three times its share; the average stays 1. The real side is not touched.
-  Leave a family out           Never in a batch, tested. A spelling mistake stops the script instead of training on the family.
-  Stop and start               After Ctrl-C or a power cut the finished reader is the same, bit for bit, as one that never stopped (tested on the processor).
-  Same seed, same reader       Also with another number of workers. On the graphics card I could not test it; small differences are possible there.
-  Closed folders               Refused if blind, locked or sealed is in the path OR in the place a link leads to. Your folders on drive D are links, so this matters. Messages give counts,
-                               never file names.
-  ALSO REFUSED, not asked for: AI pages of Google or OpenAI, a file that is also in the practice list (same place or same bytes), a file twice, a family on both sides, lines cut by other code.
+YOUR EIGHT POINTS. You were right on all of them.
+  1. Recipe       Today's values are the defaults: resolution loss 0.3 (after the stroke width), photo simulation 0.3, moving average 0.999, rate 0.0002, down once a round. Each is a switch.
+                  The average and the state of the random numbers are in the saved state. What a step draws comes from seed and step number alone.
+  2. People       --not-in compares source + person as well as files, and stops. Pages with an unknown person are counted and printed.
+  3. Forgotten    The compared lists (checksum, pages) stand in settings.json. "train" refuses lines that were never compared.
+  4. One tool,    Looked for in family, source and path. FLUX.1, web FLUX without a version, and Z-Image count as ONE tool, FLUX.2 as another. --same-tool-ok Qwen allows it by hand and is printed.
+     two families A folder name such as v16_flux high up in all paths will set it off. Then allow it by hand, after a look.
+  5. Shares       "train" refuses more than 20 draws a line (--repeat-ok allows it). The largest share of one page and one person is printed, and the share of phone photos; with fixed shares it must be
+                  a third of the real lines (--least-phone changes that). This needs the column "kind".
+  6. Control      --balance turns, now the default. MY READING, PLEASE CHECK IT AGAINST YOUR SCRIPT: one line of each source in turn, at most 2,500 a source, until half a round is full; both
+                  readers get the same lines, every round in another order; each batch half real, half AI. If yours mixed real and AI freely or did not hold them at half, tell me.
+  7. Old lines    The share of single lines is printed for each side, with a warning under --blur both when they differ by more than 10 points.
+  8. Card         --device auto, cpu, cuda. The tests use the processor only. The link test makes a junction on Windows; I could not run that here.
+  Blur            off by default. It waits for Task 24.
 
-THREE THINGS TO KNOW WHEN YOU WRITE THE LIST
-  1. MESSY HOMEWORK drawn by Qwen: family F3, source "messy homework". As a family of its own it would stay in training when Qwen is left out, and the test would be worth nothing.
-  2. A SOURCE WITH FEW PAGES gets the same share as a big one. 24 pages (600 lines) as one of 12 sources are drawn about 13 times a line, still fine. The table warns above 20.
-     A file with {"sources": {"messy homework": 0.5}} and --shares changes that.
-  3. --lr 3e-4, --weight-decay 1e-4 and --grey-aug 0.5 are what this repository used. I cannot see what v18_left_out.py used. Please set them to its values, or test 0 compares two things.
+PROVEN BY TESTS, counted over 200 batches and not read from settings
+  Shares: every family within 2 lines of its share in each batch of 64, within 1 over all batches. A left-out family is in no batch and in no list the sampler holds, in all three ways of drawing.
+  A stop, by Ctrl-C or a power cut, gives the same reader as a run without a stop, bit for bit; another number of workers too. SHOWN ONLY ON THE PROCESSOR AND ON A TINY NETWORK.
+  Blind, locked, sealed: refused in capitals, in the place a link leads to, in family and source names. Messages hold counts, no file names.
 
-TRIED HERE, WITH INVENTED DATA ONLY: 60 human scans, pasted pen letters and fonts as "AI". 100 pages cut in 61 seconds on 4 cores; 150 steps with the real network from random numbers ran through and
-learned the (easy) difference. V9's weights are not here as a .pt file, so loading them is the one step I have not seen work. It stops with a message if a layer does not fit.
-
-TIME ON THE PC: V17's own record says 540 lines a second. That is 6 minutes a reader, at most about 11 if preparing the lines is the brake. All tests before V18: 2 to 3.5 hours plus judging.
-
-A DOUBT ABOUT MY OWN SWITCH. Blurring only the human side tells the network "soft means human". Then an AI picture that is a little blurred could slip through. Test 1 measures exactly that (at most 5
-points less), and --blur both is the way out if it happens.
+NOT SEEN WORKING: V9's weights as a .pt file (not here), the graphics card, Windows. A rehearsal with the FIRST version cut 100 pages in 61 seconds and trained 150 steps without trouble.

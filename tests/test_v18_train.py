@@ -18,6 +18,14 @@ from test_v18_letters import page  # noqa: E402
 KINDS = [("real", "scan", "one", 4), ("real", "phone", "two", 2), ("real", "old lines", "iam", 6), ("ai", "F1", "flux1", 2), ("ai", "F1", "zimage", 3), ("ai", "F3", "qwen", 2), ("ai", "F3", "messy homework", 1), ("ai", "F5", "pasted", 3)]
 
 
+def folder_link(there, here):
+    """A link to a folder; on Windows a junction, which needs no special right."""
+    if os.name == "nt":
+        import _winapi
+        _winapi.CreateJunction(str(there), str(here))
+    else: os.symlink(there, here)
+
+
 def write(f, rows):
     with open(f, "w", newline="", encoding="utf-8") as h: w = csv.writer(h); w.writerow(V.COLUMNS); w.writerows(rows)
     return str(f)
@@ -29,16 +37,17 @@ def made(tmp_path_factory):
     d = tmp_path_factory.mktemp("train"); (d / "pages").mkdir(); rows = []; g0 = cv2.resize(page(bent=.1), None, fx=.6, fy=.6)
     for side, fam, src, n in KINDS:
         for i in range(n):
-            f = d / "pages" / f"{fam}-{src}-{i}.png".replace(" ", "_"); g = np.clip(g0.astype(int) + len(rows), 0, 255).astype(np.uint8); line = fam == "old lines"; cv2.imwrite(str(f), g[40:110, 60:900] if line else g); rows.append([f, side, fam, src, f"p{i // 2}" if fam == "scan" else "", "line" if line else "page"])
-    small = d / "pages" / "small.png"; cv2.imwrite(str(small), g0[:300, :700]); rows.append([small, "ai", "F5", "pasted", "", "page"])
-    lst = write(d / "list.csv", rows); assert V.main(["cut", lst, str(d / "lines"), "--workers", "2"]) == {"cut": 23, "too small": 1}; return d, lst, rows
+            f = d / "pages" / f"{fam}-{src}-{i}.png".replace(" ", "_"); g = np.clip(g0.astype(int) + len(rows), 0, 255).astype(np.uint8); line = fam == "old lines"; cv2.imwrite(str(f), g[40:110, 60:900] if line else g); rows.append([f, side, fam, src, f"p{i // 2}" if fam == "scan" else "", "line" if line else "page", "phone" if src == "two" else "scan"])
+    small = d / "pages" / "small.png"; cv2.imwrite(str(small), g0[:300, :700]); rows.append([small, "ai", "F5", "pasted", "", "page", ""])
+    lst = write(d / "list.csv", rows); pr = d / "pages" / "practice.png"; cv2.imwrite(str(pr), g0[50:]); write(d / "practice.csv", [[pr, "real", "scan", "one", "other", "page", "phone"]])
+    assert V.main(["cut", lst, str(d / "lines"), "--workers", "2", "--not-in", str(d / "practice.csv")]) == {"cut": 23, "too small": 1}; return d, lst, rows
 
 
-def draw(made, **k): return V.Draw(V.load(made[0] / "lines")[0], k.pop("seed", 0), k.pop("steps", 200), batch=k.pop("batch", 64), **k)
+def draw(made, **k): return V.Draw(V.load(made[0] / "lines")[0], k.pop("seed", 0), k.pop("steps", 200), batch=k.pop("batch", 64), balance=k.pop("balance", "family"), **k)
 
 
 def test_cut_goes_on_and_refuses_changes(made, monkeypatch):
-    d, lst, rows = made; some = sorted((d / "lines/pages").glob("*.json"))[0]; keep = some.read_bytes(); some.unlink(); assert V.main(["cut", lst, str(d / "lines"), "--workers", "2"])["done before"] == 23 and some.read_bytes() == keep          # cut again: the same lines
+    d, lst, rows = made; some = sorted((d / "lines/pages").glob("*.json"))[0]; keep = some.read_bytes(); some.unlink(); assert V.main(["cut", lst, str(d / "lines"), "--workers", "2", "--not-in", str(d / "practice.csv")])["done before"] == 23 and some.read_bytes() == keep          # cut again: the same lines
     other = [r[:] for r in rows]; other[0][2] = "phone"
     with pytest.raises(SystemExit, match="another side, family"): V.main(["cut", write(d / "l2.csv", other), str(d / "lines")])
     with pytest.raises(SystemExit, match="not in this list"): V.main(["cut", write(d / "l3.csv", rows[1:]), str(d / "lines")])
@@ -53,10 +62,10 @@ def test_sharp_and_soft_lines_are_the_same_places(made):
     assert np.mean(b) < .97 * np.mean(a) and {v for p in P for v, _, _ in p["lines"]} == {0, 1, 2}
 
 
-@pytest.mark.parametrize("name", ["blind_test_2", "Locked", "sealed"])
+@pytest.mark.parametrize("name", ["blind_test_2", "Locked", "SEALED"])
 def test_closed_folders_are_refused_also_behind_a_link(made, tmp_path, name):
-    f = tmp_path / name / "x.png"; f.parent.mkdir(); cv2.imwrite(str(f), np.zeros((9, 9), np.uint8)); link = tmp_path / "harmless.png"; os.symlink(f, link)
-    for p in (f, link):
+    f = tmp_path / name / "x.png"; f.parent.mkdir(); cv2.imwrite(str(f), np.zeros((9, 9), np.uint8)); link = tmp_path / "harmless"; folder_link(f.parent, link)
+    for p in (f, link / "x.png"):
         with pytest.raises(SystemExit, match="blind, locked or sealed") as e: V.read_list(write(tmp_path / "l.csv", [[p, "real", "a", "b", "", "page"]]))
         assert "x.png" not in str(e.value) and "harmless" not in str(e.value)          # no file names in messages
 
@@ -66,7 +75,7 @@ def test_other_lists_that_are_refused(made, tmp_path):
     for rows, why in (([[f, "ai", "gemini", "b", "", "page"]], "Google or OpenAI"), ([[f, "ai", "a", "ChatGPT web", "", "page"]], "Google or OpenAI"), ([ok, ok], "same file twice"), ([ok, [g, "ai", "a", "c", "", "page"]], "both sides"), ([[f, "fake", "a", "b", "", "page"]], "real or ai"), ([[tmp_path / "no.png", "real", "a", "b", "", "page"]], "not there"), ([], "empty")):
         with pytest.raises(SystemExit, match=why): V.read_list(write(tmp_path / "l.csv", rows))
     copy = tmp_path / "copy.png"; copy.write_bytes(Path(f).read_bytes()); pr = write(tmp_path / "practice.csv", [[copy, "real", "a", "b", "", "page"]])
-    with pytest.raises(SystemExit, match="1 training files are also"): V.main(["cut", made[1], str(tmp_path / "new"), "--not-in", pr])
+    with pytest.raises(SystemExit, match="1 training files and 0 people"): V.main(["cut", made[1], str(tmp_path / "new"), "--not-in", pr])
 
 
 def test_shares_are_right_in_every_batch_and_over_all(made):
@@ -84,8 +93,8 @@ def test_share_file_and_balance_by_lines(made):
 
 
 def test_a_left_out_family_never_appears(made):
-    for bal in ("family", "lines"):
-        d = draw(made, leave_out=["F1"], balance=bal); S = [q for s in range(200) for q in d.batch(s)]; assert not any(q[1] == "F1" or q[2] in ("flux1", "zimage") for q in S) and {q[1] for q in S if q[0] == "ai"} == {"F3", "F5"}
+    for bal in ("family", "lines", "turns"):
+        d = draw(made, leave_out=["F1"], balance=bal); assert "F1" not in str([list(d.tree.get("ai", {})), list(d.share)]) and not {p["key"] for p in V.load(made[0] / "lines")[0] if p["family"] == "F1"} & set(d.pages["ai"]); S = [q for s in range(200) for q in d.batch(s)]; assert not any(q[1] == "F1" or q[2] in ("flux1", "zimage") for q in S) and {q[1] for q in S if q[0] == "ai"} == {"F3", "F5"}
     with pytest.raises(SystemExit, match="no such family"): draw(made, leave_out=["F 1"])          # a spelling mistake must not train on it silently
     with pytest.raises(SystemExit, match="no ai pages"): draw(made, leave_out=["F1", "F3", "F5"])
 
@@ -107,15 +116,41 @@ def test_the_worst_family_gets_more_weight_inside_its_limits():
     off = V.Worst({"a": .5, "b": .5}, False, wait=0); off.see(np.array([5., .1]), np.array([0, 1])); assert (off.weights() == 1).all()
 
 
-def test_table_counts_without_names(made, capsys):
-    R = V.main(["table", str(made[0] / "lines"), "--steps", "50"]); out = capsys.readouterr().out; assert ".png" not in out and len(R) == len(KINDS) and abs(sum(r["share of the side"] for r in R) - 2) < 1e-3 and next(r for r in R if r["source"] == "pasted")["not used"] == {"too small": 1} and "WARNING" in out
+def test_people_on_both_sides_of_the_fence_are_found(made, tmp_path, capsys):
+    other = tmp_path / "other.png"; cv2.imwrite(str(other), np.full((1100, 800), 200, np.uint8)); pr = write(tmp_path / "p.csv", [[other, "real", "scan", "ONE", "P0", "page"]])          # another page of a person in training
+    with pytest.raises(SystemExit, match="0 training files and 1 people"): V.main(["cut", made[1], str(tmp_path / "new"), "--not-in", pr])
+    V.main(["cut", made[1], str(made[0] / "lines"), "--workers", "2", "--not-in", str(made[0] / "practice.csv")]); assert "person unknown: 20 of 24" in capsys.readouterr().out
+
+
+def test_one_tool_in_two_families_stops():
+    row = lambda fam, src, path="a.png": {"side": "ai", "family": fam, "source": src, "path": path}; one = V.one_family_a_tool
+    for a, b in ((row("F1", "flux1"), row("web", "web flux")), (row("F1", "FLUX.1"), row("F4", "z-image")), (row("F3", "qwen"), row("F5", "pasted, redrawn", "out/Qwen/3.png"))):
+        with pytest.raises(SystemExit, match="several families"): one([a, b])
+    assert one([row("F1", "flux1"), row("F2", "flux2"), row("F4", "mage-flow", "images/1.png"), row("F3", "qwen", "images/2.png")]) == {} and one([row("F3", "qwen"), row("F5", "qwen")], ["Qwen"])
+
+
+def test_todays_way_takes_the_sources_in_turn(made, monkeypatch):
+    monkeypatch.setattr(V, "CAP", 12); make = lambda seed: draw(made, balance="turns", steps=40, batch=40, seed=seed); d = make(0); ai = [q for s in range(40) for q in d.batch(s) if q[0] == "ai"]; lines = Counter((q[2], q[3]["key"], q[4], q[5]) for q in ai); got = Counter(k[0] for k in lines)
+    assert len(ai) == 800 and len(got) == 5 and max(got.values()) == 12 and max(lines.values()) - min(lines.values()) <= 4          # no source gives more than CAP lines; every line about equally often
+    key = lambda d: [(q[3]["key"], *q[4:6]) for s in range(40) for q in d.batch(s)]; a, b = make(0), make(1); assert key(a) == key(d) != key(b) and set(key(a)) == set(key(b))          # two readers: the same lines in another order
+
+
+def test_table_counts_without_names_and_the_trainer_refuses(made, capsys, tmp_path):
+    L = str(made[0] / "lines"); R, info = V.main(["table", L, "--steps", "50", "--balance", "family"]); out = capsys.readouterr().out; assert ".png" not in out and len(R) == len(KINDS) and abs(sum(r["share of the side"] for r in R) - 2) < 1e-3 and next(r for r in R if r["source"] == "pasted")["not used"] == {"too small": 1}
+    assert abs(info["real"]["phone photos"] - 1 / 3) < .01 and abs(info["real"]["single old lines (blurred after cutting, pages before)"] - 1 / 3) < .01 and abs(info["ai"]["one page at most"] - 1 / 6) < .01 and info["real"]["one person at most"] >= 1 / 6 - .01
+    go = ["train", L, str(tmp_path / "out"), "--init", "none", "--balance", "family", "--device", "cpu"]
+    with pytest.raises(SystemExit, match="more than 20 times"): V.main([*go, "--steps", "3000"])
+    with pytest.raises(SystemExit, match="phone photos"): V.main([*go, "--steps", "5", "--least-phone", "0.5"])
+    f = made[0] / "lines/settings.json"; keep = f.read_text(); f.write_text(json.dumps(json.loads(keep) | {"compared": []}))
+    with pytest.raises(SystemExit, match="never compared"): V.main([*go, "--steps", "5"])
+    f.write_text(keep)
 
 
 # ---- with torch: is a reader a function of seed and settings, also after a stop?
 @pytest.fixture(scope="module")
 def tiny(made):
     torch = pytest.importorskip("torch"); build = lambda: torch.nn.Sequential(torch.nn.Conv2d(1, 8, 5, 4), torch.nn.BatchNorm2d(8), torch.nn.ReLU(), torch.nn.AdaptiveAvgPool2d(1), torch.nn.Flatten(), torch.nn.Linear(8, 1)); torch.manual_seed(5); f = made[0] / "init.pt"; torch.save(build().state_dict(), f); pages = V.load(made[0] / "lines")[0]
-    def go(out, k=0, stop=None, workers=0, **o): a = type("O", (), dict(lines=str(made[0] / "lines"), out=str(made[0] / out), init=str(f), steps=18, per_round=0, rounds=0, batch=16, lr=3e-3, weight_decay=1e-4, balance="family", leave_out=[], blur="real", worst=True, grey_aug=.1, shares=None, workers=workers, save=5) | o); return V.reader(a, k, pages, build, stop)
+    def go(out, k=0, stop=None, workers=0, **o): a = type("O", (), dict(lines=str(made[0] / "lines"), out=str(made[0] / out), init=str(f), steps=18, per_round=0, rounds=3, res_aug=.3, ema=.9, lr_down="round", device="cpu", batch=16, lr=3e-3, weight_decay=1e-4, balance="turns", leave_out=[], blur="real", worst=True, grey_aug=.1, shares=None, workers=workers, save=5) | o); return V.reader(a, k, pages, build, stop)
     return torch, go
 
 
@@ -123,7 +158,7 @@ def same(torch, a, b): a, b = (torch.load(x, weights_only=True) for x in (a, b))
 
 
 def test_same_seed_same_reader_also_with_workers_and_after_a_stop(made, tiny):
-    torch, go = tiny; a = go("r1"); assert same(torch, a, go("r2", workers=2)) and not same(torch, a, go("r1", k=1)) and not same(torch, a, go("r3", blur="off")) and not same(torch, a, made[0] / "init.pt")
+    torch, go = tiny; a = go("r1"); assert same(torch, a, go("r2", workers=2)) and not same(torch, a, go("r1", k=1)) and not any(same(torch, a, go(f"r3{i}", **{k: v})) for i, (k, v) in enumerate((("blur", "off"), ("ema", 0), ("lr_down", "step"), ("balance", "family")))) and not same(torch, a, made[0] / "init.pt")
     assert go("r4", stop=13) is None and (made[0] / "r4/reader_0.half").exists() and not (made[0] / "r4/reader_0.pt").exists(); assert same(torch, a, go("r4")) and not (made[0] / "r4/reader_0.half").exists()          # power out at 13, saved at 10
     info = json.loads((made[0] / "r1/reader_0.json").read_text()); assert info["settings"]["seed"] == 0 and set(info["last weight by AI family"]) == {"F1", "F3", "F5"}
 
@@ -148,4 +183,4 @@ def test_ctrl_c_saves_a_whole_step(made, tiny, monkeypatch):
 def test_the_real_network_learns_an_easy_difference(made, tiny):
     """ResNet-18 as V9 has it, a few steps from random numbers: it runs, and the file loads into the project's network."""
     torch, _ = tiny; pytest.importorskip("torchvision"); from hwsd.detector.model import build_detector
-    torch.manual_seed(0); f = made[0] / "resnet.pt"; torch.save(build_detector(False).state_dict(), f); out = V.main(["train", str(made[0] / "lines"), str(made[0] / "big"), "--init", str(f), "--steps", "3", "--batch", "8", "--readers", "1", "--workers", "0"])[0]; net = build_detector(False); net.load_state_dict(torch.load(out, weights_only=True)); assert net(torch.zeros(1, 1, 64, 256)).shape == (1, 1)
+    torch.manual_seed(0); f = made[0] / "resnet.pt"; torch.save(build_detector(False).state_dict(), f); out = V.main(["train", str(made[0] / "lines"), str(made[0] / "big"), "--init", str(f), "--steps", "3", "--rounds", "1", "--batch", "8", "--readers", "1", "--workers", "0", "--device", "cpu"])[0]; net = build_detector(False); net.load_state_dict(torch.load(out, weights_only=True)); assert net(torch.zeros(1, 1, 64, 256)).shape == (1, 1)
