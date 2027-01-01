@@ -25,3 +25,7 @@ January 1, 2027. Script: `scripts/v18_page_softness.py`, one function: picture i
 **Proves it wrong:** an unblurred page with a thick or thin pen, or on another paper, is called blurred in more than 10%; or a blurred one is missed in more than 20%; or shake is caught at least 15 points less than the Gaussian.
 
 **What I have seen so far:** only build people. At 5% false calls on sharp pages, left-out build people with 1 pixel or more were called in 98%; sharp stand-in photos were called more often (11%) than scans (2%); shake was the weakest (94%). **I expect** rule 1 to hold, rule 2 to fail for photos by a few points, rule 3 to hold, and the old check to stop a third of the ordinary photos.
+
+## Addition, before a judging page was opened
+On the 95 people of the line the first version failed: at its best line 15% of sharp pages called, 73% of blurred ones caught. Cause, seen on the pictures: it measured the DESK. On a speckled table (drawn by program) soft blotches were taken for strokes, and 10 of 11 sharp photos counted as too soft. Now areas where nearly everything is a bit dark are left out (writing is sparse, a table top is dense): `sparse`, limit 0.45, chosen on 70 build people (speckled: 25% falsely called before, 0 after; no page lost; 0.30 lost pages). Formula and line are fitted again on the same people. The rules stay. The report names the first version.
+Also counted in the report: sharp stand-in photos by kind of desk.

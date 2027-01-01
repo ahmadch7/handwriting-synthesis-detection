@@ -18,13 +18,21 @@ import numpy as np
 WORK, FIT = 1600, Path(__file__).resolve().parent.parent / "results" / "v18_page_softness_fit.json"
 
 
+DENSE = .45
+
+
+def sparse(d):
+    """Where dark things stand apart, as writing does. Wood, cloth and stone are dark nearly everywhere: mean squared / mean of squares is the share of the area that is covered."""
+    n = int(80 / 1600 * max(d.shape)) | 1; d = np.maximum(d, 0); a, b = cv2.boxFilter(d, -1, (n, n)), cv2.boxFilter(d * d, -1, (n, n)); return a * a < DENSE * (b + 1)
+
+
 def measure(g):
     """(steepness, left after 1.5, left after 3, width of the strokes) of the worst direction, or None."""
     if g is None or min(g.shape[:2]) < 64: return None
     if g.ndim == 3: g = cv2.cvtColor(g, cv2.COLOR_BGR2GRAY)
     k = WORK / max(g.shape)
     if k < 1: g = cv2.resize(g, (round(g.shape[1] * k), round(g.shape[0] * k)), interpolation=cv2.INTER_AREA)
-    u = 1024 / max(g.shape); g = cv2.GaussianBlur(g, (0, 0), .6).astype(np.float32); n = int(30 / 1600 * max(g.shape)) | 1; d = cv2.morphologyEx(g, cv2.MORPH_CLOSE, np.ones((n, n), np.uint8)) - g; q = np.sort(d[d > 12])
+    u = 1024 / max(g.shape); g = cv2.GaussianBlur(g, (0, 0), .6).astype(np.float32); n = int(30 / 1600 * max(g.shape)) | 1; d = cv2.morphologyEx(g, cv2.MORPH_CLOSE, np.ones((n, n), np.uint8)) - g; d[~sparse(d)] = 0; q = np.sort(d[d > 12])
     if len(q) < 200: return None
     top = float(q[int(.9 * (len(q) - 1))]); sobel = lambda a: (cv2.Sobel(a, cv2.CV_32F, 1, 0, scale=.125), cv2.Sobel(a, cv2.CV_32F, 0, 1, scale=.125)); gx, gy = sobel(g); G = np.sqrt(gx * gx + gy * gy); three = np.ones((3, 3), np.uint8)
     P = cv2.dilate(d, np.ones((7, 7), np.uint8)); E = (G >= cv2.dilate(G, three) - 1e-4) & (P > .5 * top) & (G > 2); wid = cv2.distanceTransform((d > .5 * top).astype(np.uint8), cv2.DIST_L2, 3); ridge = wid[(wid > 0) & (wid >= cv2.dilate(wid, three) - 1e-4)]
