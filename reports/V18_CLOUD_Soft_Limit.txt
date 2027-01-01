@@ -69,4 +69,4 @@ THE PC'S QUESTIONS, by simulation (400 repeats each)
 LIMITS. 95 people behind the limit, too few by my own table. New pages of old writers. Made-up artificial pages, small heads on V9's fixed layers. Softness made by a program. A goal of 5%, not 1%: at 1% these 95 people could not have placed a limit at all.
 
 ADDED AFTER READING V18_Soft_Limit_Plan.txt (05:45). Same picture on real readers: soft real pages 17 to 2.5%, sharp AI pages 74 to 64%, sharp class at 0.3 to 0.6% instead of 1%. You dropped it for V18 by your rule, and with 168 people that is right: my
-table gives four classes under 2% in only 46 to 53 of 100 cases. One thing is worth keeping from both trials: the false alarms on soft pages sit in the LIMIT, not in the training. "Too blurred, no verdict" attacks exactly that place and needs no 600 people.
+table gives four classes under 2% in only 46 to 54 of 100 cases. One thing is worth keeping from both trials: the false alarms on soft pages sit in the LIMIT, not in the training. "Too blurred, no verdict" attacks exactly that place and needs no 600 people.
