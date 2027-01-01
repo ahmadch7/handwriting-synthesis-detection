@@ -6,13 +6,15 @@ January 1, 2027. Script: `scripts/v18_blur_trial.py`. Open scans (CSAFE), proces
 
 **The mistake, built like the real one.** Artificial training pages are softened before they are photographed until they stand to the human lines as the PC's FLUX.1 lines do to its real ones (`stroke_sharpness`): softest tenth half as sharp, median 0.81 of it, an AI line softer in 62 of 100 pairs. Not the PC's absolute numbers: my pages are smaller, so my human lines have a softest tenth of 0.16 as on the PC but a median of 0.27 instead of 0.37. **Corrected before any reader:** half of the artificial pages blurred by 0 to 2 pixels looked right on 24 people, but in the lines as really cut and drawn only 56 to 58 of 100 were softer, because very soft pages give few lines. Now 7 in 10 pages are blurred by 0 to 2 pixels: softest tenth 0.068 (goal 0.059), median 0.193 (0.191), AI softer 61.6% (62); human lines there 0.118 and 0.236. Test pages are not softened: like web FLUX and Qwen, they are sharp until the grid blurs them.
 
-**Readers.** The real training script with a small network (86,000 numbers, from random), 3,000 steps of 32, `--balance family`. Every arm holds today's recipe: resolution loss 3 in 10 on both sides, photo simulation 3 in 10, average of the weights. Same pages, steps and three seeds.
+**Readers. CHANGED before any test page was judged or looked at (five had been cut).** The planned small network from random numbers learned nothing in 1,300 steps (loss 0.693, a coin), and four better small ones not much more; seen on training people, control arm only. Instead: V9's public weights, which every real reader starts from. Its layers stay fixed; of every window the mean and the spread of the channels after each of the four stages (1,920 numbers) go into a small head (256 cells) that is trained. On 20 training people held out it tells pasted letters from real lines at 0.78 and decoder copies at 0.60 from ONE window. Windows, batches and arms come from the real training script (`--balance family`), 24,000 windows a reader, drawn 10 times, weights averaged, **four seeds**. What this cannot show: how the lower layers would change in a real training. So, only reported: today, real, both and match once more with V9's last two stages trained too, one reader each.
+
+Every arm holds today's recipe: resolution loss 3 in 10 on both sides, photo simulation 3 in 10, average of the weights. Same pages and steps.
 
 | Arm | |
 |---|---|
 | control | artificial pages as sharp as they came: no mistake built in |
 | today | the mistake, nothing done |
-| few pages | H3: as today, but 119 artificial pages, each line drawn about 18 times instead of 4 to 5 |
+| few pages | H3: as today, but 119 artificial pages, so each line is drawn about four times as often |
 | stronger loss | H1: as today, resolution loss down to 20 to 80% of the size (today 40 to 80%), 6 lines in 10 (today 3), both sides |
 | real | human lines from pages blurred by 0 to 1.2 pixels |
 | both | both sides, the same draw |

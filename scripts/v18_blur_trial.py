@@ -4,7 +4,7 @@ python scripts/v18_blur_trial.py pages             human pages, decoder copies a
 python scripts/v18_blur_trial.py look              how soft they are, training people only. Chooses the softness of the artificial pages
 python scripts/v18_blur_trial.py lists             training pages with that softness, cut by scripts/v18_train.py      tests: test pages in every blur and form
 python scripts/v18_blur_trial.py spread            what softness alone tells a reader, in each arm
-python scripts/v18_blur_trial.py train ARM SEED [LEFT OUT]          one small reader, by the real training script
+python scripts/v18_blur_trial.py features ARM SEED  the windows of one reader, from the real training script, as V9 sees them      deep ARM: V9's last stages trained too
 python scripts/v18_blur_trial.py judge             -> results/v18_blur_trial.json
 Open scans (CSAFE), processor only, no outside weights. Nothing here is an image tool: the trial picks an arm, it proves nothing about V18."""
 import csv, json, multiprocessing, os, sys, zlib
@@ -160,14 +160,36 @@ def tests():
 
 
 # ---- readers
-ARMS = {"control": {}, "today": {}, "few pages": {}, "stronger loss": {"res_aug": .6, "res_low": .2}, "real": {"blur": "real"}, "both": {"blur": "both"}, "match": {"blur": "match"}}; SEEDS, STEPS, BATCH = (0, 1, 2), 3000, 32
+ARMS = {"control": {}, "today": {}, "few pages": {}, "stronger loss": {"res_aug": .6, "res_low": .2}, "real": {"blur": "real"}, "both": {"blur": "both"}, "match": {"blur": "match"}}; SEEDS, STEPS, BATCH = (0, 1, 2, 3), 750, 32
 
 
-def small():
-    import torch.nn as nn
-    L, c = [], [1, 24, 32, 48, 64]
-    for i in range(4): L += [nn.Conv2d(c[i], c[i + 1], 5 if i == 0 else 3, 2, 2 if i == 0 else 1), nn.GroupNorm(1, c[i + 1]), nn.ReLU()]
-    return nn.Sequential(*L, nn.Conv2d(64, 64, 3, 1, 1), nn.ReLU(), nn.AdaptiveAvgPool2d(1), nn.Flatten(), nn.Linear(64, 1))
+def v9(train_last=False):
+    """V9 from its public ONNX file, as a PyTorch network (batch normalisation is folded in). Its layers are fixed, or all but the last two stages."""
+    import onnx, torch, torch.nn as nn
+    from onnx import numpy_helper
+
+    class Block(nn.Module):
+        def __init__(s, a, b, st): super().__init__(); s.c1, s.c2, s.d = nn.Conv2d(a, b, 3, st, 1), nn.Conv2d(b, b, 3, 1, 1), nn.Conv2d(a, b, 1, st) if st > 1 else None
+        def forward(s, x): return torch.relu(s.c2(torch.relu(s.c1(x))) + (s.d(x) if s.d is not None else x))
+
+    class Net(nn.Module):
+        def __init__(s): super().__init__(); s.stem = nn.Conv2d(1, 64, 7, 2, 3); s.b = nn.ModuleList([Block(64, 64, 1), Block(64, 64, 1), Block(64, 128, 2), Block(128, 128, 1), Block(128, 256, 2), Block(256, 256, 1), Block(256, 512, 2), Block(512, 512, 1)]); s.fc = nn.Linear(512, 1)
+
+        def forward(s, x, features=False):
+            with torch.no_grad():
+                h = nn.functional.max_pool2d(torch.relu(s.stem(x)), 3, 2, 1); out = []
+                for i, m in enumerate(s.b[:4]): h = m(h); out += [h.mean((2, 3)), h.std((2, 3))] if i % 2 else []
+            for i, m in enumerate(s.b[4:]): h = m(h); out += [h.mean((2, 3)), h.std((2, 3))] if i % 2 else []
+            return torch.cat(out, 1) if features else s.fc(h.mean((2, 3)))
+    I = {i.name: torch.from_numpy(numpy_helper.to_array(i).copy()) for i in onnx.load("src/hwsd/weights/detector_pages.onnx").graph.initializer}; c = [I[k] for k in I if k.startswith("onnx::Conv")]; n = Net(); order = [n.stem] + [m for b in n.b for m in ((b.c1, b.c2) if b.d is None else (b.c1, b.c2, b.d))]; assert len(c) == 2 * len(order)
+    for m, w, q in zip(order, c[::2], c[1::2]): assert m.weight.shape == w.shape; m.weight.data, m.bias.data = w, q
+    n.fc.weight.data, n.fc.bias.data = I["net.fc.weight"], I["net.fc.bias"]; [p.requires_grad_(train_last) for p in n.parameters()]; return n
+
+
+def numbers_of(net, X):
+    """1,920 numbers of each window (uint8, 64 x 256)."""
+    import torch
+    with torch.no_grad(): return np.concatenate([net(torch.from_numpy(x[:, None].astype(np.float32) / 255), True).numpy().astype(np.float16) for x in np.array_split(X, max(1, len(X) // 64))]) if len(X) else np.zeros((0, 1920), np.float16)
 
 
 def chosen(arm, left=""):
@@ -177,13 +199,44 @@ def chosen(arm, left=""):
     return [p for p in P if p["side"] == "real" or arm != "few pages" or p["key"] in few]
 
 
-def train(arm, sd, left="", steps=STEPS):
-    import torch
-
+def batches(arm, sd, steps=STEPS):
     import v18_train as V
-    torch.set_num_threads(1); sd = int(sd); name = f"{arm}{' without ' + left if left else ''}".replace(" ", "_"); init = DIR / f"init_{sd}.pt"
-    if not init.exists(): torch.manual_seed(sd); torch.save(small().state_dict(), f := init.with_suffix(f".{os.getpid()}")); os.replace(f, init)
-    o = type("O", (), dict(lines=str(DIR / "lines"), out=str(DIR / "readers" / name), init=str(init), steps=int(steps), per_round=0, rounds=4, batch=BATCH, lr=2e-3, lr_down="step", weight_decay=1e-4, ema=.999, balance="family", leave_out=[], own=[], leave_out_source=[], older_ok=[], blur="off", worst=False, grey_aug=.3, res_aug=.3, res_low=.4, shares=None, workers=0, save=500, device="cpu") | ARMS[arm]); return V.reader(o, sd, chosen(arm, left), small)
+    a = ARMS[arm]; d = V.Draw(chosen(arm), sd, steps, BATCH, "family"); return V.Batches(d, DIR / "lines", a.get("blur", "off"), .3, sorted(d.family_share["ai"]), a.get("res_aug", .3), a.get("res_low", .4))
+
+
+def features(arm, sd):
+    """The windows one reader learns from, as V9 sees them."""
+    import torch
+    f = DIR / "features" / f"{arm}_{sd}.npz".replace(" ", "_")
+    if f.exists(): return
+    torch.set_num_threads(1); net, B, F, Y, K = v9().eval(), batches(arm, int(sd)), [], [], []
+    for s in range(STEPS): x, y, k = B[s]; F.append(numbers_of(net, np.round(x[:, 0] * 255).astype(np.uint8))); Y.append(y); K += [B.families[i] if i >= 0 else "human" for i in k]
+    f.parent.mkdir(exist_ok=True); np.savez(f.with_suffix(".part.npz"), F=np.concatenate(F), y=np.concatenate(Y), k=np.array(K)); os.replace(f.with_suffix(".part.npz"), f)
+
+
+def head(arm, sd, left=""):
+    """A small reader on top of V9's features. Gives a function: features -> score between 0 and 1."""
+    import torch, torch.nn as nn
+    z = np.load(DIR / "features" / f"{arm}_{sd}.npz".replace(" ", "_")); use = np.array([not (left and k.startswith(left)) for k in z["k"]]); X, y = z["F"][use].astype(np.float32), z["y"][use]; m, s = X.mean(0), X.std(0) + 1e-3; X, y = torch.from_numpy((X - m) / s), torch.from_numpy(y); w = torch.where(y > 0, (y == 0).sum() / (y > 0).sum(), 1.)
+    torch.manual_seed(int(sd)); n = nn.Sequential(nn.Dropout(.2), nn.Linear(X.shape[1], 256), nn.ReLU(), nn.Dropout(.3), nn.Linear(256, 1)); A = torch.optim.swa_utils; avg = A.AveragedModel(n, multi_avg_fn=A.get_ema_multi_avg_fn(.99)); o = torch.optim.AdamW(n.parameters(), 1e-3, weight_decay=1e-2); T = 10 * -(-len(X) // 256); sc = torch.optim.lr_scheduler.CosineAnnealingLR(o, T)
+    for _ in range(10):
+        for i in torch.randperm(len(X)).split(256): loss = (w[i] * nn.functional.binary_cross_entropy_with_logits(n(X[i])[:, 0], y[i], reduction="none")).mean(); o.zero_grad(); loss.backward(); o.step(); sc.step(); avg.update_parameters(n)
+    avg.eval(); assert torch.isfinite(loss)
+    def score(F):
+        with torch.no_grad(): return torch.sigmoid(avg((torch.from_numpy(F.astype(np.float32)) - torch.from_numpy(m)) / torch.from_numpy(s))[:, 0]).numpy()
+    return score
+
+
+def deep(arm, steps=1600):
+    """Only reported: V9 with its last two stages trained as well, one reader an arm."""
+    import torch
+    torch.set_num_threads(1); torch.manual_seed(7); f = DIR / "deep" / f"{arm}.pt"; f.parent.mkdir(exist_ok=True); steps = int(steps)
+    if f.exists(): return
+    net = v9(True); B = batches(arm, 7, steps); ps = [p for m in [*net.b[4:], net.fc] for p in m.parameters()]; A = torch.optim.swa_utils; avg = A.AveragedModel(net, multi_avg_fn=A.get_ema_multi_avg_fn(.99)); o = torch.optim.AdamW(ps, 2e-4, weight_decay=1e-4); sc = torch.optim.lr_scheduler.CosineAnnealingLR(o, steps); L = []
+    for s in range(steps):
+        x, y, _ = B[s]; loss = torch.nn.functional.binary_cross_entropy_with_logits(net(torch.from_numpy(x))[:, 0], torch.from_numpy(y)); o.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(ps, 5.); o.step(); sc.step(); avg.update_parameters(net); L.append(float(loss.detach()))
+        if s % 100 == 99: print(arm, s + 1, round(float(np.mean(L[-100:])), 3), flush=True)
+    torch.save(avg.module.state_dict(), f)
 
 
 def spread():
@@ -203,17 +256,34 @@ def spread():
 
 
 # ---- judging
-def read_all(f):
-    """Scores of one reader: person x kind x look x blur x form; nan = fewer than 4 lines, no answer."""
+def test_features(w):
+    """V9's numbers of every test window of one person."""
     import torch
-    torch.set_num_threads(1); f = Path(f); out = DIR / "scores" / f"{f.parent.name}_{f.stem[-1]}.npy"
-    if out.exists(): return
-    net = small(); net.load_state_dict(torch.load(f, weights_only=True)); net.eval(); R = []
-    for p in sorted((DIR / "test").glob("*.npz")):
-        z = np.load(p); X, n = z["X"], z["n"]; use = np.minimum(n, KEEP); m = np.arange(KEEP) < use[..., None]; m &= (n >= 4)[..., None]; s = np.full(m.shape, np.nan)
-        with torch.no_grad(): s[m] = torch.cat([torch.sigmoid(net(torch.from_numpy(x[:, None].astype(np.float32) / 255))[:, 0]) for x in np.array_split(X[m], max(1, int(m.sum()) // 256))]).numpy() if m.any() else []
-        with np.errstate(all="ignore"): R.append(np.where(n >= 4, np.nansum(s, -1) / np.maximum(use, 1), np.nan))
-    out.parent.mkdir(exist_ok=True); np.save(out.with_suffix(".part.npy"), np.array(R)); os.replace(out.with_suffix(".part.npy"), out)
+    torch.set_num_threads(1); f = DIR / "test_features" / f"{w}.npz"
+    if f.exists(): return
+    z = np.load(DIR / "test" / f"{w}.npz"); m = (np.arange(KEEP) < np.minimum(z["n"], KEEP)[..., None]) & (z["n"] >= 4)[..., None]; np.savez(f.with_suffix(".part.npz"), F=numbers_of(v9().eval(), z["X"][m]), m=m); os.replace(f.with_suffix(".part.npz"), f)
+
+
+def pages_of(scores):
+    """Scores of one reader: person x kind x look x blur x form; nan = fewer than 4 lines, no answer. scores: person -> score of every window"""
+    R = []
+    for p in sorted((DIR / "test_features").glob("*.npz")):
+        m = np.load(p)["m"]; s = np.zeros(m.shape); s[m] = scores(p); c = m.sum(-1); R.append(np.where(c > 0, s.sum(-1) / np.maximum(c, 1), np.nan))
+    return np.array(R)
+
+
+def read_head(a):
+    import torch
+    torch.set_num_threads(1); arm, left, sd = a; h = head(arm, sd, left); return pages_of(lambda p: h(np.load(p)["F"]))
+
+
+def read_deep(arm):
+    import torch
+    torch.set_num_threads(1); n = v9(); n.load_state_dict(torch.load(DIR / "deep" / f"{arm}.pt", weights_only=True)); n.eval()
+    def scores(p):
+        X = np.load(DIR / "test" / p.name)["X"][np.load(p)["m"]]
+        with torch.no_grad(): return np.concatenate([torch.sigmoid(n(torch.from_numpy(x[:, None].astype(np.float32) / 255))[:, 0]).numpy() for x in np.array_split(X, max(1, len(X) // 64))]) if len(X) else np.zeros(0)
+    return pages_of(scores)
 
 
 def share(s, lim): s = s[~np.isnan(s)]; return float((s > lim).mean()) if len(s) else float("nan")
@@ -236,14 +306,13 @@ def verdict(N, T):
 
 def judge():
     assert not OUT.exists(), "judged already"
-    import torch  # noqa: F401
-    with ProcessPoolExecutor(4, mp_context=multiprocessing.get_context("spawn")) as ex: list(ex.map(read_all, [str(f) for f in sorted((DIR / "readers").glob("*/reader_?.pt"))]))
-    who = [f.stem for f in sorted((DIR / "test").glob("*.npz"))]; P = people(); A, B = (np.array([i for i, w in enumerate(who) if w in P[k]]) for k in ("limit", "test")); S = {}
-    for f in sorted((DIR / "scores").glob("*.npy")):
-        if ".part" not in f.name: S.setdefault(f.stem[:-2].replace("_", " "), []).append(np.load(f))
+    (DIR / "test_features").mkdir(exist_ok=True); ctx = multiprocessing.get_context("spawn"); names = [f.stem for f in sorted((DIR / "test").glob("*.npz"))]; J = [(a, "", s) for a in ARMS for s in SEEDS] + [(a, "pasted", s) for a in ("today", "real", "both", "match") for s in SEEDS]; done = [f.stem for f in sorted((DIR / "deep").glob("*.pt"))]; S = {}
+    with ProcessPoolExecutor(4, mp_context=ctx) as ex:
+        list(ex.map(test_features, names)); [S.setdefault(a + (f" without {l}" if l else ""), []).append(z) for (a, l, _), z in zip(J, ex.map(read_head, J))]; [S.update({f"{a} with V9's last stages trained": [z]}) for a, z in zip(done, ex.map(read_deep, done))]
+    who = names; P = people(); A, B = (np.array([i for i, w in enumerate(who) if w in P[k]]) for k in ("limit", "test"))
     z = S["today"][0]; d = FORMS.index("chat"); res = {"people": {"limit": len(A), "test": len(B)}, "pages with an answer of " + str(len(B)): {f"{k}, {l}": {str(b): int((~np.isnan(z[B][:, a, c, e, d])).sum()) for e, b in enumerate(BLURS)} for a, k in enumerate(KINDS) for c, l in enumerate(LOOKS)}, "softness": json.loads((DIR / "softness.json").read_text()), "what softness alone tells in training": json.loads((DIR / "spread.json").read_text()), "arms": {}}; r = np.random.default_rng(0); draws = [(r.choice(A, len(A)), r.choice(B, len(B))) for _ in range(400)]; flat = lambda N: {" ".join(map(str, k)) + " px": round(v, 3) for k, v in N.items() if v == v}
     for arm, Z in S.items():
-        base = S["today" + arm[len(arm.split(" without ")[0]):]]; N, T = numbers(Z, A, B, "chat"), numbers(base, A, B, "chat"); q, ok = verdict(N, T); boot = [verdict(numbers(Z, a, b, "chat"), numbers(base, a, b, "chat"))[0] for a, b in draws]
+        base = S["today" + arm[len(arm.split(" with")[0]):]]; N, T = numbers(Z, A, B, "chat"), numbers(base, A, B, "chat"); q, ok = verdict(N, T); boot = [verdict(numbers(Z, a, b, "chat"), numbers(base, a, b, "chat"))[0] for a, b in draws]
         res["arms"][arm] = {"readers": len(Z), "rules": {k: bool(v) for k, v in ok.items()}, "numbers, 90% range over people": {k: [round(float(v), 3), *np.nanpercentile([x[k] for x in boot], (5, 95)).round(3).tolist()] for k, v in q.items()}, "each seed passes": [[k for k, v in verdict(numbers([y], A, B, "chat"), numbers([x], A, B, "chat"))[1].items() if v] for y, x in zip(Z, base)],
                              "as sent by chat": flat(N), "raw": flat(numbers(Z, A, B, "raw")), "jpeg 75": flat(numbers(Z, A, B, "jpeg75")), "limit from a mix of blurs, as sent by chat (only reported)": flat(numbers(Z, A, B, "chat", True))}
     t = res["arms"]; built = t["today"]["numbers, 90% range over people"]["human flagged at 1 px"][0]; good = [a for a in ("real", "both", "match") if all(t[a]["rules"].values())]; res["reading"] = {"the mistake was rebuilt (today's recipe flags at least 15% at 1 px)": built >= .15, "arms that pass all three": good, "proposed": (good or ["no blur switch"])[0] if built >= .15 else "nothing: the mistake was not rebuilt"}
