@@ -1,0 +1,32 @@
+V18 CLOUD, TASK AF (30b): WHERE REAL STUDENT HANDWRITING CAN BE HAD
+January 1, 2027 (Toronto). Cloud Claude, with two search helpers. Anonymous. Nothing was downloaded, no terms accepted, no account opened, nobody contacted. The reserved sets stayed closed.
+Full tables with links, 52 sets: docs/v18_sources_pages.md (pages and phone photos) and docs/v18_sources_special.md (tablet, writing difficulties, second language, capitals, maths, and the evidence on false accusations).
+
+ANSWER: NO SET HAS IT ALL. Whole pages + phone photos + many adult students + English + consent + a clear licence: not one. The nearest lack one or two of these. Asking 150 people ourselves (Task 23) stays the only clean way.
+
+HOW SURE IS THIS? From here I could open only GitHub, Figshare and UCI. Zenodo, Mendeley, Hugging Face, Kaggle, IEEE and arXiv are blocked. [A] = licence text read today. [B] = seen only through a search engine: SOMEBODY MUST OPEN THE PAGE
+before the set is used. This falls short of your order to read the licence pages; please let the PC open the [B] ones.
+
+  SET                         WHO                                  PEOPLE   WHAT                             LICENCE                       CONSENT                       PROPOSAL
+  Copiste d'un jour           adult volunteers, Quebec, 2024       267      333 whole pages, French          CC BY 4.0 [A]                 signed, all 18 or older [B]   SEALED TEST. Not students
+  SMHD (RMIT)                 undergraduates; also 250 pupils      500+     pages, 300 dpi scans, English    CC BY-NC 4.0 [A]              stated for 60 people only     practice; 9 pages were in blind test 1.
+                                                                                                                                                                         The pupils' essays: OUT
+  EDU-CIRCUIT-HW              undergraduates, USA, 2025            29       photos of real homework          unclear, perhaps "in          signed, ethics board [B]      PRACTICE, if the licence allows.
+                                                                            (electronics)                     copyright" [B]                                              The closest to our goal
+  OBE exam answers            students, Bangladesh                 415      485 scanned exam answers         by request [B]                "415 consenting students" [B] SEALED TEST, if the owner asks for it
+  IIIT-HW-English             India, all ages                      1,215    20,800 pages, phone or app       none found [B]                not stated                    TRAINING, only with a licence
+  CREMMA-Wikipedia            volunteers, France                   168      350 short pages                  CC BY 4.0 [A]                 not stated                    TRAINING without the 27 teenagers
+  CERUG-EN                    Chinese students                     105      English paragraphs               CC BY 4.0 [B]                 not found                     PRACTICE: second language
+  Firemaker                   Dutch students, 2000                 250      4 pages each, one IN CAPITALS    CC BY 4.0 + old terms [B]     not found                     PRACTICE: capitals. Already on the PC
+  FERMAT                      annotators, India                    40+      2,244 worked maths pages         CC BY 4.0 [B]                 not found                     PRACTICE: maths. Not real students
+  Stanford codeocr            online course, many countries        40       44 photos of hand-written code   MIT, photos not named [A]     unclear                       PRACTICE
+  BRUSH                       tablet owners                        170      ink, sentences, no pages         non-commercial [B]            not found                     practice. V10 already touched it
+  BRESSAY                     Brazil, probably 16 to 18            1,000    1,000 essays, one a person       two that disagree [B]         NOTHING about parents         OUT until that is clear
+
+CHILDREN. Only one set of pictures says how parents agreed: 83 children in Malaysia, writing difficulties (ages 6 to 12, black and white, mostly out of our age range). All others: out.
+  A QUESTION FOR THE OWNER: "School notebooks, English" has been among our real pages since V8 (90 pages). It is apparently the work of pupils, and no word about parents' consent was found. May it stay? I would take it out of new tests.
+NOTHING AT ALL EXISTS for: lecture notes written on a tablet, pencil pages, pages copied from a board, adults with dyslexia, very neat school hands. Search engines only, so "not found" is not proof.
+
+TWO TRAPS. Real pages from these sets are mostly grey scans and AI pictures look like photos: a reader could learn "scan means real". And non-commercial licences (SMHD, BRUSH) fit research, not a product sold to schools.
+
+FOR THE OWNER, IN THIS ORDER: 1. Open Copiste d'un jour and EDU-CIRCUIT-HW by hand (10 minutes). 2. Decide whether to ask for the OBE exams. 3. Decide about the school notebooks.
