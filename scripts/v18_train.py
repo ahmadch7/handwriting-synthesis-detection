@@ -6,7 +6,7 @@ python scripts/v18_train.py train LINES OUT --init V9.pt --own flux2 zimage [--l
       --balance family     fixed shares: every family alike, in it every source, then every person, then every page (--shares FILE changes them)
       --balance today      the default. 48,000 lines drawn once and used in each round, freely mixed: 26,000 real and 14,000 older AI lines, the sources in turn, at most 2,500 of each; 8,000 lines of the
                            run's own image tools (the sources named with --own), a plain draw. AI lines count 26/22. Every reader draws other lines.    turns, lines: two more ways, for comparison
-      --blur real | both   lines from pages blurred by 0 to 1.2 pixels     --worst   the AI family with the highest loss counts more
+      --blur real | both   lines from pages blurred by 0 to 1.2 pixels; match: both, and in every batch the two sides are made equally sharp, scan against scan, photo against photo     --worst   the AI family with the highest loss counts more
       --res-aug .3  --grey-aug .3  --ema .999 (0 = the last step itself)  --lr 2e-4  --lr-down round | step
 
 LIST.csv, columns  path,side,family,source,person,what,kind
@@ -195,33 +195,63 @@ class Draw:
         return out
 
 
-def picture(d, root, blur, grey_aug, res_aug):
-    """One 64 x 256 window. The same treatment for both sides; only blur="real" is one-sided, on purpose."""
+def window(d, root, blur, grey_aug, res_aug, res_low=.4):
+    """One 64 x 256 window before contrast and noise, and its random numbers. The same treatment for both sides; only blur="real" is one-sided, on purpose."""
     from hwsd.detector.dataset import camera_capture_grey, random_resolution, random_stroke_width
     from hwsd.detector.lines import normalize_text_height
-    side, _, _, p, v, j, z, seed = d; r = random.Random(seed); soft = blur == "both" or (blur == "real" and side == "real"); f = root / "lines" / f"{p['key']}_{v}_{j:02d}{'s' if soft and p['what'] == 'page' else ''}.png"
+    side, _, _, p, v, j, z, seed = d; r = random.Random(seed); soft = blur in ("both", "match") or (blur == "real" and side == "real"); f = root / "lines" / f"{p['key']}_{v}_{j:02d}{'s' if soft and p['what'] == 'page' else ''}.png"
     x = cv2.imdecode(np.fromfile(str(f), np.uint8), 0)
     if x is None: raise RuntimeError("a line picture is missing or broken; cut again in a new folder")
     k = r.uniform(0, SOFT) * z          # drawn always, so that the switch changes nothing else
     if soft and p["what"] == "line" and k > .05: x = cv2.GaussianBlur(x, (0, 0), k * x.shape[0] / 64)
-    x = random_resolution(random_stroke_width(normalize_text_height(camera_capture_grey(x, r, grey_aug)), r), r, res_aug); w = x.shape[1]
+    x = random_resolution(random_stroke_width(normalize_text_height(camera_capture_grey(x, r, grey_aug)), r), r, res_aug, res_low, 2 * res_low); w = x.shape[1]
     if w >= WIDTH: a = r.randint(0, w - WIDTH); x = x[:, a:a + WIDTH]
     else: x = np.concatenate([x, np.full((64, WIDTH - w), 255, np.uint8)], 1)
+    return x, r
+
+
+def finish(x, r):
+    """Contrast, brightness and grain: drawn without looking at the side, after everything that changes sharpness."""
     x = x.astype(np.float32) / 255; c, m, b, n = r.random() < .5, r.uniform(.8, 1.2), r.uniform(-.1, .1), r.random() < .3
     if c: x = (x - .5) * m + .5 + b
     if n: x = x + np.random.default_rng(r.randrange(1 << 60)).standard_normal(x.shape, np.float32) * .02
     return np.clip(x, 0, 1).astype(np.float32)
 
 
+def picture(*a): return finish(*window(*a))
+
+
+def soften_to(x, goal):
+    """The least blur that brings a line down to this sharpness (stroke_sharpness, as in the blur check)."""
+    from hwsd.detector.lines import stroke_sharpness
+    lo, hi = 0., 8.
+    for _ in range(7): m = (lo + hi) / 2; s = stroke_sharpness(cv2.GaussianBlur(x, (0, 0), m)); lo, hi = (m, hi) if s is not None and s > goal else (lo, m)
+    return cv2.GaussianBlur(x, (0, 0), hi)
+
+
+def match(X, d, seed):
+    """Every AI line gets a real line of the same kind of picture (scan, phone, web), and the SHARPER of the two is softened until both are equally sharp. So in every batch and inside every kind
+    both sides have the same spread, and softness says nothing. Lines without a partner of their kind take one of another kind; lines left over are brought to the sharpness of some pair."""
+    from hwsd.detector.lines import stroke_sharpness
+    r = random.Random(seed); S = [stroke_sharpness(x) for x in X]; groups = defaultdict(lambda: ([], [])); [groups[q[3]["kind"]][q[0] == "ai"].append(i) for i, q in enumerate(d) if S[i] is not None]; pairs, rest = [], ([], [])
+    for k in sorted(groups): a, b = groups[k]; r.shuffle(a); r.shuffle(b); n = min(len(a), len(b)); pairs += zip(a[:n], b[:n]); rest[0].extend(a[n:]); rest[1].extend(b[n:])
+    n = min(map(len, rest)); pairs += zip(rest[0][:n], rest[1][:n]); goals = [min(S[a], S[b]) for a, b in pairs]
+    for (a, b), g in zip(pairs, goals): i = a if S[a] > S[b] else b; X[i] = soften_to(X[i], g) if S[i] > g else X[i]
+    for i in rest[0][n:] + rest[1][n:]:
+        g = r.choice(goals) if goals else S[i]
+        if S[i] > g: X[i] = soften_to(X[i], g)
+    return X
+
+
 class Batches:
     """For a DataLoader: item = step, so several workers prepare whole batches and the order stays."""
 
-    def __init__(self, draw, root, blur, grey_aug, families, res_aug=.3): self.draw, self.root, self.blur, self.grey_aug, self.families, self.res_aug = draw, Path(root), blur, grey_aug, families, res_aug
+    def __init__(self, draw, root, blur, grey_aug, families, res_aug=.3, res_low=.4): self.res_low = res_low; self.draw, self.root, self.blur, self.grey_aug, self.families, self.res_aug = draw, Path(root), blur, grey_aug, families, res_aug
 
     def __len__(self): return self.draw.steps
 
     def __getitem__(self, step):
-        cv2.setNumThreads(1); d = self.draw.batch(step); return np.stack([picture(q, self.root, self.blur, self.grey_aug, self.res_aug) for q in d])[:, None], np.array([q[0] == "ai" for q in d], np.float32), np.array([self.families.index(q[1]) if q[0] == "ai" else -1 for q in d])
+        cv2.setNumThreads(1); d = self.draw.batch(step); w = [window(q, self.root, self.blur, self.grey_aug, self.res_aug, self.res_low) for q in d]; X = [x for x, _ in w]; X = match(X, d, f"{self.draw.seed}-{step}-match") if self.blur == "match" else X; return np.stack([finish(x, r) for x, (_, r) in zip(X, w)])[:, None], np.array([q[0] == "ai" for q in d], np.float32), np.array([self.families.index(q[1]) if q[0] == "ai" else -1 for q in d])
 
 
 # ---- the family with the highest loss gets more weight (AI side only: the real side keeps its shares, so that the switch does not touch false alarms by itself)
@@ -249,7 +279,7 @@ def lines_hash(pages, lines): return hashlib.sha256(json.dumps([[p[k] for k in (
 
 def settings(o, pages):
     return {"lines": lines_hash(pages, o.lines), "init": hashlib.sha256(Path(o.init).read_bytes()).hexdigest()[:16], "steps": o.steps or o.per_round * o.rounds // o.batch, "batch": o.batch, "lr": o.lr, "weight_decay": o.weight_decay, "balance": o.balance, "leave_out": sorted(o.leave_out), "blur": o.blur,
-            "worst": o.worst, "grey_aug": o.grey_aug, "res_aug": o.res_aug, "ema": o.ema, "lr_down": o.lr_down, "own": sorted(o.own), "rounds": o.rounds, "shares": json.loads(Path(o.shares).read_text()) if o.shares else None, "code": hashlib.sha256(Path(__file__).read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:16]}
+            "worst": o.worst, "grey_aug": o.grey_aug, "res_aug": o.res_aug, "res_low": o.res_low, "ema": o.ema, "lr_down": o.lr_down, "own": sorted(o.own), "rounds": o.rounds, "shares": json.loads(Path(o.shares).read_text()) if o.shares else None, "code": hashlib.sha256(Path(__file__).read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:16]}
 
 
 def reader(o, k, pages, build=None, stop_at=None):
@@ -269,7 +299,7 @@ def reader(o, k, pages, build=None, stop_at=None):
         net.load_state_dict(h["net"]); avg = average(); avg and avg.load_state_dict(h["avg"]); torch.set_rng_state(h["random"].cpu()); opt.load_state_dict(h["opt"]); sched.load_state_dict(h["sched"]); scaler.load_state_dict(h["scaler"]); worst.loss, worst.step, start = h["loss"], h["step"], h["step"]; print(f"reader {k}: going on at step {start} of {steps}")
     else: net.load_state_dict(torch.load(o.init, map_location=dev, weights_only=True)); avg = average()
     def keep(n): t = half.with_suffix(".part"); torch.save({"settings": s, "net": net.state_dict(), "avg": avg.state_dict() if avg else None, "random": torch.get_rng_state(), "opt": opt.state_dict(), "sched": sched.state_dict(), "scaler": scaler.state_dict(), "loss": worst.loss, "step": n}, t); os.replace(t, half)
-    data = Batches(draw, o.lines, o.blur, o.grey_aug, worst.names, o.res_aug); dl = DataLoader(Subset(data, range(start, steps)), batch_size=None, num_workers=o.workers, pin_memory=dev == "cuda"); net.train(); t0, n = time.time(), start
+    data = Batches(draw, o.lines, o.blur, o.grey_aug, worst.names, o.res_aug, o.res_low); dl = DataLoader(Subset(data, range(start, steps)), batch_size=None, num_workers=o.workers, pin_memory=dev == "cuda"); net.train(); t0, n = time.time(), start
     asked = []; before = signal.signal(signal.SIGINT, lambda *_: asked.append(1))          # Ctrl-C is obeyed after a whole step, so that the saved state is one the training really had
     try:
         for x, y, fam in dl:
@@ -313,9 +343,9 @@ def may_train(o):
 def main(argv=None):
     ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest="do", required=True); c = sub.add_parser("cut"); c.add_argument("list"); c.add_argument("lines"); c.add_argument("--workers", type=int, default=10); c.add_argument("--not-in", nargs="*", default=[], help="lists of practice and limit pages, same columns: no file and no person may be in both"); c.add_argument("--other-names-ok", action="store_true"); c.add_argument("--same-tool-ok", nargs="*", default=[], help="names of tools that may stand in two families")
     for what in ("table", "train"):
-        q = sub.add_parser(what); q.add_argument("lines"); q.add_argument("--leave-out", nargs="*", default=[]); q.add_argument("--balance", choices=["today", "turns", "family", "lines"], default="today"); q.add_argument("--own", nargs="*", default=[], help="sources that are the run's own image tools, for --balance today"); q.add_argument("--blur", choices=["off", "real", "both"], default="off"); q.add_argument("--worst", action="store_true"); q.add_argument("--shares")
+        q = sub.add_parser(what); q.add_argument("lines"); q.add_argument("--leave-out", nargs="*", default=[]); q.add_argument("--balance", choices=["today", "turns", "family", "lines"], default="today"); q.add_argument("--own", nargs="*", default=[], help="sources that are the run's own image tools, for --balance today"); q.add_argument("--blur", choices=["off", "real", "both", "match"], default="off"); q.add_argument("--worst", action="store_true"); q.add_argument("--shares")
         q.add_argument("--batch", type=int, default=64); q.add_argument("--per-round", type=int, default=48000); q.add_argument("--rounds", type=int, default=4); q.add_argument("--steps", type=int, default=0, help="instead of lines and rounds")
-        if what == "train": q.add_argument("out"); q.add_argument("--init", required=True); q.add_argument("--readers", type=int, default=2); q.add_argument("--lr", type=float, default=2e-4); q.add_argument("--lr-down", choices=["round", "step"], default="round"); q.add_argument("--ema", type=float, default=.999); q.add_argument("--res-aug", type=float, default=.3); q.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto"); q.add_argument("--repeat-ok", action="store_true"); q.add_argument("--least-phone", type=float); q.add_argument("--weight-decay", type=float, default=1e-4); q.add_argument("--grey-aug", type=float, default=.3); q.add_argument("--workers", type=int, default=6); q.add_argument("--save", type=int, default=200)
+        if what == "train": q.add_argument("out"); q.add_argument("--init", required=True); q.add_argument("--readers", type=int, default=2); q.add_argument("--lr", type=float, default=2e-4); q.add_argument("--lr-down", choices=["round", "step"], default="round"); q.add_argument("--ema", type=float, default=.999); q.add_argument("--res-aug", type=float, default=.3); q.add_argument("--res-low", type=float, default=.4, help="lines lose resolution down to this share, at most twice of it is kept"); q.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto"); q.add_argument("--repeat-ok", action="store_true"); q.add_argument("--least-phone", type=float); q.add_argument("--weight-decay", type=float, default=1e-4); q.add_argument("--grey-aug", type=float, default=.3); q.add_argument("--workers", type=int, default=6); q.add_argument("--save", type=int, default=200)
     o = ap.parse_args(argv)
     if o.do != "cut" and o.batch % 2: ap.error("--batch must be even: half real, half AI")
     if o.do == "cut": return cut(o)

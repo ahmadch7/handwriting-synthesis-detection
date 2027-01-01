@@ -78,8 +78,8 @@ def random_stroke_width(arr: np.ndarray, rng: random.Random) -> np.ndarray:
     return arr
 
 
-def random_resolution(arr: np.ndarray, rng: random.Random, p: float) -> np.ndarray:
-    """With probability p, shrink the line to 40-80% and scale it back up, for BOTH classes.
+def random_resolution(arr: np.ndarray, rng: random.Random, p: float, low: float = 0.4, high: float = 0.8) -> np.ndarray:
+    """With probability p, shrink the line to 40-80% (low, high) and scale it back up, for BOTH classes.
 
     V3 lesson: VATr++ draws at 32 px and the font fakes are rendered blurred, so most
     fakes were softer than the (sharp, scanned) real lines and the detector learned
@@ -89,7 +89,7 @@ def random_resolution(arr: np.ndarray, rng: random.Random, p: float) -> np.ndarr
     if p <= 0 or rng.random() >= p:
         return arr
     h, w = arr.shape
-    f = rng.uniform(0.4, 0.8)
+    f = rng.uniform(low, high)
     small = cv2.resize(arr, (max(1, round(w * f)), max(1, round(h * f))), interpolation=cv2.INTER_AREA)
     return cv2.resize(small, (w, h), interpolation=cv2.INTER_CUBIC)
 

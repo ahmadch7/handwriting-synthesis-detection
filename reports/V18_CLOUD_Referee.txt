@@ -18,7 +18,7 @@ Ranges over TEXTS, each text one observation. Said openly: I had seen the averag
 WAS THE REFEREE FAIR? Not at first. With 12 texts a 95% range calls a TRUE 85% claim "falls" in 35% of cases; I had promised 10%. By the rule it was narrowed: 80% for 12 texts, 90% for 15, 95% from 24 texts on.
   FOR "HARDER" NO RANGE WORKS WITH 12 PAIRS: at 95% a true gap of 17 points is missed in 43% of cases, at 60% a gap that is not there is "seen" in 18%. The test could not have answered its question.
 
-  a. HOMEWORK. Four readers are one reader seen four times (their scores agree at 0.97). If messy and neat were equally hard, 12 pairs pass our 15-point line by luck in 1 of 8 cases. Messy pages in training are
+  a. HOMEWORK. Four readers are close to one reader seen four times (their scores agree at 0.86 to 0.98). If messy and neat were equally hard, 12 pairs pass our 15-point line by luck in 1 of 8 cases. Messy pages in training are
      still cheap; do it, but do not call it a finding.
   b. V9. The upper end is 7%, not 4 to 5%, because the 72 pages hold 48 texts. What makes the gap between 0 and 92%: V9's strict limit costs it 3 pages, no more. The cutter: at most 7 pages. Nearly all of it is the
      detector. Next to the 0 belongs our number WITHOUT a false alarm: 45 to 67 of 72 (63 to 93%). Even that is kind to us: V9's limit had to hold on 2,478 real pages, ours on 441.

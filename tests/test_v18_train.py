@@ -109,6 +109,17 @@ def test_the_blur_switch_softens_the_chosen_side_and_changes_nothing_else(made):
     assert X["off"].shape == (192, 1, 64, 256) and X["off"].min() >= 0 and X["off"].max() <= 1
 
 
+def test_matching_leaves_no_difference_in_sharpness(made):
+    """AI lines made much softer on purpose; afterwards sharpness says nothing, also inside each kind of picture."""
+    from hwsd.detector.lines import stroke_sharpness
+    d = draw(made, steps=3); soft = lambda x, q: cv2.GaussianBlur(x, (0, 0), 1.5) if q[0] == "ai" else x; before, after = ([], []), ([], [])
+    for s in range(3):
+        b = [(q[0], q[1], q[2], q[3] | {"kind": "scan" if i % 2 else "phone"}, *q[4:]) for i, q in enumerate(d.batch(s))]; X = [soft(V.window(q, made[0] / "lines", "off", 0, 0)[0], q) for q in b]; Y = V.match(list(X), b, s)
+        for Z, out in ((X, before), (Y, after)): [out[q[0] == "ai"].append(stroke_sharpness(x)) for x, q in zip(Z, b)]
+        assert all(y is x or q[0] == "real" or stroke_sharpness(y) < stroke_sharpness(x) for x, y, q in zip(X, Y, b))          # only ever softer
+    gap = lambda p: abs(np.median(p[0]) - np.median(p[1])); assert gap(before) > .05 and gap(after) < .01 and abs(np.percentile(after[0], 10) - np.percentile(after[1], 10)) < .015
+
+
 def test_the_worst_family_gets_more_weight_inside_its_limits():
     w = V.Worst({"a": .25, "b": .25, "c": .5}, True, wait=5); assert (w.weights() == 1).all()
     for _ in range(300): w.see(np.array([.9, .1, .1, .05]), np.array([0, 1, 2, -1]))
@@ -168,7 +179,7 @@ def test_table_counts_without_names_and_the_trainer_refuses(made, capsys, tmp_pa
 @pytest.fixture(scope="module")
 def tiny(made):
     torch = pytest.importorskip("torch"); build = lambda: torch.nn.Sequential(torch.nn.Conv2d(1, 8, 5, 4), torch.nn.BatchNorm2d(8), torch.nn.ReLU(), torch.nn.AdaptiveAvgPool2d(1), torch.nn.Flatten(), torch.nn.Linear(8, 1)); torch.manual_seed(5); f = made[0] / "init.pt"; torch.save(build().state_dict(), f); pages = V.load(made[0] / "lines")[0]
-    def go(out, k=0, stop=None, workers=0, **o): a = type("O", (), dict(lines=str(made[0] / "lines"), out=str(made[0] / out), init=str(f), steps=18, per_round=0, rounds=3, res_aug=.3, ema=.9, lr_down="round", device="cpu", batch=16, lr=3e-3, weight_decay=1e-4, balance="turns", leave_out=[], blur="real", worst=True, grey_aug=.1, shares=None, own=[], workers=workers, save=5) | o); return V.reader(a, k, pages, build, stop)
+    def go(out, k=0, stop=None, workers=0, **o): a = type("O", (), dict(lines=str(made[0] / "lines"), out=str(made[0] / out), init=str(f), steps=18, per_round=0, rounds=3, res_aug=.3, res_low=.4, ema=.9, lr_down="round", device="cpu", batch=16, lr=3e-3, weight_decay=1e-4, balance="turns", leave_out=[], blur="real", worst=True, grey_aug=.1, shares=None, own=[], workers=workers, save=5) | o); return V.reader(a, k, pages, build, stop)
     return torch, go
 
 
