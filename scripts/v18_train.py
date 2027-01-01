@@ -223,7 +223,7 @@ def reader(o, k, pages, build=None, stop_at=None):
             if stop_at and n == stop_at: return None          # nothing is saved here: the last regular save counts
             if (n % o.save == 0 or asked) and n < steps: keep(n)
             if asked and n < steps: print(f"stopped at step {n} of {steps}; the same command goes on from there"); raise SystemExit(130)
-            if n % 100 == 0: print(f"reader {k}: {n} of {steps}, loss {float(loss):.3f}, {(n - start) * o.batch / (time.time() - t0):.0f} lines a second", flush=True)
+            if n % 100 == 0: print(f"reader {k}: {n} of {steps}, loss {float(loss.detach()):.3f}, {(n - start) * o.batch / (time.time() - t0):.0f} lines a second", flush=True)
     finally: signal.signal(signal.SIGINT, before)
     note.write_text(json.dumps({"settings": s, "last loss by AI family": {f: round(float(v), 4) for f, v in zip(worst.names, worst.loss)}, "last weight by AI family": {f: round(float(v), 3) for f, v in zip(worst.names, worst.weights())}}, indent=1)); t = final.with_suffix(".part"); torch.save({a: b.cpu() for a, b in net.state_dict().items()}, t); os.replace(t, final); half.unlink(missing_ok=True); return final
 

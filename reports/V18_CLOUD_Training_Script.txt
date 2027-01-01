@@ -1,0 +1,35 @@
+V18 CLOUD, TASK W: THE TRAINING SCRIPT, READY AND NOT STARTED
+December 31, 2026 (Toronto), 19:30. Cloud Claude. Anonymous. Branch claude/tender-archimedes-6dpync.
+Script: scripts/v18_train.py. Plan, one page: docs/v18_train_plan.md. Tests: tests/test_v18_train.py, 17, all pass. NOTHING WAS TRAINED for V18.
+
+HOW TO USE IT
+  LIST.csv with the columns  path,side,family,source,person,what      side: real or ai      what: page, or line for the older line pictures
+  python scripts/v18_train.py cut   LIST.csv LINES --not-in PRACTICE.csv
+  python scripts/v18_train.py table LINES --leave-out F1                 look at this first: counts, shares, and how often each line is drawn
+  python scripts/v18_train.py train LINES OUT --init V9.pt --leave-out F1 --balance family --blur real --worst
+
+WHAT YOU ASKED FOR, AND HOW IT IS PROVEN
+  Fixed shares                 In every batch of 64 each family is within 2 lines of its share, over a whole training within 1. Inside a family every source, then every person, then every page.
+  Blur as a switch             --blur off | real | both. Cutting stores every line twice, sharp and from the blurred page, at the SAME places. So the arms of a test use the same lines, and the
+                               blurred page was blurred BEFORE it was "sent by chat", as in reality. The switch changes nothing else, pixel for pixel.
+  Worst family                 --worst. Each AI family's weight follows its loss, between half and three times its share; the average stays 1. The real side is not touched.
+  Leave a family out           Never in a batch, tested. A spelling mistake stops the script instead of training on the family.
+  Stop and start               After Ctrl-C or a power cut the finished reader is the same, bit for bit, as one that never stopped (tested on the processor).
+  Same seed, same reader       Also with another number of workers. On the graphics card I could not test it; small differences are possible there.
+  Closed folders               Refused if blind, locked or sealed is in the path OR in the place a link leads to. Your folders on drive D are links, so this matters. Messages give counts,
+                               never file names.
+  ALSO REFUSED, not asked for: AI pages of Google or OpenAI, a file that is also in the practice list (same place or same bytes), a file twice, a family on both sides, lines cut by other code.
+
+THREE THINGS TO KNOW WHEN YOU WRITE THE LIST
+  1. MESSY HOMEWORK drawn by Qwen: family F3, source "messy homework". As a family of its own it would stay in training when Qwen is left out, and the test would be worth nothing.
+  2. A SOURCE WITH FEW PAGES gets the same share as a big one. 24 pages (600 lines) as one of 12 sources are drawn about 13 times a line, still fine. The table warns above 20.
+     A file with {"sources": {"messy homework": 0.5}} and --shares changes that.
+  3. --lr 3e-4, --weight-decay 1e-4 and --grey-aug 0.5 are what this repository used. I cannot see what v18_left_out.py used. Please set them to its values, or test 0 compares two things.
+
+TRIED HERE, WITH INVENTED DATA ONLY: 60 human scans, pasted pen letters and fonts as "AI". 100 pages cut in 61 seconds on 4 cores; 150 steps with the real network from random numbers ran through and
+learned the (easy) difference. V9's weights are not here as a .pt file, so loading them is the one step I have not seen work. It stops with a message if a layer does not fit.
+
+TIME ON THE PC: V17's own record says 540 lines a second. That is 6 minutes a reader, at most about 11 if preparing the lines is the brake. All tests before V18: 2 to 3.5 hours plus judging.
+
+A DOUBT ABOUT MY OWN SWITCH. Blurring only the human side tells the network "soft means human". Then an AI picture that is a little blurred could slip through. Test 1 measures exactly that (at most 5
+points less), and --blur both is the way out if it happens.
