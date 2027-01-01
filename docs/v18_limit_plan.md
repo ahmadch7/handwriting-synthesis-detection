@@ -54,3 +54,15 @@ Asked by the PC (05:10, 05:16, 05:33). Everything as in part 1, and:
 **How many soft phone photos?** Starting pool as on the PC: 335 people, 44% scans and web pages, 56% photos, each also blurred by program. Added: N other people with ONE photo that is soft by itself (softness 0.4 to 0.9). Counted only on unseen naturally soft photos. N = 0, 50, 100, 200, 300, 400, 600. Two cases: program blur is like real softness, or real soft photos score 0.5 higher than program blur says (dark, shaken). *Sets the limit*: the smallest N with a true rate of 0.5 to 2% in 9 of 10 cases in every world, by the better way. *Checks it*: people needed so that a limit with a true rate of 1% is confirmed to be at most 3% (and 2%), 95% sure, in 8 of 10 tries (exact formula).
 
 **I expect:** classes win in the step worlds from 300 people on; measured softness costs the model more on the odd pages; about 300 soft photos to set, 300 to check.
+
+## Part 4, simulation: from how many people on is the cut-off safe? Assumptions, before the run
+
+Asked by the PC (05:37). The judged pages showed that the cut-off "30 people" comes too late at 2 pixels; nothing is tuned on them. `scripts/v18_limit_sim3.py`.
+
+World as in part 3, with a fifth picture of each page at 2 pixels (softness + 1.6, up to 1.9) and with pages that give no answer: everybody answers up to softness 0.5, then the chance falls in a straight line to 10% at 1.9. Four worlds: *normal*; *flat* (scores stop climbing at softness 1); *steep* (from softness 1 on they climb twice as fast); *step* (a jump of 1.5 at softness 1.2, where the cutter begins to cut slices). Softness measured with an error of 0.1. Smooth model, goal 5% and 1%, 95, 200, 300 and 500 people.
+
+Cut-off: no verdict under the sharpness that fewer than K people reach, K = 10, 20, 30, 50, 80, 120, and as shares of the people, 30%, 50%, 70%.
+
+**Safe** means: among human pages with a verdict that lie in the softest tenth of the softness range still allowed, the true rate is at most 1.5 times the goal on average and at most 3 times the goal in 9 of 10 repeats, in all four worlds. Reported with it: how many pages at 1 pixel lose their verdict.
+
+**I expect:** not a number of people but a share: about half of the people must have a page that soft.
