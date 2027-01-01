@@ -444,17 +444,21 @@ function pageSoftness(cv, gray, coef) {
   try {
     if (Math.min(gray.rows, gray.cols) < 64) return null;
     const k = 1600 / Math.max(gray.rows, gray.cols); let g8 = gray; if (k < 1) { g8 = M(new cv.Mat()); cv.resize(gray, g8, new cv.Size(pyRound(gray.cols * k), pyRound(gray.rows * k)), 0, 0, cv.INTER_AREA); }
-    const big = Math.max(g8.rows, g8.cols), u = 1024 / big, s8 = M(new cv.Mat()), g = M(new cv.Mat()), N = g8.rows * g8.cols; cv.GaussianBlur(g8, s8, one, .6); s8.convertTo(g, F);
+    const big = Math.max(g8.rows, g8.cols), u = 1024 / big, s8 = M(new cv.Mat()), wide = g8.cols, all = g8.rows * wide; cv.GaussianBlur(g8, s8, one, .6);
     const d = M(new cv.Mat()), n = odd(30 / 1600 * big), c8 = M(new cv.Mat()); cv.morphologyEx(s8, c8, cv.MORPH_CLOSE, sq(n)); cv.subtract(c8, s8, c8); c8.convertTo(d, F);
     const w = odd(80 / 1600 * big), a = M(new cv.Mat()), b = M(new cv.Mat()), dd = M(new cv.Mat()); cv.multiply(d, d, dd); cv.boxFilter(d, a, -1, new cv.Size(w, w)); cv.boxFilter(dd, b, -1, new cv.Size(w, w));
-    const D = d.data32F.slice(), A = a.data32F.slice(), B = b.data32F.slice(), dark = [];          // copies: a view dies when OpenCV needs more memory
-    for (let i = 0; i < N; i++) { if (!(A[i] * A[i] < .45 * (B[i] + 1))) D[i] = 0; else if (D[i] > 12) dark.push(D[i]); }
+    const D0 = d.data32F.slice(), A = a.data32F.slice(), B = b.data32F.slice(), dark = [];          // copies: a view dies when OpenCV needs more memory
+    for (let i = 0; i < all; i++) { if (!(A[i] * A[i] < .45 * (B[i] + 1))) D0[i] = 0; else if (D0[i] > 12) dark.push(D0[i]); }
     if (dark.length < 200) return null;
-    d.data32F.set(D);
-    const top = Float32Array.from(dark).sort()[Math.floor(.9 * (dark.length - 1))], sobel = m => { const x = M(new cv.Mat()), y = M(new cv.Mat()); cv.Sobel(m, x, F, 1, 0, 3, .125); cv.Sobel(m, y, F, 0, 1, 3, .125); return [x.data32F.slice(), y.data32F.slice()]; };
+    const top = Float32Array.from(dark).sort()[Math.floor(.9 * (dark.length - 1))];
+    // from here on only the part with writing, and 20 pixels around it: the same numbers in less time
+    let x0 = wide, x1 = -1, y0 = -1, y1 = 0; for (let i = 0; i < all; i++) if (D0[i] > .5 * top) { const x = i % wide, y = (i - x) / wide; if (y0 < 0) y0 = y; y1 = y; if (x < x0) x0 = x; if (x > x1) x1 = x; }
+    x0 = Math.max(0, x0 - 20); y0 = Math.max(0, y0 - 20); const cols = Math.min(wide, x1 + 21) - x0, rows = Math.min(all / wide, y1 + 21) - y0, N = rows * cols, D = new Float32Array(N); for (let y = 0; y < rows; y++) D.set(D0.subarray((y + y0) * wide + x0, (y + y0) * wide + x0 + cols), y * cols);
+    const part = M(s8.roi(new cv.Rect(x0, y0, cols, rows))), g = M(new cv.Mat()), dp = M(new cv.Mat(rows, cols, F)); part.convertTo(g, F); dp.data32F.set(D);
+    const sobel = m => { const x = M(new cv.Mat()), y = M(new cv.Mat()); cv.Sobel(m, x, F, 1, 0, 3, .125); cv.Sobel(m, y, F, 0, 1, 3, .125); return [x.data32F.slice(), y.data32F.slice()]; };
     const [gx, gy] = sobel(g), G = M(new cv.Mat(g.rows, g.cols, F)), Gd = M(new cv.Mat()), P = M(new cv.Mat()), three = sq(3), ink = M(new cv.Mat(g.rows, g.cols, cv.CV_8U)), wid = M(new cv.Mat()), wd = M(new cv.Mat());
     const q = new Float32Array(N), on = new Uint8Array(N); for (let i = 0; i < N; i++) { q[i] = Math.sqrt(gx[i] * gx[i] + gy[i] * gy[i]); on[i] = D[i] > .5 * top ? 1 : 0; } G.data32F.set(q); ink.data.set(on);
-    cv.dilate(G, Gd, three); cv.dilate(d, P, sq(7)); cv.distanceTransform(ink, wid, cv.DIST_L2, 3); cv.dilate(wid, wd, three);
+    cv.dilate(G, Gd, three); cv.dilate(dp, P, sq(7)); cv.distanceTransform(ink, wid, cv.DIST_L2, 3); cv.dilate(wid, wd, three);
     const at = [], ridge = [], p = P.data32F.slice(), m = Gd.data32F.slice(), W = wid.data32F.slice(), V = wd.data32F.slice(); for (let i = 0; i < N; i++) { if (q[i] > 2 && p[i] > .5 * top && q[i] >= m[i] - 1e-4) at.push(i); if (W[i] > 0 && W[i] >= V[i] - 1e-4) ridge.push(W[i]); }
     if (at.length < 300 || !ridge.length) return null;
     const six = Array.from({ length: 6 }, () => [[], [], []]), way = at.map(i => pyRound(((Math.atan2(gy[i], gx[i]) * 180 / Math.PI) % 180 + 180) % 180 / 30) % 6); at.forEach((i, j) => six[way[j]][0].push(q[i] / p[i]));
