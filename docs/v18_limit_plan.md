@@ -41,3 +41,16 @@ Compared with (A) one limit for all, from the unblurred pages, and (B) the same 
 **Proves it wrong:** unblurred pages that are soft by themselves (sharpness under the median of the limit people's 0.7-pixel pages: pencil, pale pen, small writing, a soft photo) are flagged at least 5 points more often than blurred pages of the same measured softness, or lose their verdict at least twice as often. At least 30 such pages, or it is not decided. Also shown: the palest quarter and the smallest-written quarter of the pages.
 
 **What I expect** (match / today / real): human pages at 1 pixel 5 / 6 / 3% flagged, pasted at 1 pixel 45 / 30 / 27%, sharp 52 / 45 / 74%. Rule 1 fails somewhere by a point or two, because 12 numbers must all hold and 95 people place a limit badly. Made small and large again is the likeliest place.
+
+**Bongabdo (condition of the PC, 05:11): from January 1, 2027 this collection counts as USED. It can never be part of a sealed test.** Its rules (report only, apart) were committed in d6dc8ea before a page was opened. BN-HTRd, PromitoLipi and BanglaHand are reserved for the sealed test and were not fetched or looked at.
+
+## Part 3, simulation again in worlds the model does not know: assumptions, before the run (`scripts/v18_limit_sim2.py`)
+
+Asked by the PC (05:10, 05:16, 05:33). Everything as in part 1, and:
+- *step*: the centre of the human scores is flat (-2) up to softness 0.55 and then jumps by 1.5, as if the cutter began to lose lines there. AI pages jump with it.
+- *measured*: in every world softness is also given with an error (normal, 0.1), and 1 page in 10 LOOKS softer than it is by 0.4 (pencil, pale pen, small writing) and keeps its score. The limit is learned and used on the measured softness; rates are counted by measured class, and for those odd pages apart.
+- Worlds: normal, heavy tail, step, step with heavy tail, each exact and measured; 168, 300 and 400 people.
+
+**How many soft phone photos?** Starting pool as on the PC: 335 people, 44% scans and web pages, 56% photos, each also blurred by program. Added: N other people with ONE photo that is soft by itself (softness 0.4 to 0.9). Counted only on unseen naturally soft photos. N = 0, 50, 100, 200, 300, 400, 600. Two cases: program blur is like real softness, or real soft photos score 0.5 higher than program blur says (dark, shaken). *Sets the limit*: the smallest N with a true rate of 0.5 to 2% in 9 of 10 cases in every world, by the better way. *Checks it*: people needed so that a limit with a true rate of 1% is confirmed to be at most 3% (and 2%), 95% sure, in 8 of 10 tries (exact formula).
+
+**I expect:** classes win in the step worlds from 300 people on; measured softness costs the model more on the odd pages; about 300 soft photos to set, 300 to check.
