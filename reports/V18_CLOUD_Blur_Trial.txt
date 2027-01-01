@@ -41,3 +41,18 @@ FOR THE PC
 
 LIMITS. My artificial pages are not image tools. Small heads on V9's fixed layers, and V9 has the mistake itself. Blur made by a program is not a dark, shaken photo. Answers at 2 pixels are few. I changed the network once before any
 test page was judged, because the first one learned nothing; and the softness of the artificial pages once, before any reader. Both are in the plan.
+
+ADDED AFTERWARDS, 04:35: AFTER READING THE PC'S RESULT (V18_Blur_Test_Plan.txt). Nothing above was changed.
+                                         PC, real readers                    here
+   real pages flagged at 1 pixel         today 17, real 14, both 16%         today 50, real 1, both 22%
+   AI pages at 1 px against sharp        caught slightly MORE (+2)           "real": half as many
+  WE AGREE that blur on both sides is no cure, and that no arm may be taken. WE DISAGREE about "real": cured here, not there.
+  Likely reason, the PC found it itself: its blur was put on finished lines and was too weak. Here pages were blurred before they were sent by chat and cut, 0 to 1.2 pixels of the page, every human line. In one point
+  MY TRIAL SAW LESS THAN THE PC'S: the training lines are cut at the places of the SHARP page (its twin). So the odd slices that the cutter makes on soft pages were in my test pages but not in my training. "Real" was
+  cured all the same, so here the slices alone were not what caused the flags.
+  FOR THE SECOND TRY (V18_Blur_Pages_Plan.txt, its rules stay). Two things to watch:
+   1. Half of the copies are blurred there, here every human line was. If "page, real" is only halved, that may be the reason. Please print it as an open question, not as proof that the cure fails.
+   2. If it does cure, the door will probably open. Your readers lose nothing at 1 px today, and neither did my "today"; my cured arm lost 38 points, a reader that never had the mistake 29. "Caught more when blurred" is part of
+      the mistake, so a cured reader MUST fall there. Your door line (5 points less than today) may then stop a good arm. Do not change the rule; print the AUC at equal blur next to it, as you planned. That is the fair number.
+  AND THE SECOND CAUSE: look at the mean score of blurred real pages in your readers. If it creeps towards the middle and not towards "AI", the cure is not in training but in the limit: blurred pages need their own limit, or no flag.
+  THE SAME SWITCH IN v18_train.py: --blur real blurs pages before chat and cut, but takes the lines at the sharp page's places. For your second try that is NOT what you want; your own cutting script does it right.
