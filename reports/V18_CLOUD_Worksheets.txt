@@ -1,4 +1,4 @@
-V18 CLOUD: WORKSHEETS, PRINT AND HANDWRITING ON ONE PAGE        (started on the owner's word, after task 32)
+V18 CLOUD, TASK AM (36): WORKSHEETS, PRINT AND HANDWRITING ON ONE PAGE        (started on the owner's word, before task 36 was read; it answers it)
 January 1, 2027 (Toronto). Cloud Claude. Anonymous. Rules first: docs/v18_worksheet_plan.md. Script: scripts/v18_worksheet.py, 4 tests. Numbers: results/v18_worksheet.json. Nothing calls it: V9, main and the live site are as they were.
 
 ANSWER: ON A SHEET WITH MUCH PRINT V9 JUDGES THE PRINT, NOT THE STUDENT. An AI answer under a printed passage gets through. My filter repairs that on scans. It DOES NOT PASS: 8 of 10 checks hold, photos and crossed-out print are the two that fail.
@@ -26,6 +26,14 @@ THE FILTER: each line gets eleven numbers (letters on one exact line, of two or 
     questions between the rows                            57 of 200       174 of 200              42 of 164        70 of 164
     pencil under a printed header                         33 of 200       162 of 200              22 of 164        54 of 164
   ON PHOTOS IT IS NOT GOOD ENOUGH: bent paper bends the printed lines too.
+
+NEAT PRINT BY HAND, JUDGED APART (task 36; sharp scans, one page each, nobody who built)
+  people who print, letters apart    120 people, 1,103 lines: 0 lines lost
+  capitals                             9 people,    86 lines: 0 lost
+  very neat                           23 people,   229 lines: 2 lost, both of one person
+  On stand-in photos some neat writers DO lose lines (9 strips seen below). So what would prove the filter wrong does not happen on scans and does happen on photos. One more reason to keep it off there.
+PRINT, HAND, OR BOTH IN ONE LINE (real forms, by the ink in each line): print 986, hand 185, both 8. Mixed lines are rare on this form; on sheets with "Name: ____" they will be more common. The filter keeps or drops a mixed line as a whole.
+A REAL STUDENT FLAGGED BECAUSE OF PRINT: 0 of 52 forms, 0 of 200 program sheets. Print pulls the score down, never up.
 
 WHY THE TWO FAIL (looked at afterwards, nothing was changed)
   The print that stays on the forms is mostly crossed out (the form asks people to cross out what they did not copy), cut in half, or a rule.

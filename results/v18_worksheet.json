@@ -341,5 +341,32 @@
    9
   ],
   "print left on real forms": "20 strips: mostly crossed-out print, half-cut lines, several small lines in one strip, rules, a smiley"
+ },
+ "added for task 36": {
+  "real forms, lines today: print, hand, both in one line": [
+   986,
+   185,
+   8
+  ],
+  "sharp scans, people who did not build: people, lines, lines lost, people who lose lines": {
+   "print by hand (separate letters)": [
+    120,
+    1103,
+    0,
+    0
+   ],
+   "capitals": [
+    9,
+    86,
+    0,
+    0
+   ],
+   "very neat": [
+    23,
+    229,
+    2,
+    1
+   ]
+  }
  }
 }
