@@ -48,7 +48,8 @@ def main(argv: list[str] | None = None) -> int:
             results.append({"image": path, "error": str(e)})
             continue
         heatmaps = []
-        if a.heatmap_dir:
+        blurred = v.path == "page-blurred"         # line scores of a blurred page must not be read as a hint
+        if a.heatmap_dir and not blurred:
             out = Path(a.heatmap_dir)
             out.mkdir(parents=True, exist_ok=True)
             for i, r in enumerate(v.lines):
@@ -64,7 +65,7 @@ def main(argv: list[str] | None = None) -> int:
             "scored_as": v.path,
             "note": v.note,
             "n_lines": len(v.lines),
-            "line_scores": [round(r.score, 4) for r in v.lines],
+            "line_scores": [] if blurred else [round(r.score, 4) for r in v.lines],
             "heatmaps": heatmaps,
         })
 

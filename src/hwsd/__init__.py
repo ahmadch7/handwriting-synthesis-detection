@@ -1,3 +1,3 @@
 """HWSD: one-shot handwriting synthesis and AI-generated handwriting detection."""
 
-__version__ = "0.5.2"
+__version__ = "0.5.3"

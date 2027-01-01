@@ -165,6 +165,7 @@ This is the number to remember. V9 recognises the kinds of generators it was tra
 ### V10: passed its rule, and still not shipped
 V10 was built from the weak points of the blind test. Rule, data split and the test scripts were committed before training (`scripts/v10_eval.py`).
 
+- **Blur check (January 1, 2027).** A flag on a page with soft strokes is withheld: the demo and the package say "Too blurred to judge" and ask for a sharper photo. Without it V9 flagged real writers when the picture was a little out of focus: on letter pages of 474 adults (CSAFE) no sharp scan, but 32 of 282 pages blurred by 0.7 pixels (of a 1,024-pixel page) and 33 of 106 blurred by 1 pixel. With it 4 and 0 are left, and every other answer stays as it was. The price: on practice pages it keeps 95% of the AI pages V9 catches. The blur was made by a program; shaky phone photos have not been counted.
 - **Line finder.** Pages with fewer than 4 lines, or tilted more than 10 degrees, get a second try that handles faint pencil, crowded lines and tilted sheets. On 57 calibration pages of notes that V9 could not read, it reads 53. Pages that already worked are read exactly as before.
 - **New AI data.** 72 pages from image models (Flux, GPT-image, Seedream, Qwen-Image) and lines from two pen-stroke generators. Google's image models were kept for testing only.
 - **New real data.** 498 more pages, and tablet handwriting of 118 real writers drawn by the same renderer as the pen-stroke fakes, so that clean digital ink is not a sign of AI.

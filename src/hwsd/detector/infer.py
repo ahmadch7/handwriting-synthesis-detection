@@ -29,7 +29,7 @@ import cv2
 import numpy as np
 
 from ..preprocess import page_lines, preprocess_photo
-from .lines import CROP_W, normalize_text_height, on_white_paper
+from .lines import CROP_W, normalize_text_height, on_white_paper, page_sharpness
 
 # Locally trained checkpoint first (working in the repo with torch installed), then the
 # ONNX weights shipped inside the package (pip install / the Claude skill).
@@ -61,6 +61,7 @@ class Verdict:
     lines: list[LineResult]
     path: str = "line"     # "line": scored as given; "page": the page model on grey lines;
                            # "page-short": fewer than 4 lines, no verdict;
+                           # "page-blurred": strokes too soft for the page model, no verdict;
                            # "line-photo": a photo of one line, which the model must not judge;
                            # "page-binary", "page-grey": older ways to score a page
 
@@ -72,6 +73,8 @@ class Verdict:
             return "Can't judge a photo of one line"
         if self.path == "page-short":
             return "Too little handwriting to judge"
+        if self.path == "page-blurred":
+            return "Too blurred to judge"
         if self.score is None:
             return "No handwriting found"
         if self.score >= self.threshold:
@@ -86,6 +89,9 @@ class Verdict:
             return ("Scored as a full page. 0 of 2,478 real test pages were flagged. The model knows only some AI "
                     "tools: it caught 5 of 148 AI images in two blind internet tests and none made with ChatGPT or Gemini "
                     "image models, so a low score says nothing about who wrote it.")
+        if self.path == "page-blurred":
+            return ("The strokes are not sharp enough. On blurred pictures the model wrongly flagged real writers, so it gives "
+                    "no verdict. This is not a hint in either direction. Take a sharper photo in good light, or use the original file.")
         if self.path == "page-short":
             return "A page needs at least 4 lines of handwriting for a verdict."
         if self.path == "page-binary":
@@ -244,7 +250,12 @@ class Detector:
             res = [model.score_line(ln) for ln in lines]
             if len(res) < meta["min_lines"]:
                 return Verdict(None, model.threshold, res, "page-short" if res else path)
-            return Verdict(float(np.mean([r.score for r in res])), model.threshold, res, path)
+            score = float(np.mean([r.score for r in res]))
+            if score >= model.threshold:      # blur looks like AI to the model: a flag needs sharp strokes. Nothing else changes.
+                sharp = page_sharpness([r.image for r in res])
+                if sharp is not None and sharp < meta.get("min_sharpness", 0):
+                    return Verdict(None, model.threshold, res, "page-blurred")
+            return Verdict(score, model.threshold, res, path)
         if is_line and not on_white_paper(gray):
             return Verdict(None, self.threshold, [], "line-photo")
         if is_line:
