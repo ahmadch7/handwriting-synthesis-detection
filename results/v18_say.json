@@ -1,0 +1,173 @@
+{
+ "up to 1 in N people, each on their own": {
+  "20 people": {
+   "0 flagged": 7,
+   "1 flagged": 4,
+   "2 flagged": 3,
+   "3 flagged": 2
+  },
+  "50 people": {
+   "0 flagged": 17,
+   "1 flagged": 10,
+   "2 flagged": 8,
+   "3 flagged": 6
+  },
+  "100 people": {
+   "0 flagged": 33,
+   "1 flagged": 21,
+   "2 flagged": 16,
+   "3 flagged": 13
+  },
+  "150 people": {
+   "0 flagged": 50,
+   "1 flagged": 32,
+   "2 flagged": 24,
+   "3 flagged": 19
+  }
+ },
+ "the same, people in groups of ten": {
+  "20 people": {
+   "0 flagged": 3,
+   "1 flagged": 2,
+   "2 flagged": 2,
+   "3 flagged": 1
+  },
+  "50 people": {
+   "0 flagged": 7,
+   "1 flagged": 5,
+   "2 flagged": 4,
+   "3 flagged": 4
+  },
+  "100 people": {
+   "0 flagged": 14,
+   "1 flagged": 10,
+   "2 flagged": 9,
+   "3 flagged": 7
+  },
+  "150 people": {
+   "0 flagged": 21,
+   "1 flagged": 16,
+   "2 flagged": 13,
+   "3 flagged": 11
+  }
+ },
+ "of 100 flagged pages, how many are AI, if 60% of AI pages are caught": {
+  "5% of the pages are AI": {
+   "3.0% of real pages flagged": 51,
+   "5.8% of real pages flagged": 35,
+   "14.0% of real pages flagged": 18
+  },
+  "20% of the pages are AI": {
+   "3.0% of real pages flagged": 83,
+   "5.8% of real pages flagged": 72,
+   "14.0% of real pages flagged": 52
+  },
+  "50% of the pages are AI": {
+   "3.0% of real pages flagged": 95,
+   "5.8% of real pages flagged": 91,
+   "14.0% of real pages flagged": 81
+  }
+ },
+ "simulation, 10,000 tests each: the sentence is true in (lowest over 18 true rates)": {
+  "50 people, each on their own": {
+   "true in": 0.9572,
+   "worst at a true rate of": 0.06
+  },
+  "50 people, groups of ten, alike 0.0": {
+   "true in": 0.9999,
+   "worst at a true rate of": 0.16
+  },
+  "50 people, groups of ten, alike 0.1": {
+   "true in": 0.9976,
+   "worst at a true rate of": 0.16
+  },
+  "50 people, groups of ten, alike 0.3": {
+   "true in": 0.9699,
+   "worst at a true rate of": 0.16
+  },
+  "50 people, groups of ten, alike 0.5": {
+   "true in": 0.9107,
+   "worst at a true rate of": 0.16
+  },
+  "100 people, each on their own": {
+   "true in": 0.9601,
+   "worst at a true rate of": 0.05
+  },
+  "100 people, groups of ten, alike 0.0": {
+   "true in": 0.9997,
+   "worst at a true rate of": 0.13
+  },
+  "100 people, groups of ten, alike 0.1": {
+   "true in": 0.9959,
+   "worst at a true rate of": 0.08
+  },
+  "100 people, groups of ten, alike 0.3": {
+   "true in": 0.97,
+   "worst at a true rate of": 0.08
+  },
+  "100 people, groups of ten, alike 0.5": {
+   "true in": 0.9098,
+   "worst at a true rate of": 0.08
+  },
+  "150 people, each on their own": {
+   "true in": 0.9784,
+   "worst at a true rate of": 0.06
+  },
+  "150 people, groups of ten, alike 0.0": {
+   "true in": 0.9995,
+   "worst at a true rate of": 0.08
+  },
+  "150 people, groups of ten, alike 0.1": {
+   "true in": 0.9942,
+   "worst at a true rate of": 0.05
+  },
+  "150 people, groups of ten, alike 0.3": {
+   "true in": 0.9574,
+   "worst at a true rate of": 0.08
+  },
+  "150 people, groups of ten, alike 0.5": {
+   "true in": 0.8893,
+   "worst at a true rate of": 0.05
+  }
+ },
+ "rule 3 holds up to alike 0.3": true,
+ "sentences": {
+  "20 people, 0 flagged": "Tried on only 20 people (3 May 2027, phone photos, 0 without an answer): too few to say how often people are wrongly flagged. Here: 0 of 20 people.",
+  "20 people, 0 flagged, groups of ten": "Tried on only 20 people (3 May 2027, phone photos, 0 without an answer): too few to say how often people are wrongly flagged. Here: 0 of 20 people.",
+  "20 people, 1 flagged": "Tried on only 20 people (3 May 2027, phone photos, 0 without an answer): too few to say how often people are wrongly flagged. Here: 1 of 20 people.",
+  "20 people, 1 flagged, groups of ten": "Tried on only 20 people (3 May 2027, phone photos, 0 without an answer): too few to say how often people are wrongly flagged. Here: 1 of 20 people.",
+  "20 people, 2 flagged": "Tried on only 20 people (3 May 2027, phone photos, 0 without an answer): too few to say how often people are wrongly flagged. Here: 2 of 20 people.",
+  "20 people, 2 flagged, groups of ten": "Tried on only 20 people (3 May 2027, phone photos, 0 without an answer): too few to say how often people are wrongly flagged. Here: 2 of 20 people.",
+  "20 people, 3 flagged": "Tried on only 20 people (3 May 2027, phone photos, 0 without an answer): too few to say how often people are wrongly flagged. Here: 3 of 20 people.",
+  "20 people, 3 flagged, groups of ten": "Tried on only 20 people (3 May 2027, phone photos, 0 without an answer): too few to say how often people are wrongly flagged. Here: 3 of 20 people.",
+  "50 people, 0 flagged": "Up to 1 in 17 people could be wrongly flagged. Test: 0 of 50 people flagged (3 May 2027, phone photos, 0 without an answer). Too few for a release.",
+  "50 people, 0 flagged, groups of ten": "Up to 1 in 7 people could be wrongly flagged. Test: 0 of 50 people flagged (3 May 2027, phone photos, 0 without an answer). Too few for a release.",
+  "50 people, 1 flagged": "Up to 1 in 10 people could be wrongly flagged. Test: 1 of 50 people flagged (3 May 2027, phone photos, 0 without an answer). Too few for a release.",
+  "50 people, 1 flagged, groups of ten": "Up to 1 in 5 people could be wrongly flagged. Test: 1 of 50 people flagged (3 May 2027, phone photos, 0 without an answer). Too few for a release.",
+  "50 people, 2 flagged": "Up to 1 in 8 people could be wrongly flagged. Test: 2 of 50 people flagged (3 May 2027, phone photos, 0 without an answer). Too few for a release.",
+  "50 people, 2 flagged, groups of ten": "Up to 1 in 4 people could be wrongly flagged. Test: 2 of 50 people flagged (3 May 2027, phone photos, 0 without an answer). Too few for a release.",
+  "50 people, 3 flagged": "Up to 1 in 6 people could be wrongly flagged. Test: 3 of 50 people flagged (3 May 2027, phone photos, 0 without an answer). Too few for a release.",
+  "50 people, 3 flagged, groups of ten": "Up to 1 in 4 people could be wrongly flagged. Test: 3 of 50 people flagged (3 May 2027, phone photos, 0 without an answer). Too few for a release.",
+  "100 people, 0 flagged": "Up to 1 in 33 people could be wrongly flagged. Test: 0 of 100 people flagged (3 May 2027, phone photos, 0 without an answer).",
+  "100 people, 0 flagged, groups of ten": "Up to 1 in 14 people could be wrongly flagged. Test: 0 of 100 people flagged (3 May 2027, phone photos, 0 without an answer).",
+  "100 people, 1 flagged": "Up to 1 in 21 people could be wrongly flagged. Test: 1 of 100 people flagged (3 May 2027, phone photos, 0 without an answer).",
+  "100 people, 1 flagged, groups of ten": "Up to 1 in 10 people could be wrongly flagged. Test: 1 of 100 people flagged (3 May 2027, phone photos, 0 without an answer).",
+  "100 people, 2 flagged": "Up to 1 in 16 people could be wrongly flagged. Test: 2 of 100 people flagged (3 May 2027, phone photos, 0 without an answer).",
+  "100 people, 2 flagged, groups of ten": "Up to 1 in 9 people could be wrongly flagged. Test: 2 of 100 people flagged (3 May 2027, phone photos, 0 without an answer).",
+  "100 people, 3 flagged": "Up to 1 in 13 people could be wrongly flagged. Test: 3 of 100 people flagged (3 May 2027, phone photos, 0 without an answer).",
+  "100 people, 3 flagged, groups of ten": "Up to 1 in 7 people could be wrongly flagged. Test: 3 of 100 people flagged (3 May 2027, phone photos, 0 without an answer).",
+  "150 people, 0 flagged": "Up to 1 in 50 people could be wrongly flagged. Test: 0 of 150 people flagged (3 May 2027, phone photos, 0 without an answer).",
+  "150 people, 0 flagged, groups of ten": "Up to 1 in 21 people could be wrongly flagged. Test: 0 of 150 people flagged (3 May 2027, phone photos, 0 without an answer).",
+  "150 people, 1 flagged": "Up to 1 in 32 people could be wrongly flagged. Test: 1 of 150 people flagged (3 May 2027, phone photos, 0 without an answer).",
+  "150 people, 1 flagged, groups of ten": "Up to 1 in 16 people could be wrongly flagged. Test: 1 of 150 people flagged (3 May 2027, phone photos, 0 without an answer).",
+  "150 people, 2 flagged": "Up to 1 in 24 people could be wrongly flagged. Test: 2 of 150 people flagged (3 May 2027, phone photos, 0 without an answer).",
+  "150 people, 2 flagged, groups of ten": "Up to 1 in 13 people could be wrongly flagged. Test: 2 of 150 people flagged (3 May 2027, phone photos, 0 without an answer).",
+  "150 people, 3 flagged": "Up to 1 in 19 people could be wrongly flagged. Test: 3 of 150 people flagged (3 May 2027, phone photos, 0 without an answer).",
+  "150 people, 3 flagged, groups of ten": "Up to 1 in 11 people could be wrongly flagged. Test: 3 of 150 people flagged (3 May 2027, phone photos, 0 without an answer)."
+ },
+ "V9, two wordings": [
+  "AI pages can be missed: this site's detector caught 0 of 72 Qwen-Image-2512 pages (31 December 2026, our own prompts, 7 without an answer). Other tools may be missed.",
+  "This site's detector caught 0 of 72 Qwen-Image-2512 pages (31 December 2026, our own prompts, 7 without an answer). Other tools may be missed."
+ ],
+ "for teachers": "A flag is a reason to talk, never proof: where few pages are AI, half or more of the flagged pages can be by real people."
+}
