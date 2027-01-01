@@ -379,9 +379,29 @@ def level_ink(gray: np.ndarray) -> np.ndarray | None:
     return None if dark > 0.88 else (np.clip((flat - dark) / (1 - dark), 0, 1) * 255).astype(np.uint8)
 
 
+PALE, PENCIL_AIM = 0.55, 0.30     # of the paper's brightness: where pale ink begins (0 of 120 ball-pen scans), and how dark it is made
+FLAT_MARKS = 6                   # a strip with marks this many times as wide as high is ruling, see _ruling()
+
+
+def darken_pale(gray: np.ndarray) -> np.ndarray | None:
+    """Pencil and pale ink made darker, for a page on which everything written is pale. None for every other page.
+
+    Real pencil has its darkest tenth at 0.52 to 0.66 of the paper's brightness, a ball pen under 0.55, and binarize() cuts at
+    0.6: most of a pencil stroke falls away. Made only as dark as an ordinary pen (0.30, not black): black thickens
+    the strokes and brings the ruling with it."""
+    flat = flatten_illumination(cv2.medianBlur(gray, 3))
+    ink = flat[flat < 0.93]
+    if len(ink) < 500:
+        return None
+    dark = float(np.percentile(ink, 10))
+    if dark <= PALE or dark > 0.88:
+        return None
+    return (np.clip(1 - (1 - flat) * (1 - PENCIL_AIM) / (1 - dark), 0, 1) * 255).astype(np.uint8)
+
+
 def page_lines(img: np.ndarray, min_w: int = 96, rescue: bool = False, level: bool = False,
                real_holes: bool = False, paper: bool = False, where: dict | None = None, twin: np.ndarray | None = None,
-               twins: dict | None = None) -> list[np.ndarray]:
+               twins: dict | None = None, pale: bool = False) -> list[np.ndarray]:
     """Lines of a page for the page model: grey pixels, without slivers and tiny fragments.
 
     rescue=True (V10) tries again with rescue_lines() when fewer than 4 lines are found, or when the page is tilted
@@ -390,6 +410,9 @@ def page_lines(img: np.ndarray, min_w: int = 96, rescue: bool = False, level: bo
 
     level=True (V18, off by default) tries level_ink() last, on a page where nothing else found 4 lines. Pages that
     already had 4 lines are not touched, so their score cannot change.
+
+    pale=True (V18, off by default) looks again on a page of pencil or pale ink with fewer than 4 lines, see darken_pale().
+    It does not touch any other page.
 
     real_holes=True (V18, off by default): see binarize(). It changes the lines of most full pages.
 
@@ -400,7 +423,7 @@ def page_lines(img: np.ndarray, min_w: int = 96, rescue: bool = False, level: bo
     twin, twins: a second picture of the same page and an empty dict. twins[id(line)] = the same place cut from the twin, the same
     size. The lines are looked for on img only. For training on a page against its own copy; not with level or paper."""
     if twin is not None:
-        if level or paper or twins is None or twin.shape != to_gray(img).shape:
+        if level or pale or paper or twins is None or twin.shape != to_gray(img).shape:
             raise ValueError("twin needs a dict for twins, a grey page of the same size, and neither level nor paper")
     if paper:
         img = only_paper(to_gray(img))
@@ -413,8 +436,13 @@ def page_lines(img: np.ndarray, min_w: int = 96, rescue: bool = False, level: bo
             where.update({id(ln): box[:4] for ln, box in found})
         if len(more) >= MIN_LINES:
             return more
-    if level and len(lines) < MIN_LINES and (even := level_ink(to_gray(img))) is not None:
+    pencil = darken_pale(to_gray(img)) if pale and len(lines) < MIN_LINES else None
+    for even in (pencil, level_ink(to_gray(img)) if level and len(lines) < MIN_LINES else None):
+        if even is None:
+            continue
         found, tilt = _grey_lines(even, drop_slivers=True, real_holes=real_holes, where=where)
+        if even is pencil:
+            found = [ln for ln in found if not _ruling(ln)]
         more = [ln for ln in found if ln.shape[1] >= min_w and _pen_marks(ln)]
         # Without ink on the page, levelling makes a desk or paper grain black. Then few strips look like pen marks.
         if len(more) >= max(MIN_LINES, 0.7 * len(found)) and abs(tilt) < 9.5:
@@ -481,6 +509,12 @@ def _pen_marks(line: np.ndarray) -> bool:
     ink = (line < 150).astype(np.uint8)
     _, lab, st, _ = cv2.connectedComponentsWithStats(ink, connectivity=8)
     return _texty(ink, st[:, 3][lab])
+
+
+def _ruling(line: np.ndarray) -> bool:
+    """A strip of ruling and not of writing: its marks are on average (by area) more than 6 times as wide as high."""
+    _, _, st, _ = cv2.connectedComponentsWithStats((line < 150).astype(np.uint8), connectivity=8)
+    return len(st) > 1 and float(np.average(st[1:, 2] / st[1:, 3], weights=st[1:, 4])) > FLAT_MARKS
 
 
 def rescue_lines(gray: np.ndarray, max_side: int = 2200, real_holes: bool = False, twin: np.ndarray | None = None, twins: dict | None = None) -> list[tuple[np.ndarray, tuple]]:
