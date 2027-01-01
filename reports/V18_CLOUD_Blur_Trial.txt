@@ -1,0 +1,43 @@
+V18 CLOUD, TASK Y (24): DOES RANDOM BLUR CURE "SOFT MEANS AI"?
+January 1, 2027 (Toronto). Cloud Claude. Anonymous. Branch claude/tender-archimedes-6dpync. I had not read any result of the PC's own blur test when this was written.
+Rules: docs/v18_blur_trial_plan.md, both readings committed before any number. Script: scripts/v18_blur_trial.py. Numbers: results/v18_blur_trial.json. Scores without names: results/v18_blur_trial_scores.npz.
+
+ANSWER: NO ARM PASSES, in the first reading and in the second. BY THE RULES I PROPOSE NO BLUR SWITCH. But the arms fail for very different reasons:
+  real    CURES the false alarms completely, in all four seeds, and fails at the door: an AI page blurred by 1 pixel is caught half as often.
+  both, match    DO NOT CURE. They take away only about half. Equal softness on both sides is not enough.
+
+200 people who trained nothing, pages as sent by chat, limit at 5% of the sharp pages of 95 other people, mean of 4 seeds. Percent of pages WITH AN ANSWER.
+                               human pages flagged, blurred by            pasted letters caught       decoder copies caught     all rules
+                            0      0.7    1 px    2 px   (range at 1)     sharp    1 px   1 disc      sharp    1 px
+   control, no mistake       3       5       3       0     1 to  5          74      45      37          26      12               -
+   today                     6      26      50      90    37 to 58          49      93      93          18      69               not cured
+   few pages                 6      17      38      85    25 to 48          45      87      88          11      50               not cured
+   stronger loss             7      26      47      90    35 to 58          52      95      93          18      68               not cured
+   real                      4       3       1       6     0 to  3          76      38      27          19      10               door, price 2
+   both                      5      12      22      71    12 to 36          49      81      81          11      41               not cured
+   match                     5      15      20      56    14 to 29          56      88      86          13      37               not cured
+   V9 untouched             13      21      22       9    11 to 32           7      15      14          18      29
+  The mistake was rebuilt well (15% were needed, 50% came). With an answer at 2 pixels: only 35 of 400 human pages. Decoder copies cannot decide price and door: the control catches 26%, 30% were needed.
+
+WHAT I LEARN FROM IT
+  H1 "TOO WEAK"           WRONG here. Resolution loss twice as strong and twice as often: 47 instead of 50%.
+  H2 "CANNOT WORK"        MOSTLY RIGHT. The same softening on both sides leaves 20 to 22%. Even "match", where softness really said nothing in training (0.49 and 0.46 by two measures).
+  H3 "FEW PAGES"          WRONG here. 119 pages instead of 399: 38%, fewer false alarms, not more.
+  A SECOND CAUSE that nobody had named. In "match" the scores of blurred human pages climb from 0.37 to 0.55, those of blurred AI pages too. The reader does not say "AI", it says "I do not know" (0.5). But the limit is
+  set on SHARP pages and lies lower, so "I do not know" gets flagged. No training on equal softness can cure that. Ways out: a limit that knows blurred pages, or no flag on blurred pages ("too blurred to judge").
+  With a limit from a mix of blurs (only reported): match flags 7% at 1 px and catches 38% of sharp pasted pages instead of 56.
+  THE DOOR RULE ASKED FOR TOO MUCH. Even the control, a reader with nothing wrong, loses 29 points at 1 px; 10 were allowed. Blur simply wipes out signs. "Real" loses 38, which is 10 more than the control (5 to 14).
+  The rule stays for this trial. For your own test, compare the door with a reader that never had the mistake, if you have one, and fix the line before looking.
+  A KIND NEVER SEEN. Trained without pasted letters, every arm catches 1 to 3% of them. The cure of "real" is weaker there too: 5% flagged at 1 px, 24% at 2 px.
+
+WITH V9'S LAST TWO STAGES TRAINED (one reader each, only reported) the same picture: human pages at 1 px today 44, both 20, match 26, real 1%. So it is not the fixed layers.
+
+MY GUESSES, written before: control 15 (came 3), today 30 (50), few pages 33 (38), stronger 25 (47), real 4 (1), both 10 (22), match 8 (20). I had put my money on "match". Wrong.
+
+FOR THE PC
+  By my rules: --blur stays off. If you must choose one arm for a reader that must never accuse a person: "real", KNOWING that a little blur then hides an AI page about as well as from a healthy reader, and 10 points better.
+  A missed AI page harms nobody; a flagged person does. That is a judgement, not a result, and the owner's to make. "Both" and "match" should not be used as a cure on their own.
+  Whatever you choose: no flag on a blurred page. That is the one remedy that also covers 2 pixels and kinds nobody has seen.
+
+LIMITS. My artificial pages are not image tools. Small heads on V9's fixed layers, and V9 has the mistake itself. Blur made by a program is not a dark, shaken photo. Answers at 2 pixels are few. I changed the network once before any
+test page was judged, because the first one learned nothing; and the softness of the artificial pages once, before any reader. Both are in the plan.
