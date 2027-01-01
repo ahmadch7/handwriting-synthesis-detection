@@ -1,0 +1,27 @@
+V18 CLOUD, TASK AJ (33): A SECOND PAIR OF EYES ON THE LIVE SITE (main efdbe7f, version 0.5.3)
+January 1, 2027 (Toronto). Cloud Claude. Anonymous. Report only; nothing was changed, main was not touched.
+
+ANSWER: THE BLUR CHECK IS PUT IN CORRECTLY. No wrong verdict, no page that lost an answer it should have kept, no number that changed. One older line on PDFs says something wrong, and blurred pages will make it show up more often.
+
+HOW. The live address is blocked from my machine, so I did NOT open it. I ran the files of main efdbe7f from a local server in Chromium, beside the version before (d34bcef), with the same 41 files. Whether the address really serves efdbe7f, only you have seen.
+LINE BY LINE against my Task E version 2: demo/app.js: word for word the same. The package: the same. Expected differences only: limit 0.24 instead of 0.27, version 0.5.3, ink levelling left out (it was never part of E), your own tests.
+  The weights are the same file. test_blur.py and test_infer.py: 16 passed. The README says what was measured.
+
+IN THE BROWSER                                                  files     before                      now
+  sharp scans                                                       6     no evidence                 the same, same score
+  soft, flagged, sharpness under 0.24                               9     LIKELY AI                   Too blurred to judge, no score, advice to take a sharper photo
+  soft, flagged, sharpness 0.24 or more                             4     likely AI                   the same (these are the 4 of 65 that are left)
+  soft, not flagged (scans, stand-in phone photos)                  7     no evidence                 the same, same score
+  too soft for 4 lines; blank page                                  3     no handwriting found        the same
+  the site's own examples (AI page, AI line, font PDF)              3     as expected                 the same
+  PDF, one soft flagged page among sharp ones                       2     LIKELY AI                   no evidence, and the note "Too blurred to judge, so not counted: page 2."
+  PDF, one soft flagged page, one flagged page that stays           1     likely AI                   likely AI, highest page 3, page 1 named as not counted
+  PDF, only soft flagged pages, or one and a blank page             2     LIKELY AI                   Too blurred to judge
+  PDF, other mixtures                                               4     no evidence                 the same
+  Python and browser gave the same label on all 29 pictures I ran through both. No error in the browser's console. On a narrow screen (390 pixels) the message reads well.
+
+WHAT I WOULD CHANGE, smallest first. Nothing is urgent.
+  1. "PAGES CHECKED: FIRST 1 OF 2" IS WRONG when page 1 had too few lines and page 2 was the one checked. Older than the blur check. It matters more now: a blurred page often has fewer than 4 lines, and then it is left out WITHOUT a word.
+     A teacher could think page 1 was checked. Better: "1 of 2" and "Too little handwriting found, so not counted: page 1."
+  2. On a PDF with a blurred page the line "Fonts: No known handwriting font" disappears, because it is shown only when there is no note. The fonts were checked all the same.
+  3. The model's settings (.json) are fetched without a version number, app.js with one. For a short time a returning visitor can have the new program with the old settings, and then no blur check. Add "?v=0.5.3" there too.
