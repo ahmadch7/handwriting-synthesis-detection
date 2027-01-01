@@ -93,10 +93,11 @@ def old(w):
 
 def pages():
     import zipfile
-    (DIR / "new").mkdir(parents=True, exist_ok=True); b = Path("data/bongabdo/pages")
-    if not b.exists():
-        b.mkdir()
-        for i, m in enumerate(sorted(m for m in zipfile.ZipFile("data/bongabdo/bongabdo.zip").namelist() if m.lower().endswith((".jpg", ".jpeg", ".png", ".tif", ".tiff")) and "__MACOSX" not in m)): (b / f"{i:04d}{Path(m).suffix.lower()}").write_bytes(zipfile.ZipFile("data/bongabdo/bongabdo.zip").read(m))
+    import io, zipfile
+    (DIR / "new").mkdir(parents=True, exist_ok=True); b = Path("data/bongabdo/pages"); b.mkdir(exist_ok=True)
+    if not list(b.glob("*")):          # an archive inside an archive
+        z = zipfile.ZipFile("data/bongabdo/bongabdo.zip"); z = zipfile.ZipFile(io.BytesIO(z.read(next(n for n in z.namelist() if n.endswith(".zip")))))
+        for i, m in enumerate(sorted(m for m in z.namelist() if m.lower().endswith((".jpg", ".jpeg", ".png", ".tif", ".tiff")))): (b / f"{i:04d}{Path(m).suffix.lower()}").write_bytes(z.read(m))
     W = T.people()["test"] + [f"b_{i}" for i in range(len(list(b.glob("*"))))]
     with ProcessPoolExecutor(4, mp_context=multiprocessing.get_context("spawn")) as ex: r = list(ex.map(one, W, chunksize=2))
     from collections import Counter

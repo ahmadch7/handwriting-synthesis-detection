@@ -32,6 +32,7 @@ WHAT I LEARN FROM IT
 
 WITH V9'S LAST TWO STAGES TRAINED (one reader each, only reported) the same picture: human pages at 1 px today 44, both 20, match 26, real 1%. No sign that the
 fixed layers are to blame, but one reader an arm proves little.
+A second seed, trained afterwards: today 35, both 27, match 33% at 1 px. So with these readers "both" and "match" help even less.
 
 MY GUESSES, written before: control 15 (came 3), today 30 (50), few pages 33 (38), stronger 25 (47), real 4 (1), both 10 (22), match 8 (20). I had put my money on "match". Wrong.
 

@@ -1,0 +1,37 @@
+{
+ "V9's last two stages trained, second seed (8), only reported": {
+  "today": {
+   "human flagged at 1 px": 0.353,
+   "pasted sharp, 1 px": [
+    0.528,
+    0.884
+   ],
+   "copies sharp, 1 px": [
+    0.1,
+    0.541
+   ]
+  },
+  "both": {
+   "human flagged at 1 px": 0.266,
+   "pasted sharp, 1 px": [
+    0.779,
+    0.902
+   ],
+   "copies sharp, 1 px": [
+    0.1,
+    0.405
+   ]
+  },
+  "match": {
+   "human flagged at 1 px": 0.325,
+   "pasted sharp, 1 px": [
+    0.84,
+    0.978
+   ],
+   "copies sharp, 1 px": [
+    0.184,
+    0.444
+   ]
+  }
+ }
+}
