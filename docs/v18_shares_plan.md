@@ -15,3 +15,13 @@ January 1, 2027. Script: `scripts/v18_shares.py`. The training plan itself is no
 **What would prove the recommendation wrong:** on the PC, two readers of the recommended way catch left-out tools at least 5 points worse than two readers of today's recipe with the same pages; or a page drawn more than twice as often as in run A makes a reader know its training pages (training loss falls, left-out catch falls).
 
 **I expect:** each doubling of pages gains 3 to 5 points; so repeating hurts.
+
+## Added after the calculation and the first small trial, before the second
+
+First small trial, seen: with 100 pages instead of about 400, at the same 12,000 draws, 7.3 points less are caught (90% range 0.2 to 12.2): "repeating hurts" by the rule above. But A and B have the SAME pages and differ only in the shares, so it does not choose between them. It tells what new pages are worth.
+
+**Second small trial: a small family beside a big one.** Same windows. One kind (copies, then pasted letters) is cut down to 50 pages, the other keeps its 230 or so. *Equal*: 6,000 draws each, a small family's page is drawn about 120 times (F4 under A: 160). *By pages*: the small one gets 20%, its page is drawn 48 times (F4 under B: 72). Four seeds each way, both cases averaged, same people and limit as above.
+- One way wins if the mean catch on both kinds is at least 3 points higher and the 90% range over people excludes 0. Otherwise: no difference seen, and the runs with one family left out decide, because they must be comparable.
+- Reported apart: what the small family wins and what the big one loses.
+
+**I expect** no difference in the mean: what the small family gains under equal shares, the big one loses.
