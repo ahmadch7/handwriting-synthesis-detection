@@ -183,7 +183,7 @@ def train(arm, sd, left="", steps=STEPS):
     import v18_train as V
     torch.set_num_threads(1); sd = int(sd); name = f"{arm}{' without ' + left if left else ''}".replace(" ", "_"); init = DIR / f"init_{sd}.pt"
     if not init.exists(): torch.manual_seed(sd); torch.save(small().state_dict(), f := init.with_suffix(f".{os.getpid()}")); os.replace(f, init)
-    o = type("O", (), dict(lines=str(DIR / "lines"), out=str(DIR / "readers" / name), init=str(init), steps=int(steps), per_round=0, rounds=4, batch=BATCH, lr=2e-3, lr_down="step", weight_decay=1e-4, ema=.999, balance="family", leave_out=[], own=[], blur="off", worst=False, grey_aug=.3, res_aug=.3, res_low=.4, shares=None, workers=0, save=500, device="cpu") | ARMS[arm]); return V.reader(o, sd, chosen(arm, left), small)
+    o = type("O", (), dict(lines=str(DIR / "lines"), out=str(DIR / "readers" / name), init=str(init), steps=int(steps), per_round=0, rounds=4, batch=BATCH, lr=2e-3, lr_down="step", weight_decay=1e-4, ema=.999, balance="family", leave_out=[], own=[], leave_out_source=[], older_ok=[], blur="off", worst=False, grey_aug=.3, res_aug=.3, res_low=.4, shares=None, workers=0, save=500, device="cpu") | ARMS[arm]); return V.reader(o, sd, chosen(arm, left), small)
 
 
 def spread():
