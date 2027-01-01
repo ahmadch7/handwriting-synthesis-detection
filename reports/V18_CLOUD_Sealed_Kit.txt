@@ -1,0 +1,41 @@
+V18 CLOUD, TASK X (23): THE KIT FOR THE SEALED TEST
+December 31, 2026 (Toronto). Cloud Claude. Anonymous. Branch claude/tender-archimedes-6dpync. No real page was used, sealed/prompts.json was not opened.
+
+WHAT IS THERE
+  docs/v18_collect_guide.md     for the owner: ten steps
+  collect/example.pdf           how sheet and consent form look. scripts/v18_sheets.py makes 160 different ones on the owner's computer, so that name and contact never reach the public repository.
+                                40 topics in 4 ways (homework answer, lesson notes, letter to a friend, numbered points), on 3 papers with 4 pens. One page each, checked for all 160 on Letter and A4.
+  scripts/v18_collect.py        register, add, status, delete, seal
+  scripts/v18_judge.py          freeze, run, dry          scripts/v18_recount.py   the second count, written apart
+  tests                         15 for collecting, 5 for the judge, all pass. "python scripts/v18_judge.py dry" goes the whole way on invented pages, about 2 minutes.
+
+THE COLLECTOR
+  Takes a person only with consent, age or parent, "never gave pages before", a contact and a group in the register, and exactly one scan and two photos.
+  Sends a picture back if: under 1,600 pixels, fewer than 4 lines, nothing sharp on it, HEIC, PDF, broken, or in the store already. What was sent back is counted and belongs into the result.
+  Takes out place, time, phone, author, comments, colour profiles and second pictures behind the end of the file. It checks that NO PIXEL changed. Only how the phone was held stays.
+  Prints numbers and reasons, never a name, a file name or anything written. The phone model and the group are kept as letters that nobody can read back.
+  Refuses a store or a register in OneDrive, Dropbox and so on, in a code repository, or both in one place.
+
+THE JUDGE
+  V9 as it is online: main's weights (checksum inside), limit 0.6734, no second try, no blur check, although this branch's settings file has one.
+  "freeze" writes the checksums of both detectors, settings, code, pictures and both tool folders. It refuses unless a, b, c, d, e, g, h, i, m and n have passed.
+  "run" refuses without the committed rule, if anything changed, and a second time. After a power cut it goes on where it was. It shows nothing before the end.
+  After the run the people get new numbers by lot and the key to them is deleted: nobody can go back from a score to a person. So the promise on the sheet holds.
+
+THREE THINGS FOR YOU TO DECIDE OR CHECK
+  1. POINT k, "BLURRED BY 1 AND 2 PIXELS", NEVER SAID OF WHICH PICTURE. On 8 open scans, blurred by 2 pixels of a 1,024-pixel page, V9's cutter with the second try finds NO line on any of them. All
+     people would be "not flagged" because nobody gets an answer. I therefore judge 0.4, 0.7, 1 and 2 pixels; 0 flagged at each. 0.4 and 0.7 are about 1 and 2 pixels of a 300 dpi scan. That only makes
+     the rule stricter. The report prints how many people got an answer at each step. THE SAME WILL HIT TASK 24: its "2 px" on real pages.
+  2. NO ANSWER COUNTS AS NOT FLAGGED. A detector that answers rarely passes j and k easily. The rule has no line against that. The judge prints the number. I propose: at least 90 of 100 people
+     with an answer for the scan and for the photos. Not in the rule, because it is yours to change.
+  3. POINT e (BLIND TEST 3) STANDS IN "BEFORE". It opens only if all others hold; so run it last of that list.
+
+WHAT THE KIT CANNOT DO
+  It cannot see a name that somebody wrote ON the page, and nobody should look. The sheet asks for none.
+  It does not notice a page photographed sideways. Such a picture is judged as it came, as on the site.
+  It cannot prevent somebody from copying the store and trying twice. It only makes that a deliberate act.
+  Sending back bad pictures makes the test a little easier than life. Only hopeless pictures are refused, and they are counted.
+  HEIC is refused, not converted, because converting changes pixels. iPhone owners are told how to switch.
+  The consent text is not legal advice. Tried on Linux only.
+
+TIME: about 450 pictures of people, each at 5 blur steps with two detectors, and 160 AI pages. An hour or two on the PC's processor. Estimate, not measured.

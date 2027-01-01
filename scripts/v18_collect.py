@@ -179,6 +179,7 @@ def status(o):
 def delete(o):
     s, r = apart(o.store, o.register); P, k = people(s), f"{o.number:03d}"
     if k not in P["people"]: stop("no pages with this number in the store")
+    if (s / "judged").exists() and not (s / "judged" / "raw.json").exists(): stop("the test is running or was interrupted. Finish it with the same command, then delete")
     for f in P["people"].pop(k)["files"]: (s / "pictures" / f).unlink(missing_ok=True)
     P["deleted"] += 1; keep(s, P); m = s / "manifest.json"
     if m.exists(): M = json.loads(m.read_text()); M["files"] = {f: h for f, h in M["files"].items() if not f.startswith(k + "_")}; M["deleted after sealing"] = M.get("deleted after sealing", 0) + 1; put(m, json.dumps(M, indent=1).encode())
