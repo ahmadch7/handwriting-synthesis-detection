@@ -14,14 +14,14 @@ def test_bounds_are_the_known_ones():
 
 
 def test_a_sentence_holds_all_it_must():
-    s = S.people(**OK); assert s == "Up to 1 in 32 people could be wrongly flagged. Test: 0 of 96 people flagged (3 May 2027, phone photos, 4 without an answer)."          # 96, not 100: no answer is no evidence
-    assert "1 in" not in S.people(**OK | {"people": 20}) and "only 20 people" in S.people(**OK | {"people": 20}) and "Too few for a release" in S.people(**OK | {"people": 99})
+    s = S.people(**OK); assert s == "Up to 1 in 32 people could be wrongly flagged. Test: 0 of 96 people flagged (3 May 2027, phone photos, 4 without an answer). Too few for a release."          # 96, not 100: no answer is no evidence
+    assert "1 in" not in S.people(**OK | {"people": 20}) and "only 20 people" in S.people(**OK | {"people": 20}) and "Too few" not in S.people(**OK | {"people": 104}) and "only" in S.people(**OK | {"people": 60, "no_answer": 20})
     for n in (20, 50, 100, 150):
         for k in range(4):
             for g in (1, 10): assert len(S.people(**OK | dict(people=n, flagged=k, largest_group=g)).split()) <= 30
 
 
-@pytest.mark.parametrize("change, why", [({"no_answer": None}, "no answer is missing"), ({"kind": None}, "kind is missing"), ({"people": None}, "people is missing"), ({"largest_group": None}, "largest group"), ({"date": ""}, "date"), ({"kind": "pages"}, "not pages"), ({"pages": 50}, "Count people"), ({"flagged": 97}, "do not fit"), ({"people": 99, "release": True}, "below 100")])
+@pytest.mark.parametrize("change, why", [({"no_answer": None}, "no answer is missing"), ({"kind": None}, "kind is missing"), ({"people": None}, "people is missing"), ({"largest_group": None}, "largest group"), ({"date": ""}, "date"), ({"kind": "pages"}, "not pages"), ({"pages": 50}, "Count people"), ({"flagged": 97}, "do not fit"), ({"people": 103, "release": True}, "below 100")])
 def test_what_is_refused(change, why):
     with pytest.raises(SystemExit, match=why): S.people(**OK | change)
 

@@ -58,10 +58,10 @@ def people(people=None, flagged=None, no_answer=None, kind=None, date=None, larg
     n = people - no_answer
     if not 0 <= flagged <= n or no_answer < 0 or not 1 <= largest_group <= people: raise SystemExit("stopped: these counts do not fit together")
     if re.search(r"page", kind, re.I): raise SystemExit('stopped: say what kind of picture (scans, phone photos), and count people, not pages')
-    if release and people < 100: raise SystemExit("stopped: no release sentence below 100 people")
+    if release and n < 100: raise SystemExit("stopped: no release sentence below 100 people with an answer")
     who = f"{date}, {kind}, {no_answer} without an answer"
-    if people < 50: return check(f"Tried on only {people} people ({who}): too few to say how often people are wrongly flagged. Here: {flagged} of {n} people.")
-    N = one_in(flagged, n, largest_group); rate = f"Up to 1 in {N} people" if N > 1 else "More than half of all people"; return check(f"{rate} could be wrongly flagged. Test: {flagged} of {n} people flagged ({who})." + (" Too few for a release." if people < 100 else ""))
+    if n < 50: return check(f"Tried on only {people} people ({who}): too few to say how often people are wrongly flagged. Here: {flagged} of {n} people.")
+    N = one_in(flagged, n, largest_group); rate = f"Up to 1 in {N} people" if N > 1 else "More than half of all people"; return check(f"{rate} could be wrongly flagged. Test: {flagged} of {n} people flagged ({who})." + (" Too few for a release." if n < 100 else ""))
 
 
 def tool(tool=None, pages=None, caught=None, no_answer=None, prompts=None, detector=None, date=None, short=False):

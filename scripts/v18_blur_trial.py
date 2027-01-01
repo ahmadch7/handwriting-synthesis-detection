@@ -129,7 +129,7 @@ def lists():
 
 
 # ---- test pages
-BLURS, FORMS, KEEP = (0., .4, .7, 1., 2.), ("raw", "chat", "jpeg75"), 6
+BLURS, FORMS, KEEP = (0., .4, .7, 1., 2., "1 disc", "1 small"), ("raw", "chat", "jpeg75"), 6          # the last two: as soft as 1 pixel, but out of focus, or made small and large again
 
 
 def test_page(w):
@@ -144,9 +144,12 @@ def test_page(w):
         for b, l in enumerate(LOOKS):
             g = as_seen(w, k, l)
             for c, px in enumerate(BLURS):
+                if isinstance(px, str): from v18_train import soften; s = soften(g, max(g.shape) / 1024, px.split()[1])
+                else: s = blur(g, px)
                 for d, form in enumerate(FORMS):
-                    L = page_lines(form_of(blur(g, px), form, w, k, l, "test"), rescue=True); n[a, b, c, d] = len(L); r = np.random.default_rng(seed(w, k, l, "places"))
-                    for e, i in enumerate(sorted(r.permutation(len(L))[:KEEP])): x = normalize_text_height(L[i])[:, :]; s = int(r.random() * max(x.shape[1] - 256, 0)); x = x[:, s:s + 256]; X[a, b, c, d, e, :, :x.shape[1]] = x
+                    if isinstance(px, str) and form != "chat": continue
+                    L = page_lines(form_of(s, form, w, k, l, "test"), rescue=True); n[a, b, c, d] = len(L); r = np.random.default_rng(seed(w, k, l, "places"))
+                    for e, i in enumerate(sorted(r.permutation(len(L))[:KEEP])): x = normalize_text_height(L[i])[:, :]; at = int(r.random() * max(x.shape[1] - 256, 0)); x = x[:, at:at + 256]; X[a, b, c, d, e, :, :x.shape[1]] = x
     np.savez(f.with_suffix(".part.npz"), X=X, n=n); os.replace(f.with_suffix(".part.npz"), f)
 
 
@@ -192,7 +195,10 @@ def spread():
         d = V.Draw(chosen(arm), 0, 60, BATCH, "family"); B = V.Batches(d, DIR / "lines", a.get("blur", "off"), .3, sorted(d.family_share["ai"]), a.get("res_aug", .3), a.get("res_low", .4)); S = []
         for s in range(60): x, y, _ = B[s]; S += [(stroke_sharpness((w[0] * 255).astype(np.uint8)), v, q[3]["kind"]) for w, v, q in zip(x, y, d.batch(s))]
         def soft(k): h, f = (np.array([s for s, v, kind in S if s is not None and v == side and (k is None or kind == k)]) for side in (0, 1)); return {"AI softer than human": round(float((f[:, None] < h[None]).mean()), 3), "human, softest tenth and median": np.percentile(h, (10, 50)).round(3).tolist(), "AI": np.percentile(f, (10, 50)).round(3).tolist()}
-        out[arm] = {"all": soft(None), "scan": soft("scan")["AI softer than human"], "phone": soft("phone")["AI softer than human"]}; print(arm, out[arm], flush=True)
+        fine = [[V.fine_detail(w[0] * 255) for w, v in zip(B[s][0], B[s][1]) if v == side] for side in (0, 1) for s in range(20)]; fh, ff = np.concatenate(fine[:20]), np.concatenate(fine[20:])
+        out[arm] = {"all": soft(None), "scan": soft("scan")["AI softer than human"], "phone": soft("phone")["AI softer than human"], "by fine detail, a measure the matching does not use": round(float((ff[:, None] < fh[None]).mean()), 3)}
+        if arm == "match": out[arm]["pairs"] = V.match_report(B)
+        print(arm, out[arm], flush=True)
     (DIR / "spread.json").write_text(json.dumps(out, indent=1))
 
 
@@ -224,8 +230,8 @@ def numbers(Z, lim_p, test_p, form, mixed=False):
 
 
 def verdict(N, T):
-    ai = lambda M, b: np.mean([M[k, "all", b] for k in KINDS[1:]]); mean = lambda M: np.mean([ai(M, b) for b in BLURS[:4]]); q = {"human flagged at 1 px": N["human", "all", 1.], "human flagged at 2 px": N["human", "all", 2.], "AI caught, mean of 0 to 1 px": mean(N), "less than today": mean(T) - mean(N), "AI caught sharp": ai(N, 0.), "sharp, less than today": ai(T, 0.) - ai(N, 0.), "lost at 1 px against sharp": ai(N, 0.) - ai(N, 1.)}
-    return q, {"cured": q["human flagged at 1 px"] <= .08 and not q["human flagged at 2 px"] > .10, "price": q["less than today"] <= .05 and q["sharp, less than today"] <= .05, "door": q["lost at 1 px against sharp"] <= .10}
+    ai = lambda M, b: np.mean([M[k, "all", b] for k in KINDS[1:]]); mean = lambda M: np.mean([ai(M, b) for b in BLURS[:4]]); q = {"human flagged at 1 px": N["human", "all", 1.], "human flagged at 2 px": N["human", "all", 2.], "AI caught, mean of 0 to 1 px": mean(N), "less than today": mean(T) - mean(N), "AI caught sharp": ai(N, 0.), "sharp, less than today": ai(T, 0.) - ai(N, 0.), "lost at 1 px against sharp": ai(N, 0.) - ai(N, 1.), "lost when out of focus": ai(N, 0.) - ai(N, "1 disc"), "lost when made small and large again": ai(N, 0.) - ai(N, "1 small")}
+    return q, {"cured": q["human flagged at 1 px"] <= .08 and not q["human flagged at 2 px"] > .10, "price": q["less than today"] <= .05 and q["sharp, less than today"] <= .05, "door": max(q["lost at 1 px against sharp"], q["lost when out of focus"], q["lost when made small and large again"]) <= .10}
 
 
 def judge():
@@ -235,7 +241,7 @@ def judge():
     who = [f.stem for f in sorted((DIR / "test").glob("*.npz"))]; P = people(); A, B = (np.array([i for i, w in enumerate(who) if w in P[k]]) for k in ("limit", "test")); S = {}
     for f in sorted((DIR / "scores").glob("*.npy")):
         if ".part" not in f.name: S.setdefault(f.stem[:-2].replace("_", " "), []).append(np.load(f))
-    z = S["today"][0]; d = FORMS.index("chat"); res = {"people": {"limit": len(A), "test": len(B)}, "pages with an answer of " + str(len(B)): {f"{k}, {l}": {str(b): int((~np.isnan(z[B][:, a, c, e, d])).sum()) for e, b in enumerate(BLURS)} for a, k in enumerate(KINDS) for c, l in enumerate(LOOKS)}, "softness": json.loads((DIR / "softness.json").read_text()), "what softness alone tells in training": json.loads((DIR / "spread.json").read_text()), "arms": {}}; r = np.random.default_rng(0); draws = [(r.choice(A, len(A)), r.choice(B, len(B))) for _ in range(400)]; flat = lambda N: {" ".join(map(str, k)) + " px": round(v, 3) for k, v in N.items()}
+    z = S["today"][0]; d = FORMS.index("chat"); res = {"people": {"limit": len(A), "test": len(B)}, "pages with an answer of " + str(len(B)): {f"{k}, {l}": {str(b): int((~np.isnan(z[B][:, a, c, e, d])).sum()) for e, b in enumerate(BLURS)} for a, k in enumerate(KINDS) for c, l in enumerate(LOOKS)}, "softness": json.loads((DIR / "softness.json").read_text()), "what softness alone tells in training": json.loads((DIR / "spread.json").read_text()), "arms": {}}; r = np.random.default_rng(0); draws = [(r.choice(A, len(A)), r.choice(B, len(B))) for _ in range(400)]; flat = lambda N: {" ".join(map(str, k)) + " px": round(v, 3) for k, v in N.items() if v == v}
     for arm, Z in S.items():
         base = S["today" + arm[len(arm.split(" without ")[0]):]]; N, T = numbers(Z, A, B, "chat"), numbers(base, A, B, "chat"); q, ok = verdict(N, T); boot = [verdict(numbers(Z, a, b, "chat"), numbers(base, a, b, "chat"))[0] for a, b in draws]
         res["arms"][arm] = {"readers": len(Z), "rules": {k: bool(v) for k, v in ok.items()}, "numbers, 90% range over people": {k: [round(float(v), 3), *np.nanpercentile([x[k] for x in boot], (5, 95)).round(3).tolist()] for k, v in q.items()}, "each seed passes": [[k for k, v in verdict(numbers([y], A, B, "chat"), numbers([x], A, B, "chat"))[1].items() if v] for y, x in zip(Z, base)],
