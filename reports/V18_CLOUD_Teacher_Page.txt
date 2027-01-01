@@ -1,0 +1,15 @@
+V18 CLOUD, TASK AK (34): ONE PAGE FOR TEACHERS. A DRAFT FOR THE OWNER, NOT FOR THE SITE
+January 1, 2027 (Toronto). Cloud Claude. Anonymous. The page itself: docs/teacher_page_draft.md, under 300 words with its headings.
+
+WHERE EACH SENTENCE COMES FROM
+  "5 of 148, none from ChatGPT or Gemini"            README, two blind tests with V9
+  "none of 474 adults on a sharp scan", blurred pages, neat print        task 30c (results/v18_wrongly_accused.json). Blur made by program; with the live check 4 of 65 wrong flags are left
+  "nobody has tested it on children ..."             task 30c, what nobody knows
+  "a score alone is not enough"                      TEQSA (Australia), JCQ (UK exam boards), Turnitin: docs/v18_sources_special.md, part 7. SEEN THROUGH A SEARCH, NOT OPENED, and about typed text. Open the three pages before this is printed
+  "may be wrong about a real student", drafts, talk  the same sources, and the cases of the English ombudsman (OIA)
+
+WHAT THE OWNER SHOULD DECIDE
+  1. The page says plainly that V9 misses most AI pages. I would not soften that: a teacher who does not know it reads "no evidence" as "written by hand".
+  2. "Ask your school whether you may use such a tool": whether the European AI law or a school law applies is open. That needs a lawyer, not me.
+  3. When V18 comes, the numbers must be changed. The "never" list stays.
+LIMIT. No teacher has read it. Ask two before it is used: what would you do with a flag after reading this?
