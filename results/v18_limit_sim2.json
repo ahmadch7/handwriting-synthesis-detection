@@ -1,0 +1,4002 @@
+{
+ "ways in worlds the model does not know": {
+  "normal, exact softness, 168 people": {
+   "classes": {
+    "true rate by class, mean": [
+     0.0171,
+     0.0138,
+     0.0126,
+     0.0126
+    ],
+    "all four classes at most 2%": 0.46,
+    "typical error (log2)": 1.15,
+    "odd pages, other pages: rate": [
+     0.0151,
+     0.0134
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.576,
+     0.581,
+     0.266
+    ]
+   },
+   "line": {
+    "true rate by class, mean": [
+     0.024,
+     0.0096,
+     0.0077,
+     0.0108
+    ],
+    "all four classes at most 2%": 0.443,
+    "typical error (log2)": 1.12,
+    "odd pages, other pages: rate": [
+     0.0131,
+     0.0117
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.597,
+     0.596,
+     0.27
+    ]
+   },
+   "model": {
+    "true rate by class, mean": [
+     0.0127,
+     0.0113,
+     0.012,
+     0.0124
+    ],
+    "all four classes at most 2%": 0.79,
+    "typical error (log2)": 0.83,
+    "odd pages, other pages: rate": [
+     0.014,
+     0.0119
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.576,
+     0.577,
+     0.289
+    ]
+   },
+   "model, two tails": {
+    "true rate by class, mean": [
+     0.0148,
+     0.0129,
+     0.0135,
+     0.014
+    ],
+    "all four classes at most 2%": 0.69,
+    "typical error (log2)": 0.85,
+    "odd pages, other pages: rate": [
+     0.0157,
+     0.0135
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.579,
+     0.581,
+     0.294
+    ]
+   }
+  },
+  "normal, exact softness, 300 people": {
+   "classes": {
+    "true rate by class, mean": [
+     0.011,
+     0.0117,
+     0.0134,
+     0.012
+    ],
+    "all four classes at most 2%": 0.673,
+    "typical error (log2)": 0.87,
+    "odd pages, other pages: rate": [
+     0.0139,
+     0.0119
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.554,
+     0.56,
+     0.267
+    ]
+   },
+   "line": {
+    "true rate by class, mean": [
+     0.0175,
+     0.0081,
+     0.0072,
+     0.0111
+    ],
+    "all four classes at most 2%": 0.617,
+    "typical error (log2)": 0.87,
+    "odd pages, other pages: rate": [
+     0.012,
+     0.0103
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.581,
+     0.578,
+     0.281
+    ]
+   },
+   "model": {
+    "true rate by class, mean": [
+     0.0116,
+     0.0107,
+     0.0115,
+     0.0119
+    ],
+    "all four classes at most 2%": 0.857,
+    "typical error (log2)": 0.62,
+    "odd pages, other pages: rate": [
+     0.0134,
+     0.0113
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.576,
+     0.576,
+     0.29
+    ]
+   },
+   "model, two tails": {
+    "true rate by class, mean": [
+     0.0121,
+     0.011,
+     0.0119,
+     0.0124
+    ],
+    "all four classes at most 2%": 0.813,
+    "typical error (log2)": 0.65,
+    "odd pages, other pages: rate": [
+     0.0138,
+     0.0118
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.572,
+     0.573,
+     0.289
+    ]
+   }
+  },
+  "normal, exact softness, 400 people": {
+   "classes": {
+    "true rate by class, mean": [
+     0.0133,
+     0.0123,
+     0.0132,
+     0.0121
+    ],
+    "all four classes at most 2%": 0.683,
+    "typical error (log2)": 0.73,
+    "odd pages, other pages: rate": [
+     0.0144,
+     0.0124
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.575,
+     0.581,
+     0.271
+    ]
+   },
+   "line": {
+    "true rate by class, mean": [
+     0.02,
+     0.0089,
+     0.0076,
+     0.0109
+    ],
+    "all four classes at most 2%": 0.547,
+    "typical error (log2)": 0.79,
+    "odd pages, other pages: rate": [
+     0.0126,
+     0.0109
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.597,
+     0.595,
+     0.28
+    ]
+   },
+   "model": {
+    "true rate by class, mean": [
+     0.0119,
+     0.0109,
+     0.0116,
+     0.0119
+    ],
+    "all four classes at most 2%": 0.867,
+    "typical error (log2)": 0.56,
+    "odd pages, other pages: rate": [
+     0.0135,
+     0.0114
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.581,
+     0.581,
+     0.291
+    ]
+   },
+   "model, two tails": {
+    "true rate by class, mean": [
+     0.0124,
+     0.0111,
+     0.0119,
+     0.0121
+    ],
+    "all four classes at most 2%": 0.823,
+    "typical error (log2)": 0.59,
+    "odd pages, other pages: rate": [
+     0.0137,
+     0.0117
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.577,
+     0.578,
+     0.289
+    ]
+   }
+  },
+  "normal, measured softness, 168 people": {
+   "classes": {
+    "true rate by class, mean": [
+     0.0154,
+     0.0142,
+     0.0123,
+     0.0121
+    ],
+    "all four classes at most 2%": 0.48,
+    "typical error (log2)": 1.2,
+    "odd pages, other pages: rate": [
+     0.0072,
+     0.0137
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.521,
+     0.248,
+     0.287
+    ]
+   },
+   "line": {
+    "true rate by class, mean": [
+     0.02,
+     0.0102,
+     0.0084,
+     0.0134
+    ],
+    "all four classes at most 2%": 0.477,
+    "typical error (log2)": 1.01,
+    "odd pages, other pages: rate": [
+     0.0048,
+     0.0135
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.554,
+     0.24,
+     0.301
+    ]
+   },
+   "model": {
+    "true rate by class, mean": [
+     0.0136,
+     0.0093,
+     0.0089,
+     0.0153
+    ],
+    "all four classes at most 2%": 0.66,
+    "typical error (log2)": 0.88,
+    "odd pages, other pages: rate": [
+     0.0055,
+     0.0132
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.534,
+     0.243,
+     0.32
+    ]
+   },
+   "model, two tails": {
+    "true rate by class, mean": [
+     0.0172,
+     0.0108,
+     0.0101,
+     0.0161
+    ],
+    "all four classes at most 2%": 0.553,
+    "typical error (log2)": 0.9,
+    "odd pages, other pages: rate": [
+     0.0056,
+     0.0148
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.539,
+     0.253,
+     0.327
+    ]
+   }
+  },
+  "normal, measured softness, 300 people": {
+   "classes": {
+    "true rate by class, mean": [
+     0.0104,
+     0.0117,
+     0.01,
+     0.0125
+    ],
+    "all four classes at most 2%": 0.707,
+    "typical error (log2)": 0.96,
+    "odd pages, other pages: rate": [
+     0.0074,
+     0.0119
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.498,
+     0.24,
+     0.296
+    ]
+   },
+   "line": {
+    "true rate by class, mean": [
+     0.0137,
+     0.0082,
+     0.0076,
+     0.0133
+    ],
+    "all four classes at most 2%": 0.69,
+    "typical error (log2)": 0.82,
+    "odd pages, other pages: rate": [
+     0.0049,
+     0.0118
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.529,
+     0.232,
+     0.308
+    ]
+   },
+   "model": {
+    "true rate by class, mean": [
+     0.0128,
+     0.0088,
+     0.0086,
+     0.0147
+    ],
+    "all four classes at most 2%": 0.76,
+    "typical error (log2)": 0.69,
+    "odd pages, other pages: rate": [
+     0.0053,
+     0.0126
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.537,
+     0.244,
+     0.321
+    ]
+   },
+   "model, two tails": {
+    "true rate by class, mean": [
+     0.0144,
+     0.0093,
+     0.0089,
+     0.0146
+    ],
+    "all four classes at most 2%": 0.67,
+    "typical error (log2)": 0.71,
+    "odd pages, other pages: rate": [
+     0.0052,
+     0.0131
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.534,
+     0.246,
+     0.321
+    ]
+   }
+  },
+  "normal, measured softness, 400 people": {
+   "classes": {
+    "true rate by class, mean": [
+     0.0122,
+     0.0122,
+     0.01,
+     0.0116
+    ],
+    "all four classes at most 2%": 0.733,
+    "typical error (log2)": 0.8,
+    "odd pages, other pages: rate": [
+     0.007,
+     0.0119
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.516,
+     0.242,
+     0.291
+    ]
+   },
+   "line": {
+    "true rate by class, mean": [
+     0.0155,
+     0.0088,
+     0.0078,
+     0.0125
+    ],
+    "all four classes at most 2%": 0.7,
+    "typical error (log2)": 0.72,
+    "odd pages, other pages: rate": [
+     0.0045,
+     0.0119
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.545,
+     0.235,
+     0.302
+    ]
+   },
+   "model": {
+    "true rate by class, mean": [
+     0.0131,
+     0.009,
+     0.0087,
+     0.0145
+    ],
+    "all four classes at most 2%": 0.843,
+    "typical error (log2)": 0.61,
+    "odd pages, other pages: rate": [
+     0.0053,
+     0.0127
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.542,
+     0.246,
+     0.321
+    ]
+   },
+   "model, two tails": {
+    "true rate by class, mean": [
+     0.0147,
+     0.0094,
+     0.0088,
+     0.0143
+    ],
+    "all four classes at most 2%": 0.697,
+    "typical error (log2)": 0.65,
+    "odd pages, other pages: rate": [
+     0.0051,
+     0.013
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.539,
+     0.247,
+     0.321
+    ]
+   }
+  },
+  "heavy tail, exact softness, 168 people": {
+   "classes": {
+    "true rate by class, mean": [
+     0.0168,
+     0.0132,
+     0.0121,
+     0.0127
+    ],
+    "all four classes at most 2%": 0.47,
+    "typical error (log2)": 1.21,
+    "odd pages, other pages: rate": [
+     0.0152,
+     0.0131
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.428,
+     0.434,
+     0.113
+    ]
+   },
+   "line": {
+    "true rate by class, mean": [
+     0.0252,
+     0.0105,
+     0.0093,
+     0.0117
+    ],
+    "all four classes at most 2%": 0.53,
+    "typical error (log2)": 1.15,
+    "odd pages, other pages: rate": [
+     0.0147,
+     0.0127
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.442,
+     0.445,
+     0.114
+    ]
+   },
+   "model": {
+    "true rate by class, mean": [
+     0.0099,
+     0.0109,
+     0.0118,
+     0.0132
+    ],
+    "all four classes at most 2%": 0.827,
+    "typical error (log2)": 0.81,
+    "odd pages, other pages: rate": [
+     0.0144,
+     0.0116
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.392,
+     0.396,
+     0.133
+    ]
+   },
+   "model, two tails": {
+    "true rate by class, mean": [
+     0.019,
+     0.014,
+     0.013,
+     0.0121
+    ],
+    "all four classes at most 2%": 0.6,
+    "typical error (log2)": 0.9,
+    "odd pages, other pages: rate": [
+     0.0156,
+     0.0136
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.443,
+     0.443,
+     0.182
+    ]
+   }
+  },
+  "heavy tail, exact softness, 300 people": {
+   "classes": {
+    "true rate by class, mean": [
+     0.0112,
+     0.0116,
+     0.0131,
+     0.0117
+    ],
+    "all four classes at most 2%": 0.703,
+    "typical error (log2)": 0.86,
+    "odd pages, other pages: rate": [
+     0.0142,
+     0.0117
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.393,
+     0.399,
+     0.106
+    ]
+   },
+   "line": {
+    "true rate by class, mean": [
+     0.0165,
+     0.0096,
+     0.0091,
+     0.0115
+    ],
+    "all four classes at most 2%": 0.687,
+    "typical error (log2)": 0.82,
+    "odd pages, other pages: rate": [
+     0.0133,
+     0.011
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.428,
+     0.43,
+     0.114
+    ]
+   },
+   "model": {
+    "true rate by class, mean": [
+     0.0095,
+     0.0108,
+     0.0119,
+     0.0132
+    ],
+    "all four classes at most 2%": 0.877,
+    "typical error (log2)": 0.64,
+    "odd pages, other pages: rate": [
+     0.0145,
+     0.0115
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.401,
+     0.405,
+     0.137
+    ]
+   },
+   "model, two tails": {
+    "true rate by class, mean": [
+     0.0161,
+     0.0123,
+     0.0116,
+     0.0108
+    ],
+    "all four classes at most 2%": 0.69,
+    "typical error (log2)": 0.68,
+    "odd pages, other pages: rate": [
+     0.0139,
+     0.012
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.432,
+     0.432,
+     0.174
+    ]
+   }
+  },
+  "heavy tail, exact softness, 400 people": {
+   "classes": {
+    "true rate by class, mean": [
+     0.0129,
+     0.0122,
+     0.0131,
+     0.0121
+    ],
+    "all four classes at most 2%": 0.727,
+    "typical error (log2)": 0.7,
+    "odd pages, other pages: rate": [
+     0.0149,
+     0.0122
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.432,
+     0.437,
+     0.112
+    ]
+   },
+   "line": {
+    "true rate by class, mean": [
+     0.0167,
+     0.0103,
+     0.0096,
+     0.0115
+    ],
+    "all four classes at most 2%": 0.667,
+    "typical error (log2)": 0.68,
+    "odd pages, other pages: rate": [
+     0.0136,
+     0.0114
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.457,
+     0.458,
+     0.117
+    ]
+   },
+   "model": {
+    "true rate by class, mean": [
+     0.0096,
+     0.0109,
+     0.0119,
+     0.0129
+    ],
+    "all four classes at most 2%": 0.93,
+    "typical error (log2)": 0.53,
+    "odd pages, other pages: rate": [
+     0.0144,
+     0.0114
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.412,
+     0.415,
+     0.136
+    ]
+   },
+   "model, two tails": {
+    "true rate by class, mean": [
+     0.0162,
+     0.0121,
+     0.0113,
+     0.0104
+    ],
+    "all four classes at most 2%": 0.723,
+    "typical error (log2)": 0.63,
+    "odd pages, other pages: rate": [
+     0.0136,
+     0.0117
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.434,
+     0.433,
+     0.171
+    ]
+   }
+  },
+  "heavy tail, measured softness, 168 people": {
+   "classes": {
+    "true rate by class, mean": [
+     0.0155,
+     0.0146,
+     0.0119,
+     0.0122
+    ],
+    "all four classes at most 2%": 0.467,
+    "typical error (log2)": 1.27,
+    "odd pages, other pages: rate": [
+     0.0089,
+     0.0136
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.382,
+     0.139,
+     0.128
+    ]
+   },
+   "line": {
+    "true rate by class, mean": [
+     0.0244,
+     0.0116,
+     0.0096,
+     0.0133
+    ],
+    "all four classes at most 2%": 0.46,
+    "typical error (log2)": 1.14,
+    "odd pages, other pages: rate": [
+     0.0079,
+     0.0145
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.416,
+     0.126,
+     0.139
+    ]
+   },
+   "model": {
+    "true rate by class, mean": [
+     0.0099,
+     0.0101,
+     0.01,
+     0.0149
+    ],
+    "all four classes at most 2%": 0.74,
+    "typical error (log2)": 0.82,
+    "odd pages, other pages: rate": [
+     0.0088,
+     0.0125
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.358,
+     0.124,
+     0.159
+    ]
+   },
+   "model, two tails": {
+    "true rate by class, mean": [
+     0.0204,
+     0.0126,
+     0.0108,
+     0.0135
+    ],
+    "all four classes at most 2%": 0.533,
+    "typical error (log2)": 0.9,
+    "odd pages, other pages: rate": [
+     0.0069,
+     0.0145
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.417,
+     0.191,
+     0.206
+    ]
+   }
+  },
+  "heavy tail, measured softness, 300 people": {
+   "classes": {
+    "true rate by class, mean": [
+     0.0113,
+     0.0125,
+     0.0103,
+     0.0121
+    ],
+    "all four classes at most 2%": 0.677,
+    "typical error (log2)": 0.96,
+    "odd pages, other pages: rate": [
+     0.009,
+     0.0119
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.352,
+     0.127,
+     0.129
+    ]
+   },
+   "line": {
+    "true rate by class, mean": [
+     0.0137,
+     0.0099,
+     0.009,
+     0.0126
+    ],
+    "all four classes at most 2%": 0.743,
+    "typical error (log2)": 0.8,
+    "odd pages, other pages: rate": [
+     0.0078,
+     0.0119
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.38,
+     0.117,
+     0.137
+    ]
+   },
+   "model": {
+    "true rate by class, mean": [
+     0.0098,
+     0.0102,
+     0.0101,
+     0.0151
+    ],
+    "all four classes at most 2%": 0.803,
+    "typical error (log2)": 0.67,
+    "odd pages, other pages: rate": [
+     0.009,
+     0.0126
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.368,
+     0.128,
+     0.164
+    ]
+   },
+   "model, two tails": {
+    "true rate by class, mean": [
+     0.0173,
+     0.0111,
+     0.0096,
+     0.0119
+    ],
+    "all four classes at most 2%": 0.63,
+    "typical error (log2)": 0.68,
+    "odd pages, other pages: rate": [
+     0.0063,
+     0.0127
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.408,
+     0.182,
+     0.197
+    ]
+   }
+  },
+  "heavy tail, measured softness, 400 people": {
+   "classes": {
+    "true rate by class, mean": [
+     0.0128,
+     0.0124,
+     0.0106,
+     0.0118
+    ],
+    "all four classes at most 2%": 0.7,
+    "typical error (log2)": 0.78,
+    "odd pages, other pages: rate": [
+     0.0089,
+     0.0121
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.381,
+     0.13,
+     0.128
+    ]
+   },
+   "line": {
+    "true rate by class, mean": [
+     0.0148,
+     0.0104,
+     0.0092,
+     0.0122
+    ],
+    "all four classes at most 2%": 0.74,
+    "typical error (log2)": 0.67,
+    "odd pages, other pages: rate": [
+     0.0076,
+     0.012
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.407,
+     0.122,
+     0.134
+    ]
+   },
+   "model": {
+    "true rate by class, mean": [
+     0.01,
+     0.0101,
+     0.0101,
+     0.0148
+    ],
+    "all four classes at most 2%": 0.843,
+    "typical error (log2)": 0.54,
+    "odd pages, other pages: rate": [
+     0.009,
+     0.0125
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.379,
+     0.13,
+     0.164
+    ]
+   },
+   "model, two tails": {
+    "true rate by class, mean": [
+     0.018,
+     0.0112,
+     0.0095,
+     0.0116
+    ],
+    "all four classes at most 2%": 0.63,
+    "typical error (log2)": 0.66,
+    "odd pages, other pages: rate": [
+     0.0062,
+     0.0127
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.413,
+     0.183,
+     0.195
+    ]
+   }
+  },
+  "step, exact softness, 168 people": {
+   "classes": {
+    "true rate by class, mean": [
+     0.0167,
+     0.0115,
+     0.0124,
+     0.0116
+    ],
+    "all four classes at most 2%": 0.54,
+    "typical error (log2)": 1.19,
+    "odd pages, other pages: rate": [
+     0.0141,
+     0.0124
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.567,
+     0.57,
+     0.279
+    ]
+   },
+   "line": {
+    "true rate by class, mean": [
+     0.0193,
+     0.0044,
+     0.0277,
+     0.0096
+    ],
+    "all four classes at most 2%": 0.23,
+    "typical error (log2)": 1.42,
+    "odd pages, other pages: rate": [
+     0.0162,
+     0.0143
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.58,
+     0.577,
+     0.248
+    ]
+   },
+   "model": {
+    "true rate by class, mean": [
+     0.0128,
+     0.0025,
+     0.0204,
+     0.0107
+    ],
+    "all four classes at most 2%": 0.54,
+    "typical error (log2)": 1.49,
+    "odd pages, other pages: rate": [
+     0.0135,
+     0.0116
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.539,
+     0.536,
+     0.269
+    ]
+   },
+   "model, two tails": {
+    "true rate by class, mean": [
+     0.0148,
+     0.003,
+     0.0227,
+     0.0121
+    ],
+    "all four classes at most 2%": 0.41,
+    "typical error (log2)": 1.4,
+    "odd pages, other pages: rate": [
+     0.0151,
+     0.0131
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.543,
+     0.541,
+     0.275
+    ]
+   }
+  },
+  "step, exact softness, 300 people": {
+   "classes": {
+    "true rate by class, mean": [
+     0.0106,
+     0.0095,
+     0.0132,
+     0.0115
+    ],
+    "all four classes at most 2%": 0.743,
+    "typical error (log2)": 0.9,
+    "odd pages, other pages: rate": [
+     0.0132,
+     0.0112
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.546,
+     0.549,
+     0.284
+    ]
+   },
+   "line": {
+    "true rate by class, mean": [
+     0.0143,
+     0.0036,
+     0.0264,
+     0.0095
+    ],
+    "all four classes at most 2%": 0.227,
+    "typical error (log2)": 1.29,
+    "odd pages, other pages: rate": [
+     0.0152,
+     0.013
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.565,
+     0.562,
+     0.255
+    ]
+   },
+   "model": {
+    "true rate by class, mean": [
+     0.0116,
+     0.0023,
+     0.0202,
+     0.0104
+    ],
+    "all four classes at most 2%": 0.487,
+    "typical error (log2)": 1.36,
+    "odd pages, other pages: rate": [
+     0.0133,
+     0.0111
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.54,
+     0.537,
+     0.272
+    ]
+   },
+   "model, two tails": {
+    "true rate by class, mean": [
+     0.0116,
+     0.0024,
+     0.0204,
+     0.0108
+    ],
+    "all four classes at most 2%": 0.517,
+    "typical error (log2)": 1.37,
+    "odd pages, other pages: rate": [
+     0.0135,
+     0.0114
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.535,
+     0.532,
+     0.269
+    ]
+   }
+  },
+  "step, exact softness, 400 people": {
+   "classes": {
+    "true rate by class, mean": [
+     0.0132,
+     0.0111,
+     0.013,
+     0.012
+    ],
+    "all four classes at most 2%": 0.703,
+    "typical error (log2)": 0.75,
+    "odd pages, other pages: rate": [
+     0.0141,
+     0.012
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.57,
+     0.573,
+     0.291
+    ]
+   },
+   "line": {
+    "true rate by class, mean": [
+     0.0164,
+     0.004,
+     0.0278,
+     0.0096
+    ],
+    "all four classes at most 2%": 0.143,
+    "typical error (log2)": 1.21,
+    "odd pages, other pages: rate": [
+     0.0161,
+     0.0138
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.582,
+     0.579,
+     0.255
+    ]
+   },
+   "model": {
+    "true rate by class, mean": [
+     0.0118,
+     0.0024,
+     0.0202,
+     0.0103
+    ],
+    "all four classes at most 2%": 0.477,
+    "typical error (log2)": 1.33,
+    "odd pages, other pages: rate": [
+     0.0133,
+     0.0111
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.543,
+     0.54,
+     0.271
+    ]
+   },
+   "model, two tails": {
+    "true rate by class, mean": [
+     0.012,
+     0.0024,
+     0.0204,
+     0.0106
+    ],
+    "all four classes at most 2%": 0.473,
+    "typical error (log2)": 1.33,
+    "odd pages, other pages: rate": [
+     0.0135,
+     0.0114
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.54,
+     0.537,
+     0.269
+    ]
+   }
+  },
+  "step, measured softness, 168 people": {
+   "classes": {
+    "true rate by class, mean": [
+     0.0152,
+     0.015,
+     0.0126,
+     0.0114
+    ],
+    "all four classes at most 2%": 0.463,
+    "typical error (log2)": 1.24,
+    "odd pages, other pages: rate": [
+     0.008,
+     0.0135
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.522,
+     0.27,
+     0.286
+    ]
+   },
+   "line": {
+    "true rate by class, mean": [
+     0.0106,
+     0.0103,
+     0.0218,
+     0.0113
+    ],
+    "all four classes at most 2%": 0.487,
+    "typical error (log2)": 1.11,
+    "odd pages, other pages: rate": [
+     0.0049,
+     0.0143
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.517,
+     0.293,
+     0.277
+    ]
+   },
+   "model": {
+    "true rate by class, mean": [
+     0.0094,
+     0.0077,
+     0.0172,
+     0.0119
+    ],
+    "all four classes at most 2%": 0.703,
+    "typical error (log2)": 0.94,
+    "odd pages, other pages: rate": [
+     0.0061,
+     0.0126
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.504,
+     0.272,
+     0.291
+    ]
+   },
+   "model, two tails": {
+    "true rate by class, mean": [
+     0.0115,
+     0.0087,
+     0.0192,
+     0.0133
+    ],
+    "all four classes at most 2%": 0.603,
+    "typical error (log2)": 0.93,
+    "odd pages, other pages: rate": [
+     0.0069,
+     0.0142
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.509,
+     0.28,
+     0.297
+    ]
+   }
+  },
+  "step, measured softness, 300 people": {
+   "classes": {
+    "true rate by class, mean": [
+     0.0102,
+     0.0125,
+     0.01,
+     0.0113
+    ],
+    "all four classes at most 2%": 0.667,
+    "typical error (log2)": 1.01,
+    "odd pages, other pages: rate": [
+     0.0079,
+     0.0115
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.497,
+     0.261,
+     0.293
+    ]
+   },
+   "line": {
+    "true rate by class, mean": [
+     0.0066,
+     0.0084,
+     0.0194,
+     0.0107
+    ],
+    "all four classes at most 2%": 0.64,
+    "typical error (log2)": 1.03,
+    "odd pages, other pages: rate": [
+     0.0046,
+     0.0124
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.489,
+     0.282,
+     0.279
+    ]
+   },
+   "model": {
+    "true rate by class, mean": [
+     0.0084,
+     0.0073,
+     0.0165,
+     0.0114
+    ],
+    "all four classes at most 2%": 0.773,
+    "typical error (log2)": 0.8,
+    "odd pages, other pages: rate": [
+     0.0058,
+     0.0119
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.503,
+     0.272,
+     0.291
+    ]
+   },
+   "model, two tails": {
+    "true rate by class, mean": [
+     0.0091,
+     0.0076,
+     0.0171,
+     0.0119
+    ],
+    "all four classes at most 2%": 0.7,
+    "typical error (log2)": 0.81,
+    "odd pages, other pages: rate": [
+     0.0061,
+     0.0125
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.5,
+     0.272,
+     0.29
+    ]
+   }
+  },
+  "step, measured softness, 400 people": {
+   "classes": {
+    "true rate by class, mean": [
+     0.0123,
+     0.0123,
+     0.0101,
+     0.0116
+    ],
+    "all four classes at most 2%": 0.657,
+    "typical error (log2)": 0.85,
+    "odd pages, other pages: rate": [
+     0.0081,
+     0.0119
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.516,
+     0.264,
+     0.296
+    ]
+   },
+   "line": {
+    "true rate by class, mean": [
+     0.0075,
+     0.0089,
+     0.0199,
+     0.0105
+    ],
+    "all four classes at most 2%": 0.587,
+    "typical error (log2)": 0.89,
+    "odd pages, other pages: rate": [
+     0.0044,
+     0.0127
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.504,
+     0.287,
+     0.276
+    ]
+   },
+   "model": {
+    "true rate by class, mean": [
+     0.0086,
+     0.0073,
+     0.0166,
+     0.0113
+    ],
+    "all four classes at most 2%": 0.813,
+    "typical error (log2)": 0.73,
+    "odd pages, other pages: rate": [
+     0.0057,
+     0.012
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.507,
+     0.274,
+     0.291
+    ]
+   },
+   "model, two tails": {
+    "true rate by class, mean": [
+     0.0091,
+     0.0075,
+     0.0169,
+     0.0115
+    ],
+    "all four classes at most 2%": 0.757,
+    "typical error (log2)": 0.74,
+    "odd pages, other pages: rate": [
+     0.0058,
+     0.0123
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.505,
+     0.272,
+     0.29
+    ]
+   }
+  },
+  "step, heavy tail, exact softness, 168 people": {
+   "classes": {
+    "true rate by class, mean": [
+     0.0167,
+     0.012,
+     0.0121,
+     0.0113
+    ],
+    "all four classes at most 2%": 0.53,
+    "typical error (log2)": 1.19,
+    "odd pages, other pages: rate": [
+     0.0143,
+     0.0122
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.429,
+     0.434,
+     0.109
+    ]
+   },
+   "line": {
+    "true rate by class, mean": [
+     0.0227,
+     0.0077,
+     0.0165,
+     0.0105
+    ],
+    "all four classes at most 2%": 0.507,
+    "typical error (log2)": 1.17,
+    "odd pages, other pages: rate": [
+     0.0154,
+     0.013
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.432,
+     0.434,
+     0.105
+    ]
+   },
+   "model": {
+    "true rate by class, mean": [
+     0.0101,
+     0.0062,
+     0.0154,
+     0.0128
+    ],
+    "all four classes at most 2%": 0.753,
+    "typical error (log2)": 0.9,
+    "odd pages, other pages: rate": [
+     0.0144,
+     0.0114
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.379,
+     0.382,
+     0.131
+    ]
+   },
+   "model, two tails": {
+    "true rate by class, mean": [
+     0.0202,
+     0.0061,
+     0.0181,
+     0.0116
+    ],
+    "all four classes at most 2%": 0.487,
+    "typical error (log2)": 1.07,
+    "odd pages, other pages: rate": [
+     0.0153,
+     0.0132
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.428,
+     0.427,
+     0.174
+    ]
+   }
+  },
+  "step, heavy tail, exact softness, 300 people": {
+   "classes": {
+    "true rate by class, mean": [
+     0.011,
+     0.0105,
+     0.0135,
+     0.0113
+    ],
+    "all four classes at most 2%": 0.727,
+    "typical error (log2)": 0.87,
+    "odd pages, other pages: rate": [
+     0.0139,
+     0.0114
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.395,
+     0.4,
+     0.111
+    ]
+   },
+   "line": {
+    "true rate by class, mean": [
+     0.0146,
+     0.0072,
+     0.016,
+     0.0105
+    ],
+    "all four classes at most 2%": 0.623,
+    "typical error (log2)": 0.88,
+    "odd pages, other pages: rate": [
+     0.0141,
+     0.0116
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.42,
+     0.421,
+     0.107
+    ]
+   },
+   "model": {
+    "true rate by class, mean": [
+     0.0096,
+     0.0062,
+     0.0156,
+     0.0129
+    ],
+    "all four classes at most 2%": 0.787,
+    "typical error (log2)": 0.76,
+    "odd pages, other pages: rate": [
+     0.0146,
+     0.0114
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.388,
+     0.39,
+     0.135
+    ]
+   },
+   "model, two tails": {
+    "true rate by class, mean": [
+     0.0166,
+     0.0055,
+     0.0161,
+     0.0105
+    ],
+    "all four classes at most 2%": 0.617,
+    "typical error (log2)": 0.87,
+    "odd pages, other pages: rate": [
+     0.0137,
+     0.0116
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.418,
+     0.418,
+     0.167
+    ]
+   }
+  },
+  "step, heavy tail, exact softness, 400 people": {
+   "classes": {
+    "true rate by class, mean": [
+     0.0129,
+     0.0117,
+     0.0131,
+     0.0118
+    ],
+    "all four classes at most 2%": 0.733,
+    "typical error (log2)": 0.7,
+    "odd pages, other pages: rate": [
+     0.0145,
+     0.012
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.436,
+     0.44,
+     0.119
+    ]
+   },
+   "line": {
+    "true rate by class, mean": [
+     0.0153,
+     0.0076,
+     0.0169,
+     0.0106
+    ],
+    "all four classes at most 2%": 0.603,
+    "typical error (log2)": 0.76,
+    "odd pages, other pages: rate": [
+     0.0146,
+     0.012
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.449,
+     0.448,
+     0.109
+    ]
+   },
+   "model": {
+    "true rate by class, mean": [
+     0.0097,
+     0.0062,
+     0.0153,
+     0.0126
+    ],
+    "all four classes at most 2%": 0.827,
+    "typical error (log2)": 0.68,
+    "odd pages, other pages: rate": [
+     0.0144,
+     0.0112
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.395,
+     0.396,
+     0.134
+    ]
+   },
+   "model, two tails": {
+    "true rate by class, mean": [
+     0.0168,
+     0.0055,
+     0.0158,
+     0.0101
+    ],
+    "all four classes at most 2%": 0.607,
+    "typical error (log2)": 0.83,
+    "odd pages, other pages: rate": [
+     0.0135,
+     0.0114
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.421,
+     0.42,
+     0.165
+    ]
+   }
+  },
+  "step, heavy tail, measured softness, 168 people": {
+   "classes": {
+    "true rate by class, mean": [
+     0.0154,
+     0.0148,
+     0.0121,
+     0.0111
+    ],
+    "all four classes at most 2%": 0.517,
+    "typical error (log2)": 1.29,
+    "odd pages, other pages: rate": [
+     0.0091,
+     0.0131
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.391,
+     0.153,
+     0.117
+    ]
+   },
+   "line": {
+    "true rate by class, mean": [
+     0.0179,
+     0.0108,
+     0.0147,
+     0.0118
+    ],
+    "all four classes at most 2%": 0.577,
+    "typical error (log2)": 1.12,
+    "odd pages, other pages: rate": [
+     0.0081,
+     0.0138
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.393,
+     0.156,
+     0.124
+    ]
+   },
+   "model": {
+    "true rate by class, mean": [
+     0.0079,
+     0.0086,
+     0.0136,
+     0.0137
+    ],
+    "all four classes at most 2%": 0.787,
+    "typical error (log2)": 0.88,
+    "odd pages, other pages: rate": [
+     0.0096,
+     0.012
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.337,
+     0.144,
+     0.147
+    ]
+   },
+   "model, two tails": {
+    "true rate by class, mean": [
+     0.0155,
+     0.0101,
+     0.0163,
+     0.0129
+    ],
+    "all four classes at most 2%": 0.61,
+    "typical error (log2)": 0.86,
+    "odd pages, other pages: rate": [
+     0.0083,
+     0.0141
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.398,
+     0.206,
+     0.195
+    ]
+   }
+  },
+  "step, heavy tail, measured softness, 300 people": {
+   "classes": {
+    "true rate by class, mean": [
+     0.0112,
+     0.0124,
+     0.0105,
+     0.0112
+    ],
+    "all four classes at most 2%": 0.653,
+    "typical error (log2)": 0.99,
+    "odd pages, other pages: rate": [
+     0.0092,
+     0.0115
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.361,
+     0.141,
+     0.12
+    ]
+   },
+   "line": {
+    "true rate by class, mean": [
+     0.0094,
+     0.0093,
+     0.0136,
+     0.0115
+    ],
+    "all four classes at most 2%": 0.797,
+    "typical error (log2)": 0.82,
+    "odd pages, other pages: rate": [
+     0.0079,
+     0.0116
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.355,
+     0.148,
+     0.125
+    ]
+   },
+   "model": {
+    "true rate by class, mean": [
+     0.0077,
+     0.0086,
+     0.0136,
+     0.0138
+    ],
+    "all four classes at most 2%": 0.857,
+    "typical error (log2)": 0.73,
+    "odd pages, other pages: rate": [
+     0.0098,
+     0.0121
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.346,
+     0.149,
+     0.151
+    ]
+   },
+   "model, two tails": {
+    "true rate by class, mean": [
+     0.0127,
+     0.009,
+     0.0143,
+     0.0114
+    ],
+    "all four classes at most 2%": 0.78,
+    "typical error (log2)": 0.66,
+    "odd pages, other pages: rate": [
+     0.0074,
+     0.0123
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.386,
+     0.196,
+     0.186
+    ]
+   }
+  },
+  "step, heavy tail, measured softness, 400 people": {
+   "classes": {
+    "true rate by class, mean": [
+     0.0131,
+     0.0125,
+     0.0108,
+     0.0112
+    ],
+    "all four classes at most 2%": 0.703,
+    "typical error (log2)": 0.79,
+    "odd pages, other pages: rate": [
+     0.0093,
+     0.0119
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.394,
+     0.146,
+     0.124
+    ]
+   },
+   "line": {
+    "true rate by class, mean": [
+     0.0105,
+     0.0099,
+     0.0138,
+     0.0111
+    ],
+    "all four classes at most 2%": 0.813,
+    "typical error (log2)": 0.66,
+    "odd pages, other pages: rate": [
+     0.0076,
+     0.0118
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.385,
+     0.155,
+     0.122
+    ]
+   },
+   "model": {
+    "true rate by class, mean": [
+     0.0077,
+     0.0085,
+     0.0133,
+     0.0135
+    ],
+    "all four classes at most 2%": 0.887,
+    "typical error (log2)": 0.61,
+    "odd pages, other pages: rate": [
+     0.0096,
+     0.0118
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.354,
+     0.15,
+     0.15
+    ]
+   },
+   "model, two tails": {
+    "true rate by class, mean": [
+     0.0131,
+     0.009,
+     0.0141,
+     0.0111
+    ],
+    "all four classes at most 2%": 0.8,
+    "typical error (log2)": 0.61,
+    "odd pages, other pages: rate": [
+     0.0071,
+     0.0122
+    ],
+    "AI caught unblurred: other pages, odd pages; all at 1 px": [
+     0.39,
+     0.196,
+     0.184
+    ]
+   }
+  }
+ },
+ "soft photos that set the limit": {
+  "normal, real soft photos score 0.0 higher, 0 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0108,
+    "9 in 10": [
+     0.0048,
+     0.0196
+    ],
+    "between 0.5 and 2%": 0.887,
+    "at most 2%": 0.953
+   },
+   "model": {
+    "true rate, mean": 0.0091,
+    "9 in 10": [
+     0.0046,
+     0.0152
+    ],
+    "between 0.5 and 2%": 0.913,
+    "at most 2%": 0.993
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0089,
+    "9 in 10": [
+     0.0034,
+     0.0177
+    ],
+    "between 0.5 and 2%": 0.787,
+    "at most 2%": 0.973
+   },
+   "soft photos alone": {
+    "true rate, mean": NaN,
+    "9 in 10": null,
+    "between 0.5 and 2%": 0.0,
+    "at most 2%": 0.0
+   }
+  },
+  "normal, real soft photos score 0.0 higher, 50 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0104,
+    "9 in 10": [
+     0.0043,
+     0.0177
+    ],
+    "between 0.5 and 2%": 0.873,
+    "at most 2%": 0.967
+   },
+   "model": {
+    "true rate, mean": 0.0088,
+    "9 in 10": [
+     0.0044,
+     0.0152
+    ],
+    "between 0.5 and 2%": 0.88,
+    "at most 2%": 0.993
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0088,
+    "9 in 10": [
+     0.0032,
+     0.0174
+    ],
+    "between 0.5 and 2%": 0.8,
+    "at most 2%": 0.983
+   },
+   "soft photos alone": {
+    "true rate, mean": 0.019,
+    "9 in 10": [
+     0.0012,
+     0.0536
+    ],
+    "between 0.5 and 2%": 0.433,
+    "at most 2%": 0.65
+   }
+  },
+  "normal, real soft photos score 0.0 higher, 100 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0101,
+    "9 in 10": [
+     0.0047,
+     0.0167
+    ],
+    "between 0.5 and 2%": 0.923,
+    "at most 2%": 0.99
+   },
+   "model": {
+    "true rate, mean": 0.0092,
+    "9 in 10": [
+     0.0043,
+     0.0156
+    ],
+    "between 0.5 and 2%": 0.897,
+    "at most 2%": 0.997
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0088,
+    "9 in 10": [
+     0.0039,
+     0.0161
+    ],
+    "between 0.5 and 2%": 0.83,
+    "at most 2%": 0.99
+   },
+   "soft photos alone": {
+    "true rate, mean": 0.0215,
+    "9 in 10": [
+     0.0035,
+     0.0513
+    ],
+    "between 0.5 and 2%": 0.473,
+    "at most 2%": 0.557
+   }
+  },
+  "normal, real soft photos score 0.0 higher, 200 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0098,
+    "9 in 10": [
+     0.0042,
+     0.0166
+    ],
+    "between 0.5 and 2%": 0.897,
+    "at most 2%": 0.987
+   },
+   "model": {
+    "true rate, mean": 0.0091,
+    "9 in 10": [
+     0.0045,
+     0.015
+    ],
+    "between 0.5 and 2%": 0.913,
+    "at most 2%": 0.997
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0086,
+    "9 in 10": [
+     0.004,
+     0.0149
+    ],
+    "between 0.5 and 2%": 0.84,
+    "at most 2%": 0.987
+   },
+   "soft photos alone": {
+    "true rate, mean": 0.015,
+    "9 in 10": [
+     0.0045,
+     0.0289
+    ],
+    "between 0.5 and 2%": 0.687,
+    "at most 2%": 0.747
+   }
+  },
+  "normal, real soft photos score 0.0 higher, 300 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0102,
+    "9 in 10": [
+     0.0055,
+     0.0172
+    ],
+    "between 0.5 and 2%": 0.96,
+    "at most 2%": 0.99
+   },
+   "model": {
+    "true rate, mean": 0.0091,
+    "9 in 10": [
+     0.0046,
+     0.015
+    ],
+    "between 0.5 and 2%": 0.91,
+    "at most 2%": 1.0
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0085,
+    "9 in 10": [
+     0.0039,
+     0.0153
+    ],
+    "between 0.5 and 2%": 0.853,
+    "at most 2%": 0.997
+   },
+   "soft photos alone": {
+    "true rate, mean": 0.0142,
+    "9 in 10": [
+     0.0043,
+     0.0259
+    ],
+    "between 0.5 and 2%": 0.733,
+    "at most 2%": 0.8
+   }
+  },
+  "normal, real soft photos score 0.0 higher, 400 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0095,
+    "9 in 10": [
+     0.0052,
+     0.0154
+    ],
+    "between 0.5 and 2%": 0.953,
+    "at most 2%": 0.993
+   },
+   "model": {
+    "true rate, mean": 0.009,
+    "9 in 10": [
+     0.0049,
+     0.0147
+    ],
+    "between 0.5 and 2%": 0.94,
+    "at most 2%": 1.0
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0087,
+    "9 in 10": [
+     0.0046,
+     0.0145
+    ],
+    "between 0.5 and 2%": 0.913,
+    "at most 2%": 1.0
+   },
+   "soft photos alone": {
+    "true rate, mean": 0.0133,
+    "9 in 10": [
+     0.0054,
+     0.0225
+    ],
+    "between 0.5 and 2%": 0.837,
+    "at most 2%": 0.873
+   }
+  },
+  "normal, real soft photos score 0.0 higher, 600 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0089,
+    "9 in 10": [
+     0.0051,
+     0.0139
+    ],
+    "between 0.5 and 2%": 0.95,
+    "at most 2%": 0.997
+   },
+   "model": {
+    "true rate, mean": 0.009,
+    "9 in 10": [
+     0.0052,
+     0.014
+    ],
+    "between 0.5 and 2%": 0.96,
+    "at most 2%": 1.0
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0088,
+    "9 in 10": [
+     0.0045,
+     0.0147
+    ],
+    "between 0.5 and 2%": 0.917,
+    "at most 2%": 1.0
+   },
+   "soft photos alone": {
+    "true rate, mean": 0.0121,
+    "9 in 10": [
+     0.0059,
+     0.0195
+    ],
+    "between 0.5 and 2%": 0.933,
+    "at most 2%": 0.953
+   }
+  },
+  "normal, real soft photos score 0.5 higher, 0 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0284,
+    "9 in 10": [
+     0.014,
+     0.0464
+    ],
+    "between 0.5 and 2%": 0.23,
+    "at most 2%": 0.23
+   },
+   "model": {
+    "true rate, mean": 0.0253,
+    "9 in 10": [
+     0.014,
+     0.0383
+    ],
+    "between 0.5 and 2%": 0.297,
+    "at most 2%": 0.297
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0246,
+    "9 in 10": [
+     0.0101,
+     0.0446
+    ],
+    "between 0.5 and 2%": 0.367,
+    "at most 2%": 0.37
+   },
+   "soft photos alone": {
+    "true rate, mean": NaN,
+    "9 in 10": null,
+    "between 0.5 and 2%": 0.0,
+    "at most 2%": 0.0
+   }
+  },
+  "normal, real soft photos score 0.5 higher, 50 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0254,
+    "9 in 10": [
+     0.0119,
+     0.0418
+    ],
+    "between 0.5 and 2%": 0.303,
+    "at most 2%": 0.303
+   },
+   "model": {
+    "true rate, mean": 0.0234,
+    "9 in 10": [
+     0.0118,
+     0.0369
+    ],
+    "between 0.5 and 2%": 0.393,
+    "at most 2%": 0.393
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0223,
+    "9 in 10": [
+     0.0088,
+     0.0407
+    ],
+    "between 0.5 and 2%": 0.493,
+    "at most 2%": 0.503
+   },
+   "soft photos alone": {
+    "true rate, mean": 0.019,
+    "9 in 10": [
+     0.0012,
+     0.0536
+    ],
+    "between 0.5 and 2%": 0.433,
+    "at most 2%": 0.65
+   }
+  },
+  "normal, real soft photos score 0.5 higher, 100 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0228,
+    "9 in 10": [
+     0.0122,
+     0.0366
+    ],
+    "between 0.5 and 2%": 0.393,
+    "at most 2%": 0.393
+   },
+   "model": {
+    "true rate, mean": 0.0227,
+    "9 in 10": [
+     0.0126,
+     0.034
+    ],
+    "between 0.5 and 2%": 0.403,
+    "at most 2%": 0.403
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0207,
+    "9 in 10": [
+     0.0095,
+     0.0348
+    ],
+    "between 0.5 and 2%": 0.523,
+    "at most 2%": 0.53
+   },
+   "soft photos alone": {
+    "true rate, mean": 0.0215,
+    "9 in 10": [
+     0.0035,
+     0.0513
+    ],
+    "between 0.5 and 2%": 0.473,
+    "at most 2%": 0.557
+   }
+  },
+  "normal, real soft photos score 0.5 higher, 200 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0203,
+    "9 in 10": [
+     0.01,
+     0.0314
+    ],
+    "between 0.5 and 2%": 0.513,
+    "at most 2%": 0.52
+   },
+   "model": {
+    "true rate, mean": 0.0207,
+    "9 in 10": [
+     0.0114,
+     0.0324
+    ],
+    "between 0.5 and 2%": 0.53,
+    "at most 2%": 0.53
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0181,
+    "9 in 10": [
+     0.0089,
+     0.0302
+    ],
+    "between 0.5 and 2%": 0.66,
+    "at most 2%": 0.663
+   },
+   "soft photos alone": {
+    "true rate, mean": 0.015,
+    "9 in 10": [
+     0.0045,
+     0.0289
+    ],
+    "between 0.5 and 2%": 0.687,
+    "at most 2%": 0.747
+   }
+  },
+  "normal, real soft photos score 0.5 higher, 300 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0194,
+    "9 in 10": [
+     0.0113,
+     0.0294
+    ],
+    "between 0.5 and 2%": 0.58,
+    "at most 2%": 0.58
+   },
+   "model": {
+    "true rate, mean": 0.019,
+    "9 in 10": [
+     0.0104,
+     0.0285
+    ],
+    "between 0.5 and 2%": 0.62,
+    "at most 2%": 0.62
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0163,
+    "9 in 10": [
+     0.0083,
+     0.0256
+    ],
+    "between 0.5 and 2%": 0.757,
+    "at most 2%": 0.767
+   },
+   "soft photos alone": {
+    "true rate, mean": 0.0142,
+    "9 in 10": [
+     0.0043,
+     0.0259
+    ],
+    "between 0.5 and 2%": 0.733,
+    "at most 2%": 0.8
+   }
+  },
+  "normal, real soft photos score 0.5 higher, 400 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0176,
+    "9 in 10": [
+     0.0104,
+     0.0282
+    ],
+    "between 0.5 and 2%": 0.72,
+    "at most 2%": 0.72
+   },
+   "model": {
+    "true rate, mean": 0.0178,
+    "9 in 10": [
+     0.0102,
+     0.027
+    ],
+    "between 0.5 and 2%": 0.71,
+    "at most 2%": 0.71
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0155,
+    "9 in 10": [
+     0.0081,
+     0.0242
+    ],
+    "between 0.5 and 2%": 0.833,
+    "at most 2%": 0.833
+   },
+   "soft photos alone": {
+    "true rate, mean": 0.0133,
+    "9 in 10": [
+     0.0054,
+     0.0225
+    ],
+    "between 0.5 and 2%": 0.837,
+    "at most 2%": 0.873
+   }
+  },
+  "normal, real soft photos score 0.5 higher, 600 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0151,
+    "9 in 10": [
+     0.0095,
+     0.0222
+    ],
+    "between 0.5 and 2%": 0.88,
+    "at most 2%": 0.88
+   },
+   "model": {
+    "true rate, mean": 0.0166,
+    "9 in 10": [
+     0.01,
+     0.0239
+    ],
+    "between 0.5 and 2%": 0.81,
+    "at most 2%": 0.81
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0143,
+    "9 in 10": [
+     0.008,
+     0.022
+    ],
+    "between 0.5 and 2%": 0.887,
+    "at most 2%": 0.89
+   },
+   "soft photos alone": {
+    "true rate, mean": 0.0121,
+    "9 in 10": [
+     0.0059,
+     0.0195
+    ],
+    "between 0.5 and 2%": 0.933,
+    "at most 2%": 0.953
+   }
+  },
+  "heavy tail, real soft photos score 0.0 higher, 0 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0175,
+    "9 in 10": [
+     0.0081,
+     0.0282
+    ],
+    "between 0.5 and 2%": 0.637,
+    "at most 2%": 0.647
+   },
+   "model": {
+    "true rate, mean": 0.0175,
+    "9 in 10": [
+     0.0092,
+     0.0278
+    ],
+    "between 0.5 and 2%": 0.693,
+    "at most 2%": 0.693
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0113,
+    "9 in 10": [
+     0.0043,
+     0.0225
+    ],
+    "between 0.5 and 2%": 0.823,
+    "at most 2%": 0.923
+   },
+   "soft photos alone": {
+    "true rate, mean": NaN,
+    "9 in 10": null,
+    "between 0.5 and 2%": 0.0,
+    "at most 2%": 0.0
+   }
+  },
+  "heavy tail, real soft photos score 0.0 higher, 50 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0163,
+    "9 in 10": [
+     0.0069,
+     0.028
+    ],
+    "between 0.5 and 2%": 0.73,
+    "at most 2%": 0.747
+   },
+   "model": {
+    "true rate, mean": 0.0166,
+    "9 in 10": [
+     0.0083,
+     0.0276
+    ],
+    "between 0.5 and 2%": 0.72,
+    "at most 2%": 0.723
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0112,
+    "9 in 10": [
+     0.0036,
+     0.0212
+    ],
+    "between 0.5 and 2%": 0.81,
+    "at most 2%": 0.917
+   },
+   "soft photos alone": {
+    "true rate, mean": 0.019,
+    "9 in 10": [
+     0.0016,
+     0.0567
+    ],
+    "between 0.5 and 2%": 0.45,
+    "at most 2%": 0.683
+   }
+  },
+  "heavy tail, real soft photos score 0.0 higher, 100 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0157,
+    "9 in 10": [
+     0.008,
+     0.0263
+    ],
+    "between 0.5 and 2%": 0.783,
+    "at most 2%": 0.8
+   },
+   "model": {
+    "true rate, mean": 0.0167,
+    "9 in 10": [
+     0.0092,
+     0.0263
+    ],
+    "between 0.5 and 2%": 0.737,
+    "at most 2%": 0.737
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0111,
+    "9 in 10": [
+     0.0044,
+     0.0209
+    ],
+    "between 0.5 and 2%": 0.847,
+    "at most 2%": 0.927
+   },
+   "soft photos alone": {
+    "true rate, mean": 0.0214,
+    "9 in 10": [
+     0.0046,
+     0.0496
+    ],
+    "between 0.5 and 2%": 0.497,
+    "at most 2%": 0.563
+   }
+  },
+  "heavy tail, real soft photos score 0.0 higher, 200 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0148,
+    "9 in 10": [
+     0.0069,
+     0.0239
+    ],
+    "between 0.5 and 2%": 0.837,
+    "at most 2%": 0.847
+   },
+   "model": {
+    "true rate, mean": 0.0159,
+    "9 in 10": [
+     0.0087,
+     0.0255
+    ],
+    "between 0.5 and 2%": 0.823,
+    "at most 2%": 0.823
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0108,
+    "9 in 10": [
+     0.0044,
+     0.018
+    ],
+    "between 0.5 and 2%": 0.897,
+    "at most 2%": 0.97
+   },
+   "soft photos alone": {
+    "true rate, mean": 0.0146,
+    "9 in 10": [
+     0.0042,
+     0.0286
+    ],
+    "between 0.5 and 2%": 0.74,
+    "at most 2%": 0.813
+   }
+  },
+  "heavy tail, real soft photos score 0.0 higher, 300 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0146,
+    "9 in 10": [
+     0.0078,
+     0.0231
+    ],
+    "between 0.5 and 2%": 0.86,
+    "at most 2%": 0.873
+   },
+   "model": {
+    "true rate, mean": 0.0153,
+    "9 in 10": [
+     0.0086,
+     0.0226
+    ],
+    "between 0.5 and 2%": 0.83,
+    "at most 2%": 0.833
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0104,
+    "9 in 10": [
+     0.0047,
+     0.0179
+    ],
+    "between 0.5 and 2%": 0.917,
+    "at most 2%": 0.98
+   },
+   "soft photos alone": {
+    "true rate, mean": 0.0137,
+    "9 in 10": [
+     0.0046,
+     0.0263
+    ],
+    "between 0.5 and 2%": 0.753,
+    "at most 2%": 0.827
+   }
+  },
+  "heavy tail, real soft photos score 0.0 higher, 400 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0137,
+    "9 in 10": [
+     0.0073,
+     0.0206
+    ],
+    "between 0.5 and 2%": 0.92,
+    "at most 2%": 0.923
+   },
+   "model": {
+    "true rate, mean": 0.0147,
+    "9 in 10": [
+     0.0086,
+     0.0214
+    ],
+    "between 0.5 and 2%": 0.907,
+    "at most 2%": 0.907
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0102,
+    "9 in 10": [
+     0.0048,
+     0.0162
+    ],
+    "between 0.5 and 2%": 0.937,
+    "at most 2%": 0.993
+   },
+   "soft photos alone": {
+    "true rate, mean": 0.0125,
+    "9 in 10": [
+     0.0052,
+     0.022
+    ],
+    "between 0.5 and 2%": 0.86,
+    "at most 2%": 0.91
+   }
+  },
+  "heavy tail, real soft photos score 0.0 higher, 600 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0127,
+    "9 in 10": [
+     0.0074,
+     0.019
+    ],
+    "between 0.5 and 2%": 0.947,
+    "at most 2%": 0.957
+   },
+   "model": {
+    "true rate, mean": 0.0141,
+    "9 in 10": [
+     0.0084,
+     0.0204
+    ],
+    "between 0.5 and 2%": 0.927,
+    "at most 2%": 0.927
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0104,
+    "9 in 10": [
+     0.0057,
+     0.0168
+    ],
+    "between 0.5 and 2%": 0.96,
+    "at most 2%": 0.987
+   },
+   "soft photos alone": {
+    "true rate, mean": 0.0121,
+    "9 in 10": [
+     0.0064,
+     0.0192
+    ],
+    "between 0.5 and 2%": 0.94,
+    "at most 2%": 0.96
+   }
+  },
+  "heavy tail, real soft photos score 0.5 higher, 0 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0273,
+    "9 in 10": [
+     0.0115,
+     0.0446
+    ],
+    "between 0.5 and 2%": 0.3,
+    "at most 2%": 0.303
+   },
+   "model": {
+    "true rate, mean": 0.0269,
+    "9 in 10": [
+     0.0135,
+     0.0433
+    ],
+    "between 0.5 and 2%": 0.237,
+    "at most 2%": 0.237
+   },
+   "model, two tails": {
+    "true rate, mean": 0.017,
+    "9 in 10": [
+     0.0059,
+     0.0355
+    ],
+    "between 0.5 and 2%": 0.677,
+    "at most 2%": 0.7
+   },
+   "soft photos alone": {
+    "true rate, mean": NaN,
+    "9 in 10": null,
+    "between 0.5 and 2%": 0.0,
+    "at most 2%": 0.0
+   }
+  },
+  "heavy tail, real soft photos score 0.5 higher, 50 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0247,
+    "9 in 10": [
+     0.0096,
+     0.0433
+    ],
+    "between 0.5 and 2%": 0.343,
+    "at most 2%": 0.347
+   },
+   "model": {
+    "true rate, mean": 0.0247,
+    "9 in 10": [
+     0.0114,
+     0.0424
+    ],
+    "between 0.5 and 2%": 0.353,
+    "at most 2%": 0.353
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0162,
+    "9 in 10": [
+     0.0047,
+     0.0321
+    ],
+    "between 0.5 and 2%": 0.657,
+    "at most 2%": 0.713
+   },
+   "soft photos alone": {
+    "true rate, mean": 0.019,
+    "9 in 10": [
+     0.0016,
+     0.0567
+    ],
+    "between 0.5 and 2%": 0.45,
+    "at most 2%": 0.683
+   }
+  },
+  "heavy tail, real soft photos score 0.5 higher, 100 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0226,
+    "9 in 10": [
+     0.0111,
+     0.0372
+    ],
+    "between 0.5 and 2%": 0.423,
+    "at most 2%": 0.433
+   },
+   "model": {
+    "true rate, mean": 0.0241,
+    "9 in 10": [
+     0.013,
+     0.0382
+    ],
+    "between 0.5 and 2%": 0.31,
+    "at most 2%": 0.31
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0154,
+    "9 in 10": [
+     0.006,
+     0.0288
+    ],
+    "between 0.5 and 2%": 0.727,
+    "at most 2%": 0.753
+   },
+   "soft photos alone": {
+    "true rate, mean": 0.0214,
+    "9 in 10": [
+     0.0046,
+     0.0496
+    ],
+    "between 0.5 and 2%": 0.497,
+    "at most 2%": 0.563
+   }
+  },
+  "heavy tail, real soft photos score 0.5 higher, 200 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0203,
+    "9 in 10": [
+     0.0094,
+     0.0321
+    ],
+    "between 0.5 and 2%": 0.513,
+    "at most 2%": 0.52
+   },
+   "model": {
+    "true rate, mean": 0.0221,
+    "9 in 10": [
+     0.0117,
+     0.0355
+    ],
+    "between 0.5 and 2%": 0.397,
+    "at most 2%": 0.397
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0142,
+    "9 in 10": [
+     0.0061,
+     0.0247
+    ],
+    "between 0.5 and 2%": 0.83,
+    "at most 2%": 0.857
+   },
+   "soft photos alone": {
+    "true rate, mean": 0.0146,
+    "9 in 10": [
+     0.0042,
+     0.0286
+    ],
+    "between 0.5 and 2%": 0.74,
+    "at most 2%": 0.813
+   }
+  },
+  "heavy tail, real soft photos score 0.5 higher, 300 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0193,
+    "9 in 10": [
+     0.01,
+     0.0317
+    ],
+    "between 0.5 and 2%": 0.583,
+    "at most 2%": 0.593
+   },
+   "model": {
+    "true rate, mean": 0.0201,
+    "9 in 10": [
+     0.0108,
+     0.0302
+    ],
+    "between 0.5 and 2%": 0.513,
+    "at most 2%": 0.513
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0133,
+    "9 in 10": [
+     0.0058,
+     0.0226
+    ],
+    "between 0.5 and 2%": 0.857,
+    "at most 2%": 0.887
+   },
+   "soft photos alone": {
+    "true rate, mean": 0.0137,
+    "9 in 10": [
+     0.0046,
+     0.0263
+    ],
+    "between 0.5 and 2%": 0.753,
+    "at most 2%": 0.827
+   }
+  },
+  "heavy tail, real soft photos score 0.5 higher, 400 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0175,
+    "9 in 10": [
+     0.0093,
+     0.0271
+    ],
+    "between 0.5 and 2%": 0.7,
+    "at most 2%": 0.7
+   },
+   "model": {
+    "true rate, mean": 0.0189,
+    "9 in 10": [
+     0.011,
+     0.0287
+    ],
+    "between 0.5 and 2%": 0.58,
+    "at most 2%": 0.58
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0128,
+    "9 in 10": [
+     0.0062,
+     0.0208
+    ],
+    "between 0.5 and 2%": 0.903,
+    "at most 2%": 0.923
+   },
+   "soft photos alone": {
+    "true rate, mean": 0.0125,
+    "9 in 10": [
+     0.0052,
+     0.022
+    ],
+    "between 0.5 and 2%": 0.86,
+    "at most 2%": 0.91
+   }
+  },
+  "heavy tail, real soft photos score 0.5 higher, 600 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0156,
+    "9 in 10": [
+     0.009,
+     0.0232
+    ],
+    "between 0.5 and 2%": 0.84,
+    "at most 2%": 0.847
+   },
+   "model": {
+    "true rate, mean": 0.0173,
+    "9 in 10": [
+     0.0106,
+     0.026
+    ],
+    "between 0.5 and 2%": 0.727,
+    "at most 2%": 0.727
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0124,
+    "9 in 10": [
+     0.0066,
+     0.0199
+    ],
+    "between 0.5 and 2%": 0.937,
+    "at most 2%": 0.95
+   },
+   "soft photos alone": {
+    "true rate, mean": 0.0121,
+    "9 in 10": [
+     0.0064,
+     0.0192
+    ],
+    "between 0.5 and 2%": 0.94,
+    "at most 2%": 0.96
+   }
+  },
+  "step, real soft photos score 0.0 higher, 0 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0129,
+    "9 in 10": [
+     0.0062,
+     0.021
+    ],
+    "between 0.5 and 2%": 0.937,
+    "at most 2%": 0.94
+   },
+   "model": {
+    "true rate, mean": 0.0146,
+    "9 in 10": [
+     0.0083,
+     0.0231
+    ],
+    "between 0.5 and 2%": 0.893,
+    "at most 2%": 0.893
+   },
+   "model, two tails": {
+    "true rate, mean": 0.015,
+    "9 in 10": [
+     0.0062,
+     0.0271
+    ],
+    "between 0.5 and 2%": 0.787,
+    "at most 2%": 0.797
+   },
+   "soft photos alone": {
+    "true rate, mean": NaN,
+    "9 in 10": null,
+    "between 0.5 and 2%": 0.0,
+    "at most 2%": 0.0
+   }
+  },
+  "step, real soft photos score 0.0 higher, 50 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0128,
+    "9 in 10": [
+     0.0057,
+     0.021
+    ],
+    "between 0.5 and 2%": 0.903,
+    "at most 2%": 0.933
+   },
+   "model": {
+    "true rate, mean": 0.0141,
+    "9 in 10": [
+     0.0068,
+     0.022
+    ],
+    "between 0.5 and 2%": 0.88,
+    "at most 2%": 0.89
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0148,
+    "9 in 10": [
+     0.005,
+     0.0279
+    ],
+    "between 0.5 and 2%": 0.767,
+    "at most 2%": 0.81
+   },
+   "soft photos alone": {
+    "true rate, mean": 0.0197,
+    "9 in 10": [
+     0.0013,
+     0.0554
+    ],
+    "between 0.5 and 2%": 0.44,
+    "at most 2%": 0.657
+   }
+  },
+  "step, real soft photos score 0.0 higher, 100 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0124,
+    "9 in 10": [
+     0.0067,
+     0.0191
+    ],
+    "between 0.5 and 2%": 0.957,
+    "at most 2%": 0.967
+   },
+   "model": {
+    "true rate, mean": 0.0142,
+    "9 in 10": [
+     0.0077,
+     0.0223
+    ],
+    "between 0.5 and 2%": 0.893,
+    "at most 2%": 0.897
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0143,
+    "9 in 10": [
+     0.0064,
+     0.0247
+    ],
+    "between 0.5 and 2%": 0.807,
+    "at most 2%": 0.827
+   },
+   "soft photos alone": {
+    "true rate, mean": 0.0208,
+    "9 in 10": [
+     0.0043,
+     0.0515
+    ],
+    "between 0.5 and 2%": 0.507,
+    "at most 2%": 0.583
+   }
+  },
+  "step, real soft photos score 0.0 higher, 200 soft photos": {
+   "classes": {
+    "true rate, mean": 0.012,
+    "9 in 10": [
+     0.0058,
+     0.0193
+    ],
+    "between 0.5 and 2%": 0.937,
+    "at most 2%": 0.967
+   },
+   "model": {
+    "true rate, mean": 0.0137,
+    "9 in 10": [
+     0.0074,
+     0.0224
+    ],
+    "between 0.5 and 2%": 0.91,
+    "at most 2%": 0.91
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0134,
+    "9 in 10": [
+     0.006,
+     0.0232
+    ],
+    "between 0.5 and 2%": 0.86,
+    "at most 2%": 0.873
+   },
+   "soft photos alone": {
+    "true rate, mean": 0.0141,
+    "9 in 10": [
+     0.0042,
+     0.0272
+    ],
+    "between 0.5 and 2%": 0.743,
+    "at most 2%": 0.817
+   }
+  },
+  "step, real soft photos score 0.0 higher, 300 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0126,
+    "9 in 10": [
+     0.0075,
+     0.0195
+    ],
+    "between 0.5 and 2%": 0.96,
+    "at most 2%": 0.96
+   },
+   "model": {
+    "true rate, mean": 0.0133,
+    "9 in 10": [
+     0.008,
+     0.0202
+    ],
+    "between 0.5 and 2%": 0.947,
+    "at most 2%": 0.947
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0128,
+    "9 in 10": [
+     0.0064,
+     0.0211
+    ],
+    "between 0.5 and 2%": 0.903,
+    "at most 2%": 0.923
+   },
+   "soft photos alone": {
+    "true rate, mean": 0.0141,
+    "9 in 10": [
+     0.0049,
+     0.0278
+    ],
+    "between 0.5 and 2%": 0.763,
+    "at most 2%": 0.82
+   }
+  },
+  "step, real soft photos score 0.0 higher, 400 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0118,
+    "9 in 10": [
+     0.0069,
+     0.018
+    ],
+    "between 0.5 and 2%": 0.977,
+    "at most 2%": 0.983
+   },
+   "model": {
+    "true rate, mean": 0.013,
+    "9 in 10": [
+     0.0077,
+     0.0194
+    ],
+    "between 0.5 and 2%": 0.977,
+    "at most 2%": 0.98
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0127,
+    "9 in 10": [
+     0.0066,
+     0.0199
+    ],
+    "between 0.5 and 2%": 0.947,
+    "at most 2%": 0.957
+   },
+   "soft photos alone": {
+    "true rate, mean": 0.0131,
+    "9 in 10": [
+     0.0049,
+     0.0234
+    ],
+    "between 0.5 and 2%": 0.823,
+    "at most 2%": 0.883
+   }
+  },
+  "step, real soft photos score 0.0 higher, 600 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0115,
+    "9 in 10": [
+     0.0067,
+     0.0169
+    ],
+    "between 0.5 and 2%": 0.977,
+    "at most 2%": 0.987
+   },
+   "model": {
+    "true rate, mean": 0.0128,
+    "9 in 10": [
+     0.0079,
+     0.019
+    ],
+    "between 0.5 and 2%": 0.973,
+    "at most 2%": 0.98
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0124,
+    "9 in 10": [
+     0.0064,
+     0.0195
+    ],
+    "between 0.5 and 2%": 0.947,
+    "at most 2%": 0.957
+   },
+   "soft photos alone": {
+    "true rate, mean": 0.0121,
+    "9 in 10": [
+     0.0058,
+     0.0207
+    ],
+    "between 0.5 and 2%": 0.91,
+    "at most 2%": 0.937
+   }
+  },
+  "step, real soft photos score 0.5 higher, 0 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0314,
+    "9 in 10": [
+     0.0161,
+     0.0473
+    ],
+    "between 0.5 and 2%": 0.113,
+    "at most 2%": 0.113
+   },
+   "model": {
+    "true rate, mean": 0.0354,
+    "9 in 10": [
+     0.0215,
+     0.0523
+    ],
+    "between 0.5 and 2%": 0.033,
+    "at most 2%": 0.033
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0362,
+    "9 in 10": [
+     0.0175,
+     0.0605
+    ],
+    "between 0.5 and 2%": 0.077,
+    "at most 2%": 0.077
+   },
+   "soft photos alone": {
+    "true rate, mean": NaN,
+    "9 in 10": null,
+    "between 0.5 and 2%": 0.0,
+    "at most 2%": 0.0
+   }
+  },
+  "step, real soft photos score 0.5 higher, 50 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0293,
+    "9 in 10": [
+     0.0143,
+     0.0468
+    ],
+    "between 0.5 and 2%": 0.15,
+    "at most 2%": 0.15
+   },
+   "model": {
+    "true rate, mean": 0.0325,
+    "9 in 10": [
+     0.0183,
+     0.0467
+    ],
+    "between 0.5 and 2%": 0.073,
+    "at most 2%": 0.073
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0326,
+    "9 in 10": [
+     0.014,
+     0.0548
+    ],
+    "between 0.5 and 2%": 0.173,
+    "at most 2%": 0.177
+   },
+   "soft photos alone": {
+    "true rate, mean": 0.0197,
+    "9 in 10": [
+     0.0013,
+     0.0554
+    ],
+    "between 0.5 and 2%": 0.44,
+    "at most 2%": 0.657
+   }
+  },
+  "step, real soft photos score 0.5 higher, 100 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0267,
+    "9 in 10": [
+     0.0152,
+     0.0399
+    ],
+    "between 0.5 and 2%": 0.207,
+    "at most 2%": 0.207
+   },
+   "model": {
+    "true rate, mean": 0.0308,
+    "9 in 10": [
+     0.0187,
+     0.0449
+    ],
+    "between 0.5 and 2%": 0.083,
+    "at most 2%": 0.083
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0289,
+    "9 in 10": [
+     0.0146,
+     0.0469
+    ],
+    "between 0.5 and 2%": 0.177,
+    "at most 2%": 0.177
+   },
+   "soft photos alone": {
+    "true rate, mean": 0.0208,
+    "9 in 10": [
+     0.0043,
+     0.0515
+    ],
+    "between 0.5 and 2%": 0.507,
+    "at most 2%": 0.583
+   }
+  },
+  "step, real soft photos score 0.5 higher, 200 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0239,
+    "9 in 10": [
+     0.0117,
+     0.0367
+    ],
+    "between 0.5 and 2%": 0.287,
+    "at most 2%": 0.287
+   },
+   "model": {
+    "true rate, mean": 0.0276,
+    "9 in 10": [
+     0.0166,
+     0.0408
+    ],
+    "between 0.5 and 2%": 0.15,
+    "at most 2%": 0.15
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0247,
+    "9 in 10": [
+     0.0133,
+     0.0403
+    ],
+    "between 0.5 and 2%": 0.287,
+    "at most 2%": 0.287
+   },
+   "soft photos alone": {
+    "true rate, mean": 0.0141,
+    "9 in 10": [
+     0.0042,
+     0.0272
+    ],
+    "between 0.5 and 2%": 0.743,
+    "at most 2%": 0.817
+   }
+  },
+  "step, real soft photos score 0.5 higher, 300 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0228,
+    "9 in 10": [
+     0.014,
+     0.0332
+    ],
+    "between 0.5 and 2%": 0.38,
+    "at most 2%": 0.38
+   },
+   "model": {
+    "true rate, mean": 0.0247,
+    "9 in 10": [
+     0.0149,
+     0.0353
+    ],
+    "between 0.5 and 2%": 0.25,
+    "at most 2%": 0.25
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0216,
+    "9 in 10": [
+     0.012,
+     0.0332
+    ],
+    "between 0.5 and 2%": 0.44,
+    "at most 2%": 0.44
+   },
+   "soft photos alone": {
+    "true rate, mean": 0.0141,
+    "9 in 10": [
+     0.0049,
+     0.0278
+    ],
+    "between 0.5 and 2%": 0.763,
+    "at most 2%": 0.82
+   }
+  },
+  "step, real soft photos score 0.5 higher, 400 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0207,
+    "9 in 10": [
+     0.0124,
+     0.0313
+    ],
+    "between 0.5 and 2%": 0.487,
+    "at most 2%": 0.487
+   },
+   "model": {
+    "true rate, mean": 0.0229,
+    "9 in 10": [
+     0.0146,
+     0.0327
+    ],
+    "between 0.5 and 2%": 0.313,
+    "at most 2%": 0.313
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0202,
+    "9 in 10": [
+     0.0115,
+     0.0301
+    ],
+    "between 0.5 and 2%": 0.54,
+    "at most 2%": 0.54
+   },
+   "soft photos alone": {
+    "true rate, mean": 0.0131,
+    "9 in 10": [
+     0.0049,
+     0.0234
+    ],
+    "between 0.5 and 2%": 0.823,
+    "at most 2%": 0.883
+   }
+  },
+  "step, real soft photos score 0.5 higher, 600 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0182,
+    "9 in 10": [
+     0.011,
+     0.0268
+    ],
+    "between 0.5 and 2%": 0.697,
+    "at most 2%": 0.697
+   },
+   "model": {
+    "true rate, mean": 0.0206,
+    "9 in 10": [
+     0.0133,
+     0.0284
+    ],
+    "between 0.5 and 2%": 0.47,
+    "at most 2%": 0.47
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0178,
+    "9 in 10": [
+     0.0106,
+     0.0262
+    ],
+    "between 0.5 and 2%": 0.693,
+    "at most 2%": 0.693
+   },
+   "soft photos alone": {
+    "true rate, mean": 0.0121,
+    "9 in 10": [
+     0.0058,
+     0.0207
+    ],
+    "between 0.5 and 2%": 0.91,
+    "at most 2%": 0.937
+   }
+  },
+  "step, heavy tail, real soft photos score 0.0 higher, 0 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0184,
+    "9 in 10": [
+     0.0091,
+     0.0298
+    ],
+    "between 0.5 and 2%": 0.587,
+    "at most 2%": 0.597
+   },
+   "model": {
+    "true rate, mean": 0.02,
+    "9 in 10": [
+     0.0105,
+     0.0312
+    ],
+    "between 0.5 and 2%": 0.54,
+    "at most 2%": 0.54
+   },
+   "model, two tails": {
+    "true rate, mean": 0.013,
+    "9 in 10": [
+     0.0051,
+     0.025
+    ],
+    "between 0.5 and 2%": 0.837,
+    "at most 2%": 0.88
+   },
+   "soft photos alone": {
+    "true rate, mean": NaN,
+    "9 in 10": null,
+    "between 0.5 and 2%": 0.0,
+    "at most 2%": 0.0
+   }
+  },
+  "step, heavy tail, real soft photos score 0.0 higher, 50 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0178,
+    "9 in 10": [
+     0.0078,
+     0.0299
+    ],
+    "between 0.5 and 2%": 0.613,
+    "at most 2%": 0.63
+   },
+   "model": {
+    "true rate, mean": 0.0191,
+    "9 in 10": [
+     0.0096,
+     0.0322
+    ],
+    "between 0.5 and 2%": 0.6,
+    "at most 2%": 0.603
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0129,
+    "9 in 10": [
+     0.0042,
+     0.026
+    ],
+    "between 0.5 and 2%": 0.793,
+    "at most 2%": 0.877
+   },
+   "soft photos alone": {
+    "true rate, mean": 0.019,
+    "9 in 10": [
+     0.0013,
+     0.0569
+    ],
+    "between 0.5 and 2%": 0.433,
+    "at most 2%": 0.653
+   }
+  },
+  "step, heavy tail, real soft photos score 0.0 higher, 100 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0171,
+    "9 in 10": [
+     0.0081,
+     0.0273
+    ],
+    "between 0.5 and 2%": 0.7,
+    "at most 2%": 0.713
+   },
+   "model": {
+    "true rate, mean": 0.019,
+    "9 in 10": [
+     0.0101,
+     0.029
+    ],
+    "between 0.5 and 2%": 0.617,
+    "at most 2%": 0.617
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0126,
+    "9 in 10": [
+     0.0051,
+     0.0231
+    ],
+    "between 0.5 and 2%": 0.863,
+    "at most 2%": 0.91
+   },
+   "soft photos alone": {
+    "true rate, mean": 0.0212,
+    "9 in 10": [
+     0.0049,
+     0.0507
+    ],
+    "between 0.5 and 2%": 0.493,
+    "at most 2%": 0.557
+   }
+  },
+  "step, heavy tail, real soft photos score 0.0 higher, 200 soft photos": {
+   "classes": {
+    "true rate, mean": 0.016,
+    "9 in 10": [
+     0.0083,
+     0.0254
+    ],
+    "between 0.5 and 2%": 0.767,
+    "at most 2%": 0.773
+   },
+   "model": {
+    "true rate, mean": 0.0179,
+    "9 in 10": [
+     0.0098,
+     0.0281
+    ],
+    "between 0.5 and 2%": 0.703,
+    "at most 2%": 0.703
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0121,
+    "9 in 10": [
+     0.0052,
+     0.0206
+    ],
+    "between 0.5 and 2%": 0.87,
+    "at most 2%": 0.92
+   },
+   "soft photos alone": {
+    "true rate, mean": 0.0144,
+    "9 in 10": [
+     0.0047,
+     0.0272
+    ],
+    "between 0.5 and 2%": 0.73,
+    "at most 2%": 0.793
+   }
+  },
+  "step, heavy tail, real soft photos score 0.0 higher, 300 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0158,
+    "9 in 10": [
+     0.0084,
+     0.0254
+    ],
+    "between 0.5 and 2%": 0.813,
+    "at most 2%": 0.823
+   },
+   "model": {
+    "true rate, mean": 0.017,
+    "9 in 10": [
+     0.0099,
+     0.0256
+    ],
+    "between 0.5 and 2%": 0.75,
+    "at most 2%": 0.753
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0115,
+    "9 in 10": [
+     0.0055,
+     0.0186
+    ],
+    "between 0.5 and 2%": 0.93,
+    "at most 2%": 0.97
+   },
+   "soft photos alone": {
+    "true rate, mean": 0.0138,
+    "9 in 10": [
+     0.0048,
+     0.028
+    ],
+    "between 0.5 and 2%": 0.787,
+    "at most 2%": 0.853
+   }
+  },
+  "step, heavy tail, real soft photos score 0.0 higher, 400 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0147,
+    "9 in 10": [
+     0.0077,
+     0.0222
+    ],
+    "between 0.5 and 2%": 0.867,
+    "at most 2%": 0.867
+   },
+   "model": {
+    "true rate, mean": 0.0163,
+    "9 in 10": [
+     0.0098,
+     0.0234
+    ],
+    "between 0.5 and 2%": 0.787,
+    "at most 2%": 0.787
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0114,
+    "9 in 10": [
+     0.0057,
+     0.0177
+    ],
+    "between 0.5 and 2%": 0.953,
+    "at most 2%": 0.98
+   },
+   "soft photos alone": {
+    "true rate, mean": 0.0128,
+    "9 in 10": [
+     0.0051,
+     0.024
+    ],
+    "between 0.5 and 2%": 0.857,
+    "at most 2%": 0.9
+   }
+  },
+  "step, heavy tail, real soft photos score 0.0 higher, 600 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0137,
+    "9 in 10": [
+     0.0083,
+     0.0207
+    ],
+    "between 0.5 and 2%": 0.913,
+    "at most 2%": 0.92
+   },
+   "model": {
+    "true rate, mean": 0.0154,
+    "9 in 10": [
+     0.009,
+     0.0229
+    ],
+    "between 0.5 and 2%": 0.863,
+    "at most 2%": 0.863
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0113,
+    "9 in 10": [
+     0.006,
+     0.0175
+    ],
+    "between 0.5 and 2%": 0.953,
+    "at most 2%": 0.977
+   },
+   "soft photos alone": {
+    "true rate, mean": 0.0121,
+    "9 in 10": [
+     0.0058,
+     0.02
+    ],
+    "between 0.5 and 2%": 0.923,
+    "at most 2%": 0.95
+   }
+  },
+  "step, heavy tail, real soft photos score 0.5 higher, 0 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0284,
+    "9 in 10": [
+     0.0129,
+     0.0465
+    ],
+    "between 0.5 and 2%": 0.24,
+    "at most 2%": 0.243
+   },
+   "model": {
+    "true rate, mean": 0.0309,
+    "9 in 10": [
+     0.015,
+     0.0488
+    ],
+    "between 0.5 and 2%": 0.133,
+    "at most 2%": 0.133
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0194,
+    "9 in 10": [
+     0.0071,
+     0.0389
+    ],
+    "between 0.5 and 2%": 0.603,
+    "at most 2%": 0.623
+   },
+   "soft photos alone": {
+    "true rate, mean": NaN,
+    "9 in 10": null,
+    "between 0.5 and 2%": 0.0,
+    "at most 2%": 0.0
+   }
+  },
+  "step, heavy tail, real soft photos score 0.5 higher, 50 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0267,
+    "9 in 10": [
+     0.0106,
+     0.0467
+    ],
+    "between 0.5 and 2%": 0.287,
+    "at most 2%": 0.29
+   },
+   "model": {
+    "true rate, mean": 0.0285,
+    "9 in 10": [
+     0.0131,
+     0.0485
+    ],
+    "between 0.5 and 2%": 0.25,
+    "at most 2%": 0.25
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0186,
+    "9 in 10": [
+     0.0055,
+     0.0385
+    ],
+    "between 0.5 and 2%": 0.583,
+    "at most 2%": 0.62
+   },
+   "soft photos alone": {
+    "true rate, mean": 0.019,
+    "9 in 10": [
+     0.0013,
+     0.0569
+    ],
+    "between 0.5 and 2%": 0.433,
+    "at most 2%": 0.653
+   }
+  },
+  "step, heavy tail, real soft photos score 0.5 higher, 100 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0243,
+    "9 in 10": [
+     0.0109,
+     0.0388
+    ],
+    "between 0.5 and 2%": 0.337,
+    "at most 2%": 0.34
+   },
+   "model": {
+    "true rate, mean": 0.0273,
+    "9 in 10": [
+     0.0141,
+     0.0422
+    ],
+    "between 0.5 and 2%": 0.21,
+    "at most 2%": 0.21
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0174,
+    "9 in 10": [
+     0.0071,
+     0.0332
+    ],
+    "between 0.5 and 2%": 0.68,
+    "at most 2%": 0.703
+   },
+   "soft photos alone": {
+    "true rate, mean": 0.0212,
+    "9 in 10": [
+     0.0049,
+     0.0507
+    ],
+    "between 0.5 and 2%": 0.493,
+    "at most 2%": 0.557
+   }
+  },
+  "step, heavy tail, real soft photos score 0.5 higher, 200 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0218,
+    "9 in 10": [
+     0.0108,
+     0.035
+    ],
+    "between 0.5 and 2%": 0.433,
+    "at most 2%": 0.44
+   },
+   "model": {
+    "true rate, mean": 0.0244,
+    "9 in 10": [
+     0.0126,
+     0.0398
+    ],
+    "between 0.5 and 2%": 0.333,
+    "at most 2%": 0.333
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0159,
+    "9 in 10": [
+     0.0068,
+     0.0277
+    ],
+    "between 0.5 and 2%": 0.763,
+    "at most 2%": 0.787
+   },
+   "soft photos alone": {
+    "true rate, mean": 0.0144,
+    "9 in 10": [
+     0.0047,
+     0.0272
+    ],
+    "between 0.5 and 2%": 0.73,
+    "at most 2%": 0.793
+   }
+  },
+  "step, heavy tail, real soft photos score 0.5 higher, 300 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0207,
+    "9 in 10": [
+     0.0106,
+     0.032
+    ],
+    "between 0.5 and 2%": 0.46,
+    "at most 2%": 0.467
+   },
+   "model": {
+    "true rate, mean": 0.0223,
+    "9 in 10": [
+     0.0122,
+     0.0336
+    ],
+    "between 0.5 and 2%": 0.387,
+    "at most 2%": 0.387
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0145,
+    "9 in 10": [
+     0.0063,
+     0.0245
+    ],
+    "between 0.5 and 2%": 0.823,
+    "at most 2%": 0.843
+   },
+   "soft photos alone": {
+    "true rate, mean": 0.0138,
+    "9 in 10": [
+     0.0048,
+     0.028
+    ],
+    "between 0.5 and 2%": 0.787,
+    "at most 2%": 0.853
+   }
+  },
+  "step, heavy tail, real soft photos score 0.5 higher, 400 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0185,
+    "9 in 10": [
+     0.0095,
+     0.029
+    ],
+    "between 0.5 and 2%": 0.643,
+    "at most 2%": 0.643
+   },
+   "model": {
+    "true rate, mean": 0.0207,
+    "9 in 10": [
+     0.012,
+     0.0296
+    ],
+    "between 0.5 and 2%": 0.497,
+    "at most 2%": 0.497
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0139,
+    "9 in 10": [
+     0.007,
+     0.0219
+    ],
+    "between 0.5 and 2%": 0.89,
+    "at most 2%": 0.893
+   },
+   "soft photos alone": {
+    "true rate, mean": 0.0128,
+    "9 in 10": [
+     0.0051,
+     0.024
+    ],
+    "between 0.5 and 2%": 0.857,
+    "at most 2%": 0.9
+   }
+  },
+  "step, heavy tail, real soft photos score 0.5 higher, 600 soft photos": {
+   "classes": {
+    "true rate, mean": 0.0165,
+    "9 in 10": [
+     0.0094,
+     0.0254
+    ],
+    "between 0.5 and 2%": 0.783,
+    "at most 2%": 0.79
+   },
+   "model": {
+    "true rate, mean": 0.0187,
+    "9 in 10": [
+     0.0106,
+     0.0273
+    ],
+    "between 0.5 and 2%": 0.647,
+    "at most 2%": 0.647
+   },
+   "model, two tails": {
+    "true rate, mean": 0.0133,
+    "9 in 10": [
+     0.0072,
+     0.0222
+    ],
+    "between 0.5 and 2%": 0.913,
+    "at most 2%": 0.923
+   },
+   "soft photos alone": {
+    "true rate, mean": 0.0121,
+    "9 in 10": [
+     0.0058,
+     0.02
+    ],
+    "between 0.5 and 2%": 0.923,
+    "at most 2%": 0.95
+   }
+  }
+ },
+ "people that check it: true rate 1%": {
+  "at most 3%": {
+   "people": 303,
+   "may be flagged": 4
+  },
+  "at most 2%": {
+   "people": 969,
+   "may be flagged": 12
+  }
+ },
+ "true rate 0.5%": {
+  "at most 3%": {
+   "people": 157,
+   "may be flagged": 1
+  },
+  "at most 2%": {
+   "people": 386,
+   "may be flagged": 3
+  }
+ }
+}

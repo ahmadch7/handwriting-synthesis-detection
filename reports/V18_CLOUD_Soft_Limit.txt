@@ -1,6 +1,9 @@
 V18 CLOUD, TASK AB (27): A LIMIT THAT KNOWS HOW SOFT THE PAGE IS
 January 1, 2027 (Toronto). Cloud Claude. Anonymous. Branch claude/tender-archimedes-6dpync. Rules first (docs/v18_limit_plan.md), and written before I read V18_Soft_Limit_Plan.txt.
-Scripts: scripts/v18_limit_sim.py (simulation), scripts/v18_soft_limit.py (the limit, the pages, the judging; 4 tests). Numbers: results/v18_limit_sim.json, results/v18_soft_limit.json.
+Scripts: scripts/v18_limit_sim.py and v18_limit_sim2.py (simulation), scripts/v18_soft_limit.py (the limit, the pages, the judging; 4 tests). Numbers: results/v18_limit_sim.json, results/v18_soft_limit.json, results/v18_limit_sim2.json, results/v18_soft_limit_bongabdo.json.
+
+FOR THE OWNER, FIRST. MORE SCANS ALONE DO HARM: a limit learned mostly from scans does not know how wild phone photos are (all four softness classes under 2% falls from 81 to 42 of 100). Half scans, half photos, every page
+from another person, helps in every world I tried. AND A LIMIT OF ITS OWN FOR SOFT PHOTOS IS OUT OF REACH: it takes soft photos from about 600 people to set it and about 300 others to check it. Asking for a sharper photo is cheaper.
 
 ANSWER: IT WORKS MOSTLY, AND PASSES NOWHERE COMPLETELY. Nothing was trained. Softness was measured, not known. Judged on 200 writers' pages nobody had touched (new texts, not new people).
   "both" comes closest: three rules hold, and 11 of the 12 numbers of the first one. The twelfth is 9% instead of 7.
@@ -21,7 +24,11 @@ HUMAN PAGES FLAGGED, percent of those with a verdict, goal 5%, line 7% (scan / p
   ONE LIMIT WITH "NO FLAG ON A BLURRED PAGE" is not enough: today still flags 12 to 23% from 0.7 to 1 px, both 6 to 12%.
   THE LOSS ON SHARP PAGES IS NOT REAL. The new limit flags fewer sharp human pages than it aims at (2 to 3 instead of 5%). At the SAME rate of false alarms one limit catches: both 39 (new 47), match 36 (48), today 20 (38), real 72 (71).
   PROVED WRONG? No. 67 human pages are soft by themselves: 2 to 7% flagged, against 4 to 9% of pages made equally soft; without a verdict 6 against 9%. The palest and the smallest writing: 0 to 5% flagged.
-  NEW PEOPLE, ANOTHER SCRIPT: 111 Bengali pages (Bongabdo, CC BY 4.0), only reported. Flagged up to 1 px and out of focus: today at most 2, real 5, both 4, match 7%. Made small and large again: 8, 16, 12, 13%.
+  NEW PEOPLE, ANOTHER SCRIPT, reported apart, decides nothing: Bongabdo, 111 pages by 49 people (its own list says who wrote what). PEOPLE flagged at 1 px on at least one page, mean of 4 seeds:
+      one limit for all: today 22, both 20, match 19, real 6.        knows softness: today 1 to 2, both 3 to 4, match 4 to 5, real 5.
+      At any blur up to 1 px: today 23 to 24 and then 1 to 2, both 23 and then 5. So it holds on people it has never seen, better than I expected.
+      THIS COLLECTION NOW COUNTS AS USED and can never be part of a sealed test. I opened it after my rules were committed and before I had read your note of 05:10; your answer of 05:11 allows it. The three reserved ones were not fetched.
+      Credit: "Bongabdo", Ayanabha Ghosh, 2023, UCI Machine Learning Repository, https://doi.org/10.24432/C5XK7S, CC BY 4.0. Changed: made smaller, blurred, sent "by chat", cut into lines. No picture of it is in the repository.
   My guess was: "rule 1 fails somewhere by a point or two". For "both" that is what happened. For "match" I had hoped for more.
 
 THE PC'S QUESTIONS, by simulation (400 repeats each)
@@ -37,10 +44,29 @@ THE PC'S QUESTIONS, by simulation (400 repeats each)
      too strict by chance. Your sharp class flagged 0.3% where 1% was meant, which points the same way. Compare at the same rate reached.
   d. 300 MORE REAL PAGES, starting from 168 people. All four classes at most 2%, smooth model (normal / heavier tail on photos):  none 79 / 81,  scans 97 / 42,  photos 95 / 100,  half and half 95 / 94.
      Scans only is dangerous: the limit then does not know how wild photos are. Photos only is too strict on scans and costs AI pages (28 instead of 40% caught). HALF AND HALF. Every page from another person.
-  e. MY ADVICE: the smooth model. Centre: square curve. Spread: straight line. One tail from all pages together. Never lower for a softer page. No verdict under the sharpness that fewer than 30 people reach. Learn it from ALL your real practice
+  f. IN WORLDS THE MODEL DOES NOT KNOW (your points of 05:10 and 05:16; assumptions committed first). All four classes at most 2%, of 100, with 300 people:
+                                     softness known exactly                       softness measured with an error, 1 page in 10 looks soft and is not
+                               classes    line    model                           classes    line    model
+        normal                   67        62      86                               71        69      76
+        heavy tail on photos     70        69      88                               68        74      80
+        a step in the middle     74        23      49                               67        64      77
+        step and heavy tail      73        62      79                               65        80      86
+     CLASSES WIN ONLY IF THE SCORES JUMP and nothing blurs the jump. Then the model is twice too strict before the step and twice too loose behind it. Look for a step first: plot the human scores over softness.
+     An error in measuring costs the model about 10 of 100, but it stays ahead. The straight line is the worst choice where there is a step.
+     PAGES THAT LOOK SOFT AND ARE NOT: real ones are flagged LESS (0.5 to 1%). The price is on the other side: an AI page in pale pencil style is caught half as often (24 instead of 54%). That is a door, and no way of setting the limit closes it.
+  g. HOW MANY SOFT PHONE PHOTOS?
+     SETS THE LIMIT: 600 people, one soft photo each, and a limit from these photos alone. Only this lands between 0.5 and 2% in 9 of 10 cases in all eight worlds. With fewer one must trust that program blur is like real softness. If it is, your
+       335 pages nearly suffice as they are. If real soft photos score only half a point higher, they give 2 to 4% instead of 1%, and even 400 soft photos added to them do not repair it.
+     CHECKS IT: 303 other people, at most 4 flagged, shows "at most 3%" (true rate 1%, 95% sure, 8 of 10 tries). "At most 2%" takes 969 people.
+     HOW SOFT: like 0.7 to 1 pixel of a 1,024-pixel page, page_sharpness about 0.08 to 0.18.        HOW MANY ARE LOST: of my photos 1 in 5 had fewer than 4 lines at 0.7 px, 1 in 3 at 1 px. So 600 usable ones mean 750 to 900 collected.
+     My guess had been 300 and 300. The first was half of what it takes.
+  e. MY ADVICE, if the PC ever needs such a limit: the smooth model, unless the scores show a step; then classes. Centre: square curve. Spread: straight line. One tail from all pages together. Never lower for a softer page. No verdict under the sharpness that fewer than 30 people reach. Learn it from ALL your real practice
      pages, each unblurred and at 0.4, 0.7 and 1 px and the two other softenings, one page a person, scans and photos in about equal numbers. For a goal of 1% have at least 300 people. Judge it on people it has not seen.
          from v18_soft_limit import learn, decide, table
          f = learn(sharpness, score, goal=.01, person=who);   decide(f, sharpness, score)  gives 1, 0 or nan;   table(f)  is the small table
      sharpness = page_sharpness(lines), score = the page's score as a logit.
 
 LIMITS. 95 people behind the limit, too few by my own table. New pages of old writers. Made-up artificial pages, small heads on V9's fixed layers. Softness made by a program. A goal of 5%, not 1%: at 1% these 95 people could not have placed a limit at all.
+
+ADDED AFTER READING V18_Soft_Limit_Plan.txt (05:45). Same picture on real readers: soft real pages 17 to 2.5%, sharp AI pages 74 to 64%, sharp class at 0.3 to 0.6% instead of 1%. You dropped it for V18 by your rule, and with 168 people that is right: my
+table gives four classes under 2% in only 46 to 53 of 100 cases. One thing is worth keeping from both trials: the false alarms on soft pages sit in the LIMIT, not in the training. "Too blurred, no verdict" attacks exactly that place and needs no 600 people.

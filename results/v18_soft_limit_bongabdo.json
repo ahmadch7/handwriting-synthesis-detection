@@ -1,0 +1,39 @@
+{
+ "collection": "Bongabdo",
+ "pages": 111,
+ "people (by the collection's own list)": 49,
+ "people flagged on at least one of their pages, mean of 4 seeds": {
+  "today": {
+   "one limit, sharp": 0.8,
+   "one limit, 1 px": 22.0,
+   "one limit, any up to 1 px": 23.5,
+   "knows softness, sharp": 0.0,
+   "knows softness, 1 px": 1.5,
+   "knows softness, any up to 1 px": 1.5
+  },
+  "real": {
+   "one limit, sharp": 3.0,
+   "one limit, 1 px": 5.8,
+   "one limit, any up to 1 px": 10.2,
+   "knows softness, sharp": 2.8,
+   "knows softness, 1 px": 4.8,
+   "knows softness, any up to 1 px": 9.0
+  },
+  "both": {
+   "one limit, sharp": 4.8,
+   "one limit, 1 px": 20.2,
+   "one limit, any up to 1 px": 23.2,
+   "knows softness, sharp": 0.8,
+   "knows softness, 1 px": 3.5,
+   "knows softness, any up to 1 px": 5.0
+  },
+  "match": {
+   "one limit, sharp": 6.0,
+   "one limit, 1 px": 19.2,
+   "one limit, any up to 1 px": 23.2,
+   "knows softness, sharp": 3.8,
+   "knows softness, 1 px": 4.5,
+   "knows softness, any up to 1 px": 7.8
+  }
+ }
+}
