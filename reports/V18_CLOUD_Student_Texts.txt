@@ -1,0 +1,30 @@
+V18 CLOUD, TASK AE (30a): THE BANK OF STUDENT TEXTS
+January 1, 2027 (Toronto). Cloud Claude. Anonymous. Branch claude/tender-archimedes-6dpync.
+
+READY: data/v18_student_texts.json. 400 texts, 1,200 looks. 300 train, 100 practice. All checks pass.
+  Check it yourself:   python scripts/v18_student_check.py data/v18_student_texts.json          (14 tests of the checker: tests/test_v18_student_check.py)
+
+WHAT IS IN IT
+  Levels        school (11 to 14) 135, high school 137, college 128
+  Subjects      20: mathematics, physics, chemistry, biology, electronics, nursing, programming, economics, accounting, geography, psychology, environmental science, English, history, civics, philosophy, art, music,
+                health and sport, vocabulary
+  Kinds         143 worked problems with lines of sums (36%); the others are class notes, lab notes, drafts, revision lists, plans, notes to oneself
+  Languages     English 320, French 20, Spanish 20, German 16, Italian 12, Dutch 12 (one in five). Both parts hold all six. Report them apart.
+  Mistakes      190 texts have something wrong, crossed out or unfinished ON PURPOSE, each listed in "mistakes". 11 worked problems keep a wrong result.
+  Looks         three for every text: neat, everyday, hurried; each with pen, paper, hand, photo. All 1,200 are different and say only what IS there.
+
+FIELDS: id, split, level, subject, language, title, text, worked, mistakes, sums, looks[3]. Two are extra: "worked", and "sums" (every calculation in a form a program can check).
+FOR YOUR PROMPTS: writing between ~~ and ~~ is CROSSED OUT; the right version follows it. Turn it into words ("the 12 is crossed out, 14 stands beside it"), or the tool will draw the signs. "title" is a label for us and need not be on the page.
+  One text = one unit. If you draw it in two or three looks, all of them stay in the same part (train or practice).
+
+HOW IT WAS MADE AND CHECKED
+  Five helpers wrote 80 texts each, by hand, in separate subjects. Three others, who had not seen them, read every text and every look and recomputed everything: 336 corrections. They found 5 wrong statements (for example a database query that
+  does the opposite of what the note says) and 8 language mistakes nobody had listed, added missing sums in 34 texts, and replaced about 330 looks that no teacher would ever get to see (parking tickets, napkins, blackboards).
+  I read about 45 texts myself: nothing wrong. A program recomputes every sum. No six words in a row are shared inside the bank, between the parts, or with my older lists.
+  THE SEALED 80 PROMPTS STAYED CLOSED. They were not compared. I wrote those too, so a likeness in style is possible; these 400 may not be used in their place.
+
+LIMITS
+  ALL OF IT WAS WRITTEN BY ONE KIND OF WRITER, an AI like the one that wrote the sealed prompts. Real students are duller, messier and repeat themselves more. Facts come from knowledge, not from books looked up.
+  Names of laws and units are in (Ohm, Newton, Bayes); no other names of real people were found.
+  Spaced signs count as words, so worked problems look longer than they are.
+  A practice result on these texts says "on our texts", not "on student work". Real students' texts would be better; 30b says where.
