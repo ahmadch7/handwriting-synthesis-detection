@@ -1,0 +1,41 @@
+V18 CLOUD: WORKSHEETS, PRINT AND HANDWRITING ON ONE PAGE        (started on the owner's word, after task 32)
+January 1, 2027 (Toronto). Cloud Claude. Anonymous. Rules first: docs/v18_worksheet_plan.md. Script: scripts/v18_worksheet.py, 4 tests. Numbers: results/v18_worksheet.json. Nothing calls it: V9, main and the live site are as they were.
+
+ANSWER: ON A SHEET WITH MUCH PRINT V9 JUDGES THE PRINT, NOT THE STUDENT. An AI answer under a printed passage gets through. My filter repairs that on scans. It DOES NOT PASS: 8 of 10 checks hold, photos and crossed-out print are the two that fail.
+
+WHAT HAPPENS TODAY
+  V9 gives a printed line 0.00 and takes the mean of all lines. Real forms (52 pages, 14 people): 980 OF 1,179 LINES IT JUDGED WERE PRINT, 83%.
+  The one AI page of the site:    alone 1.00     with a printed passage of 11 to 16 lines above it 0.44 to 0.48: MISSED (limit 0.67)     with the filter 1.00, all four fonts
+  A little print does no harm: with 3 to 6 printed lines, questions between the rows or labels at the side the AI page is still caught at 1.00. V9 throws small rows away when they are few.
+  Real people are in no danger from this: print only pulls the score down. But "No evidence either way" is then a sentence about the print. Of the 52 forms 25 have fewer than 4 handwritten lines that can be read, and get that answer all the same.
+
+THE FILTER: each line gets eleven numbers (letters on one exact line, of two or three exact heights, upright strokes, even width, close together). Two surely printed lines are needed, otherwise the page is not touched. Then the other lines of the same size go too.
+
+  RULE                                                                          RESULT
+  1  real forms: at most 5% of the lines left are print                         FAILED: 20 of 229, 8.7% (before: 83%)
+     at least 90% of the handwritten lines still there                          holds: 209, before 199 (pencil is found once the print is gone)
+  2  program sheets, scans, new fonts: at most 10% print left                   holds: header 0.8%, questions 1.7%, passage 0.7%
+  3  pages without print: at most 1 in 100 changes                              scans 0 of 200: holds.   stand-in photos 12 of 200: FAILED
+  4  V9 flags at most 1 in 100 on repaired sheets                               holds: 0 of 190 scans, 0 of 169 photos, 0 of 52 forms (highest 0.34, 0.52, 0.17)
+  5  the AI page under a passage is caught with each new font                   holds, 4 of 4. ONE page: it shows, it does not prove
+  6  pasted pages and decoder copies keep their lines                           holds: 0 of 200 pages touched
+
+  PAGES WITH THE RIGHT NUMBER OF LINES (within 20%)      SCAN: today    with the filter       PHOTO: today    with the filter
+    a printed passage above                                1 of 200       169 of 200              26 of 164        48 of 164
+    header                                                53 of 200       188 of 200              40 of 164        73 of 164
+    questions between the rows                            57 of 200       174 of 200              42 of 164        70 of 164
+    pencil under a printed header                         33 of 200       162 of 200              22 of 164        54 of 164
+  ON PHOTOS IT IS NOT GOOD ENOUGH: bent paper bends the printed lines too.
+
+WHY THE TWO FAIL (looked at afterwards, nothing was changed)
+  The print that stays on the forms is mostly crossed out (the form asks people to cross out what they did not copy), cut in half, or a rule.
+  Of 30 strips taken out of photos without print 21 were the edge of a table or tiles: good riddance. 9 were real handwriting, very neat print. Of 23 "very neat" people on sharp scans one lost 2 lines.
+
+A RISK YOU MUST KNOW: letters pasted from exact copies stand as exactly as print. In a small test such a page lost all its lines. My 100 pasted pages with bent letters did not. So a page that is "only print" must never be told "no handwriting": it says so itself ("only print"), and scripts/v18_print.py can then ask whether the letters are copies.
+MY DECEMBER TOOL (v18_print.py, task D) FINDS REAL SMALL PRINT BADLY: on 10 forms it cleaned 2 and half-cleaned 2. It had been tested with print made by program, 44 pixels high. Please do not rely on it for real forms.
+
+WHAT I ADVISE
+  1. Live site: not now. But one honest sentence costs nothing: "Printed text on the page is counted too. Crop the picture to the handwriting." It is true today and cures the problem by hand.
+  2. V18: test sheets with a printed passage belong in the practice pages, real and AI alike. Otherwise V18 can have the same hole and nobody sees it. Please run the filter on your AI homework pages, if any carry print.
+  3. If the filter is wanted: it must learn photos and crossed-out print, and be judged on OTHER real forms. I have only one printed form here, the same in building and judging.
+LIMITS. One real form, French. One AI page. Photos made by program. The 200 people and the 14 form people are not new to the project. Not in the browser.

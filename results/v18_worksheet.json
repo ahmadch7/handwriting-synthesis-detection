@@ -1,0 +1,345 @@
+{
+ "real forms": {
+  "pages, people": [
+   52,
+   14
+  ],
+  "lines today: hand, print": [
+   199,
+   980
+  ],
+  "lines left: hand, print": [
+   209,
+   20
+  ],
+  "pages with 4 handwritten lines marked: with 4 lines left, of": [
+   25,
+   33
+  ],
+  "pages that lose an answer": 25,
+  "of these with 4 marked lines": 8,
+  "flagged today, repaired": [
+   0,
+   0
+  ],
+  "highest score repaired": 0.17131781656868184
+ },
+ "scan, no print: pages changed, lines left out, of": [
+  0,
+  0,
+  200
+ ],
+ "scan: header": {
+  "lines: no print, with print today, left": [
+   1493,
+   2062,
+   1515
+  ],
+  "right number (20%): today, repaired, of": [
+   53,
+   188,
+   200
+  ],
+  "pages where print was left out": 154,
+  "4 lines or more left, of": [
+   199,
+   200
+  ],
+  "print among the lines left": [
+   12,
+   1515
+  ]
+ },
+ "scan: questions": {
+  "lines: no print, with print today, left": [
+   1493,
+   2003,
+   1544
+  ],
+  "right number (20%): today, repaired, of": [
+   57,
+   174,
+   200
+  ],
+  "pages where print was left out": 143,
+  "4 lines or more left, of": [
+   196,
+   200
+  ],
+  "print among the lines left": [
+   26,
+   1544
+  ]
+ },
+ "scan: passage": {
+  "lines: no print, with print today, left": [
+   1493,
+   3992,
+   1484
+  ],
+  "right number (20%): today, repaired, of": [
+   1,
+   169,
+   200
+  ],
+  "pages where print was left out": 199,
+  "4 lines or more left, of": [
+   190,
+   200
+  ],
+  "print among the lines left": [
+   11,
+   1484
+  ],
+  "flagged today, repaired, of": [
+   0,
+   0,
+   190
+  ],
+  "highest repaired": 0.33802688866853714
+ },
+ "scan: label": {
+  "lines: no print, with print today, left": [
+   1493,
+   1418,
+   1466
+  ],
+  "right number (20%): today, repaired, of": [
+   180,
+   185,
+   200
+  ],
+  "pages where print was left out": 0,
+  "4 lines or more left, of": [
+   191,
+   200
+  ]
+ },
+ "scan: pencil, header": {
+  "lines: no print, with print today, left": [
+   1493,
+   890,
+   1407
+  ],
+  "right number (20%): today, repaired, of": [
+   33,
+   162,
+   200
+  ],
+  "pages where print was left out": 200,
+  "4 lines or more left, of": [
+   191,
+   200
+  ],
+  "print among the lines left": [
+   2,
+   1407
+  ]
+ },
+ "photo, no print: pages changed, lines left out, of": [
+  12,
+  38,
+  200
+ ],
+ "photo: header": {
+  "lines: no print, with print today, left": [
+   1287,
+   1309,
+   1428
+  ],
+  "right number (20%): today, repaired, of": [
+   40,
+   73,
+   164
+  ],
+  "pages where print was left out": 68,
+  "4 lines or more left, of": [
+   147,
+   164
+  ]
+ },
+ "photo: questions": {
+  "lines: no print, with print today, left": [
+   1287,
+   1268,
+   1363
+  ],
+  "right number (20%): today, repaired, of": [
+   42,
+   70,
+   164
+  ],
+  "pages where print was left out": 68,
+  "4 lines or more left, of": [
+   137,
+   164
+  ]
+ },
+ "photo: passage": {
+  "lines: no print, with print today, left": [
+   1287,
+   1804,
+   1958
+  ],
+  "right number (20%): today, repaired, of": [
+   26,
+   48,
+   164
+  ],
+  "pages where print was left out": 63,
+  "4 lines or more left, of": [
+   139,
+   164
+  ],
+  "flagged today, repaired, of": [
+   0,
+   0,
+   169
+  ],
+  "highest repaired": 0.5173970328436958
+ },
+ "photo: label": {
+  "lines: no print, with print today, left": [
+   1287,
+   806,
+   1143
+  ],
+  "right number (20%): today, repaired, of": [
+   59,
+   85,
+   164
+  ],
+  "pages where print was left out": 5,
+  "4 lines or more left, of": [
+   139,
+   164
+  ]
+ },
+ "photo: pencil, header": {
+  "lines: no print, with print today, left": [
+   1287,
+   654,
+   1013
+  ],
+  "right number (20%): today, repaired, of": [
+   22,
+   54,
+   164
+  ],
+  "pages where print was left out": 78,
+  "4 lines or more left, of": [
+   114,
+   164
+  ]
+ },
+ "very neat people who did not build: people, lines, left out, pages changed": [
+  23,
+  229,
+  2,
+  1
+ ],
+ "artificial pages: pages, with lines left out, lines, lines left out, pages with 4 lines today, of these under 4 left": {
+  "pasted": [
+   100,
+   0,
+   852,
+   0,
+   98,
+   0
+  ],
+  "copy": [
+   100,
+   0,
+   938,
+   0,
+   100,
+   0
+  ]
+ },
+ "the AI page with print: score today, repaired": {
+  "passage, Carlito": [
+   0.4442324868818421,
+   0.9975724518299103
+  ],
+  "header, Carlito": [
+   0.9975724518299103,
+   0.9975724518299103
+  ],
+  "questions, Carlito": [
+   0.9975724518299103,
+   0.9975724518299103
+  ],
+  "label, Carlito": [
+   0.9966917753219604,
+   0.9966917753219604
+  ],
+  "passage, Caladea": [
+   0.4750865536491221,
+   0.9975724518299103
+  ],
+  "header, Caladea": [
+   0.9975724518299103,
+   0.9975724518299103
+  ],
+  "questions, Caladea": [
+   0.9975724518299103,
+   0.9975724518299103
+  ],
+  "label, Caladea": [
+   0.9966917753219604,
+   0.9966917753219604
+  ],
+  "passage, FreeSerif": [
+   0.4600159423868526,
+   0.9975724518299103
+  ],
+  "header, FreeSerif": [
+   0.9975724518299103,
+   0.9975724518299103
+  ],
+  "questions, FreeSerif": [
+   0.9975724518299103,
+   0.9975724518299103
+  ],
+  "label, FreeSerif": [
+   0.9966917753219604,
+   0.9966917753219604
+  ],
+  "passage, Inter": [
+   0.4598466750427509,
+   0.9975724518299103
+  ],
+  "header, Inter": [
+   0.9975724518299103,
+   0.9975724518299103
+  ],
+  "questions, Inter": [
+   0.9975724518299103,
+   0.9975724518299103
+  ],
+  "label, Inter": [
+   0.9966917753219604,
+   0.9966917753219604
+  ]
+ },
+ "rules": {
+  "1": false,
+  "2 header": true,
+  "2 questions": true,
+  "2 passage": true,
+  "3 scan": true,
+  "3 photo": false,
+  "4": true,
+  "6 pasted": true,
+  "6 copy": true,
+  "5": true
+ },
+ "looked at afterwards": {
+  "photos without print that changed: strips shown, of these not writing (table edge, tiles), handwriting": [
+   30,
+   21,
+   9
+  ],
+  "print left on real forms": "20 strips: mostly crossed-out print, half-cut lines, several small lines in one strip, rules, a smiley"
+ }
+}
