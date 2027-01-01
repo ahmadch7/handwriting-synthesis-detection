@@ -1,0 +1,30 @@
+V18 CLOUD, TASK AL (35): THE FOUR TEXTS PROBLEM
+January 1, 2027 (Toronto). Cloud Claude. Anonymous. Method and expectation committed first: docs/v18_words_plan.md. Tool: scripts/v18_words.py, 4 tests. Numbers: results/v18_words.json. No picture was read, and I have not seen your pages.
+
+ANSWER: AT LEAST 80% OF THE PASTED PAGES MUST WRITE WHAT THE REAL PEOPLE WROTE: 160 OF 200. I ADVISE ALL 200. As it is now, the words alone give every page away (1.00).
+  Do it as TWINS: each real page gets a pasted page with the same lines, the same line breaks and the same crossed-out words. Never mix own and shared lines on one page.
+
+  SHARE OF TWINS                          0%      20%      40%      60%      70%      80%      90%     100%          0.5 is right, 0.60 the highest allowed
+  formula, 1 - share/2                  1.00     0.90     0.80     0.70     0.65     0.60     0.55     0.50
+  whole twin pages: a page              1.00     0.89     0.78     0.67     0.63     0.58     0.53     0.50          a reader of words only, mean of 5 draws
+                    a line              1.00     0.85     0.74     0.64     0.60     0.57     0.53     0.50
+                    three words         1.00     0.88     0.77     0.67     0.63     0.59     0.53     0.50          what one window of the line model sees
+  MIXED pages (that share of lines):
+                    a page              1.00     1.00     1.00     0.99     0.98     0.94     0.81     0.50          one own line gives the whole page away
+  The highest of the five draws at 80% is 0.595. So 75% is not enough, and 80% has no room to spare.
+
+WHY ALL 200 AND NOT 160. With 160 the check passes, but the other 40 pages still carry homework words that stand on the AI side only. What a detector learns from them is "homework words mean AI", and that is the one mistake a school detector must not make.
+  Use the pasted pages with your 73 own texts for practice, not for training.
+THE SAME HOLE IS PROBABLY BIGGER ELSEWHERE. Your AI pages (Qwen homework, soon the bank of 400) all carry student words, and the real pages mostly do not. Please run the check over the WHOLE training list, wherever the words are known, not only over these 200 pairs.
+  If it is over 0.60 there, more twins are the cure again: pasted pages with the real texts do not help there, but REAL pages with many texts would.
+  A SOURCE FOR THEM: CREMMA-Wikipedia (GitHub, CC BY 4.0): about 320 pages by adults, each with another text, every line typed out, so twins can be made at once. French. Leave out the 27 pages marked "teenager".
+
+HOW TO USE IT
+  python scripts/v18_words.py plan REAL.json OWN.json 1.0 OUT.json          what each pasted page has to write
+  python scripts/v18_words.py check PAGES.json                              0.60 or less at all three sizes: passes (exit 0), otherwise 1
+  A page is {"id", "side": "real" or "ai", "lines": [...], "twin": number}. Copy the lines as they REALLY stand on the page, with crossed-out words, or the check is blind to them.
+  Two readers (naive Bayes, logistic regression) on words, pairs of words and 1 to 3 letters. The same text may be in the learning and the judging part, as it is in training. A page and its twin are always in the same part.
+  Does it see small things? One extra word in every tenth line: 0.81 for a page, 0.55 for a line, 0.51 for three words. So look at the page number first.
+
+WHAT PROVES IT WRONG. All twins and still over 0.55: then the lines you gave are not the lines on the page. Or 0.50 here and a picture reader that flags real pages with homework words more often than others.
+LIMITS. Tried on four open texts I chose (London letter, Oz, a proverb, the US preamble) and 73 texts of my bank; your four may be others. It says nothing about ink share (0.65 in your count) or any other trace in the picture.
