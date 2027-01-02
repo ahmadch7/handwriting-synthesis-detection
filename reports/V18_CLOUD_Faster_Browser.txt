@@ -1,32 +1,37 @@
 V18 CLOUD 2, TASK U: FASTER LINES IN THE BROWSER
-December 31, 2026 (Toronto). Second cloud helper. Anonymous. Branch claude/optimistic-planck-2jcjjy. The new steps stay OFF, V9 and the live site are unchanged.
+December 31, 2026, repeated on real scans January 1, 2027 (Toronto). Second cloud helper. Anonymous. Branch claude/optimistic-planck-2jcjjy. The new steps stay OFF, V9 and the live site are unchanged.
 Rules: docs/v18_faster_browser_plan.md, committed before any change and before any timing (7d02e09). Numbers: results/v18_faster_browser.json.
 
-RESULT: ALL 4 RULES PASSED. With all four steps on, the lines now take one eighth (typical page) to one sixth (slowest page) of the old time, and they are the same lines, byte for byte.
-One limit first: the CSAFE scans could not be fetched from here. The 168 evaluation pages are stand-ins, drawn in handwriting fonts. Please repeat rule 3 on the PC (command below).
+RESULT: ALL 4 RULES PASSED, ON REAL SCANS TOO. With all four steps on, the lines now take about one sixth (typical page) to one fifth (slowest page) of the old time, and they are the
+same lines, byte for byte.
+Main test: the same 168 pages as Task L, made from the CSAFE scans of its 100 evaluation people. The rule for this repeat was written before any scan was fetched (b476b6c), and app.js was
+not changed after the first test (frozen at 72402b4).
 
   1. New lines byte for byte the old ones                       168 of 168 pages, in each of the six settings (V9, each step alone, all four)     PASS
   2. At most half the time, all four steps on, quiet machine                                                                                      PASS
-         typical page (median)    11.2 s before     1.4 s now     13% of the old time
-         slowest page             32.5 s before     5.2 s now     16% of the old time
-         No single page needed more than 47% of its old time.
+         typical page (median)    7.7 s before     1.2 s now     16% of the old time
+         slowest page            24.2 s before     4.9 s now     20% of the old time
+         The least gain on a single page: it still needs 55% of its old time. The rule is about the typical and the slowest page, so this does not break it.
   3. The three rules of Task L                                                                                                                    PASS
-         same number of lines as Python, needed 98% of pages    168 of 168 with all four steps
-         95% of lines at most 3 grey levels apart               0.13 at the 95% point, 1.0 at 99%, the worst line 4.7
+         same number of lines as Python, needed 98% of pages    166 of 168 (99%) with all four steps
+         95% of lines at most 3 grey levels apart               0.10 at the 95% point, 0.5 at 99%, the worst line 4.3
          V9's lines byte for byte as before                     168 of 168
-  4. Existing tests pass, detector_pages.json untouched         Python 92 of 92. Browser tests: see "Tests" below                                 PASS
+  4. Existing tests pass, detector_pages.json untouched         Python 92 of 92. One browser test does not run through here, see TESTS            PASS
 
-BY KIND OF PAGE, all four steps, quiet, 24 pages of each, seconds
+BY KIND OF PAGE, real scans, all four steps, quiet, 24 pages of each, seconds
                                     typical before   typical now      slowest before   slowest now
-  clean scan                             11.4            1.4               20.5            3.9
-  degraded (web picture)                  3.2            0.7                9.7            2.6
-  phone photo                             3.1            1.0               14.3            3.4
-  ruled or squared paper                 11.4            1.4               20.7            4.4
-  faint ink                              28.3            4.3               32.5            5.2
-  drawn punch holes                      11.2            1.4               18.5            4.1
-  empty paper on a desk                   5.1            0.8               15.6            4.1
-Faint ink is still the slowest: the second try has to cut the page several times. My "before" is not Task L's 7.2 s and 33 s, because the pages and the machine are others. Only the
-ratio counts. A phone will be slower than this machine; I did not measure one.
+  clean scan                              7.8            1.2                8.1            1.3
+  degraded (web picture)                  4.1            1.4               14.0            3.4
+  phone photo (made from the scan)        4.6            1.8                9.6            3.0
+  ruled or squared paper                  4.9            1.0                8.9            1.2
+  faint ink                              21.0            4.0               24.2            4.9
+  drawn punch holes                       7.9            1.2               15.1            3.6
+  empty paper on a desk                   5.7            0.9               16.7            4.6
+Faint ink is still the slowest: the second try has to cut the page several times. My "before" is not Task L's 7.2 s and 33 s, because that machine was another one and busy. Only the ratio
+counts. A phone will be slower than this machine; I did not measure one.
+
+FIRST TEST, on 168 stand-in pages drawn in handwriting fonts, because the scans could not be reached at first: also passed. 168 of 168 the same bytes in all six settings; typical page 11.2 s
+before, 1.4 s now (13%); slowest page 32.5 s before, 5.2 s now (16%); same number of lines as Python on 168 of 168 with all four steps.
 
 WHAT WAS SLOW, AND WHAT I CHANGED (all in demo/app.js)
   - About 60% of the time was a slip, not real work: the search for the slant asked OpenCV for the picture again at every single pixel. Now it asks once.
@@ -35,38 +40,44 @@ WHAT WAS SLOW, AND WHAT I CHANGED (all in demo/app.js)
   - The second try leaves out cuts that can no longer win, even with a perfect score, and uses a turned page again instead of turning it twice.
 None of this changes a result; that is why the test is "same bytes" and not "similar lines".
 
-THE LIVE SITE COULD GAIN TOO. With V9's settings the lines took 1.4 s instead of 11.7 s on a typical page and 3.2 s instead of 29.6 s on the slowest (four pages at once, so not a clean
-timing), with the same bytes. So this could go online for V9 without waiting for V18. I have not done it: it needs your decision, and first the check on real scans.
+THE LIVE SITE COULD GAIN TOO. With V9's settings the lines took 0.9 s instead of 4.3 s on a typical real page and 1.9 s instead of 9.6 s on the slowest (four pages at once, so not a clean
+timing), with the same bytes on 168 of 168 real pages. So this could go online for V9 without waiting for V18. I have not done it: it needs your decision.
 
-THE ONE PAGE THAT DIFFERS FROM PYTHON
-  1 phone photo gives another number of lines than Python when ONLY the second try is on (167 of 168). The old app.js gives the same lines as the new one there, so the change did not cause
-  it. It is the instability Task L already described.
+PAGES THAT DIFFER FROM PYTHON
+  Real scans: 2 of 168 with all four steps on (1 degraded page, 1 photo; one of them by more than one line), 1 of 168 with only the second try on (a degraded page), 0 in the other settings.
+  Stand-ins: 1 of 168 with only the second try on. The old app.js gives the same bytes as the new one on all of these, so the change did not cause it. It is the instability Task L described.
 
 TESTS
   - Python: 92 passed, 0 failed, 0 skipped. At first 5 were skipped and 1 failed because packages were missing in this container (among them diffusers and optax); installed, then run again.
   - tests/browser/blur_check.mjs: 8 of 8 files get the same answer in browser and Python; sharpness at most 0.0002 apart.
   - tests/browser/late_script.mjs: stopped here with "Execution context was destroyed". That is the test asking the page while it was still loading. With a wait of 1.5 s in a copy, it
-    gave "ready true 6.1s". I did not change the test in the repo, so AS IT STANDS IT DOES NOT RUN THROUGH IN THIS CONTAINER.
+    gave "ready true 6.1s". The old app.js stops at the same place, so it does not come from this task. I did not change the test in the repo, so AS IT STANDS IT DOES NOT RUN THROUGH IN THIS CONTAINER.
   - New, tests/browser/fast_check.mjs: the two rewritten picture steps against OpenCV itself, 700 random pictures, 0 differ.
 
 HOW THE PAGES WERE USED
-  28 development pages while I worked. Then app.js was frozen and pushed (72402b4), then the 168 evaluation pages were used for the first time. app.js was not changed after that.
+  28 stand-in development pages while I worked. Then app.js was frozen and pushed (72402b4), then the 168 stand-in evaluation pages were used for the first time, then the 168 real ones.
+  app.js was not changed after the freeze. The scans stayed in this container and are not in the repo.
   Quiet timing: 1 tab, old and new one after the other on the same page, nothing else running, the faster of two runs for both.
 
 NOT CHECKED
-  - Real scans and real phone photos. Real paper has stains, folds and print that my stand-ins lack.
+  - Real phone photos. The photos here are made from real scans by a program, as in Task L.
   - Firefox, Safari and phones. The code uses plain JavaScript only, so the bytes should agree there, but nobody has looked.
   - Memory use was not compared.
 
-FOR THE PC, about the time of Task L's check:
+TO REPEAT IT (not needed before a merge; the scans must be in data/csafe):
       git show d67b9ef:demo/app.js > OLD_APP.js
       python tests/browser/lines_make.py DIR results/v18_letters_writers.json eval 24 1
       node tests/browser/lines_same.mjs DIR OLD_APP.js            same bytes, all six settings. It must not print "NOT THE SAME"
       node tests/browser/lines_check.mjs DIR OLD_APP.js           the three rules of Task L
   Quiet timing: put RUNS=2 ONLY=v18 in front of the lines_same command and run nothing else.
-  MERGING: the other cloud branch (claude/tender-archimedes-6dpync) has not changed demo/app.js since I started, and a trial merge of both branches showed no conflict.
 
-THE OTHER CHAT'S THREE TASKS: NOTHING TAKEN OVER. All three have a result and a report on its branch (last push 14:58 Toronto time):
+MERGING (nothing was merged, only tried)
+  - With claude/tender-archimedes-6dpync (at 2eba81c): no conflict, although that branch has since added a page softness measure to demo/app.js, switched off. The merged file was not tested,
+    so run lines_same once after the merge.
+  - With main (efdbe7f): conflicts in demo/app.js, src/hwsd/detector/lines.py, src/hwsd/weights/detector_pages.json and tests/test_blur.py. The commit I started from (d67b9ef) has the same
+    conflicts, so they do not come from this task. Putting the faster lines online for V9 therefore needs some work by hand.
+
+THE OTHER CHAT'S THREE TASKS: NOTHING TAKEN OVER. All three have a result and a report on its branch (still active, last push seen 19:05 Toronto time, January 1):
       small decoder trial      failed its rule: worst unseen decoder 0.71, needed 0.80          reports/V18_CLOUD_Unseen_Tools.txt
       decoder trace            done, with a second look at softness                             reports/V18_CLOUD_Decoder_Copies.txt
       whole-page reader        stop, the plain average of the lines is better                   reports/V18_CLOUD_Page_Stage.txt
