@@ -1,0 +1,149 @@
+{
+ "margin 0 points, 1 versions": {
+  "one is chosen": 0.34,
+  "it is truly above V9 on old pages": 0.78,
+  "old pages look better than they are, points": 2.6,
+  "no real page flagged among 4,560": 0.69,
+  "chosen, truly above V9 and no real page flagged": 0.17
+ },
+ "margin 0 points, 2 versions": {
+  "one is chosen": 0.56,
+  "it is truly above V9 on old pages": 0.8,
+  "old pages look better than they are, points": 2.4,
+  "no real page flagged among 4,560": 0.68,
+  "chosen, truly above V9 and no real page flagged": 0.29
+ },
+ "margin 0 points, 3 versions": {
+  "one is chosen": 0.72,
+  "it is truly above V9 on old pages": 0.8,
+  "old pages look better than they are, points": 2.7,
+  "no real page flagged among 4,560": 0.68,
+  "chosen, truly above V9 and no real page flagged": 0.38
+ },
+ "margin 0 points, 4 versions": {
+  "one is chosen": 0.8,
+  "it is truly above V9 on old pages": 0.82,
+  "old pages look better than they are, points": 2.6,
+  "no real page flagged among 4,560": 0.67,
+  "chosen, truly above V9 and no real page flagged": 0.43
+ },
+ "margin 0 points, 6 versions": {
+  "one is chosen": 0.92,
+  "it is truly above V9 on old pages": 0.83,
+  "old pages look better than they are, points": 2.7,
+  "no real page flagged among 4,560": 0.66,
+  "chosen, truly above V9 and no real page flagged": 0.49
+ },
+ "margin 0 points, 8 versions": {
+  "one is chosen": 0.96,
+  "it is truly above V9 on old pages": 0.85,
+  "old pages look better than they are, points": 2.7,
+  "no real page flagged among 4,560": 0.65,
+  "chosen, truly above V9 and no real page flagged": 0.52
+ },
+ "margin 0 points, 12 versions": {
+  "one is chosen": 0.99,
+  "it is truly above V9 on old pages": 0.88,
+  "old pages look better than they are, points": 2.9,
+  "no real page flagged among 4,560": 0.64,
+  "chosen, truly above V9 and no real page flagged": 0.54
+ },
+ "margin 3 points, 1 versions": {
+  "one is chosen": 0.24,
+  "it is truly above V9 on old pages": 0.85,
+  "old pages look better than they are, points": 3.1,
+  "no real page flagged among 4,560": 0.67,
+  "chosen, truly above V9 and no real page flagged": 0.13
+ },
+ "margin 3 points, 2 versions": {
+  "one is chosen": 0.43,
+  "it is truly above V9 on old pages": 0.86,
+  "old pages look better than they are, points": 3.0,
+  "no real page flagged among 4,560": 0.67,
+  "chosen, truly above V9 and no real page flagged": 0.24
+ },
+ "margin 3 points, 3 versions": {
+  "one is chosen": 0.56,
+  "it is truly above V9 on old pages": 0.87,
+  "old pages look better than they are, points": 3.1,
+  "no real page flagged among 4,560": 0.66,
+  "chosen, truly above V9 and no real page flagged": 0.32
+ },
+ "margin 3 points, 4 versions": {
+  "one is chosen": 0.68,
+  "it is truly above V9 on old pages": 0.87,
+  "old pages look better than they are, points": 3.1,
+  "no real page flagged among 4,560": 0.66,
+  "chosen, truly above V9 and no real page flagged": 0.38
+ },
+ "margin 3 points, 6 versions": {
+  "one is chosen": 0.81,
+  "it is truly above V9 on old pages": 0.87,
+  "old pages look better than they are, points": 3.1,
+  "no real page flagged among 4,560": 0.65,
+  "chosen, truly above V9 and no real page flagged": 0.46
+ },
+ "margin 3 points, 8 versions": {
+  "one is chosen": 0.89,
+  "it is truly above V9 on old pages": 0.89,
+  "old pages look better than they are, points": 3.2,
+  "no real page flagged among 4,560": 0.65,
+  "chosen, truly above V9 and no real page flagged": 0.51
+ },
+ "margin 3 points, 12 versions": {
+  "one is chosen": 0.96,
+  "it is truly above V9 on old pages": 0.9,
+  "old pages look better than they are, points": 3.2,
+  "no real page flagged among 4,560": 0.63,
+  "chosen, truly above V9 and no real page flagged": 0.54
+ },
+ "margin 5 points, 1 versions": {
+  "one is chosen": 0.2,
+  "it is truly above V9 on old pages": 0.89,
+  "old pages look better than they are, points": 3.4,
+  "no real page flagged among 4,560": 0.67,
+  "chosen, truly above V9 and no real page flagged": 0.12
+ },
+ "margin 5 points, 2 versions": {
+  "one is chosen": 0.37,
+  "it is truly above V9 on old pages": 0.88,
+  "old pages look better than they are, points": 3.4,
+  "no real page flagged among 4,560": 0.66,
+  "chosen, truly above V9 and no real page flagged": 0.21
+ },
+ "margin 5 points, 3 versions": {
+  "one is chosen": 0.49,
+  "it is truly above V9 on old pages": 0.89,
+  "old pages look better than they are, points": 3.3,
+  "no real page flagged among 4,560": 0.66,
+  "chosen, truly above V9 and no real page flagged": 0.28
+ },
+ "margin 5 points, 4 versions": {
+  "one is chosen": 0.59,
+  "it is truly above V9 on old pages": 0.91,
+  "old pages look better than they are, points": 3.3,
+  "no real page flagged among 4,560": 0.66,
+  "chosen, truly above V9 and no real page flagged": 0.35
+ },
+ "margin 5 points, 6 versions": {
+  "one is chosen": 0.74,
+  "it is truly above V9 on old pages": 0.91,
+  "old pages look better than they are, points": 3.2,
+  "no real page flagged among 4,560": 0.65,
+  "chosen, truly above V9 and no real page flagged": 0.43
+ },
+ "margin 5 points, 8 versions": {
+  "one is chosen": 0.83,
+  "it is truly above V9 on old pages": 0.91,
+  "old pages look better than they are, points": 3.3,
+  "no real page flagged among 4,560": 0.64,
+  "chosen, truly above V9 and no real page flagged": 0.48
+ },
+ "margin 5 points, 12 versions": {
+  "one is chosen": 0.93,
+  "it is truly above V9 on old pages": 0.92,
+  "old pages look better than they are, points": 3.4,
+  "no real page flagged among 4,560": 0.63,
+  "chosen, truly above V9 and no real page flagged": 0.53
+ }
+}

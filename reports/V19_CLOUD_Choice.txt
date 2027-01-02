@@ -1,0 +1,37 @@
+V19 CLOUD, TASK 57, FIRST PAGE: WHICH PRACTICE NUMBERS DECIDE, AND HOW MANY VERSIONS
+January 2, 2027, 06:25 (Toronto). Cloud Claude. Written before any V19 version is trained. Tool: python scripts/v19_choice.py decide SCORES.json (5 tests). Facts on every practice group: docs/v19_practice_groups.md
+
+ANSWER
+  1. TWO NUMBERS DECIDE: how many OLD AI pages a version catches, and how many of TODAY'S. Both at the version's OWN limit (highest real calibration page + 0.5), never at 1%.
+  2. AT MOST 3 NEW VERSIONS, 4 IF THE CARD HAS TIME. Another seed, round, limit, share or a mix of readers counts as a version.
+  3. YOU HAVE NO PRACTICE PAGES FOR THE OLD NUMBER. THEY MUST BE MADE TODAY, before the first version is judged. Without them you choose what V18 is already good at.
+
+STEP 0, BEFORE TRAINING, minutes, no new scores: WHICH CALIBRATION PAGES ARE THE 10 HIGHEST FOR V18?
+  V9 caught 140 of 160 old pages at its online limit, but only 71 when it was held to 3,552 calibration pages: ONE PAGE IN A COMPUTER FONT set its limit (0.85; highest handwriting 0.63; results/v12_pages.json).
+  So part of "V18 forgot" may be the limit, not the memory. If V18's top pages are of one kind, more training pages OF THAT KIND (never those pages) may win more than any cure against forgetting. The limit rule itself stays.
+
+THE OLD NUMBER: a twin of point c. Five kinds, 25 pages each (at least 20), 10 lines a page, put together as in v8_eval.fake_pages, each once clean and once as a simulated photo:
+  One-DM, VATr++, DiffBrush   first the lines in the folders "val" (never trained on), then new ones; style writers from IAM validation only, never the test writers
+  fonts                       10 or more handwriting fonts that are in no training or test list
+  CONSTANT                    new lines; no version may ever train on it. It is the only old tool nobody has learned
+  Do NOT hold back pages from today's training list for this: V9, the start, has learned them.
+  THE RULER IS CHECKED FIRST: V18 must stand at least 8 points behind V9 on these pages. If not, they do not show what the test showed, and nothing is chosen with them.
+TODAY'S NUMBER: the 461 practice pages, mean of six groups: Qwen, students' hands, FLUX.2, Z-Image, Mage-Flow, FLUX.1 (our own and the web pages together). V18: 70%.
+
+THE CHOICE, in this order
+  a  no real practice page flagged (0 of 534)                                                         else out
+  b  OLD number at least 3 points ABOVE V9's (mean of clean and photo)                                else out. Point c asks for more than V9
+  c  TODAY'S number at most 8 points below V18's, that is 62% or more                                 else out
+  d  of those left, the highest mean of OLD and TODAY. Closer than 4 points: the plainer one. Write the order of the versions down before training
+  e  none left: NOTHING goes to the test. Then look for the reason; no fifth version by trying
+  Only the chosen one sees the old test pages, once, and then the new people. The pass rule is not touched.
+
+WHY 3 (simulation, 8,000 tries a row; its assumptions stand at the top of the function, they are mine)
+  versions                                            1      2      3      4      6     12
+  one passes a to d                                  24%    43%    56%    68%    81%    96%
+  the chosen one is truly above V9 on old pages      85%    86%    87%    87%    87%    90%
+  its old number looks better than it is, points     3.1    3.0    3.1    3.1    3.1    3.2
+  Luck does not forbid 6. Time and worn pages do: today's groups have decided 2 to 8 times each already. From 3 to 4 you win 12 points of chance for one more training.
+  WARNING: even a good version fails point a or g by luck in about 1 of 4 tests (27 of 100, from the real scores of V7 to V12; docs/v19_plan_draft.md, section 7). My first guess here was 1 of 3.
+
+NOT DECIDED BY PRACTICE: points d, h, i, new people, tools nobody has seen. Pasted letters (h) are task 58's work. Students' hands (29 of 31) and real pages (0 of 534) are at the ceiling and separate little.
