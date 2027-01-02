@@ -1,0 +1,53 @@
+V18 CLOUD, TASK 46: REAL STROKES LEFT IN AN AI PAGE, LINE BY LINE
+January 2, 2027. Cloud Claude. Rules first: docs/v18_kept_lines_plan.md (commit f9b2ab6). Script: scripts/v18_kept_lines.py, 9 tests. Numbers: results/v18_kept_lines.json. Judged once, nothing changed afterwards. Nothing calls it yet.
+
+ANSWER: IT WORKS ON PAGES MADE BY PROGRAM. OF 1,031 COPIED LINES IT MISSED 0, OF 3,203 CLEAN LINES IT LOST 0. All five rules hold.
+That is also a sign that the test was easy: the carried strokes were moved, resized, blurred and re-inked, but they were the same strokes. NO PAGE OF A REAL TOOL WAS SEEN. When the tool redraws them by more than a few percent of the letter height, it finds almost nothing (see "redrawn more"). Look at some real pages before you trust it.
+
+Copied = 30% of the ink or more was carried over. Clean = below 2%. A line is called copied from a share of 0.15 on.
+18 hands and texts that had no part in the building, 36 pages a condition. The AI page is always in the SAME hand as the real page.
+
+  CONDITION                                     copied lines   those with    clean lines   share within 10 points
+                                                missed         30 to 50%     lost          (lines with something carried)
+  nothing moved                                 0 of 115       0 of 38       0 of 228      144 of 144
+  shift up to 30 pixels                         0 of 111       0 of 27       0 of 242      142 of 144
+  size 0.9 to 1.1                               0 of 111       0 of 29       0 of 231      144 of 144
+  pieces moved apart, each on its own           0 of 117       0 of 33       0 of 238      139 of 144
+  ink darker or lighter                         0 of 87        0 of 20       0 of 173      111 of 112
+  blur or JPEG                                  0 of 116       0 of 31       0 of 227      142 of 142
+  the same ruled or squared paper on both       0 of 115       0 of 32       0 of 237      142 of 144
+  AI page smaller than the real one             0 of 109       0 of 26       0 of 240      142 of 142
+  all together                                  0 of 93        0 of 24       0 of 184      113 of 115
+  real scans, pieces carried over, all together 0 of 57        0 of 16       0 of 174       94 of 101
+  SAME WORDS by the same hand, nothing moved    -              -             0 of 376      highest share 0.12
+  SAME WORDS by the same hand, all together     -              -             0 of 309      highest share 0.07
+  a real scan against its own other rows        -              -             0 of 344      highest share 0.00
+  Zero is not never: with 57 to 117 copied lines a condition, up to about 3 to 5% missed in one condition would still fit.
+
+  ONE WORD in a line (2 to 30% of the ink, no rule): 292 of 301 are seen, 230 reach the limit of 0.15.
+
+  WHERE IT ENDS (no rule)
+  strokes redrawn a little (3% of a letter)     1 of 115       1 of 28       0 of 225       87 of 144: it reports too little
+  strokes redrawn more (8%)                     117 of 119     33 of 34      0 of 245        0 of 145: BLIND
+  AI page turned by 1 to 2 degrees              3 of 116       1 of 30       0 of 230       95 of 145: it reports too little
+  same words, hand with ONE form a letter       -              -             0 of 385       highest share 0.12
+
+WHAT IT CANNOT SEE
+  - Strokes the tool drew again: similar, not the same. A trace on thin paper looks like a good imitation to it, and it has to: otherwise it would call every good imitation copied.
+  - Pieces moved more than 70 pixels beyond what the size explains, or taken to another row. Sizes outside 0.875 to 1.125.
+  - Single letters and words of one or two letters. They fit by chance.
+  - Lines page_lines does not cut. On 25 of the 612 pages (pale ink, grids) it found no line at all. These pages are in no number above.
+  - Print on both pages (a form, a heading) counts as carried over. That is right, but it is not handwriting.
+
+HOW THE PC SHOULD USE IT
+  python scripts/v18_kept_lines.py REAL AI [LINES.json] [--out OUT.json]          1 to 2 seconds a page, one processor
+  or: from v18_kept_lines import cut, turn, kept_share;  boxes, a = cut(ai);  shares = kept_share(turn(real, a, 255), turn(ai, a, 255), boxes)
+  1. LIMIT 0.15: throw the line out, keep the rest of the page. This is the limit that was judged.
+  2. Lines are cheap and a real stroke called AI is not. 0.05 would be stricter. Counted afterwards on the same pages, so not a judged number: it would have taken 289 of the 301 one-word lines and lost 20 of 3,203 clean ones.
+  3. The boxes must lie on the page as page_lines levels it (where={}), not from its second try (rescue=True).
+  4. Real page and AI page may have different sizes, the longer sides are compared. If the tool cuts or pads the page, give k = size of the AI picture / size of the real one: kept_share(real, ai, boxes, k).
+  5. FIRST look at about 20 real AI pages below 20% kept writing: print the shares and look at the lines at 0.01 to 0.3. Many small shares on lines that are plainly carried over mean that the tool redraws. Then loosen NEED in the script to (.985, .02, .945, .97): on the build side it missed 2 instead of 6 of 134 redrawn lines and lost 1% of the same-words lines instead of none.
+
+WHAT I CHANGED WHILE BUILDING (build hands only): boxes with two rows are looked at in bands, squared paper a little askew no longer counts as ink, the search reaches 70 pixels instead of 40, and a change of size about the middle of the page is followed.
+LEAST SURE OF: how the real tools change the strokes they keep.
+LETTERS: UJI Pen Characters 2 (CC BY 4.0). Scans: CSAFE, half of the people for judging only.
