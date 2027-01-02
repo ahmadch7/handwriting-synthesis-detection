@@ -1,4 +1,7 @@
-"""SMHD, 315 pages by university students (RMIT, CC BY-NC 4.0), made ready for training.   Plan: docs/v18_smhd_plan.md
+"""SMHD, 315 pages by university students (RMIT, CC BY-NC 4.0).   Plan: docs/v18_smhd_plan.md
+
+ON HOLD SINCE JANUARY 2, 2027: SMHD IS PART OF V18'S OWN PASS RULE (point g, from V17). No page of it in a training list, no text of it on an AI page, no text of it in the repository,
+until the owner decides again. `list`, `words` and `jobs` therefore refuse to work.
 
 python scripts/v18_smhd.py unpack SMHD-forms.rar DIR      the seven university folders; the essays of high school students stay in the archive (needs bsdtar)
 python scripts/v18_smhd.py judge DIR                      V9 on all pages, once, before training    -> results/v18_smhd.json
@@ -99,4 +102,9 @@ def same(d, other):
             c = A @ s; o = np.argsort(-c)[:2]; print(q.name, "SAME" if c[o[0]] > .6 and c[o[0]] > 1.5 * c[o[1]] else "no match", F[ok[o[0]]].parent.name, F[ok[o[0]]].stem, c[o].round(2).tolist())
 
 
-if __name__ == "__main__": {"unpack": unpack, "judge": judge, "list": listing, "words": words, "jobs": jobs, "same": same}[sys.argv[1]](*sys.argv[2:])
+HOLD = "SMHD is part of V18's pass rule (point g): not for training and not for AI texts until the owner decides again."
+
+
+if __name__ == "__main__":
+    if sys.argv[1] in ("list", "words", "jobs"): raise SystemExit(HOLD)
+    {"unpack": unpack, "judge": judge, "list": listing, "words": words, "jobs": jobs, "same": same}[sys.argv[1]](*sys.argv[2:])

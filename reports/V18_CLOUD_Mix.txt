@@ -1,4 +1,7 @@
 V18 CLOUD, TASK AO (38): THE MIX FOR WHICH THE WORDS CHECK HOLDS
+*** ON HOLD, January 2, 2027. SMHD IS PART OF V18'S OWN PASS RULE (point g: SMHD + HGAF + 37 NIST pages, at least 750 pages with an answer, at most 1 in 500 flagged). NOT FOR TRAINING, NO TEXT OF IT ON AI PAGES, until the owner decides again.
+*** The owner's yes was given before this was seen. What this report ADVISES about SMHD is withdrawn; what it MEASURED stands. The mixes without SMHD: V18_CLOUD_Mix_2.txt (task 40).
+
 January 2, 2027. Cloud Claude. Anonymous. Plan first: docs/v18_mix_plan.md. Script: scripts/v18_mix.py, results/v18_mix.json. Shares are shares of DRAWS, not of pages.
 THE OWNER SAID YES, both times: SMHD may be downloaded and used for training, and the AI tools may write the SMHD students' texts (January 1, evening).
 

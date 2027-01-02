@@ -1,5 +1,7 @@
 # Task AO (38): the mix for which the words check holds. Method before the first number
 
+> **On hold, January 2, 2027:** every mix here that uses SMHD. See task 40.
+
 January 2, 2027. Script: `scripts/v18_mix.py`. The owner allowed SMHD for training and its texts for AI pages.
 
 **Counted by DRAWS, not by pages.** Equal shares: each of the five AI families gives 20% of the AI lines. Homework words stand in F3 (Qwen) and F4 (Mage-Flow): 40% of the AI draws, 375 pages. 96,000 line draws on each side.

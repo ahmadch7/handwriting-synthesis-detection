@@ -1,5 +1,7 @@
 # SMHD: 315 pages by university students. What is done with them, before a picture is opened
 
+> **On hold, January 2, 2027.** SMHD is part of V18's pass rule (point g). Not for training, not for AI texts, until the owner decides again. The split below was taken back.
+
 January 1, 2027. The owner allowed the download (219 MB) and the use for training. Source: Nisa, Thom, Ciesielski, Tennakoon, *Student Messy Handwritten Dataset*, RMIT University 2023, doi:10.25439/rmt.24312715.v1, CC BY-NC 4.0 (non-commercial only). Script: `scripts/v18_smhd.py`.
 
 - **Left shut:** the folder of essays by high school students. Nothing is said about their parents' consent. The script never unpacks it.

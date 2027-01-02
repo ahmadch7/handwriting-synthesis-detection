@@ -1,4 +1,7 @@
 V18 CLOUD, TASK AN (37): REAL PAGES WITH MANY DIFFERENT TEXTS
+*** ON HOLD, January 2, 2027. SMHD IS PART OF V18'S OWN PASS RULE (point g: SMHD + HGAF + 37 NIST pages, at least 750 pages with an answer, at most 1 in 500 flagged). NOT FOR TRAINING, NO TEXT OF IT ON AI PAGES, until the owner decides again.
+*** The owner's yes was given before this was seen. What this report ADVISES about SMHD is withdrawn; what it MEASURED stands. SMHD falls out of the table as a source for training.
+
 January 1, 2027 (Toronto). Cloud Claude. Anonymous. Method first: docs/v18_real_texts_plan.md. Script: scripts/v18_real_texts.py, results/v18_real_texts.json. Nothing was downloaded, no account opened, nobody contacted.
 
 ANSWER: 40% OF THE REAL LINES MUST CARRY STUDENT WORDS: ABOUT 480 PAGES (each drawn 80 times) TO 960 PAGES (40 times). AND THAT IS NOT ENOUGH ALONE: as long as the same AI texts come back on page after page, more real pages do not bring the check to 0.60.
