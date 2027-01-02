@@ -1,16 +1,16 @@
-V18 CLOUD, TASK 41: DOES THE LINE READER USE WORDS?        FINAL (19 readers). Written anew at 03:35 after a second review; replaces the versions of 00:11, 02:19 and 03:14
-January 2, 2027, 03:35 (Toronto). Cloud Claude. Anonymous. Rule first: docs/v18_words_or_strokes_plan.md. Script: scripts/v18_words_or_strokes.py; results/v18_words_or_strokes.json and ..._long.json.
+V18 CLOUD, TASK 41: DOES THE LINE READER USE WORDS?        FINAL (19 readers). Written anew at 03:33 after a second review; replaces the versions of 00:11, 02:19 and 03:14
+January 2, 2027, 03:33 (Toronto). Cloud Claude. Anonymous. Rule first: docs/v18_words_or_strokes_plan.md. Script: scripts/v18_words_or_strokes.py; results/v18_words_or_strokes.json and ..._long.json.
 
 ANSWER
-  1. WITH NOTHING ELSE TO SEE, YES: 0.63 after 60,000 lines, 0.69 after 192,000 (as many as V18 sees). Mostly by the LENGTH of the words.
-  2. BESIDE STROKES THAT TELL AI FROM HUMAN CLEARLY, PLAIN WORDS HARDLY COUNT: 0.50 to 0.53; a drop of 0.7 points when the texts are swapped.
+  1. WITH NOTHING ELSE TO SEE, YES: 0.63 after 60,000 lines, 0.69 after 192,000 (as many as V18 sees). The short readers go mostly by the LENGTH of the words (letters by chance 0.59); the long one begins to use THE WORDS THEMSELVES (letters by chance only 0.57 of its 0.69).
+  2. BESIDE STROKES THAT TELL AI FROM HUMAN CLEARLY, PLAIN WORDS HARDLY COUNT: 0.50 to 0.53; a drop of 0.7 points when the texts are swapped. Measured with 60,000 lines only; with 192,000 it may be more.
   3. HOW A TEXT LOOKS DOES COUNT, EVEN THEN: 0.60 and 0.62, a drop of 6.8 POINTS. It comes from SIGNS and from LETTERS STANDING ALONE ("my view: a", "b c"), not from capitals or digits.
 
   0.5 = nothing, 1 = everything. New texts, new hands, mean of 3 readers, 90% range over texts and hands                                   by the rule (0.55)
   a  NOTHING DIFFERS BUT THE TEXT
      words only (small letters and spaces)                                         0.63   (0.59 to 0.67)      typed text read: 0.87          USES WORDING, narrowly
         the same lines, letters by chance, word lengths kept                       0.59   (0.55 to 0.64)
-     the same with 192,000 lines, ONE reader                                       0.69   (0.66 to 0.73)      letters by chance: 0.57         more lines, more use
+     the same with 192,000 lines, ONE reader                                       0.69   (0.66 to 0.73)      letters by chance: 0.57         the words themselves
      as written (capitals, digits, signs)                                          0.81   (0.78 to 0.84)      typed text read: 0.94          open: word lengths and signs give as much
         the same lines, letters by chance, signs, capitals and lengths kept        0.79   (0.76 to 0.82)
      texts it has learned, by new hands: words only 0.65, as written 0.81          it does not know texts by heart
@@ -31,7 +31,7 @@ WHAT CARRIES (d)                                             the bank       huma
 
 WHAT IT MEANS
   1. Count three things for every source before the training: SIGNS, SINGLE LETTERS STANDING ALONE, LETTERS A WORD. Real side and AI side should lie close.
-  2. The words check does not look at these. For plain words it is stricter than this reader needs, as long as the strokes tell clearly. It is the owner's rule; I only report.
+  2. The words check does not look at these. For plain words it looked stricter than this reader needs, where strokes alone give 0.96 or more and with 60,000 lines. That is NO reason to loosen it. It is the owner's rule; I only report.
   3. Where an AI family looks almost like a real hand, the strokes tell less and the text will count more. How much was not measured; the reviewer reckons, by extending the line, about 2 points for words and 17 for looks if strokes alone gave 0.76.
   4. At a limit with 5% false alarms a LINE, lines in human strokes with a bank text are flagged at 13.7% (reviewer's number). That is the student who writes in the style of the AI pages.
 NOT SHOWN, though I wrote it in the earlier versions tonight
