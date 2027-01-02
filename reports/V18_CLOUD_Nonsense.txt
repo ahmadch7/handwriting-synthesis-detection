@@ -1,24 +1,25 @@
 V18 CLOUD, TASK 45: NONSENSE WORDS AS A SHORTCUT
 January 2, 2027, 01:40 (Toronto). Cloud Claude. Anonymous. Rule first: docs/v18_nonsense_plan.md. Script: scripts/v18_nonsense.py, 5 tests. Numbers: results/v18_nonsense.json.
 
-CORRECTED AT 01:51 after a review by somebody who had not written it. MY FIRST ANSWER ("not a shortcut, you may draw") WAS TOO STRONG.
-ANSWER: OPEN FOR NONSENSE WORDS. In 60,000 lines no reader picked them up (0.50 on new lines). But the same readers do not even know THEIR OWN TRAINING LINES (0.52 and 0.53): they learned nothing at all. That means "harder to learn than anything else here", not "cannot be learned". V18 sees three times as many lines. A reader with 192,000 lines comes at about 03:00.
+THIRD AND LAST VERSION, 02:45. 01:40 said "not a shortcut, you may draw"; 01:51 said "open" after a review; now the reader with V18's number of lines is there.
+ANSWER: NO SIGN OF A SHORTCUT, EVEN WITH 192,000 LINES, as many as V18 sees: 0.50 (0.49 to 0.52) on lines with 30% nonsense words, 0.51 (0.50 to 0.53) with 60%. It does not even know its own training lines (0.53). At 64 pixels nonsense words are too hard to learn in this time.
+  This is ONE reader, and "not learned" is not "impossible": with many more lines or larger pictures it may come.
 SMEARED AND TORN LETTERS ARE LEARNED, 0.79. Cleanly overlapping ones hardly (0.53 to 0.58, tried by the reviewer with the same readers): it is the smear, not the touching.
-UNTIL THEN: nonsense words are no reason to throw the 132 pages away, and no permission to draw many more.
+SO: THE 132 F2 PAGES MAY STAY, nonsense words and all. Look at smeared letters instead.
 
   THREE READERS EACH, new texts, new hands, both classes write THE SAME LINE              value    90% range         each reader            by the rule (0.55)
   clean  against  nonsense letters in 30% of the words                                     0.50    0.49 to 0.51     0.49  0.51  0.51       hardly
   clean  against  nonsense AND melted letters in 30% of the words                          0.79    0.77 to 0.81     0.72  0.91  0.75       LEARNS IT
   real spelling mistakes of people (30%)  against  nonsense letters (30%): the control      0.50    0.49 to 0.52     0.50  0.51  0.50       hardly
   The reader of row 1 on lines with 10, 20, 30, 60% nonsense words: 0.50, 0.50, 0.50, 0.51.
-  ARE REAL STUDENTS WHO CANNOT SPELL IN DANGER? NOT ANSWERED. Lines with human mistakes stood where clean lines stood (0.49 and 0.50), but by readers that had learned nothing about spelling. A reader of TYPED text taught on clean against nonsense puts lines with human mistakes above clean ones: 0.72 and 0.63.
-  So IF V18 learns nonsense, students who misspell probably ARE in danger. Real pages with mistakes (ASAP, notes) on the real side matter for that.
+  ARE REAL STUDENTS WHO CANNOT SPELL IN DANGER? NOT BY THIS WAY, as long as the reader does not learn spelling: lines with human mistakes stand at 0.49 (0.48 to 0.51) for the long reader too.
+  If a later version ever does learn it, they WOULD be: a reader of typed text taught on clean against nonsense puts human mistakes above clean lines (0.72 and 0.63). Ask again when pictures or line counts grow.
 
 WHAT FOLLOWS
-  1. Nonsense words: no remedy is proven necessary, none is proven needless. Shorter texts with fewer wrong words cost little and are the safe side.
+  1. Nonsense words: no remedy needed for V18. Real pages with mistakes (ASAP, notes) on the real side are good anyway.
   2. LOOK AT THE LETTERS INSTEAD. If many words on a page are smeared or torn, the reader learns "melted = AI". That is true of today's tools, so it is no lie, but it is easy and hides everything finer, and tomorrow's tools will not melt.
      Cheapest: leave out LINES in which more than about one word in five is melted, by eye or by sampling. I measured only 30%, so "one in five" is a guess.
   3. Real pages with smeared or overwritten letters are the risk of (2): crossed-out words, wet ink. The notes and ASAP pages have them; keep them in.
   4. The words check reads nonsense as AI words. The line reader does not. Before the check, put the right words in place of the nonsense ones.
-HOW SURE: 60,000 lines a reader, a third of V18. The loss of the letter readers never left 0.693, the value of guessing, and only about a quarter of the windows show a whole wrong word. One reader with 192,000 lines is queued behind the last runs of task 41; if it finds something after all, it will stand here.
+HOW SURE: 60,000 lines a reader, a third of V18. The loss of the letter readers never left 0.693, the value of guessing, and only about a quarter of the windows show a whole wrong word. The long reader ended at 0.6928 (results/v18_nonsense_long.json).
 LIMITS. Mistakes made by program after the examples you gave (letters doubled, swapped, replaced, left out, ends changed); hands from open pen strokes; melted = pulled together and bent, by program. In the result file the "decisions" are NOT to be used: "shortcut: true" comes from the smeared letters alone, "in danger: false" and "remedy: true" from readers that had learned nothing.

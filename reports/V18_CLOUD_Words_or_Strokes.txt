@@ -1,5 +1,5 @@
 V18 CLOUD, TASK 41: DOES THE LINE READER USE WORDS?        COMPLETE (15 readers); one more run, strokes beside SIGNS, comes at about 03:30
-January 2, 2027, 02:25 (Toronto). Cloud Claude. Anonymous. Rule first: docs/v18_words_or_strokes_plan.md. Script: scripts/v18_words_or_strokes.py, results/v18_words_or_strokes.json. Reviewed by somebody else before any result; five points repaired.
+January 2, 2027, 02:20 (Toronto). Cloud Claude. Anonymous. Rule first: docs/v18_words_or_strokes_plan.md. Script: scripts/v18_words_or_strokes.py, results/v18_words_or_strokes.json. Reviewed by somebody else before any result; five points repaired.
 
 IT CAN, WEAKLY, WHEN THERE IS NOTHING ELSE TO SEE (0.63). AS SOON AS THE STROKES DIFFER TOO, IT HARDLY LEANS ON WORDS (0.50 to 0.53). BUT SIGNS, CAPITALS AND DIGITS IT SEES CLEARLY (0.81), and these are what notes, lists and formulas are made of.
 
