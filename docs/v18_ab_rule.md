@@ -1,5 +1,5 @@
 V18 CLOUD, TASK 51: THE RULE FOR TEST VERSIONS A (STUDENT PAGES 7% OF THE REAL LINES) AND B (25%)
-January 1, 2027, 23:55 (Toronto). Cloud Claude. Anonymous. WRITTEN BEFORE THE TRAINING. Tool: python scripts/v18_ab_rule.py decide SCORES.json      (scripts/v18_ab_rule.py, 6 tests; the file format stands at its top)
+January 1, 2027, 23:41 (Toronto). Cloud Claude. Anonymous. WRITTEN BEFORE THE TRAINING. Tool: python scripts/v18_ab_rule.py decide SCORES.json      (scripts/v18_ab_rule.py, 6 tests; the file format stands at its top)
 
 THE RULE IN FOUR LINES
   1. THE NUMBER: the share of AI pages caught, mean of the tools (left-out tools, and AI pages in students' hands as one tool of their own), at a limit that at most 5% of the ordinary people AND at most 5% of the 8 student people reach. Mean of the two readers.

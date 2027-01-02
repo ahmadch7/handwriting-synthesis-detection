@@ -1,5 +1,5 @@
 V18 CLOUD, TASK 50: SECOND PAIR OF EYES ON THE FULL TRAINING (V18_final_py.txt, V18_Training_Plan_Now.txt)
-January 2, 2027, 00:10 (Toronto). Cloud Claude with three reviewers, each alone, none knew the others. Line numbers are those of V18_final_py.txt. [T] tried on made-up tables, [R] read in the script, [*] found by two or three of them, [me] tried again by me.
+January 1, 2027, 23:43 (Toronto). Cloud Claude with three reviewers, each alone, none knew the others. Line numbers are those of V18_final_py.txt. [T] tried on made-up tables, [R] read in the script, [*] found by two or three of them, [me] tried again by me.
 
 ANSWER: THE TRAINING ITSELF IS RIGHT: labels, half and half, learning rate, averaging, last round, no repeated random numbers. THE DANGER IS WHICH PAGES AND SHARES GO IN. Seven points before you start; two of them will stop you tonight, five would say nothing.
 
