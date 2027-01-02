@@ -11,7 +11,7 @@ ANSWER: one claim fell in each of three reports, one number is open in the fourt
       students higher by 0.7 / 1.2, no own luck         7.5 /  8.5
       the same, own luck 0.25                          13.0 / 15.5
       the same, own luck 0.4                           16.5 / 17.5          (200 tries each, so give or take 2 to 3)
-   About half of these come through line 3 (homework looks suspicious under A), which has no such error rate in the report.
+   With own luck, 35 to 45% of these come through line 3 (homework looks suspicious under A), which has no such error rate in the report.
    REPAIR, while nothing is trained: line 3 asks for 10 points fewer instead of 5. Then 9 instead of 13 in the same case, and a true harm is still found: 99 instead of 99 of 100 for a large one (1.5), 69 instead of 74 for a middling one (0.8).
    ALSO, the words: "a limit that at most 5% of the 8 student PEOPLE reach" is not what the script does. It is 5% of their PAGES, people weighted alike. On average 2.4 to 3.1 of the 8 people have a page over that limit, up to 5.
    HELD: a 1% limit makes the difference jump by 9 points, a 5% limit by 6. I get 9.0 and 6.3.
