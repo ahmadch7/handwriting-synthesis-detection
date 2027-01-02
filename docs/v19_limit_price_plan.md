@@ -26,12 +26,12 @@ The highest of n people: how far it moves by luck (5 to 95%), if the upper tail 
 
 ## 3. Does a GOOD version fail points a and g by luck? (command `chance`)
 Good = its real pages behave on new pages as on the calibration pages. Point a: 0 of 3,715. Point g: at most 1 of 845.
-**Real tails:** the highest page of every set of real pages for V8 to V12 (`results/v9_pages.json` to `v12_pages.json`, the file that first judged the version; V8 in V9's file): calibration sets and test sets, about 16 to 24 a version.
+**Real tails:** the highest page of every set of real pages for V7 to V12 (`results/v8_pages.json` for V7 and V8, then `v9_pages.json` to `v12_pages.json`: the file that first judged the version): calibration sets and test sets, 13 to 24 a version.
 - **Direct:** highest test page minus highest calibration page, in log-odds. Above 0.5 = point a fails. Every version at its own rule.
 - **Model:** the pages of set j above x number n_j * exp(-(x - m_j) / s). Step s from the spread of the highest pages of sets of the SAME collection (IMGUR5K four sets; GNHK, CVL, web, lab records, other scripts two each), collections spread around a mean by t. Then V18's case: 3,850 calibration pages in the same collections, 3,715 old test pages (collections partly in the calibration, partly not), 845 new ones in three collections nobody calibrated on (521, 287, 37). 20,000 times.
 - Also the simplest case, all pages from one population, in closed form: with q = exp(-0.5 / s), A = q * 4,560 / 3,850, B = q * 845 / 3,850, a good version passes with 1 / (1 + A) + B / (1 + A)^2.
 
-**Said openly:** I had seen these maxima, and had worked out the direct gaps of V8 to V12 in my head, before this was written. The model and its numbers were not computed.
+**Said openly:** I had seen these maxima, and had worked out the direct gaps of V7 to V12 in my head, before this was written. The model and its numbers were not computed.
 **Reading:** under 10 of 100 failing by luck: luck is no topic. 10 to 30: to be told beside the result. Over 30: the owner should decide *before* the test what one flagged old page means. The rule stays in any case.
 **Useless** if the model's chance and the real count of the versions contradict each other (real count outside the model's 90% range).
 
