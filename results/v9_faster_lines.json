@@ -1,0 +1,183 @@
+{
+ "plan": "docs/v9_faster_lines_plan.md",
+ "code": "demo/app.js as in 2e301ae",
+ "compared_with": "main at efdbe7f (0.5.3)",
+ "same_lines_and_answers_four_tabs": {
+  "tabs": 4,
+  "runs": 1,
+  "page_errors": 0,
+  "lines": {
+   "pages": 168,
+   "page_untouched": 168,
+   "second_try_in_settings_file": false,
+   "as_set": {
+    "same": 168,
+    "pages_with_lines": 105,
+    "old_ms_50_95_max": [
+     4393,
+     9394,
+     13563
+    ],
+    "new_ms_50_95_max": [
+     889,
+     1311,
+     2297
+    ],
+    "median_ratio": 0.202,
+    "slowest_ratio": 0.169,
+    "worst_page_ratio": 0.513
+   },
+   "second_try": {
+    "same": 168,
+    "pages_with_lines": 126,
+    "old_ms_50_95_max": [
+     7818,
+     16196,
+     24598
+    ],
+    "new_ms_50_95_max": [
+     1189,
+     3910,
+     8068
+    ],
+    "median_ratio": 0.152,
+    "slowest_ratio": 0.328,
+    "worst_page_ratio": 0.949
+   }
+  },
+  "answers": {
+   "files": 171,
+   "same": 171,
+   "verdicts": {
+    "Likely AI-generated": 2,
+    "Likely made by AI or a script": 1,
+    "No handwriting found": 63,
+    "No evidence either way": 93,
+    "Too little handwriting to judge": 12
+   },
+   "flagged": [
+    "ai-line.png",
+    "ai-handwriting-page.pdf"
+   ],
+   "pages": 168,
+   "old_ms_50_95_max": [
+    8222,
+    15349,
+    17817
+   ],
+   "new_ms_50_95_max": [
+    4481,
+    8422,
+    10796
+   ],
+   "median_ratio": 0.545,
+   "slowest_ratio": 0.606,
+   "worst_page_ratio": 1.019
+  }
+ },
+ "odd_pages": {
+  "tabs": 2,
+  "runs": 1,
+  "page_errors": 0,
+  "lines": {
+   "pages": 18,
+   "page_untouched": 18,
+   "second_try_in_settings_file": false,
+   "as_set": {
+    "same": 18,
+    "pages_with_lines": 9,
+    "old_ms_50_95_max": [
+     1171,
+     91854,
+     91854
+    ],
+    "new_ms_50_95_max": [
+     340,
+     8744,
+     8744
+    ],
+    "median_ratio": 0.29,
+    "slowest_ratio": 0.095,
+    "worst_page_ratio": 0.667
+   },
+   "second_try": {
+    "same": 18,
+    "pages_with_lines": 10,
+    "old_ms_50_95_max": [
+     1317,
+     97639,
+     97639
+    ],
+    "new_ms_50_95_max": [
+     654,
+     7966,
+     7966
+    ],
+    "median_ratio": 0.497,
+    "slowest_ratio": 0.082,
+    "worst_page_ratio": 4.667
+   }
+  }
+ },
+ "quiet_timing_lines": {
+  "tabs": 1,
+  "runs": 2,
+  "page_errors": 0,
+  "lines": {
+   "pages": 168,
+   "page_untouched": 168,
+   "second_try_in_settings_file": false,
+   "as_set": {
+    "same": 168,
+    "pages_with_lines": 105,
+    "old_ms_50_95_max": [
+     4254,
+     8118,
+     9002
+    ],
+    "new_ms_50_95_max": [
+     822,
+     1153,
+     1197
+    ],
+    "median_ratio": 0.193,
+    "slowest_ratio": 0.133,
+    "worst_page_ratio": 0.333
+   }
+  }
+ },
+ "quiet_timing_whole_answer_every_fourth_page": {
+  "tabs": 1,
+  "runs": 1,
+  "page_errors": 0,
+  "answers": {
+   "files": 45,
+   "same": 45,
+   "verdicts": {
+    "Likely AI-generated": 2,
+    "Likely made by AI or a script": 1,
+    "No handwriting found": 12,
+    "Too little handwriting to judge": 4,
+    "No evidence either way": 26
+   },
+   "flagged": [
+    "ai-handwriting-page.pdf",
+    "ai-line.png"
+   ],
+   "pages": 42,
+   "old_ms_50_95_max": [
+    7822,
+    15110,
+    16596
+   ],
+   "new_ms_50_95_max": [
+    5407,
+    8691,
+    9561
+   ],
+   "median_ratio": 0.691,
+   "slowest_ratio": 0.576,
+   "worst_page_ratio": 0.894
+  }
+ }
+}

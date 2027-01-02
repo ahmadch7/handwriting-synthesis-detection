@@ -1,0 +1,33 @@
+V9: FASTER LINES IN THE BROWSER. READY, NOT ONLINE
+January 1, 2027 (Toronto). Anonymous. Branch claude/v9-faster-lines, from main at efdbe7f (0.5.3). Rules first: docs/v9_faster_lines_plan.md. Numbers: results/v9_faster_lines.json.
+
+RESULT: ALL 4 RULES PASSED. The demo finds the lines of a page five times faster and gives exactly the same answers. Merging this branch into main puts it online. That needs the owner's clear yes.
+
+  1. Lines byte for byte those of main        168 of 168 pages with V9's settings, 168 of 168 with the second try switched on                    PASS
+  2. The whole answer the same                171 of 171 files (168 pages and the demo's 3 samples): verdict, every score, sharpness, texts      PASS
+  3. At most half the time for the lines, one tab, nothing else running                                                                          PASS
+         typical page (median)     4.3 s before     0.8 s now     19% of the old time
+         slowest page              9.0 s before     1.2 s now     13%
+         least gain on one page                                   33%
+  4. Python tests 23 of 23. No model, settings or Python file touched                                                                            PASS
+
+WHAT A VISITOR FEELS: the whole answer, typical page 7.8 s before, 5.4 s now; slowest 16.6 s before, 9.6 s now (42 of the pages, one run each). The rest of the time is the network itself reading
+the lines; this change does not touch it.
+ODD PAGES, outside the rules: 18 of 18 the same (58 megapixels, one pixel, black, white, noise, sideways, inverted, cut-outs). The 58-megapixel page took 9 s instead of 92 s.
+
+WHAT CHANGED, only in demo/app.js: the search for the slant reads the picture once and not once per pixel; ruled lines are found by counting runs; the paper is worked out once per page with two
+looks per pixel. V18's new steps are NOT in here.
+
+THE PAGES are the 168 of V18's Task L (CSAFE scans of 100 people as scan, web picture, photo, squared paper, faint ink, holes, and empty paper). The same code had passed on them on the V18 branch, so
+this checks the move, it is not a fresh test. No real person's page was flagged, before or after.
+
+SAID PLAINLY
+  - My first run of the Python tests showed 1 failure and did not count: it had loaded the package from another folder (version 0.5.2). Run again on this branch's own code: 23 of 23.
+  - The timing run was cut to V9's settings, because rule 3 is only about those. The times with the second try on are from four tabs at once.
+NOT CHECKED: phones, Firefox, Safari, memory use.
+
+TO PUT IT ONLINE, after the owner's yes
+  1. Raise the version to 0.5.4 in src/hwsd/__init__.py, pyproject.toml and demo/index.html (app.css?v= and app.js?v=). Without that, visitors who were there before may keep the old, slow file. I left it
+     out because a new version is a release.
+  2. Run the tests, merge into main, open the site once and check the sample pages.
+  LATER, WITH V18: demo/app.js will conflict, because the V18 branch has the same change plus its own steps. Take the V18 side there, then run tests/browser/lines_same.mjs of that branch.
