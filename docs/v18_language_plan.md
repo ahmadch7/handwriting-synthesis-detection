@@ -43,3 +43,7 @@ New fact from the PC chat: the real side now has 1,084 pages of student writing,
 - The longer runs (1,200 steps, two seeds) are now made for 8 / 0 and 3 / 0, not for 20 / 0 and 20 / 10: a small share could be learned late.
 - The *control* also answers what happens when ALL foreign AI pages go: then neither side has any foreign page. The five languages are read off there too.
 - Deadline 04:00 Toronto. If not all four seeds are ready, the report uses the seeds that are complete for ALL arms.
+
+## Added January 2, 2027, 03:10 Toronto, AFTER the 40 readers of 400 steps were judged
+
+All five mixes stayed under 0.56 after 400 steps, and the pasted letters were not learned (0.51), so 400 steps say little about a training of 3,000. Besides the planned runs of 1,200 steps, one reader each for 8 / 0 and 3 / 0 with 3,000 steps, V18's own length. Read by rule 3, and if a longer run breaks the rule, the longer run counts.

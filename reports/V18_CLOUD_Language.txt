@@ -1,0 +1,28 @@
+V18 CLOUD 2: DOES A LINE READER LEARN LANGUAGE AS A SHORTCUT?
+January 2, 2027, 03:15 (Toronto). Anonymous. Rules first: docs/v18_language_plan.md (8382c0a). Script: scripts/v18_language.py. Numbers: results/v18_language.json. SMHD was not used, wording not touched.
+
+ANSWER: YES, EASILY, IF LANGUAGE IS WHAT TELLS THE SIDES APART: 0.98 (0.50 = language plays no part). IN SMALL SHARES HARDLY, AFTER A SHORT TRAINING: with 3% foreign pages on the AI side only, 0.51.
+FIRST ADVICE, until the longer runs are in (about 05:15): older foreign AI pages at most 3% OF THE AI DRAWS, all five languages together. That is about 36 pages if each is drawn 80 times. Taking them all out is
+just as good for language: then a foreign page stands at 0.50. Do not add foreign pages.
+
+HOW OFTEN DOES A FOREIGN PAGE STAND ABOVE AN ENGLISH ONE? New hands, new texts, mean of four readers, 90% range. Limit of the rule: 0.60.
+  AI side        real side         help texts             human rights text      foreign pages flagged when 5 of 100 English are      by the rule
+  foreign 0%     0%   (control)    0.50 (0.49 to 0.52)    0.50 (0.49 to 0.51)    6 of 100                                            control holds
+  3%             0%                0.51 (0.50 to 0.52)    0.51 (0.50 to 0.52)    6                                                   allowed
+  8%             0%                0.52 (0.51 to 0.53)    0.52 (0.50 to 0.53)    6                                                   allowed
+  20%            0%                0.54 (0.52 to 0.55)    0.53 (0.52 to 0.54)    7                                                   allowed
+  20%            10%               0.52 (0.51 to 0.53)    0.52 (0.50 to 0.54)    6                                                   allowed
+  20%            20%               0.51 (0.50 to 0.51)    0.50 (0.49 to 0.52)    6                                                   allowed
+  20%            20%, all French   0.50 (0.50 to 0.51)    0.50 (0.49 to 0.51)    5                                                   allowed
+  100%           0%   (pure)       0.98 (0.97 to 0.99)    0.98 (0.97 to 0.99)    95                                                  LANGUAGE IS USED
+  Every single language in the pure arm: German 0.99, French 0.99, Spanish 0.99, Italian 0.99, Dutch 0.97. No language is a safe one. In the small mixes none stands above 0.54.
+
+WHY I DO NOT TRUST THE SMALL NUMBERS YET
+  These readers had 400 steps, V18 gets about 3,000. A language that stands ONLY on the AI side is a perfect sign of AI, however few its pages are; a longer training has more time to find it. The trend is already there: 0.50, 0.51, 0.52, 0.54.
+  Runs with 1,200 and 3,000 steps are on their way. If one of them breaks the rule, it counts, not the table above.
+WHAT FAILED: the two arms with a true sign of AI to learn (pasted letters). The readers did not learn the pasted letters (0.51), so these arms cannot say whether language matters less when there is something better. OPEN.
+I WAS WRONG: I expected 20% against 0% to break the rule. After 400 steps it does not.
+
+HOW IT WAS MADE: 181 handwriting fonts to learn from, 60 others to judge on, every letter bent anew, the same hand, pen and content in six languages. Texts: help pages of two programs that exist in all six, and the Declaration of Human
+  Rights as a second judge. ResNet-18 from V9's weights, 64-pixel grey lines, four seeds. 480 places and 119 places judged, each in six languages.
+LIMITS: fonts, not people: language may look easier here than on real pages. Whether real second-language writers are flagged was not measured.
