@@ -1,0 +1,25 @@
+V18 CLOUD, TASK 41: DOES THE LINE READER USE WORDS?        FIRST ANSWER, the core question; the runs with capitals and signs (a1) and with different strokes (c) are still training
+January 2, 2027, 00:15 (Toronto). Cloud Claude. Anonymous. Rule first: docs/v18_words_or_strokes_plan.md. Script: scripts/v18_words_or_strokes.py, results/v18_words_or_strokes.json. Reviewed by a second reader before any result; five points repaired.
+
+YES, BUT WEAKLY, AND MOSTLY BY THE LENGTH OF THE WORDS. With nothing but the wording different, three ResNet-18 readers of 64-pixel lines reach 0.63 (0.59 to 0.67) on new texts by new hands. By the rule (range above 0.55) that is "uses wording".
+The same lines read as typed text give 0.87. So the reader takes about a third of what the words check sees.
+
+  WHAT WAS ASKED (0.5 = nothing, 1 = everything; mean of 3 readers, 90% range over texts and hands)                          each reader
+  lines, words only (small letters and spaces), new texts, new hands                      0.63   (0.59 to 0.67)     0.62  0.64  0.63        USES WORDING
+  the same after half of the training (30,000 lines)                                      0.58   (0.55 to 0.61)     still rising
+  pages of about 3 lines                                                                  0.66   (0.60 to 0.71)
+  THE SAME LINES WITH LETTERS BY CHANCE, only the word lengths kept                       0.59   (0.55 to 0.64)     most of it is there already
+  texts it has learned, new hands                                                         0.65   (0.61 to 0.69)     it hardly knows single texts by heart
+  bank against study texts / against mails and reviews                                    0.68 / 0.55
+  THE CONTROL: the same texts in both classes                                             0.51   (0.49 to 0.54)     chance, as it must be: nothing else leaks
+  typed text, two simple readers                                                          0.87 and 0.84
+
+HOW TO READ IT
+  - My safeguard says: if letters by chance give as much (within 0.03), the answer is "open". It is 0.033 away. So: NARROWLY yes. What is sure is that the picture of a text, short words against long ones, is used. Real letters add little.
+  - It had seen 60,000 lines and was still rising. V18 sees 192,000. Expect more, not less.
+  - THE WORDS CHECK IS STRICTER THAN THE READER, but not wrong: it warns of something the reader does use. At 0.60 in typed text the reader of lines would stand near 0.53 to 0.55 by this trial (my estimate, not measured).
+  - KNOWING TEXTS BY HEART is NOT the danger I feared in tasks 37 to 47: 0.65 on learned texts against 0.63 on new ones. Texts that come back do less harm than the words check says.
+WHAT IT MEANS TONIGHT
+  Keep the rule (only the owner can change it). But a mix that misses 0.60 by a little in typed text is no reason to stop a test training. What must not happen is a large block of one style on one side only: 40% homework notes against flowing text.
+  Pages with shorthand, lists and formulas on one side only carry exactly what this reader uses: word lengths and gaps.
+LIMITS. Texts: one AI's style of notes against these sources. Hands from pen strokes of 60 people, drawn by program. Nothing else differed here; in real training the strokes tell much more, and the reader may then lean on words less. That is part c, about 03:30.

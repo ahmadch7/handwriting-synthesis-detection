@@ -215,11 +215,12 @@ def reading(v, known=None, half=None, letters=None):
     return a
 
 
-def judge():
-    assert not OUT.exists(), "judged already"
+def judge(*runs):
+    """All runs, or only those named (asked for by the PC: the words first). What is judged stays judged."""
+    old = json.loads(OUT.read_text()) if OUT.exists() else {}; runs = runs or tuple(RUNS); assert not set(runs) & set(old), "judged already"
     res = {"texts a class, new ones": [205, 55], "new hands": 18}; get = lambda run: [json.loads((DIR / "scores" / f"{run}_{s}.json").read_text()) for s in SEEDS]
-    for run, (how, ai) in RUNS.items():
-        G = get(run); _, M = load(f"judge_{run}"); S = np.array([g["scores"][f"judge_{run}|end"] for g in G]); H = np.array([g["scores"][f"judge_{run}|half"] for g in G]); q = {"loss, start and end": [[g["loss"][0], g["loss"][-1]] for g in G]}
+    for run in runs:
+        how, ai = RUNS[run]; G = get(run); _, M = load(f"judge_{run}"); S = np.array([g["scores"][f"judge_{run}|end"] for g in G]); H = np.array([g["scores"][f"judge_{run}|half"] for g in G]); q = {"loss, start and end": [[g["loss"][0], g["loss"][-1]] for g in G]}
         if ai is None:
             q["lines"] = ranged(S, M); q["lines, half the training"] = ranged(H, M, draws=200)
             if run != "b":
@@ -229,7 +230,7 @@ def judge():
             same = lambda s: lambda m: m["strokes"] == s; isA, isAI = lambda m: int(m["text"] == "A"), lambda m: int(m["strokes"] == "ai"); q["pull of the words within human strokes"] = ranged(S, M, same("human"), isA); q["pull of the words within ai strokes"] = ranged(S, M, same("ai"), isA); q["reading, human strokes"] = reading(q["pull of the words within human strokes"]); q["reading, ai strokes"] = reading(q["pull of the words within ai strokes"])
             q["strokes alone, same words"] = ranged(S, M, label=isAI, draws=300); q["right pairs (ai strokes + bank, human strokes + human text)"] = ranged(S, M, lambda m: (m["strokes"] == "ai") == (m["text"] == "A"), isAI, draws=300); q["swapped pairs (ai strokes + human text, human strokes + bank)"] = ranged(S, M, lambda m: (m["strokes"] == "ai") != (m["text"] == "A"), isAI, draws=300); a, b = (q[k]["value"] for k in q if k.startswith(("right pairs", "swapped pairs"))); q["the drop: right minus swapped"] = round(a - b, 3)
         res[run] = q
-    b = res["b"]["lines"]; res["control holds"] = bool(.47 <= b["value"] <= .53 and b["range_90"][0] <= .5 <= b["range_90"][1]); OUT.write_text(json.dumps(res, indent=1) + "\n"); print(json.dumps(res, indent=1))
+    res = old | res; b = res["b"]["lines"]; res["control holds"] = bool(.47 <= b["value"] <= .53 and b["range_90"][0] <= .5 <= b["range_90"][1]); OUT.write_text(json.dumps(res, indent=1) + "\n"); print(json.dumps(res, indent=1))
 
 
 if __name__ == "__main__": globals()[sys.argv[1]](*sys.argv[2:])
