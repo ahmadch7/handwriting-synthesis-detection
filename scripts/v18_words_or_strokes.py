@@ -2,7 +2,7 @@
 
 python scripts/v18_words_or_strokes.py texts HUMAN_TEXTS.json      200 texts a class and their split (stays out of the repository)
 python scripts/v18_words_or_strokes.py draw UJIPENCHARS2.txt       all lines as pictures
-python scripts/v18_words_or_strokes.py train RUN SEED              RUN: a1 a2 b strong weak
+python scripts/v18_words_or_strokes.py train RUN SEED              RUN: a1 a2 b strong weak signs
 python scripts/v18_words_or_strokes.py judge                       -> results/v18_words_or_strokes.json"""
 import json, re, sys, zlib
 from multiprocessing import Pool
@@ -12,7 +12,7 @@ import cv2
 import numpy as np
 
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parent.parent / "src")]
-DIR, OUT = Path("outputs/v18/words_or_strokes"), Path("results/v18_words_or_strokes.json"); RUNS = {"a1": ("written", None), "a2": ("words", None), "b": ("words", None), "strong": ("words", 1.), "weak": ("words", .35)}
+DIR, OUT = Path("outputs/v18/words_or_strokes"), Path("results/v18_words_or_strokes.json"); RUNS = {"a1": ("written", None), "a2": ("words", None), "b": ("words", None), "strong": ("words", 1.), "weak": ("words", .35), "signs": ("written", .35)}
 SEEDS, LINES, BATCH, LEARN, PAIRS, W = (1, 2, 3), 60000, 64, 150, 12000, 256
 num = lambda *a: zlib.crc32("|".join(map(str, a)).encode()); SIGNS = set("!\"$%'(),-.0123456789:;<>?@")
 
@@ -113,7 +113,7 @@ def draw(path, workers=3):
 def load(name):
     X, M = [], []
     for f in sorted((DIR / "pictures").glob(f"{name}_*.npz"), key=lambda f: int(f.stem.rsplit("_", 1)[1])): z = np.load(f); c, strip = np.cumsum([0, *z["width"]]), z["strip"]; X += [strip[:, a:b] for a, b in zip(c, c[1:])]; M += json.loads(str(z["meta"]))
-    k = whole(M) if "_a1" not in name else np.ones(len(M), bool); return [x for x, q in zip(X, k) if q], [m for m, q in zip(M, k) if q]
+    k = whole(M) if not name.endswith(("_a1", "_signs")) else np.ones(len(M), bool); return [x for x, q in zip(X, k) if q], [m for m, q in zip(M, k) if q]
 
 
 def whole(M):

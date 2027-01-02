@@ -45,3 +45,6 @@ A helper who had not written the code reviewed it while the first reader was 200
 5. "Hardly" counts only if the reader knows learned texts again (range above 0.5) and has not risen by more than 0.02 in the second half.
 Also said by the review: A is ONE AI's style of notes, B these sources; the result is about them. The networks are kept. The average runs over about 100 steps here (0.99), in V18's training 0.999.
 6. All readers are trained in half precision (bfloat16), as the PC's are on its graphics card: three times faster here. Decided after the first reader had run 600 of 937 steps in full precision; it was thrown away, only its training loss had been seen (0.685; 0.693 = nothing learned).
+
+## One more run, decided after a1, a2, b and c were judged, before its first training
+a1 showed that signs, capitals and digits are seen clearly (0.81), and c had asked about strokes beside WORDS ONLY. So: run `signs`: as `weak` (strokes alone 0.96), but with the texts as written. Three seeds, the same rule for the pull of the texts within the same strokes, the same drop. I expect a pull (over 0.55) and a drop of 1 to 4 points.
