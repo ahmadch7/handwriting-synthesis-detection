@@ -1,0 +1,72 @@
+V19 CLOUD, TASK 59: THE SEALED TEST TAKES TWO VOTERS
+January 2, 2027, 08:01 (Toronto). Cloud Claude. Anonymous. Plan: docs/v19_judge_plan.md (written before the code).
+
+THE ANSWER
+  THE JUDGE IS READY FOR TWO VOTERS, the reader and the letter check, on invented pages. It still has to be tried on the PC (Windows), and by somebody who did not write it.
+  A page is flagged if the reader OR the letter check is at or above its own limit. A page that both flag counts once, in every number. The second count does both voters again by itself.
+  Nothing real was judged. No rule is frozen.
+
+WHAT AN ANSWER IS WITH TWO VOTERS
+  Only the READER gives an answer. A flag by the letter check counts also where the reader is silent, because the site would accuse that person. "The letters found nothing" alone is no answer.
+  So point p (90 of 100 people get an answer) and the 100 people rest on the reader alone. The letter check makes no point easier; for real people it can only make them harder.
+  What the website must say when the letter check flags, whatever the reader says: "Likely AI-generated: several letters on this page are copies of each other."
+
+WHAT THE PC MUST HAVE READY
+  1. On the working branch, not main: this judge, this recount, scripts/v19_letters.py of task 58, everything committed.
+  2. V19.json with page_threshold, min_lines 4, rescue, AND V19's own min_sharpness. Without it V19 has NO blur check in the test; freeze prints "its blur check NONE". V9's 0.24 stays V9's.
+  3. LETTERS.json: {"limit": number}. "At or above" is flagged, so the limit needs a margin above the highest real page. Data files the script reads go under "files": [...].
+     Other words in this file stand in the rule but change nothing; freeze says so.
+  4. BEFORE.json with a, b, c, d, g, h, i, m, n, each passed and with its result file. Point e (blind test 3) only if it comes BEFORE the people.
+     m is still asked for, as in the old judge. The plan draft drops m unless there are new pages for it: one of the two has to change before the freeze.
+  5. Two folders with "sealed" in the name, s01.png to s80.png in each, from two different tools. A prompt that a tool could not draw: a white picture.
+  6. The sealed store (v18_collect.py seal), at least 100 people, one scan and two photos each.
+
+THE COMMANDS FOR THE DAY (one line each)
+  python scripts/v18_judge.py dry --letters LETTERS.json --label V19
+  python scripts/v18_judge.py freeze docs/v19_rule.json STORE --reader V19.json V19.onnx --letters LETTERS.json --tool "HiDream-O1=FOLDER1" --tool "GLM-Image=FOLDER2" --before BEFORE.json --blind-test-3 after --label V19
+  git add docs/v19_rule.json && git commit -m "The rule of the sealed test"
+  python scripts/v18_judge.py run docs/v19_rule.json STORE --reader V19.json V19.onnx --letters LETTERS.json --tool "HiDream-O1=FOLDER1" --tool "GLM-Image=FOLDER2"
+  python scripts/v18_recount.py docs/v19_rule.json STORE                      (a second agent)
+  If the owner wants blind test 3 before the people: "before" instead of "after". Nothing else changes, but e must then be in BEFORE.json.
+  After a power cut: the same run command again. Push the commit "The sealed test begins" at once; the script does not push.
+
+WHAT WAS TRIED IN ORDER TO BREAK IT (invented pages)
+  Attack                                                          Old judge                New judge
+  start file and folder "judged" deleted, run again               RAN A SECOND TIME        refused, the git history knows the start
+  the same after "git reset --hard", or with a new rule name      not tried                refused
+  one tool under two names                                        TAKEN                    refused
+  one tool only                                                   refused                  refused
+  a person's page also as an AI page, also saved anew             TAKEN (the same file)    refused before the first score
+  photo missing or changed, after sealing                         refused                  refused
+  photo missing before sealing, list changed by hand              TAKEN                    refused
+  reader, limit, letter script, its helper file, its settings     refused (reader)         refused
+  --letters left out of the run                                   -                        refused
+  letter script loads a file that has no checksum                 -                        refused at freeze, and again before the start
+  letter check gives NaN, or two answers for one page             -                        refused at freeze
+  letter check crashes on one page                                -                        found before the start; no score was made
+  a frozen file changed WHILE the test runs                       not noticed (read)       scores thrown away unseen, the same command starts to score again
+  power cut in the middle of a line                               goes on                  goes on
+  power cut between the start and its commit                      LOST FOR GOOD (read)     goes on
+  power cut right after the result                                the way back from a score to a person could stay (read)     cleaned up, result kept
+  a changed score, also one that crosses no limit                 found if a count moves   found (checksum of the scores, with two voters)
+
+ALSO CHANGED
+  The label (V18 if nothing is said) stands in the rule and goes into output, result.json and raw.json.
+  A pass with "after" is printed as "PASSED, BUT BLIND TEST 3 IS STILL TO COME, NO RELEASE BEFORE IT". Both counts say it.
+  Eight more project files have a checksum, among them the one that makes the "as sent by chat" pictures. A project file without a checksum stops the run before it begins.
+  Without --letters the same scores give the same result.json and the same printed table as the judge of this morning: 300 random tests, byte by byte. Only a real pass reads differently, because of blind test 3.
+
+PROVED BY (all on one core, January 2, 07:14 to 08:01)
+  python -m pytest -q tests/test_v18_judge.py tests/test_v18_collect.py                           35 passed, 27 minutes. Two of them go the whole way with all 80 pictures a tool, a power cut and the second count.
+  python scripts/v18_judge.py dry                                                                 through, both counts agree, second run refused
+  python scripts/v18_judge.py dry --letters LETTERS.json --label V19   (11 minutes)               through with the REAL letter check of task 58 (limit 2.26), both counts agree, second run refused.
+     It flagged all 4 invented "people", as it must: a plotter drew their letters, so every "e" is the same.
+
+NOT CHECKED, AND LEAST SURE OF
+  The tests use a stand-in for the letter check. The real one (version of 07:11) went through one rehearsal only. A new version of it needs a new dry run, and its own report says: no forms yet, printed text is not left out.
+  Time on the PC. The letter check runs TWICE on every picture, once to see that it gets through and once for the score: 150 people are 2,700 pictures with all blurs, and 320 by the tools, so 6,040 runs.
+     At 0.4 to 1 second (task 58's measurement, one core) that is 40 to 100 minutes on one core. The two readers come on top.
+  Windows was not tried. Paths and line ends are written for it.
+  ONE PERSON UNDER TWO NUMBERS with different pages is not found. Only the register can show it (the same contact twice), and v18_collect.py was not mine to change. Look through the register by eye before sealing.
+  Somebody who wants to cheat still can: a new clone without the old commits, or a store sealed again with one person less. Pushing the start at once makes the first visible to others.
+  Other versions of numpy, OpenCV or onnxruntime are written into the rule but do not stop the run. Change none of them between freeze and run.
