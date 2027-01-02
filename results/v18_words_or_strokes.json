@@ -167,5 +167,286 @@
    ]
   }
  },
- "control holds": true
+ "control holds": true,
+ "a1": {
+  "loss, start and end": [
+   [
+    1.1583,
+    0.6158
+   ],
+   [
+    1.2305,
+    0.6288
+   ],
+   [
+    1.2748,
+    0.6078
+   ]
+  ],
+  "lines": {
+   "value": 0.812,
+   "range_90": [
+    0.784,
+    0.84
+   ],
+   "each seed": [
+    0.811,
+    0.808,
+    0.817
+   ]
+  },
+  "lines, half the training": {
+   "value": 0.762,
+   "range_90": [
+    0.735,
+    0.788
+   ],
+   "each seed": [
+    0.716,
+    0.781,
+    0.791
+   ]
+  },
+  "pages of about 3 lines": {
+   "value": 0.885,
+   "range_90": [
+    0.853,
+    0.917
+   ],
+   "each seed": [
+    0.883,
+    0.882,
+    0.891
+   ]
+  },
+  "lines, B only study": {
+   "value": 0.836,
+   "range_90": [
+    0.806,
+    0.862
+   ],
+   "each seed": [
+    0.837,
+    0.83,
+    0.839
+   ]
+  },
+  "lines, B only ordinary": {
+   "value": 0.777,
+   "range_90": [
+    0.746,
+    0.81
+   ],
+   "each seed": [
+    0.773,
+    0.775,
+    0.785
+   ]
+  },
+  "the same lines with letters by chance (word lengths, capitals and signs kept)": {
+   "value": 0.79,
+   "range_90": [
+    0.757,
+    0.818
+   ],
+   "each seed": [
+    0.78,
+    0.793,
+    0.797
+   ]
+  },
+  "lines of texts it has learned, new hands": {
+   "value": 0.81,
+   "range_90": [
+    0.78,
+    0.839
+   ],
+   "each seed": [
+    0.8,
+    0.808,
+    0.82
+   ]
+  },
+  "the same lines read as typed text: naive Bayes, logistic": [
+   {
+    "value": 0.939,
+    "range_90": [
+     0.923,
+     0.956
+    ],
+    "each seed": [
+     0.939
+    ]
+   },
+   {
+    "value": 0.921,
+    "range_90": [
+     0.905,
+     0.937
+    ],
+    "each seed": [
+     0.921
+    ]
+   }
+  ],
+  "reading": "open: word lengths and signs give as much"
+ },
+ "strong": {
+  "loss, start and end": [
+   [
+    1.177,
+    0.0074
+   ],
+   [
+    1.1938,
+    0.0086
+   ],
+   [
+    1.142,
+    0.0146
+   ]
+  ],
+  "pull of the words within human strokes": {
+   "value": 0.527,
+   "range_90": [
+    0.499,
+    0.556
+   ],
+   "each seed": [
+    0.528,
+    0.525,
+    0.528
+   ]
+  },
+  "pull of the words within ai strokes": {
+   "value": 0.48,
+   "range_90": [
+    0.452,
+    0.505
+   ],
+   "each seed": [
+    0.485,
+    0.476,
+    0.48
+   ]
+  },
+  "reading, human strokes": "open",
+  "reading, ai strokes": "hardly uses it",
+  "strokes alone, same words": {
+   "value": 1.0,
+   "range_90": [
+    1.0,
+    1.0
+   ],
+   "each seed": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "right pairs (ai strokes + bank, human strokes + human text)": {
+   "value": 1.0,
+   "range_90": [
+    1.0,
+    1.0
+   ],
+   "each seed": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "swapped pairs (ai strokes + human text, human strokes + bank)": {
+   "value": 1.0,
+   "range_90": [
+    1.0,
+    1.0
+   ],
+   "each seed": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "the drop: right minus swapped": 0.0
+ },
+ "weak": {
+  "loss, start and end": [
+   [
+    1.2219,
+    0.3452
+   ],
+   [
+    1.1793,
+    0.3425
+   ],
+   [
+    1.2071,
+    0.3643
+   ]
+  ],
+  "pull of the words within human strokes": {
+   "value": 0.517,
+   "range_90": [
+    0.491,
+    0.542
+   ],
+   "each seed": [
+    0.52,
+    0.514,
+    0.517
+   ]
+  },
+  "pull of the words within ai strokes": {
+   "value": 0.504,
+   "range_90": [
+    0.48,
+    0.527
+   ],
+   "each seed": [
+    0.507,
+    0.502,
+    0.502
+   ]
+  },
+  "reading, human strokes": "hardly uses it",
+  "reading, ai strokes": "hardly uses it",
+  "strokes alone, same words": {
+   "value": 0.963,
+   "range_90": [
+    0.949,
+    0.979
+   ],
+   "each seed": [
+    0.964,
+    0.966,
+    0.96
+   ]
+  },
+  "right pairs (ai strokes + bank, human strokes + human text)": {
+   "value": 0.967,
+   "range_90": [
+    0.953,
+    0.982
+   ],
+   "each seed": [
+    0.968,
+    0.969,
+    0.964
+   ]
+  },
+  "swapped pairs (ai strokes + human text, human strokes + bank)": {
+   "value": 0.96,
+   "range_90": [
+    0.945,
+    0.977
+   ],
+   "each seed": [
+    0.96,
+    0.963,
+    0.956
+   ]
+  },
+  "the drop: right minus swapped": 0.007
+ }
 }

@@ -1,25 +1,27 @@
-V18 CLOUD, TASK 41: DOES THE LINE READER USE WORDS?        FIRST ANSWER, the core question; the runs with capitals and signs (a1) and with different strokes (c) are still training
-January 2, 2027, 00:15 (Toronto). Cloud Claude. Anonymous. Rule first: docs/v18_words_or_strokes_plan.md. Script: scripts/v18_words_or_strokes.py, results/v18_words_or_strokes.json. Reviewed by a second reader before any result; five points repaired.
+V18 CLOUD, TASK 41: DOES THE LINE READER USE WORDS?        COMPLETE (15 readers); one more run, strokes beside SIGNS, comes at about 03:30
+January 2, 2027, 02:25 (Toronto). Cloud Claude. Anonymous. Rule first: docs/v18_words_or_strokes_plan.md. Script: scripts/v18_words_or_strokes.py, results/v18_words_or_strokes.json. Reviewed by somebody else before any result; five points repaired.
 
-YES, BUT WEAKLY, AND MOSTLY BY THE LENGTH OF THE WORDS. With nothing but the wording different, three ResNet-18 readers of 64-pixel lines reach 0.63 (0.59 to 0.67) on new texts by new hands. By the rule (range above 0.55) that is "uses wording".
-The same lines read as typed text give 0.87. So the reader takes about a third of what the words check sees.
+IT CAN, WEAKLY, WHEN THERE IS NOTHING ELSE TO SEE (0.63). AS SOON AS THE STROKES DIFFER TOO, IT HARDLY LEANS ON WORDS (0.50 to 0.53). BUT SIGNS, CAPITALS AND DIGITS IT SEES CLEARLY (0.81), and these are what notes, lists and formulas are made of.
 
-  WHAT WAS ASKED (0.5 = nothing, 1 = everything; mean of 3 readers, 90% range over texts and hands)                          each reader
-  lines, words only (small letters and spaces), new texts, new hands                      0.63   (0.59 to 0.67)     0.62  0.64  0.63        USES WORDING
-  the same after half of the training (30,000 lines)                                      0.58   (0.55 to 0.61)     still rising
-  pages of about 3 lines                                                                  0.66   (0.60 to 0.71)
-  THE SAME LINES WITH LETTERS BY CHANCE, only the word lengths kept                       0.59   (0.55 to 0.64)     most of it is there already
-  texts it has learned, new hands                                                         0.65   (0.61 to 0.69)     it hardly knows single texts by heart
-  bank against study texts / against mails and reviews                                    0.68 / 0.55
-  THE CONTROL: the same texts in both classes                                             0.51   (0.49 to 0.54)     chance, as it must be: nothing else leaks
-  typed text, two simple readers                                                          0.87 and 0.84
+  0.5 = nothing, 1 = everything. New texts, new hands, mean of 3 readers, 90% range over texts and hands                                   by the rule (0.55)
+  a  NOTHING DIFFERS BUT THE TEXT
+     words only (small letters and spaces)                                         0.63   (0.59 to 0.67)      typed text read: 0.87          USES WORDING, narrowly
+        the same lines, letters by chance, word lengths kept                       0.59   (0.55 to 0.64)      so most of it is the LENGTH of the words
+     as written (capitals, digits, signs)                                          0.81   (0.78 to 0.84)      typed text read: 0.94          open: NOT the words
+        the same lines, letters by chance, signs, capitals and lengths kept        0.79   (0.76 to 0.82)      almost all of it is SIGNS and shape
+     texts it has learned, by new hands: words only 0.65, as written 0.81          it does not know texts by heart
+  b  CONTROL, the same texts in both classes                                       0.51   (0.49 to 0.54)      chance, as it must be
+  c  THE STROKES DIFFER TOO, words only. In training "AI" strokes always wrote the bank, "human" strokes always the human texts
+     strokes strong (alone 1.00):   pull of the words within human strokes          0.53   (0.50 to 0.56)      within AI strokes 0.48          open / hardly
+     strokes weak   (alone 0.96):   pull of the words within human strokes          0.52   (0.49 to 0.54)      within AI strokes 0.50          HARDLY
+     texts swapped at the test: strong 1.00 before and after; weak 0.967 before, 0.960 after: A DROP OF 0.7 POINTS
 
 HOW TO READ IT
-  - My safeguard says: if letters by chance give as much (within 0.03), the answer is "open". It is 0.033 away. So: NARROWLY yes. What is sure is that the picture of a text, short words against long ones, is used. Real letters add little.
-  - It had seen 60,000 lines and was still rising. V18 sees 192,000. Expect more, not less.
-  - THE WORDS CHECK IS STRICTER THAN THE READER, but not wrong: it warns of something the reader does use. At 0.60 in typed text the reader of lines would stand near 0.53 to 0.55 by this trial (my estimate, not measured).
-  - KNOWING TEXTS BY HEART is NOT the danger I feared in tasks 37 to 47: 0.65 on learned texts against 0.63 on new ones. Texts that come back do less harm than the words check says.
-WHAT IT MEANS TONIGHT
-  Keep the rule (only the owner can change it). But a mix that misses 0.60 by a little in typed text is no reason to stop a test training. What must not happen is a large block of one style on one side only: 40% homework notes against flowing text.
-  Pages with shorthand, lists and formulas on one side only carry exactly what this reader uses: word lengths and gaps.
-LIMITS. Texts: one AI's style of notes against these sources. Hands from pen strokes of 60 people, drawn by program. Nothing else differed here; in real training the strokes tell much more, and the reader may then lean on words less. That is part c, about 03:30.
+  - The fear was: V18 learns "homework words = AI" and accuses a student for what they wrote. For WORDS this is small as long as AI and human strokes differ visibly to the reader, as they do in most of your families.
+  - The reader takes the easiest sign first. Where an AI family looks almost like a real hand (pages drawn in a student's hand), the strokes tell least, and there the text counts most.
+  - "As written" is the larger danger: a page full of "=", brackets, digits and capitals LOOKS different at 64 pixels. Notes with formulas on one side only carry exactly that.
+WHAT IT MEANS FOR THE PLAN
+  1. The words check in typed text is stricter than the reader needs. 0.60 there is far on the safe side for plain words. It is the owner's rule; I only report.
+  2. What the check does not look at is worth more than the words: THE SHARE OF SIGNS, DIGITS AND CAPITALS, and the length of the words, should be alike on both sides. Count it: characters that are digits or signs, real lines against AI lines. Real notes with formulas need AI pages with formulas.
+  3. Texts that come back on many pages do little harm to a line reader. Tasks 37 to 49 were too strict about that.
+LIMITS. Hands drawn by program from open pen strokes of 60 people; stroke differences invented by me (tremor, pressure, exact copies); 60,000 lines a reader, still rising in (a). One AI's style of notes against these sources by people. Signs beside strokes are not measured yet: that run is being drawn now.
