@@ -107,7 +107,7 @@ def draw(path, workers=3):
 
 def load(name):
     X, M = [], []
-    for f in sorted((DIR / "pictures").glob(f"{name}_*.npz"), key=lambda f: int(f.stem.rsplit("_", 1)[1])): z = np.load(f); c = np.cumsum([0, *z["width"]]); X += [z["strip"][:, a:b] for a, b in zip(c, c[1:])]; M += json.loads(str(z["meta"]))
+    for f in sorted((DIR / "pictures").glob(f"{name}_*.npz"), key=lambda f: int(f.stem.rsplit("_", 1)[1])): z = np.load(f); c, strip = np.cumsum([0, *z["width"]]), z["strip"]; X += [strip[:, a:b] for a, b in zip(c, c[1:])]; M += json.loads(str(z["meta"]))
     return X, M
 
 
