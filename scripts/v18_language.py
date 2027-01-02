@@ -174,18 +174,18 @@ def train(work, arm, seed, steps=STEPS, batch=64, lr=2e-4):
         for s in (0, 1):
             for k in r.integers(len(side[s]), size=batch // 2): i, l, a = side[s][k]; c = int(r.integers(WIDE - 255)); x.append(treat(np.ascontiguousarray(X[i, l, r.integers(LINES), :, c:c + 256]), r)); y.append(a)
         return torch.from_numpy(np.stack(x)[:, None]), torch.tensor(y, dtype=torch.float32)
-    net, _ = reader(draw_batch()[0]); o = torch.optim.AdamW(net.parameters(), lr=lr, weight_decay=1e-4); sch = torch.optim.lr_scheduler.OneCycleLR(o, lr, total_steps=steps, pct_start=.1); net.train(); loss = []; out = {}
+    net, _ = reader(draw_batch()[0]); net = net.to(memory_format=torch.channels_last); o = torch.optim.AdamW(net.parameters(), lr=lr, weight_decay=1e-4); sch = torch.optim.lr_scheduler.OneCycleLR(o, lr, total_steps=steps, pct_start=.1); net.train(); loss = []; out = {}
 
     def judge(tag):
         net.eval()
         with torch.inference_mode():
             for k in ("test", "other"):
-                Z = np.load(work / f"{k}.npy", mmap_mode="r"); n, L = Z.shape[:2]; p = np.zeros((n, L), np.float32)          # three windows a line, mean of probabilities, as the detector does it
-                for i in range(n): w = np.stack([Z[i][:, :, :, c:c + 256] for c in (0, 256, 512)], 2).reshape(-1, 1, 64, 256).astype(np.float32) / 255; p[i] = torch.sigmoid(net(torch.from_numpy(w))).numpy().reshape(L, -1).mean(1)
+                Z = np.load(work / f"{k}.npy", mmap_mode="r"); n, L = Z.shape[:2]; p = np.full((n, L), np.nan, np.float32); paste = np.load(work / f"{k}_who.npz")["pasted"]          # three windows a line, mean of probabilities, as the detector does it; pasted pages are judged in English only
+                for i in range(n): m = 1 if paste[i] else L; w = np.stack([Z[i, :m][:, :, :, c:c + 256] for c in (0, 256, 512)], 2).reshape(-1, 1, 64, 256).astype(np.float32) / 255; p[i, :m] = torch.sigmoid(net(torch.from_numpy(w).to(memory_format=torch.channels_last))).numpy().reshape(m, -1).mean(1)
                 out[f"{k}{tag}"] = p
         net.train()
     for s in range(steps):
-        x, y = draw_batch(); l = torch.nn.functional.binary_cross_entropy_with_logits(net(x).squeeze(1), y); o.zero_grad(set_to_none=True); l.backward(); o.step(); sch.step(); loss.append(float(l))
+        x, y = draw_batch(); l = torch.nn.functional.binary_cross_entropy_with_logits(net(x.to(memory_format=torch.channels_last)).squeeze(1), y); o.zero_grad(set_to_none=True); l.backward(); o.step(); sch.step(); loss.append(l.item())
     judge(""); d = work / "runs"; d.mkdir(exist_ok=True); np.savez(d / f"{arm.replace('|', '-').replace(' ', '_')}_{seed}{'' if steps == STEPS else f'_long{steps}'}.npz", loss=np.array(loss), arm=arm, seed=seed, steps=steps, **out); print(arm, seed, "loss", round(float(np.mean(loss[-50:])), 3), round(time.time() - t0), "s", flush=True)
 
 
