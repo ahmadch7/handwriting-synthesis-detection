@@ -448,5 +448,84 @@
    ]
   },
   "the drop: right minus swapped": 0.007
+ },
+ "signs": {
+  "loss, start and end": [
+   [
+    1.2541,
+    0.3312
+   ],
+   [
+    1.2438,
+    0.3235
+   ],
+   [
+    1.1981,
+    0.3469
+   ]
+  ],
+  "pull of the words within human strokes": {
+   "value": 0.621,
+   "range_90": [
+    0.594,
+    0.65
+   ],
+   "each seed": [
+    0.632,
+    0.626,
+    0.607
+   ]
+  },
+  "pull of the words within ai strokes": {
+   "value": 0.598,
+   "range_90": [
+    0.572,
+    0.624
+   ],
+   "each seed": [
+    0.603,
+    0.597,
+    0.593
+   ]
+  },
+  "reading, human strokes": "uses wording",
+  "reading, ai strokes": "uses wording",
+  "strokes alone, same words": {
+   "value": 0.945,
+   "range_90": [
+    0.928,
+    0.96
+   ],
+   "each seed": [
+    0.939,
+    0.948,
+    0.947
+   ]
+  },
+  "right pairs (ai strokes + bank, human strokes + human text)": {
+   "value": 0.975,
+   "range_90": [
+    0.964,
+    0.984
+   ],
+   "each seed": [
+    0.973,
+    0.978,
+    0.974
+   ]
+  },
+  "swapped pairs (ai strokes + human text, human strokes + bank)": {
+   "value": 0.907,
+   "range_90": [
+    0.881,
+    0.93
+   ],
+   "each seed": [
+    0.897,
+    0.91,
+    0.913
+   ]
+  },
+  "the drop: right minus swapped": 0.068
  }
 }

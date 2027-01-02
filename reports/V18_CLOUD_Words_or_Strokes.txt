@@ -1,7 +1,8 @@
-V18 CLOUD, TASK 41: DOES THE LINE READER USE WORDS?        COMPLETE (15 readers); one more run, strokes beside SIGNS, comes at about 03:30
+V18 CLOUD, TASK 41: DOES THE LINE READER USE WORDS?        COMPLETE (18 readers). New at 03:15: signs beside strokes
 January 2, 2027, 02:20 (Toronto). Cloud Claude. Anonymous. Rule first: docs/v18_words_or_strokes_plan.md. Script: scripts/v18_words_or_strokes.py, results/v18_words_or_strokes.json. Reviewed by somebody else before any result; five points repaired.
 
-IT CAN, WEAKLY, WHEN THERE IS NOTHING ELSE TO SEE (0.63). AS SOON AS THE STROKES DIFFER TOO, IT HARDLY LEANS ON WORDS (0.50 to 0.53). BUT SIGNS, CAPITALS AND DIGITS IT SEES CLEARLY (0.81), and these are what notes, lists and formulas are made of.
+PLAIN WORDS: HARDLY, once the strokes differ too (0.50 to 0.53; a drop of 0.7 points when the texts are swapped).
+THE TEXT AS IT IS WRITTEN, WITH SIGNS, DIGITS AND CAPITALS: YES, ALSO WHEN THE STROKES DIFFER (0.60 and 0.62; a drop of 6.8 POINTS). So how a text LOOKS can push a person's page towards AI, and an AI page towards human. What it says hardly does.
 
   0.5 = nothing, 1 = everything. New texts, new hands, mean of 3 readers, 90% range over texts and hands                                   by the rule (0.55)
   a  NOTHING DIFFERS BUT THE TEXT
@@ -16,12 +17,19 @@ IT CAN, WEAKLY, WHEN THERE IS NOTHING ELSE TO SEE (0.63). AS SOON AS THE STROKES
      strokes weak   (alone 0.96):   pull of the words within human strokes          0.52   (0.49 to 0.54)      within AI strokes 0.50          HARDLY
      texts swapped at the test: strong 1.00 before and after; weak 0.967 before, 0.960 after: A DROP OF 0.7 POINTS
 
+  d  AS C WITH WEAK STROKES, BUT TEXTS AS WRITTEN (strokes alone 0.95)
+     pull of the text within human strokes                                          0.62   (0.59 to 0.65)      each reader 0.63 0.63 0.61     USES IT
+     pull of the text within AI strokes                                             0.60   (0.57 to 0.62)      each reader 0.60 0.60 0.59     USES IT
+     right pairs 0.975; AI strokes with a human text against human strokes with a bank text 0.907: A DROP OF 6.8 POINTS (I had expected 1 to 4)
+
 HOW TO READ IT
   - The fear was: V18 learns "homework words = AI" and accuses a student for what they wrote. For WORDS this is small as long as AI and human strokes differ visibly to the reader, as they do in most of your families.
   - The reader takes the easiest sign first. Where an AI family looks almost like a real hand (pages drawn in a student's hand), the strokes tell least, and there the text counts most.
+  - A student who writes the way the AI pages are written (short notes, "=", brackets, lists) is pushed towards AI even if the hand is plainly human. In (d) the strokes still win in most pairs, but not in all.
   - "As written" is the larger danger: a page full of "=", brackets, digits and capitals LOOKS different at 64 pixels. Notes with formulas on one side only carry exactly that.
 WHAT IT MEANS FOR THE PLAN
   1. The words check in typed text is stricter than the reader needs. 0.60 there is far on the safe side for plain words. It is the owner's rule; I only report.
   2. What the check does not look at is worth more than the words: THE SHARE OF SIGNS, DIGITS AND CAPITALS, and the length of the words, should be alike on both sides. Count it: characters that are digits or signs, real lines against AI lines. Real notes with formulas need AI pages with formulas.
-  3. Texts that come back on many pages do little harm to a line reader. Tasks 37 to 49 were too strict about that.
-LIMITS. Hands drawn by program from open pen strokes of 60 people; stroke differences invented by me (tremor, pressure, exact copies); 60,000 lines a reader, still rising in (a). One AI's style of notes against these sources by people. Signs beside strokes are not measured yet: that run is being drawn now.
+  3. Texts that come back on many pages do little harm by their WORDS. Tasks 37 to 49 were strict there. They were NOT too strict about style: notes on one side and prose on the other is what (d) punishes.
+  4. Before the training, make ONE count for each source: share of digits and signs, share of capitals, mean word length. Real side and AI side should lie close. University notes, half of them formulas, on the real side only: a page with formulas then means HUMAN. That speaks for 7% and against 25%, as task 49 does, and more strongly.
+LIMITS. Hands drawn by program from open pen strokes of 60 people; stroke differences invented by me (tremor, pressure, exact copies); 60,000 lines a reader, still rising in (a). One AI's style of notes against these sources by people. In (d) the two kinds of text are as far apart as two kinds can be (bank notes against prose); real sources lie closer, so expect less than 6.8 points.
