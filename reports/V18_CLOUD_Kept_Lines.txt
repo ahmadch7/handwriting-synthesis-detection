@@ -32,6 +32,12 @@ Copied = 30% of the ink or more was carried over. Clean = below 2%. A line is ca
   AI page turned by 1 to 2 degrees              3 of 116       1 of 30       0 of 230       95 of 145: it reports too little
   same words, hand with ONE form a letter       -              -             0 of 385       highest share 0.12
 
+TRIED AGAIN BY SOMEBODY ELSE, ON REAL SCANS (the main chat, not the helper who wrote it)
+  the same person wrote the same text twice (CSAFE, 14 people)        109 lines: highest share 0.00. An honest second page is never called copied
+  real pieces of 40 to 100% of a line carried over, moved up to 30 pixels, resized, re-inked, JPEG        27 copied lines that the line finder cut: 1 missed. 89 clean lines on the same pages: 0 lost
+  15 more copied lines were not cut by the line finder at all. They cannot do harm: a line that is not cut is not trained on.
+  MIND THIS: give it the LEVELLED pages and boxes (cut and turn). Without that it missed half of them in my first try.
+
 WHAT IT CANNOT SEE
   - Strokes the tool drew again: similar, not the same. A trace on thin paper looks like a good imitation to it, and it has to: otherwise it would call every good imitation copied.
   - Pieces moved more than 70 pixels beyond what the size explains, or taken to another row. Sizes outside 0.875 to 1.125.
