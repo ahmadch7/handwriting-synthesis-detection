@@ -1,7 +1,7 @@
-V9: FASTER LINES IN THE BROWSER. READY, NOT ONLINE
+V9: FASTER LINES IN THE BROWSER. ONLINE AS VERSION 0.5.4
 January 1, 2027 (Toronto). Anonymous. Branch claude/v9-faster-lines, from main at efdbe7f (0.5.3). Rules first: docs/v9_faster_lines_plan.md. Numbers: results/v9_faster_lines.json.
 
-RESULT: ALL 4 RULES PASSED. The demo finds the lines of a page five times faster and gives exactly the same answers. Merging this branch into main puts it online. That needs the owner's clear yes.
+RESULT: ALL 4 RULES PASSED. The demo finds the lines of a page five times faster and gives exactly the same answers. The owner said yes on January 2, 2027; before that the tests (23 of 23) and 27 whole answers were run again on the files that went online.
 
   1. Lines byte for byte those of main        168 of 168 pages with V9's settings, 168 of 168 with the second try switched on                    PASS
   2. The whole answer the same                171 of 171 files (168 pages and the demo's 3 samples): verdict, every score, sharpness, texts      PASS
@@ -26,8 +26,5 @@ SAID PLAINLY
   - The timing run was cut to V9's settings, because rule 3 is only about those. The times with the second try on are from four tabs at once.
 NOT CHECKED: phones, Firefox, Safari, memory use.
 
-TO PUT IT ONLINE, after the owner's yes
-  1. Raise the version to 0.5.4 in src/hwsd/__init__.py, pyproject.toml and demo/index.html (app.css?v= and app.js?v=). Without that, visitors who were there before may keep the old, slow file. I left it
-     out because a new version is a release.
-  2. Run the tests, merge into main, open the site once and check the sample pages.
+TO GO BACK: put demo/app.js of efdbe7f into main and raise the version once more, so that browsers fetch it.
   LATER, WITH V18: demo/app.js will conflict, because the V18 branch has the same change plus its own steps. Take the V18 side there, then run tests/browser/lines_same.mjs of that branch.
