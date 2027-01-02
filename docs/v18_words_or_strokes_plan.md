@@ -1,0 +1,34 @@
+# Task AR (41): does the line reader use words at all? Rule before the first training
+
+January 2, 2027. Script: `scripts/v18_words_or_strokes.py`. Everybody assumes that a reader of 64-pixel lines can learn wording; nobody has measured it. This does not change the 0.60 rule; only the owner can.
+
+**Reader.** ResNet-18 on windows of 64 x 256 pixels, started from V9 (its public file, batch normalisation folded in), ALL layers trained, AdamW 2e-4, cosine, batches of 64, half and half, the running average is judged: the steps of our training. Shorter: 60,000 lines a reader (V18: 192,000), processor only. Three seeds each.
+
+**Pictures.** Drawn from pen strokes of 60 people (UJI Pen Characters 2, CC BY 4.0). 42 hands to learn, 18 new ones to judge. Every hand writes both classes equally often. Pen, slant, tremor, ink, paper, blur and noise come from one distribution for both. Each line is broken anew at 26 to 44 characters, so line breaks, lists and page layout carry nothing. Each line of one class has a partner of the other with the same hand and the same number of characters (at most 1 apart).
+
+**Texts.** A: my bank, English, without the worked sums (205 texts by an AI). B: as many texts by people, open licence, from before 2022, half study texts (essays, textbooks, lectures), half ordinary ones (mails, reviews, how-to). NOT SMHD. 150 texts a class to learn, the other 55 to judge. In two forms:
+- *as written*: capitals, digits, signs (only signs the alphabets have);
+- *words only*: small letters and spaces. This form alone answers the question about wording.
+
+**Runs** (3 seeds each)
+- a1, a2: A against B, as written / words only. Nothing else differs.
+- b: the control. Texts of A and B mixed in both classes, the same code. Must come out at chance.
+- c: beside the words a second difference in the strokes. "AI" strokes are smooth, even in width and ink, and each letter is an exact copy; "human" ones tremble, swell and vary. AI strokes write A, human strokes write B, words only. Two strengths: strong, weak.
+
+**What is measured.** The area under the curve (0.5 = nothing, 1 = everything) for lines of NEW texts by NEW hands, mean of the three seeds; 90% range by drawing texts and hands again together, 1,000 times. Also for a page (mean of its lines).
+In c every new text is drawn with both kinds of strokes, so four groups: the pull of the words = A against B *within the same strokes*; the drop = right pairs minus swapped pairs.
+
+**The rule**
+| | the 90% range of the line value |
+|---|---|
+| uses wording | lies above 0.55 |
+| hardly uses it | lies below 0.55 |
+| open | contains 0.55 |
+
+The same rule for c, for the pull of the words within the same strokes. Control b: mean between 0.47 and 0.53 and the range contains 0.5, otherwise something other than wording leaks and a and c do not count.
+ChatGPT proposed 10 points for yes and 5 with a narrow range for hardly. Points of what it did not say. On this scale they would be 0.60 and 0.55. I keep 0.55 as the line and let the range decide, because with 55 texts a class a mean alone can be luck; 0.60 is reported, it is the limit of the words check.
+
+**So that "hardly" is not just "too little training":** (1) the same readers on texts they HAVE learned, by new hands: can they know a text by heart? (2) a simple reader of typed text (the words check) on exactly the same lines: how much is there to find? (3) the value after half the training: still rising?
+
+**I expect:** as written over 0.60 (digits, signs and capitals are shapes); words only 0.52 to 0.60, so probably open or a weak yes; the control at 0.5; with strong strokes the words hardly count.
+**Proves the trial wrong:** control b outside its band; or the typed-text reader itself finds nothing in these texts (under 0.60), then there is no wording to use.
