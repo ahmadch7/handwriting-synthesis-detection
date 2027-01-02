@@ -1,0 +1,55 @@
+V19 CLOUD, HELPER 2: ATTACK ON THE CHECK FOR PASTED LETTERS (TASK 58)
+January 2, 2027, 08:15 (Toronto). Anonymous. Checked: scripts/v19_letters.py at 01a36bd, unchanged, limit 2.26. Plan and limits written before I saw its code: docs/v19_pasted_attack_plan.md. Numbers: results/v19_pasted_attack.json
+
+ANSWER: DO NOT SWITCH IT ON YET. On plain scans and everyday pictures it holds: 0 of 306 people flagged. But it accuses real people on paper with a PRINTED PATTERN, on WORKSHEETS and on pages with TICK BOXES, and a program gets
+past it by bending the letters 6% instead of 4%. The first three can be repaired; the cause is known (below).
+
+REAL PEOPLE, 306 of them, one page each in 33 versions. "Flagged" = "these letters were pasted", wrongly.
+  CASE                                                     flagged of people with an answer      highest value     my rule from before
+  scan as it is                                                 0 of 282                             1.98          holds
+  small, JPEG 40, chat twice, two made phone photos             0 of 273 to 305                      2.07          holds
+  turned, tilted, white border, twice as large                  0 of 280 to 296, no answer changed   2.07          holds
+  only 3, 5 or 8 lines                                          0 of 35, 213, 209                    2.19          holds (3 lines: 271 of 306 get no answer)
+  the most even hands, plain scan                               0 of 24                              1.98          holds
+  blur 0.7 and 1 pixel; black and white                         0 of 271 to 282                      2.09          holds
+  blur 2 pixels                                                 2 of 292                             2.63          holds (limit 1 in 100)
+  lined paper, grey squares, box around each letter             0 of 303 to 305                      1.33          holds
+  DOTTED PAPER                                                 10 of 284   (4 in 100)                9.80          UNSAFE
+  DARK SQUARED PAPER                                            7 of 305   (2 in 100)                3.27          UNSAFE
+  60 tick boxes, bullets, dashes, crosses, "="                 14 of 305   (5 in 100)                3.73          UNSAFE
+  letters traced half-way to one typical letter                14 of 277   (5 in 100)                3.10          UNSAFE, by a hair (limit 5 in 100)
+     traced a quarter / three quarters of the way               1 and 122 of 277                                   no rule
+  PRINT, 1 letter in 20, header                                 0 of 295                             2.09          holds
+  PRINT, 1 letter in 5, header                                256 of 300                            13.30          UNSAFE
+  PRINT, 1 letter in 5, worksheet                             298 of 305                            27.22          UNSAFE
+  PRINT, every second letter                                  305 of 306                            15.90          UNSAFE
+  The author warns of printed forms. This is how bad it is: ONE OR TWO PRINTED LINES above real writing are enough.
+
+WHY DOTTED AND SQUARED PAPER FAIL: I looked at the marks it compares. On these pages many are not letters at all but THE DOTS AND THE CROSSINGS OF THE PRINTED GRID. They are left over when the lines are lifted, and they are all alike.
+
+DOES IT CATCH PROGRAMS?  41 people whose letters could be cut, 15 lines
+                                    as is                        sent by chat once            sent by chat twice
+  exact copies, 1 / 3 / 10          41 / 41 / 41 of 41           41 / 40 / 41                 37 / 35 / 41
+  each copy bent by 4%              41 / 41 / 40                 33 / 29 / 34                 16 / 19 / 19
+  each copy bent by 6%              14 /  3 /  1                  2 /  0 /  1                 not run
+  each copy bent by 10%              0 /  0 /  0                 not run                       0 /  0 /  0
+  So the author's numbers hold up, but there is a cliff right behind them: from 4% to 6% it falls from all to almost none. It finds simple paste programs, not careful ones. Never write "no pasted letters found".
+  By my rule (half of the pages with 3 copies, bent by 4%, sent by chat) it is useful when sent once (71%), not when sent twice (46%).
+
+HOW NEAR ARE THE EVERYDAY PAGES TO THE LIMIT?  The six highest people stand at 1.99 to 2.19, the limit at 2.26. Drawn out by the shape of the tail, about 1 person in 200 (1 in 100 to 1 in 630) would be flagged on SOME everyday
+  version of a page, 1 in 2,000 or fewer on a plain scan. That is an estimate, and it flatters the check: 281 of these 306 people built it or set its limit.
+
+WHAT I ADVISE, in this order
+  1. Leave out marks that sit on a regular grid, and marks much smaller than the letters of the row. Then run dotted and squared paper again.
+  2. Take print off first (the V18 tool for print exists). If print is found and cannot be taken off safely: NO ANSWER, not a flag.
+  3. Leave out simple shapes: boxes, dots, dashes, crosses, "=".
+  4. A higher limit, about 3.2 on these pages, would spare tracing at half-way; it costs catch. Measure the price before choosing.
+  5. Even then not a verdict of its own. A person who traces or drills letters looks like a paste program to it: 122 of 277 at three quarters of the way.
+
+MY OWN FAULTS AND LIMITS
+  - ONE of the author's 125 untouched people, w0074, went through the check in my timing test before I had looked at the list. PLEASE TAKE w0074 OUT of the full judging. The other 124 I left alone, so that it stays a clean test; my plan had said all.
+  - Only 25 of my 306 people are new to the check, and they were used up already. This attack can show harm, it cannot prove safety. 0 of 25 says almost nothing.
+  - Everything except the plain scans is made by program: paper, print, boxes, tracing, photos. How unsteady real tick boxes are (I took 4.5% of their size) and how even real tracing is, I do not know.
+  - Written before the run: I expected print to break it (right), squares and simple shapes to break it if they are not left out (right), 5 and more copies to get past it (WRONG, exact copies are caught at 10).
+  - Not tried: real phone photos, real worksheets, children, joined writing apart, maths pages.
+REPEAT: in a checkout with both branches, scans in data/csafe: python scripts/v19_pasted_attack_run.py people A.jsonl ; ... pastes B.jsonl ; ... table A.jsonl B.jsonl RESULT.json     Set OPENBLAS_NUM_THREADS=1, else it crawls.

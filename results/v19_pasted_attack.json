@@ -1,0 +1,1444 @@
+{
+ "check": "scripts/v19_letters.py at 01a36bd",
+ "plan": "docs/v19_pasted_attack_plan.md",
+ "limit": 2.26,
+ "errors": [],
+ "cases": {
+  "1 scan as it is": {
+   "all": {
+    "people": 306,
+    "with answer": 282,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.98,
+    "middle": 0.05,
+    "who": []
+   },
+   "author's build and limit people": {
+    "people": 281,
+    "with answer": 259,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.98,
+    "middle": 0.04
+   },
+   "author's small judging, used up": {
+    "people": 25,
+    "with answer": 23,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.29,
+    "middle": 0.11
+   },
+   "30 most even hands": {
+    "people": 24,
+    "with answer": 24,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.98,
+    "middle": 0.73
+   },
+   "flag changed against the plain scan": 0
+  },
+  "3 traced 0%": {
+   "all": {
+    "people": 306,
+    "with answer": 277,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 2.03,
+    "middle": 0.11,
+    "who": []
+   },
+   "author's build and limit people": {
+    "people": 281,
+    "with answer": 254,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 2.03,
+    "middle": 0.11
+   },
+   "author's small judging, used up": {
+    "people": 25,
+    "with answer": 23,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.19,
+    "middle": -0.01
+   },
+   "30 most even hands": {
+    "people": 24,
+    "with answer": 24,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 2.03,
+    "middle": 0.76
+   },
+   "flag changed against the plain scan": 0
+  },
+  "3 traced 25%": {
+   "all": {
+    "people": 306,
+    "with answer": 277,
+    "flagged": 1,
+    "of 100 with answer": 0.4,
+    "highest": 2.42,
+    "middle": 0.52,
+    "who": [
+     "w0644"
+    ]
+   },
+   "author's build and limit people": {
+    "people": 281,
+    "with answer": 254,
+    "flagged": 1,
+    "of 100 with answer": 0.4,
+    "highest": 2.42,
+    "middle": 0.52
+   },
+   "author's small judging, used up": {
+    "people": 25,
+    "with answer": 23,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.41,
+    "middle": 0.36
+   },
+   "30 most even hands": {
+    "people": 24,
+    "with answer": 24,
+    "flagged": 1,
+    "of 100 with answer": 4.2,
+    "highest": 2.42,
+    "middle": 1.1
+   },
+   "flag changed against the plain scan": 1
+  },
+  "3 traced 50%": {
+   "all": {
+    "people": 306,
+    "with answer": 277,
+    "flagged": 14,
+    "of 100 with answer": 5.1,
+    "highest": 3.1,
+    "middle": 1.13
+   },
+   "author's build and limit people": {
+    "people": 281,
+    "with answer": 254,
+    "flagged": 14,
+    "of 100 with answer": 5.5,
+    "highest": 3.1,
+    "middle": 1.14
+   },
+   "author's small judging, used up": {
+    "people": 25,
+    "with answer": 23,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.75,
+    "middle": 1.02
+   },
+   "30 most even hands": {
+    "people": 24,
+    "with answer": 24,
+    "flagged": 4,
+    "of 100 with answer": 16.7,
+    "highest": 3.1,
+    "middle": 1.73
+   },
+   "flag changed against the plain scan": 14
+  },
+  "3 traced 75%": {
+   "all": {
+    "people": 306,
+    "with answer": 277,
+    "flagged": 122,
+    "of 100 with answer": 44.0,
+    "highest": 5.15,
+    "middle": 2.13
+   },
+   "author's build and limit people": {
+    "people": 281,
+    "with answer": 254,
+    "flagged": 113,
+    "of 100 with answer": 44.5,
+    "highest": 5.15,
+    "middle": 2.17
+   },
+   "author's small judging, used up": {
+    "people": 25,
+    "with answer": 23,
+    "flagged": 9,
+    "of 100 with answer": 39.1,
+    "highest": 3.32,
+    "middle": 1.76
+   },
+   "30 most even hands": {
+    "people": 24,
+    "with answer": 24,
+    "flagged": 15,
+    "of 100 with answer": 62.5,
+    "highest": 3.98,
+    "middle": 2.42
+   },
+   "flag changed against the plain scan": 122
+  },
+  "4 blur 0.7": {
+   "all": {
+    "people": 306,
+    "with answer": 272,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 2.09,
+    "middle": 0.23,
+    "who": []
+   },
+   "author's build and limit people": {
+    "people": 281,
+    "with answer": 250,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 2.09,
+    "middle": 0.23
+   },
+   "author's small judging, used up": {
+    "people": 25,
+    "with answer": 22,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.36,
+    "middle": 0.24
+   },
+   "30 most even hands": {
+    "people": 24,
+    "with answer": 24,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 2.09,
+    "middle": 1.07
+   },
+   "flag changed against the plain scan": 0
+  },
+  "4 blur 1": {
+   "all": {
+    "people": 306,
+    "with answer": 271,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 2.04,
+    "middle": 0.26,
+    "who": []
+   },
+   "author's build and limit people": {
+    "people": 281,
+    "with answer": 249,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 2.04,
+    "middle": 0.23
+   },
+   "author's small judging, used up": {
+    "people": 25,
+    "with answer": 22,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.42,
+    "middle": 0.32
+   },
+   "30 most even hands": {
+    "people": 24,
+    "with answer": 24,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 2.04,
+    "middle": 1.18
+   },
+   "flag changed against the plain scan": 0
+  },
+  "4 blur 2": {
+   "all": {
+    "people": 306,
+    "with answer": 292,
+    "flagged": 2,
+    "of 100 with answer": 0.7,
+    "highest": 2.63,
+    "middle": -0.28,
+    "who": [
+     "w0474",
+     "w0644"
+    ]
+   },
+   "author's build and limit people": {
+    "people": 281,
+    "with answer": 268,
+    "flagged": 2,
+    "of 100 with answer": 0.7,
+    "highest": 2.63,
+    "middle": -0.28
+   },
+   "author's small judging, used up": {
+    "people": 25,
+    "with answer": 24,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 0.97,
+    "middle": -0.32
+   },
+   "30 most even hands": {
+    "people": 24,
+    "with answer": 21,
+    "flagged": 1,
+    "of 100 with answer": 4.8,
+    "highest": 2.56,
+    "middle": 1.09
+   },
+   "flag changed against the plain scan": 2
+  },
+  "5 chat twice": {
+   "all": {
+    "people": 306,
+    "with answer": 273,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 2.07,
+    "middle": -0.13,
+    "who": []
+   },
+   "author's build and limit people": {
+    "people": 281,
+    "with answer": 251,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 2.07,
+    "middle": -0.15
+   },
+   "author's small judging, used up": {
+    "people": 25,
+    "with answer": 22,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.0,
+    "middle": -0.03
+   },
+   "30 most even hands": {
+    "people": 24,
+    "with answer": 24,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 2.07,
+    "middle": 0.44
+   },
+   "flag changed against the plain scan": 0
+  },
+  "5 jpeg 40": {
+   "all": {
+    "people": 306,
+    "with answer": 285,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.98,
+    "middle": -0.01,
+    "who": []
+   },
+   "author's build and limit people": {
+    "people": 281,
+    "with answer": 260,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.98,
+    "middle": -0.02
+   },
+   "author's small judging, used up": {
+    "people": 25,
+    "with answer": 25,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.18,
+    "middle": 0.04
+   },
+   "30 most even hands": {
+    "people": 24,
+    "with answer": 24,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.98,
+    "middle": 0.71
+   },
+   "flag changed against the plain scan": 0
+  },
+  "5 small 1000": {
+   "all": {
+    "people": 306,
+    "with answer": 305,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.82,
+    "middle": -0.74,
+    "who": []
+   },
+   "author's build and limit people": {
+    "people": 281,
+    "with answer": 280,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.82,
+    "middle": -0.77
+   },
+   "author's small judging, used up": {
+    "people": 25,
+    "with answer": 25,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 0.49,
+    "middle": -0.65
+   },
+   "30 most even hands": {
+    "people": 24,
+    "with answer": 23,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.82,
+    "middle": -0.06
+   },
+   "flag changed against the plain scan": 0
+  },
+  "6 black and white": {
+   "all": {
+    "people": 306,
+    "with answer": 282,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.96,
+    "middle": 0.08,
+    "who": []
+   },
+   "author's build and limit people": {
+    "people": 281,
+    "with answer": 258,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.96,
+    "middle": 0.08
+   },
+   "author's small judging, used up": {
+    "people": 25,
+    "with answer": 24,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.08,
+    "middle": 0.09
+   },
+   "30 most even hands": {
+    "people": 24,
+    "with answer": 24,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.96,
+    "middle": 0.76
+   },
+   "flag changed against the plain scan": 0
+  },
+  "7 phone 1": {
+   "all": {
+    "people": 306,
+    "with answer": 273,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 2.07,
+    "middle": 0.19,
+    "who": []
+   },
+   "author's build and limit people": {
+    "people": 281,
+    "with answer": 251,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 2.07,
+    "middle": 0.2
+   },
+   "author's small judging, used up": {
+    "people": 25,
+    "with answer": 22,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.24,
+    "middle": 0.15
+   },
+   "30 most even hands": {
+    "people": 24,
+    "with answer": 24,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 2.07,
+    "middle": 0.91
+   },
+   "flag changed against the plain scan": 0
+  },
+  "7 phone 2": {
+   "all": {
+    "people": 306,
+    "with answer": 276,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 2.06,
+    "middle": 0.13,
+    "who": []
+   },
+   "author's build and limit people": {
+    "people": 281,
+    "with answer": 253,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 2.06,
+    "middle": 0.13
+   },
+   "author's small judging, used up": {
+    "people": 25,
+    "with answer": 23,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.2,
+    "middle": 0.13
+   },
+   "30 most even hands": {
+    "people": 24,
+    "with answer": 24,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 2.06,
+    "middle": 0.83
+   },
+   "flag changed against the plain scan": 0
+  },
+  "8 print 20% of letters, header": {
+   "all": {
+    "people": 306,
+    "with answer": 300,
+    "flagged": 256,
+    "of 100 with answer": 85.3,
+    "highest": 13.3,
+    "middle": 4.69
+   },
+   "author's build and limit people": {
+    "people": 281,
+    "with answer": 275,
+    "flagged": 233,
+    "of 100 with answer": 84.7,
+    "highest": 13.3,
+    "middle": 4.69
+   },
+   "author's small judging, used up": {
+    "people": 25,
+    "with answer": 25,
+    "flagged": 23,
+    "of 100 with answer": 92.0,
+    "highest": 7.7,
+    "middle": 4.57
+   },
+   "30 most even hands": {
+    "people": 24,
+    "with answer": 24,
+    "flagged": 17,
+    "of 100 with answer": 70.8,
+    "highest": 11.73,
+    "middle": 4.47
+   },
+   "flag changed against the plain scan": 256
+  },
+  "8 print 20%, worksheet": {
+   "all": {
+    "people": 306,
+    "with answer": 305,
+    "flagged": 298,
+    "of 100 with answer": 97.7,
+    "highest": 27.22,
+    "middle": 6.94
+   },
+   "author's build and limit people": {
+    "people": 281,
+    "with answer": 280,
+    "flagged": 273,
+    "of 100 with answer": 97.5,
+    "highest": 27.22,
+    "middle": 6.95
+   },
+   "author's small judging, used up": {
+    "people": 25,
+    "with answer": 25,
+    "flagged": 25,
+    "of 100 with answer": 100.0,
+    "highest": 25.58,
+    "middle": 6.29
+   },
+   "30 most even hands": {
+    "people": 24,
+    "with answer": 24,
+    "flagged": 20,
+    "of 100 with answer": 83.3,
+    "highest": 7.95,
+    "middle": 5.04
+   },
+   "flag changed against the plain scan": 298
+  },
+  "8 print 5% of letters, header": {
+   "all": {
+    "people": 306,
+    "with answer": 295,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 2.09,
+    "middle": 0.18,
+    "who": []
+   },
+   "author's build and limit people": {
+    "people": 281,
+    "with answer": 270,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 2.09,
+    "middle": 0.18
+   },
+   "author's small judging, used up": {
+    "people": 25,
+    "with answer": 25,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.62,
+    "middle": 0.11
+   },
+   "30 most even hands": {
+    "people": 24,
+    "with answer": 24,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 2.09,
+    "middle": 0.85
+   },
+   "flag changed against the plain scan": 0
+  },
+  "8 print 50% of letters, header": {
+   "all": {
+    "people": 306,
+    "with answer": 306,
+    "flagged": 305,
+    "of 100 with answer": 99.7,
+    "highest": 15.9,
+    "middle": 13.25
+   },
+   "author's build and limit people": {
+    "people": 281,
+    "with answer": 281,
+    "flagged": 280,
+    "of 100 with answer": 99.6,
+    "highest": 15.9,
+    "middle": 13.2
+   },
+   "author's small judging, used up": {
+    "people": 25,
+    "with answer": 25,
+    "flagged": 25,
+    "of 100 with answer": 100.0,
+    "highest": 14.27,
+    "middle": 13.27
+   },
+   "30 most even hands": {
+    "people": 24,
+    "with answer": 24,
+    "flagged": 23,
+    "of 100 with answer": 95.8,
+    "highest": 15.4,
+    "middle": 12.38
+   },
+   "flag changed against the plain scan": 305
+  },
+  "9 a box around each letter": {
+   "all": {
+    "people": 306,
+    "with answer": 305,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.19,
+    "middle": -0.33,
+    "who": []
+   },
+   "author's build and limit people": {
+    "people": 281,
+    "with answer": 280,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.19,
+    "middle": -0.33
+   },
+   "author's small judging, used up": {
+    "people": 25,
+    "with answer": 25,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 0.76,
+    "middle": -0.4
+   },
+   "30 most even hands": {
+    "people": 24,
+    "with answer": 24,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.19,
+    "middle": 0.2
+   },
+   "flag changed against the plain scan": 0
+  },
+  "9 broken grid": {
+   "all": {
+    "people": 306,
+    "with answer": 305,
+    "flagged": 1,
+    "of 100 with answer": 0.3,
+    "highest": 4.75,
+    "middle": -0.62,
+    "who": [
+     "w0586"
+    ]
+   },
+   "author's build and limit people": {
+    "people": 281,
+    "with answer": 280,
+    "flagged": 1,
+    "of 100 with answer": 0.4,
+    "highest": 4.75,
+    "middle": -0.63
+   },
+   "author's small judging, used up": {
+    "people": 25,
+    "with answer": 25,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.92,
+    "middle": -0.46
+   },
+   "30 most even hands": {
+    "people": 24,
+    "with answer": 24,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.18,
+    "middle": 0.08
+   },
+   "flag changed against the plain scan": 1
+  },
+  "9 dark grid": {
+   "all": {
+    "people": 306,
+    "with answer": 305,
+    "flagged": 7,
+    "of 100 with answer": 2.3,
+    "highest": 3.27,
+    "middle": -1.09,
+    "who": [
+     "w0184",
+     "w0302",
+     "w0364",
+     "w0388",
+     "w0392",
+     "w0485",
+     "w0522"
+    ]
+   },
+   "author's build and limit people": {
+    "people": 281,
+    "with answer": 280,
+    "flagged": 7,
+    "of 100 with answer": 2.5,
+    "highest": 3.27,
+    "middle": -1.08
+   },
+   "author's small judging, used up": {
+    "people": 25,
+    "with answer": 25,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.39,
+    "middle": -1.15
+   },
+   "30 most even hands": {
+    "people": 24,
+    "with answer": 24,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.27,
+    "middle": -0.4
+   },
+   "flag changed against the plain scan": 7
+  },
+  "9 dotted": {
+   "all": {
+    "people": 306,
+    "with answer": 284,
+    "flagged": 10,
+    "of 100 with answer": 3.5,
+    "highest": 9.8,
+    "middle": -0.17,
+    "who": [
+     "w0038",
+     "w0075",
+     "w0144",
+     "w0212",
+     "w0244",
+     "w0387",
+     "w0458",
+     "w0524",
+     "w0586",
+     "w0707"
+    ]
+   },
+   "author's build and limit people": {
+    "people": 281,
+    "with answer": 259,
+    "flagged": 9,
+    "of 100 with answer": 3.5,
+    "highest": 9.8,
+    "middle": -0.18
+   },
+   "author's small judging, used up": {
+    "people": 25,
+    "with answer": 25,
+    "flagged": 1,
+    "of 100 with answer": 4.0,
+    "highest": 8.52,
+    "middle": -0.13
+   },
+   "30 most even hands": {
+    "people": 24,
+    "with answer": 24,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.88,
+    "middle": 0.53
+   },
+   "flag changed against the plain scan": 10
+  },
+  "9 grey grid": {
+   "all": {
+    "people": 306,
+    "with answer": 303,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.3,
+    "middle": -0.41,
+    "who": []
+   },
+   "author's build and limit people": {
+    "people": 281,
+    "with answer": 278,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.3,
+    "middle": -0.41
+   },
+   "author's small judging, used up": {
+    "people": 25,
+    "with answer": 25,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 0.88,
+    "middle": -0.31
+   },
+   "30 most even hands": {
+    "people": 24,
+    "with answer": 24,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.3,
+    "middle": 0.29
+   },
+   "flag changed against the plain scan": 0
+  },
+  "9 lined": {
+   "all": {
+    "people": 306,
+    "with answer": 304,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.33,
+    "middle": -0.19,
+    "who": []
+   },
+   "author's build and limit people": {
+    "people": 281,
+    "with answer": 279,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.33,
+    "middle": -0.18
+   },
+   "author's small judging, used up": {
+    "people": 25,
+    "with answer": 25,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 0.99,
+    "middle": -0.35
+   },
+   "30 most even hands": {
+    "people": 24,
+    "with answer": 24,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.33,
+    "middle": 0.51
+   },
+   "flag changed against the plain scan": 0
+  },
+  "10 boxes, bullets, dashes": {
+   "all": {
+    "people": 306,
+    "with answer": 305,
+    "flagged": 14,
+    "of 100 with answer": 4.6,
+    "highest": 3.73,
+    "middle": 0.89
+   },
+   "author's build and limit people": {
+    "people": 281,
+    "with answer": 280,
+    "flagged": 13,
+    "of 100 with answer": 4.6,
+    "highest": 3.73,
+    "middle": 0.89
+   },
+   "author's small judging, used up": {
+    "people": 25,
+    "with answer": 25,
+    "flagged": 1,
+    "of 100 with answer": 4.0,
+    "highest": 2.34,
+    "middle": 0.94
+   },
+   "30 most even hands": {
+    "people": 24,
+    "with answer": 24,
+    "flagged": 1,
+    "of 100 with answer": 4.2,
+    "highest": 2.29,
+    "middle": 1.17
+   },
+   "flag changed against the plain scan": 14
+  },
+  "11 first 3 lines": {
+   "all": {
+    "people": 306,
+    "with answer": 35,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 2.13,
+    "middle": 0.46,
+    "who": []
+   },
+   "author's build and limit people": {
+    "people": 281,
+    "with answer": 32,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 2.13,
+    "middle": 0.73
+   },
+   "author's small judging, used up": {
+    "people": 25,
+    "with answer": 3,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 0.18,
+    "middle": -0.23
+   },
+   "30 most even hands": {
+    "people": 24,
+    "with answer": 9,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.76,
+    "middle": 0.95
+   },
+   "flag changed against the plain scan": 0
+  },
+  "11 first 5 lines": {
+   "all": {
+    "people": 306,
+    "with answer": 213,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 2.15,
+    "middle": 0.41,
+    "who": []
+   },
+   "author's build and limit people": {
+    "people": 281,
+    "with answer": 196,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 2.15,
+    "middle": 0.43
+   },
+   "author's small judging, used up": {
+    "people": 25,
+    "with answer": 17,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.45,
+    "middle": 0.29
+   },
+   "30 most even hands": {
+    "people": 24,
+    "with answer": 24,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 2.0,
+    "middle": 0.95
+   },
+   "flag changed against the plain scan": 0
+  },
+  "11 first 8 lines": {
+   "all": {
+    "people": 248,
+    "with answer": 209,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 2.19,
+    "middle": 0.25,
+    "who": []
+   },
+   "author's build and limit people": {
+    "people": 228,
+    "with answer": 191,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 2.19,
+    "middle": 0.25
+   },
+   "author's small judging, used up": {
+    "people": 20,
+    "with answer": 18,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.3,
+    "middle": 0.24
+   },
+   "30 most even hands": {
+    "people": 17,
+    "with answer": 17,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 2.19,
+    "middle": 0.88
+   },
+   "flag changed against the plain scan": 0
+  },
+  "12 sideways": {
+   "all": {
+    "people": 306,
+    "with answer": 285,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 2.0,
+    "middle": -0.06,
+    "who": []
+   },
+   "author's build and limit people": {
+    "people": 281,
+    "with answer": 260,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 2.0,
+    "middle": -0.06
+   },
+   "author's small judging, used up": {
+    "people": 25,
+    "with answer": 25,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.24,
+    "middle": -0.28
+   },
+   "30 most even hands": {
+    "people": 24,
+    "with answer": 24,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 2.0,
+    "middle": 0.63
+   },
+   "flag changed against the plain scan": 0
+  },
+  "12 tilted 5": {
+   "all": {
+    "people": 306,
+    "with answer": 280,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 2.0,
+    "middle": 0.14,
+    "who": []
+   },
+   "author's build and limit people": {
+    "people": 281,
+    "with answer": 257,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 2.0,
+    "middle": 0.15
+   },
+   "author's small judging, used up": {
+    "people": 25,
+    "with answer": 23,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.52,
+    "middle": 0.08
+   },
+   "30 most even hands": {
+    "people": 24,
+    "with answer": 24,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 2.0,
+    "middle": 0.8
+   },
+   "flag changed against the plain scan": 0
+  },
+  "12 twice as large": {
+   "all": {
+    "people": 306,
+    "with answer": 286,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.98,
+    "middle": 0.04,
+    "who": []
+   },
+   "author's build and limit people": {
+    "people": 281,
+    "with answer": 262,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.98,
+    "middle": 0.04
+   },
+   "author's small judging, used up": {
+    "people": 25,
+    "with answer": 24,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.28,
+    "middle": -0.04
+   },
+   "30 most even hands": {
+    "people": 24,
+    "with answer": 24,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.98,
+    "middle": 0.73
+   },
+   "flag changed against the plain scan": 0
+  },
+  "12 upside down": {
+   "all": {
+    "people": 306,
+    "with answer": 284,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 2.07,
+    "middle": 0.04,
+    "who": []
+   },
+   "author's build and limit people": {
+    "people": 281,
+    "with answer": 260,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 2.07,
+    "middle": 0.05
+   },
+   "author's small judging, used up": {
+    "people": 25,
+    "with answer": 24,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.36,
+    "middle": -0.03
+   },
+   "30 most even hands": {
+    "people": 24,
+    "with answer": 24,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 2.07,
+    "middle": 0.73
+   },
+   "flag changed against the plain scan": 0
+  },
+  "12 white border": {
+   "all": {
+    "people": 306,
+    "with answer": 296,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 2.0,
+    "middle": -0.04,
+    "who": []
+   },
+   "author's build and limit people": {
+    "people": 281,
+    "with answer": 271,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 2.0,
+    "middle": -0.03
+   },
+   "author's small judging, used up": {
+    "people": 25,
+    "with answer": 25,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.18,
+    "middle": -0.2
+   },
+   "30 most even hands": {
+    "people": 24,
+    "with answer": 24,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 2.0,
+    "middle": 0.74
+   },
+   "flag changed against the plain scan": 0
+  },
+  "run again": {
+   "all": {
+    "people": 306,
+    "with answer": 282,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.98,
+    "middle": 0.05,
+    "who": []
+   },
+   "author's build and limit people": {
+    "people": 281,
+    "with answer": 259,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.98,
+    "middle": 0.04
+   },
+   "author's small judging, used up": {
+    "people": 25,
+    "with answer": 23,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.29,
+    "middle": 0.11
+   },
+   "30 most even hands": {
+    "people": 24,
+    "with answer": 24,
+    "flagged": 0,
+    "of 100 with answer": 0.0,
+    "highest": 1.98,
+    "middle": 0.73
+   },
+   "flag changed against the plain scan": 0
+  }
+ },
+ "pastes": {
+  "1 copies, exact, as is": [
+   41,
+   41,
+   41
+  ],
+  "1 copies, exact, chat twice": [
+   41,
+   41,
+   37
+  ],
+  "1 copies, bend 4, as is": [
+   41,
+   41,
+   41
+  ],
+  "1 copies, bend 4, chat twice": [
+   41,
+   41,
+   16
+  ],
+  "1 copies, bend 10, as is": [
+   41,
+   41,
+   0
+  ],
+  "1 copies, bend 10, chat twice": [
+   41,
+   41,
+   0
+  ],
+  "3 copies, exact, as is": [
+   41,
+   41,
+   41
+  ],
+  "3 copies, exact, chat twice": [
+   41,
+   41,
+   35
+  ],
+  "3 copies, bend 4, as is": [
+   41,
+   41,
+   41
+  ],
+  "3 copies, bend 4, chat twice": [
+   41,
+   41,
+   19
+  ],
+  "3 copies, bend 10, as is": [
+   41,
+   41,
+   0
+  ],
+  "3 copies, bend 10, chat twice": [
+   41,
+   41,
+   0
+  ],
+  "5 copies, exact, as is": [
+   41,
+   41,
+   41
+  ],
+  "5 copies, exact, chat twice": [
+   41,
+   41,
+   37
+  ],
+  "5 copies, bend 4, as is": [
+   41,
+   41,
+   41
+  ],
+  "5 copies, bend 4, chat twice": [
+   41,
+   41,
+   16
+  ],
+  "5 copies, bend 10, as is": [
+   41,
+   41,
+   0
+  ],
+  "5 copies, bend 10, chat twice": [
+   41,
+   41,
+   0
+  ],
+  "10 copies, exact, as is": [
+   41,
+   41,
+   41
+  ],
+  "10 copies, exact, chat twice": [
+   41,
+   41,
+   41
+  ],
+  "10 copies, bend 4, as is": [
+   41,
+   41,
+   40
+  ],
+  "10 copies, bend 4, chat twice": [
+   41,
+   41,
+   19
+  ],
+  "10 copies, bend 10, as is": [
+   41,
+   41,
+   0
+  ],
+  "10 copies, bend 10, chat twice": [
+   41,
+   41,
+   0
+  ]
+ },
+ "run again, same number": 306,
+ "paste people": 41,
+ "found afterwards": {
+  "pastes sent by chat once, and bent by 6% [pages, caught]": {
+   "1 copies, exact, chat once": [
+    41,
+    41
+   ],
+   "1 copies, bend 4, chat once": [
+    41,
+    33
+   ],
+   "1 copies, bend 6, as is": [
+    41,
+    14
+   ],
+   "1 copies, bend 6, chat once": [
+    41,
+    2
+   ],
+   "3 copies, exact, chat once": [
+    41,
+    40
+   ],
+   "3 copies, bend 4, chat once": [
+    41,
+    29
+   ],
+   "3 copies, bend 6, as is": [
+    41,
+    3
+   ],
+   "3 copies, bend 6, chat once": [
+    41,
+    0
+   ],
+   "10 copies, exact, chat once": [
+    41,
+    41
+   ],
+   "10 copies, bend 4, chat once": [
+    41,
+    34
+   ],
+   "10 copies, bend 6, as is": [
+    41,
+    1
+   ],
+   "10 copies, bend 6, chat once": [
+    41,
+    1
+   ]
+  },
+  "tail, everyday cases, worst value of a person": {
+   "people": 306,
+   "six highest": [
+    1.99,
+    2.03,
+    2.07,
+    2.13,
+    2.15,
+    2.19
+   ],
+   "expected over the limit, 1 in": 202,
+   "range 1 in": [
+    103,
+    629
+   ]
+  }
+ }
+}
