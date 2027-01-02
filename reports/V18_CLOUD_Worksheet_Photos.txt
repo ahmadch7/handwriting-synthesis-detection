@@ -1,0 +1,46 @@
+V18 CLOUD, TASK 39 (on my list 42): THE WORKSHEET FILTER ON PHOTOS
+January 2, 2027. Cloud Claude. Anonymous. Rules first, pushed before the first judging page: docs/v18_worksheet_photo_plan.md. Script: scripts/v18_worksheet_photo.py, 5 tests. Numbers: results/v18_worksheet_photo.json. Nothing calls it: V9, main and the live site are as they were.
+
+ANSWER: NOT PASSED. 8 of 12 checks hold, 4 fail. The repair is much better than the first filter on photos, but neat writers still lose lines there (1.1%, allowed 1%), and after a printed passage 11% of the lines left are still print (allowed 10%). You said: if it cannot be done without neat writers losing lines, stop. I stopped. A worksheet on a photo gets the sentence below.
+
+THE SENTENCE FOR THE SITE:   "There is printed text on this photo. Please scan the page, or crop the picture to the handwriting."
+
+"Photo" here is always a STAND-IN made by program, never a real phone photo.
+THE REPAIR: each line is enlarged and laid straight before it is measured, and then judged with its neighbours. The lines of the look for pale ink are now judged too (on one photo in five the first filter never saw them).
+
+  RULE                                                              NO FILTER     FIRST FILTER    NEW FILTER     RESULT
+  a  print among the lines left, photos:  passage                     64%            49%            11.4%        FAILED (10%)
+                                          header                      31%            16%             5.6%        holds
+                                          questions                   30%            18%             6.2%        holds
+  b  pages without print that change:     310 photos                   -             13              0           holds
+                                          155 scans                    -              0              0           holds
+  c  handwriting taken out, photos with print (2,803 lines)            -           69, 2.5%       13, 0.5%       holds (2%)
+  d  neat writers, 23 people, lines taken out:
+       photos with print (1,547 lines)                                 -           78, 5.0%       17, 1.1%       FAILED (1%), 9 people
+       photos without print (582 lines)                                -           24, 4.1%        0             holds
+       scans with print (693 lines)                                    -           18, 2.6%        2, 0.3%       holds
+       scans without print (226 lines)                                 -            2, 0.9%        0             holds
+  e  scans with print: not worse than the first filter
+       print among the lines left                                     39%           0.6%           0.8%          FAILED: 36 printed lines left, before 26
+       handwriting taken out (4,480 lines)                             -             35              5           better
+  f  real forms, 52 pages: not worse than the first filter
+       print among the lines left                                     83%           8.7%          10.0%          FAILED: 25 printed lines left, before 20
+       handwritten lines left                                         199           209            225           better
+  Three of the four failures are narrow (d, e, f). They are still failures: the limits were written down before.
+
+THE AI PAGE UNDER A PRINTED PASSAGE, PHOTOGRAPHED 12 TIMES (one page; it shows, it does not prove)
+  V9 catches it on 3 of 12 photos without a filter, on 5 of 12 with the first filter and on 5 of 12 with the new one. THE NEW FILTER DOES NOT CATCH MORE THAN THE OLD.
+  Looked at afterwards: on 6 of the 12 photos V9 never saw the print at all, only the handwriting, and still missed it on 3 of them. With the print the handwriting is smaller in the picture. The same 12 photos without any print: caught on 9. So on photos print is only half the problem; the photo itself is the other half.
+
+WHY IT FAILS (looked at afterwards, nothing was changed)
+  Print that stays: on curled or tilted paper the line finder cuts several printed rows as ONE strip, and some lines are so blurred that nothing can be measured. That happens before any filter. No filter of single lines can cure it.
+  Neat writers: the 17 lines are blurred, round, even letters. Two people lost 4 lines each. Blur makes print and neat handwriting alike.
+  With the new filter 91 of 166 photos with a passage have the right number of lines (within 20%), with the first 61, without one 30. (Photos only count where the scan of the same person has 4 lines.)
+
+WHAT I ADVISE
+  1. Photos with print: the sentence above. To say it, somebody must see that there is print: the filter can do that (something taken out on 333 of 465 photos with print, on 0 of 310 without). That use was not a rule here; please judge it on its own before it goes on the site.
+  2. Scans: the first filter stays as it was judged. The new one takes less handwriting out (neat writers 2 lines against 18) but leaves a little more print. It failed its rule, so I do not offer it as a replacement.
+  3. I do not advise a third attempt at this filter. The next gain would be in the line finder on bent paper.
+
+WHAT I ADJUSTED AND WHEN: about ten versions, all on the 120 people and 7 form people who built; limits fixed and pushed before judging. One judging run. After it: nothing.
+LIMITS. No real phone photo. The 155 judging people are not new to the project; 17 of the 23 neat writers and all 14 form people also judged the first filter. One real form, French, the same as in building. Two of the four new fonts have letters of equal width. Lines of one person fall together, so 1.1% against 1.0% is not a sure difference in either direction. Not tested: pages of pasted letters, and false alarms of V9 after this filter.

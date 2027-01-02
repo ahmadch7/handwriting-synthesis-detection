@@ -1,0 +1,428 @@
+{
+ "people: judging, neat": [
+  155,
+  23
+ ],
+ "photo, passage": {
+  "pages": 155,
+  "handwritten, printed lines found": [
+   821,
+   1438
+  ],
+  "print without a filter": 0.6366,
+  "first": {
+   "lines left: hand, print": [
+    849,
+    811
+   ],
+   "print": 0.4886,
+   "hand lines taken out": 34,
+   "share": 0.0414,
+   "pages with something taken out": 66
+  },
+  "new": {
+   "lines left: hand, print": [
+    1027,
+    132
+   ],
+   "print": 0.1139,
+   "hand lines taken out": 5,
+   "share": 0.0061,
+   "pages with something taken out": 124
+  }
+ },
+ "photo, header": {
+  "pages": 155,
+  "handwritten, printed lines found": [
+   993,
+   444
+  ],
+  "print without a filter": 0.309,
+  "first": {
+   "lines left: hand, print": [
+    1081,
+    210
+   ],
+   "print": 0.1627,
+   "hand lines taken out": 16,
+   "share": 0.0161,
+   "pages with something taken out": 70
+  },
+  "new": {
+   "lines left: hand, print": [
+    1175,
+    69
+   ],
+   "print": 0.0555,
+   "hand lines taken out": 3,
+   "share": 0.003,
+   "pages with something taken out": 100
+  }
+ },
+ "photo, questions": {
+  "pages": 155,
+  "handwritten, printed lines found": [
+   989,
+   425
+  ],
+  "print without a filter": 0.3006,
+  "first": {
+   "lines left: hand, print": [
+    1059,
+    234
+   ],
+   "print": 0.181,
+   "hand lines taken out": 19,
+   "share": 0.0192,
+   "pages with something taken out": 61
+  },
+  "new": {
+   "lines left: hand, print": [
+    1169,
+    77
+   ],
+   "print": 0.0618,
+   "hand lines taken out": 5,
+   "share": 0.0051,
+   "pages with something taken out": 109
+  }
+ },
+ "photo, all three": {
+  "pages": 465,
+  "handwritten, printed lines found": [
+   2803,
+   2307
+  ],
+  "print without a filter": 0.4515,
+  "first": {
+   "lines left: hand, print": [
+    2989,
+    1255
+   ],
+   "print": 0.2957,
+   "hand lines taken out": 69,
+   "share": 0.0246,
+   "pages with something taken out": 197
+  },
+  "new": {
+   "lines left: hand, print": [
+    3371,
+    278
+   ],
+   "print": 0.0762,
+   "hand lines taken out": 13,
+   "share": 0.0046,
+   "pages with something taken out": 333
+  }
+ },
+ "photo, no print": {
+  "pages": 310,
+  "first": {
+   "pages that change": 13,
+   "lines out": 41,
+   "hand lines out": 16
+  },
+  "new": {
+   "pages that change": 0,
+   "lines out": 0,
+   "hand lines out": 0
+  }
+ },
+ "neat writers, photo, sheets": {
+  "pages": 207,
+  "hand lines found": 1547,
+  "first": {
+   "hand lines out": 78,
+   "share": 0.0504,
+   "people who lose a line": 12
+  },
+  "new": {
+   "hand lines out": 17,
+   "share": 0.011,
+   "people who lose a line": 9
+  }
+ },
+ "neat writers, photo, no print": {
+  "pages": 69,
+  "hand lines found": 582,
+  "first": {
+   "hand lines out": 24,
+   "share": 0.0412,
+   "people who lose a line": 3
+  },
+  "new": {
+   "hand lines out": 0,
+   "share": 0.0,
+   "people who lose a line": 0
+  }
+ },
+ "scan, passage": {
+  "pages": 155,
+  "handwritten, printed lines found": [
+   1486,
+   1948
+  ],
+  "print without a filter": 0.5673,
+  "first": {
+   "lines left: hand, print": [
+    1495,
+    2
+   ],
+   "print": 0.0013,
+   "hand lines taken out": 18,
+   "share": 0.0121,
+   "pages with something taken out": 153
+  },
+  "new": {
+   "lines left: hand, print": [
+    1510,
+    5
+   ],
+   "print": 0.0033,
+   "hand lines taken out": 3,
+   "share": 0.002,
+   "pages with something taken out": 153
+  }
+ },
+ "scan, header": {
+  "pages": 155,
+  "handwritten, printed lines found": [
+   1476,
+   486
+  ],
+  "print without a filter": 0.2477,
+  "first": {
+   "lines left: hand, print": [
+    1500,
+    6
+   ],
+   "print": 0.004,
+   "hand lines taken out": 9,
+   "share": 0.0061,
+   "pages with something taken out": 120
+  },
+  "new": {
+   "lines left: hand, print": [
+    1508,
+    9
+   ],
+   "print": 0.0059,
+   "hand lines taken out": 1,
+   "share": 0.0007,
+   "pages with something taken out": 119
+  }
+ },
+ "scan, questions": {
+  "pages": 155,
+  "handwritten, printed lines found": [
+   1518,
+   408
+  ],
+  "print without a filter": 0.2118,
+  "first": {
+   "lines left: hand, print": [
+    1539,
+    18
+   ],
+   "print": 0.0116,
+   "hand lines taken out": 8,
+   "share": 0.0053,
+   "pages with something taken out": 109
+  },
+  "new": {
+   "lines left: hand, print": [
+    1546,
+    22
+   ],
+   "print": 0.014,
+   "hand lines taken out": 1,
+   "share": 0.0007,
+   "pages with something taken out": 110
+  }
+ },
+ "scan, all three": {
+  "pages": 465,
+  "handwritten, printed lines found": [
+   4480,
+   2842
+  ],
+  "print without a filter": 0.3881,
+  "first": {
+   "lines left: hand, print": [
+    4534,
+    26
+   ],
+   "print": 0.0057,
+   "hand lines taken out": 35,
+   "share": 0.0078,
+   "pages with something taken out": 382
+  },
+  "new": {
+   "lines left: hand, print": [
+    4564,
+    36
+   ],
+   "print": 0.0078,
+   "hand lines taken out": 5,
+   "share": 0.0011,
+   "pages with something taken out": 382
+  }
+ },
+ "scan, no print": {
+  "pages": 155,
+  "first": {
+   "pages that change": 0,
+   "lines out": 0,
+   "hand lines out": 0
+  },
+  "new": {
+   "pages that change": 0,
+   "lines out": 0,
+   "hand lines out": 0
+  }
+ },
+ "neat writers, scan, sheets": {
+  "pages": 69,
+  "hand lines found": 693,
+  "first": {
+   "hand lines out": 18,
+   "share": 0.026,
+   "people who lose a line": 4
+  },
+  "new": {
+   "hand lines out": 2,
+   "share": 0.0029,
+   "people who lose a line": 1
+  }
+ },
+ "neat writers, scan, no print": {
+  "pages": 23,
+  "hand lines found": 226,
+  "first": {
+   "hand lines out": 2,
+   "share": 0.0088,
+   "people who lose a line": 1
+  },
+  "new": {
+   "hand lines out": 0,
+   "share": 0.0,
+   "people who lose a line": 0
+  }
+ },
+ "real forms": {
+  "pages": 52,
+  "handwritten, printed lines found": [
+   199,
+   980
+  ],
+  "print without a filter": 0.8312,
+  "first": {
+   "lines left: hand, print": [
+    209,
+    20
+   ],
+   "print": 0.0873,
+   "hand lines taken out": 16,
+   "share": 0.0804,
+   "pages with something taken out": 52
+  },
+  "new": {
+   "lines left: hand, print": [
+    225,
+    25
+   ],
+   "print": 0.1,
+   "hand lines taken out": 11,
+   "share": 0.0553,
+   "pages with something taken out": 52
+  }
+ },
+ "rules": {
+  "a passage": false,
+  "a header": true,
+  "a questions": true,
+  "b photo": true,
+  "b scan": true,
+  "c": true,
+  "d scan, sheets": true,
+  "d scan, no print": true,
+  "d photo, sheets": false,
+  "d photo, no print": true,
+  "e": false,
+  "f": false
+ },
+ "the AI page under a passage, stand-in photos: font, V9 today, first filter, new filter (limit 0.673)": [
+  [
+   "FreeSans.ttf",
+   0.3582543368635622,
+   0.4296847641468048,
+   0.3582543368635622
+  ],
+  [
+   "FreeSans.ttf",
+   0.9417720079421997,
+   0.9417720079421997,
+   0.9417720079421997
+  ],
+  [
+   "FreeSans.ttf",
+   0.6163767576217651,
+   0.6163767576217651,
+   0.6163767576217651
+  ],
+  [
+   "Loma.otf",
+   0.7119816482067108,
+   0.7119816482067108,
+   0.7119816482067108
+  ],
+  [
+   "Loma.otf",
+   0.6551426826488405,
+   0.8285390535990397,
+   0.9186469852924347
+  ],
+  [
+   "Loma.otf",
+   0.7672364562749863,
+   0.7672364562749863,
+   0.7672364562749863
+  ],
+  [
+   "LiberationMono-Regular.ttf",
+   0.3767142962703171,
+   0.3767142962703171,
+   0.3767142962703171
+  ],
+  [
+   "LiberationMono-Regular.ttf",
+   0.4734107977378049,
+   0.8479518560184673,
+   0.9301721751689911
+  ],
+  [
+   "LiberationMono-Regular.ttf",
+   0.5347162753343582,
+   0.5347162753343582,
+   0.5347162753343582
+  ],
+  [
+   "DejaVuSansMono.ttf",
+   0.26965111867041114,
+   0.3183964267108505,
+   0.26965111867041114
+  ],
+  [
+   "DejaVuSansMono.ttf",
+   0.2843442437942545,
+   0.4041645391644124,
+   0.45982524397758034
+  ],
+  [
+   "DejaVuSansMono.ttf",
+   0.40960421282798054,
+   0.40960421282798054,
+   0.40960421282798054
+  ]
+ ]
+}
