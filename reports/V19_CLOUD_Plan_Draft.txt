@@ -1,0 +1,42 @@
+V19 CLOUD, TASK 57: THE PLAN AND THE PASS RULE OF V19, A DRAFT FOR THE OWNER
+January 2, 2027 (Toronto). Cloud Claude. Anonymous. Long version: docs/v19_plan_draft.md. Which version is chosen, and how many: V19_CLOUD_Choice.txt. Nothing here is in force until you say so.
+
+IN SHORT
+  V19 can be trained and chosen today. IT CANNOT BE RELEASED TODAY. What is missing is people: 150 new ones for the one fair test. That is your part, and it takes longest.
+  The pass rule has 14 points. All must hold. Every old point was checked one by one: nothing is softer than in V17 and V18.
+
+WHAT YOU MUST DECIDE                                                                                              MY ADVICE
+  1. Blind test 3: before the new people, or after them? V18's rule says both.                                    BEFORE. New people are the dearest thing; they should meet only a version that has passed the
+                                                                                                                  rest. Until you decide, the stricter reading counts: after.
+  2. The second AI tool nobody has seen, beside HiDream-O1: GLM-Image (open, other maker, writes long text).      YES. But it may not run on your PC. Then a rented graphics card for one evening; the secret
+                                                                                                                  prompts would leave the PC once. Otherwise a smaller reserve. Only one tool: no release.
+  3. One old real page is flagged, as with V18. Is V19 then dead?                                                 YES, no release, the rule stays. But know this: about 1 GOOD version in 4 fails here by bad luck
+                                                                                                                  (4 of 7 versions did, by one page each). So do not throw its ideas away.
+  4. A less strict limit, so that more AI pages are caught?                                                       NOT FOR V19. To say "at most 1 in 100 people wrongly flagged" takes 299 people without a single
+                                                                                                                  flag; 1 in 200 takes 598; 1 in 1,000 takes 2,995.
+  5. A second check for pasted letters beside the detector (task 58)?                                             YES, if it passes its own rule. Without it V19 will probably fail the pasted pages (V18: 1 of 80).
+  6. May the new people's pages be used only for the test, or for training later?                                 ONLY FOR THE TEST. And name the day when the pages are deleted; it is printed on the sheet.
+
+WHAT YOU MUST DO
+  A. START TODAY: FIND PEOPLE. 18 or older, never gave pages before, at most 10 from one class, family or workplace. Each one page by hand, then ONE SCAN AND TWO PHOTOS with their own phone.
+     150 for the test, 100 at the very least. And 30 OTHER people whose pages we may look at while we work (for the blur check).
+     The sheets, the consent form and the steps are ready: docs/v18_collect_guide.md. Please do not look at the test pages, and do not show them to any AI.
+  B. Answer the six questions. 1 and 2 today, before the training starts, because the rule must be fixed first.
+  C. Later, if asked: yes or no to one large download (3 to 6 GB of Russian pages, each as scan and as photo). Only if your 30 people are not enough.
+
+WHAT WAS FOUND
+  Open pages nobody here has used     Copiste d'un jour: 267 adults in Quebec, 333 pages, free licence. CERUG-EN: 105 Chinese students writing English. Together 372 people, but SCANS, not photos.
+                                      PHONE PHOTOS of whole pages in our letters by many adults: none found. Only people you ask can fill that gap.
+  The strict limit                    One single page can cost half of the catch. V9 caught 140 of 160 old AI pages online, and 71 when one page in a computer font set its limit. So part of "V18 forgot"
+                                      may be the limit and not the memory. The PC can look in minutes: which are V18's ten highest calibration pages?
+  Blur                                V19 needs its own blur check. V9's number (0.24) is not copied; the new one is found on the 30 people, never on a test page.
+
+WHEN
+  today            the PC trains at most 3 versions and chooses one, if one is good enough
+  the next weeks   you collect people; we prepare the blur check, the letter check and the test
+  then             old test pages; if all hold, the new people and the two new tools, ONCE
+  release          only if all 14 points hold. Otherwise V9 stays, and we say so
+V19 STOPS EARLY IF: no version is good enough on the practice pages; a tool family left out of training is caught under 40%; over 2% of the development people are flagged; the pasted letters cannot be caught; only one unseen tool can be drawn.
+
+NOT CHECKED: several source pages were closed to me (Zenodo, Mendeley, Hugging Face). The PC must open them and read licence, age and number of people before any download.
+LEAST SURE OF: that GLM-Image runs on your PC; that the Quebec writers all signed as adults (one article says so); how long 150 people take.

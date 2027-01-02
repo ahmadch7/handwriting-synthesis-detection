@@ -3,6 +3,7 @@
 python scripts/v19_limit_price.py table SCORES.json [--out FILE.json]      the price of every part of the limit
 python scripts/v19_limit_price.py people                                   people needed for "at most 1 in N"; how far the highest of n moves by luck
 python scripts/v19_limit_price.py chance                                   points a and g failed by luck, from the real tails of V7 to V12 (results/v8_pages.json to v12_pages.json)
+python scripts/v19_limit_price.py record                                   what a higher limit cost V9 and V10 on the older AI pages, from the same files
 python scripts/v19_limit_price.py illustrate UJIPENCHARS2.txt FONT_DIR SCORES.json [--saved OLD.json]     V9 on CSAFE and on pages made here -> SCORES.json (stays on this machine)
 
 SCORES.json: {"scale": "log-odds" or "probability",
@@ -132,6 +133,15 @@ def chance():
     return {"versions": res, "point a failed, by the record": f"{k} of {n}", "the model expects": round(p * n, 1), "its 90% range": [lo, hi], "model and record": "agree" if lo <= k <= hi else "CONTRADICT EACH OTHER: do not use", "V18's sizes, mean of the versions: a or g fails by luck": round(float(np.mean([q["a or g fails"] for q in res.values()])), 2), "lowest and highest version": [min(q["a or g fails"] for q in res.values()), max(q["a or g fails"] for q in res.values())]}
 
 
+def record():
+    """What a higher limit really cost: V9 and V10 on the same 160 older AI pages (point c), held to three calibrations. The line finder is another one from V10's file on."""
+    out = []
+    for f, v in (("v9", "v9"), ("v10", "v9"), ("v11", "v9"), ("v10", "v10"), ("v11", "v10")):
+        d = json.loads((ROOT / f"results/{f}_pages.json").read_text())["models"][v]; n = lambda w: sum(int(d["ai_pages"][g][w].split("/")[0]) for g in ("onedm", "fonts_unseen", "constant", "vatr")); top = max((x["max"], k) for k, x in d["real_pages"].items() if k.startswith("cal_"))
+        out.append({"version": v, "calibration pages": d["calibration_pages"], "highest calibration page": round(logit(top[0]), 2), "from": top[1], "limit": round(logit(d["page_threshold"]), 2), "caught of 160, clean": n("clean"), "photo": n("photo")})
+    return out
+
+
 def show(r):
     print(f"{r['real pages with an answer']} real pages, {r['people']} people, kinds {r['pages by kind']}; AI pages {r['AI pages by tool']}"); print("WARNING: the person of", r["pages whose person is not known"], "pages is not known; the people numbers are too kind") if r["pages whose person is not known"] else None
     print("ten highest pages:", r["the ten highest pages"], "by", r["people behind the ten highest pages"], "people"); T = [*r["AI pages by tool"], "mean of the tools"]; print(f"{'':34}{'limit':>7}{'over':>6}{'new/100':>9}" + "".join(f"{t[:22]:>24}" for t in T) + f"{'points':>8}")
@@ -180,11 +190,11 @@ def illustrate(uji_file, fonts, out, saved, n=60):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest="do", required=True); q = sub.add_parser("table"); q.add_argument("scores"); q.add_argument("--out"); sub.add_parser("people"); sub.add_parser("chance"); q = sub.add_parser("illustrate"); [q.add_argument(a) for a in ("uji", "fonts", "scores")]; q.add_argument("--saved", default="outputs/v18/accused/scores.json"); o = ap.parse_args(argv)
+    ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest="do", required=True); q = sub.add_parser("table"); q.add_argument("scores"); q.add_argument("--out"); sub.add_parser("people"); sub.add_parser("chance"); sub.add_parser("record"); q = sub.add_parser("illustrate"); [q.add_argument(a) for a in ("uji", "fonts", "scores")]; q.add_argument("--saved", default="outputs/v18/accused/scores.json"); o = ap.parse_args(argv)
     if o.do == "illustrate": return illustrate(o.uji, o.fonts, o.scores, o.saved)
-    if o.do != "table": r = {"people": people, "chance": chance}[o.do](); print(json.dumps(r, indent=1)); return r
+    if o.do != "table": r = {"people": people, "chance": chance, "record": record}[o.do](); print(json.dumps(r, indent=1)); return r
     r = table(o.scores); show(r); r["more"] = people(r["step of the upper tail"])
-    if o.out: Path(o.out).write_text(json.dumps(r, indent=1) + "\n")
+    if o.out: Path(o.out).write_text(json.dumps(r | {"chance": chance(), "record": record()}, indent=1) + "\n")
     return r
 
 

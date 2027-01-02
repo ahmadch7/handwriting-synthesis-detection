@@ -1,0 +1,461 @@
+{
+ "real pages with an answer": 806,
+ "people": 473,
+ "pages whose person is not known": 0,
+ "pages by kind": {
+  "handwriting": 806
+ },
+ "AI pages by tool": {
+  "pasted pen letters": 120,
+  "pasted scanned letters": 120,
+  "handwriting fonts": 120
+ },
+ "the ten highest pages": [
+  [
+   0.49,
+   "handwriting"
+  ],
+  [
+   0.3,
+   "handwriting"
+  ],
+  [
+   0.14,
+   "handwriting"
+  ],
+  [
+   0.01,
+   "handwriting"
+  ],
+  [
+   -0.04,
+   "handwriting"
+  ],
+  [
+   -0.04,
+   "handwriting"
+  ],
+  [
+   -0.06,
+   "handwriting"
+  ],
+  [
+   -0.24,
+   "handwriting"
+  ],
+  [
+   -0.27,
+   "handwriting"
+  ],
+  [
+   -0.3,
+   "handwriting"
+  ]
+ ],
+ "people behind the ten highest pages": 10,
+ "step of the upper tail": 0.43,
+ "0.5 more divides the new people over the limit by about": 3.2,
+ "limits": {
+  "today: highest page + 0.5": {
+   "limit": 0.988,
+   "calibration people over it": 0,
+   "of 100 new people over it": 0.03,
+   "caught": {
+    "pasted pen letters": 0.0,
+    "pasted scanned letters": 0.0,
+    "handwriting fonts": 0.35,
+    "mean of the tools": 0.117
+   },
+   "points more than today": 0.0,
+   "reading": ""
+  },
+  "highest page + 0.25": {
+   "limit": 0.738,
+   "calibration people over it": 0,
+   "of 100 new people over it": 0.16,
+   "caught": {
+    "pasted pen letters": 0.0,
+    "pasted scanned letters": 0.0,
+    "handwriting fonts": 0.367,
+    "mean of the tools": 0.122
+   },
+   "points more than today": 0.6,
+   "reading": "cheap"
+  },
+  "highest page + 0": {
+   "limit": 0.488,
+   "calibration people over it": 1,
+   "of 100 new people over it": 0.41,
+   "caught": {
+    "pasted pen letters": 0.0,
+    "pasted scanned letters": 0.0,
+    "handwriting fonts": 0.417,
+    "mean of the tools": 0.139
+   },
+   "points more than today": 2.2,
+   "reading": "cheap"
+  },
+  "1 highest page out, + 0.5": {
+   "limit": 0.795,
+   "calibration people over it": 0,
+   "of 100 new people over it": 0.12,
+   "caught": {
+    "pasted pen letters": 0.0,
+    "pasted scanned letters": 0.0,
+    "handwriting fonts": 0.367,
+    "mean of the tools": 0.122
+   },
+   "points more than today": 0.6,
+   "reading": "cheap"
+  },
+  "2 highest pages out, + 0.5": {
+   "limit": 0.641,
+   "calibration people over it": 0,
+   "of 100 new people over it": 0.26,
+   "caught": {
+    "pasted pen letters": 0.0,
+    "pasted scanned letters": 0.0,
+    "handwriting fonts": 0.383,
+    "mean of the tools": 0.128
+   },
+   "points more than today": 1.1,
+   "reading": "cheap"
+  },
+  "3 highest pages out, + 0.5": {
+   "limit": 0.505,
+   "calibration people over it": 0,
+   "of 100 new people over it": 0.36,
+   "caught": {
+    "pasted pen letters": 0.0,
+    "pasted scanned letters": 0.0,
+    "handwriting fonts": 0.4,
+    "mean of the tools": 0.133
+   },
+   "points more than today": 1.7,
+   "reading": "cheap"
+  },
+  "5 highest pages out, + 0.5": {
+   "limit": 0.456,
+   "calibration people over it": 1,
+   "of 100 new people over it": 0.62,
+   "caught": {
+    "pasted pen letters": 0.0,
+    "pasted scanned letters": 0.0,
+    "handwriting fonts": 0.417,
+    "mean of the tools": 0.139
+   },
+   "points more than today": 2.2,
+   "reading": "cheap"
+  },
+  "10 highest pages out, + 0.5": {
+   "limit": 0.19,
+   "calibration people over it": 2,
+   "of 100 new people over it": 1.57,
+   "caught": {
+    "pasted pen letters": 0.0,
+    "pasted scanned letters": 0.0,
+    "handwriting fonts": 0.458,
+    "mean of the tools": 0.153
+   },
+   "points more than today": 3.6,
+   "reading": "cheap"
+  },
+  "1 highest person out, + 0.5": {
+   "limit": 0.795,
+   "calibration people over it": 0,
+   "of 100 new people over it": 0.12,
+   "caught": {
+    "pasted pen letters": 0.0,
+    "pasted scanned letters": 0.0,
+    "handwriting fonts": 0.367,
+    "mean of the tools": 0.122
+   },
+   "points more than today": 0.6,
+   "reading": "cheap"
+  },
+  "2 highest people out, + 0.5": {
+   "limit": 0.641,
+   "calibration people over it": 0,
+   "of 100 new people over it": 0.26,
+   "caught": {
+    "pasted pen letters": 0.0,
+    "pasted scanned letters": 0.0,
+    "handwriting fonts": 0.383,
+    "mean of the tools": 0.128
+   },
+   "points more than today": 1.1,
+   "reading": "cheap"
+  },
+  "5 highest people out, + 0.5": {
+   "limit": 0.456,
+   "calibration people over it": 1,
+   "of 100 new people over it": 0.62,
+   "caught": {
+    "pasted pen letters": 0.0,
+    "pasted scanned letters": 0.0,
+    "handwriting fonts": 0.417,
+    "mean of the tools": 0.139
+   },
+   "points more than today": 2.2,
+   "reading": "cheap"
+  },
+  "10 highest people out, + 0.5": {
+   "limit": 0.19,
+   "calibration people over it": 2,
+   "of 100 new people over it": 1.6,
+   "caught": {
+    "pasted pen letters": 0.0,
+    "pasted scanned letters": 0.0,
+    "handwriting fonts": 0.458,
+    "mean of the tools": 0.153
+   },
+   "points more than today": 3.6,
+   "reading": "cheap"
+  },
+  "1 in 1,000 people over it, + 0": {
+   "limit": 0.488,
+   "calibration people over it": 0,
+   "of 100 new people over it": 0.41,
+   "caught": {
+    "pasted pen letters": 0.0,
+    "pasted scanned letters": 0.0,
+    "handwriting fonts": 0.417,
+    "mean of the tools": 0.139
+   },
+   "points more than today": 2.2,
+   "reading": "cheap"
+  },
+  "1 in 200 people over it, + 0": {
+   "limit": 0.141,
+   "calibration people over it": 2,
+   "of 100 new people over it": 0.82,
+   "caught": {
+    "pasted pen letters": 0.0,
+    "pasted scanned letters": 0.0,
+    "handwriting fonts": 0.467,
+    "mean of the tools": 0.156
+   },
+   "points more than today": 3.9,
+   "reading": "cheap"
+  },
+  "1 in 100 people over it, + 0": {
+   "limit": -0.037,
+   "calibration people over it": 4,
+   "of 100 new people over it": 1.24,
+   "caught": {
+    "pasted pen letters": 0.0,
+    "pasted scanned letters": 0.0,
+    "handwriting fonts": 0.5,
+    "mean of the tools": 0.167
+   },
+   "points more than today": 5.0,
+   "reading": "noticeable"
+  }
+ },
+ "more": {
+  "people needed, 95% sure": {
+   "at most 1 in 100": {
+    "0 flagged": 299,
+    "1 flagged": 473,
+    "2 flagged": 628
+   },
+   "at most 1 in 200": {
+    "0 flagged": 598,
+    "1 flagged": 947,
+    "2 flagged": 1258
+   },
+   "at most 1 in 1,000": {
+    "0 flagged": 2995,
+    "1 flagged": 4742,
+    "2 flagged": 6294
+   }
+  },
+  "limit = highest of n people, + 0": {
+   "100": {
+    "new people over it, on average 1 in": 101,
+    "could be 1 in (95% sure)": 34
+   },
+   "300": {
+    "new people over it, on average 1 in": 301,
+    "could be 1 in (95% sure)": 101
+   },
+   "1000": {
+    "new people over it, on average 1 in": 1001,
+    "could be 1 in (95% sure)": 334
+   },
+   "3000": {
+    "new people over it, on average 1 in": 3001,
+    "could be 1 in (95% sure)": 1002
+   }
+  },
+  "where the highest of n people lies by luck, in steps of the tail (5%, middle, 95%)": {
+   "100": [
+    -1.08,
+    0.37,
+    2.97
+   ],
+   "300": [
+    -1.09,
+    0.37,
+    2.97
+   ],
+   "1000": [
+    -1.1,
+    0.37,
+    2.97
+   ],
+   "3000": [
+    -1.1,
+    0.37,
+    2.97
+   ]
+  },
+  "twice as many people move the highest up by, in steps of the tail": 0.69,
+  "with the step of this table": {
+   "step": 0.43,
+   "the highest moves by luck over (5 to 95%), log-odds": 1.75,
+   "0.5 is as good as so many times the people": 3.2
+  }
+ },
+ "chance": {
+  "versions": {
+   "v7": {
+    "calibration pages": 1383,
+    "test pages": 1869,
+    "highest test page above highest calibration page": 0.03,
+    "point a fails": false,
+    "step s": 0.1,
+    "spread of the collections t": 1.23,
+    "model: a fails at its own sizes": 0.48,
+    "model, V18's sizes: a fails": 0.32,
+    "g fails": 0.14,
+    "a or g fails": 0.38,
+    "the same if all pages were one population": 0.01
+   },
+   "v8": {
+    "calibration pages": 1383,
+    "test pages": 1869,
+    "highest test page above highest calibration page": 1.08,
+    "point a fails": true,
+    "step s": 0.43,
+    "spread of the collections t": 0.84,
+    "model: a fails at its own sizes": 0.4,
+    "model, V18's sizes: a fails": 0.29,
+    "g fails": 0.04,
+    "a or g fails": 0.3,
+    "the same if all pages were one population": 0.23
+   },
+   "v9": {
+    "calibration pages": 2192,
+    "test pages": 2558,
+    "highest test page above highest calibration page": 0.31,
+    "point a fails": false,
+    "step s": 0.31,
+    "spread of the collections t": 0.58,
+    "model: a fails at its own sizes": 0.29,
+    "model, V18's sizes: a fails": 0.21,
+    "g fails": 0.02,
+    "a or g fails": 0.22,
+    "the same if all pages were one population": 0.17
+   },
+   "v10": {
+    "calibration pages": 3234,
+    "test pages": 3721,
+    "highest test page above highest calibration page": 0.13,
+    "point a fails": false,
+    "step s": 0.21,
+    "spread of the collections t": 0.47,
+    "model: a fails at its own sizes": 0.17,
+    "model, V18's sizes: a fails": 0.13,
+    "g fails": 0.02,
+    "a or g fails": 0.14,
+    "the same if all pages were one population": 0.08
+   },
+   "v11": {
+    "calibration pages": 3552,
+    "test pages": 3807,
+    "highest test page above highest calibration page": 2.54,
+    "point a fails": true,
+    "step s": 0.74,
+    "spread of the collections t": 0.0,
+    "model: a fails at its own sizes": 0.35,
+    "model, V18's sizes: a fails": 0.33,
+    "g fails": 0.01,
+    "a or g fails": 0.33,
+    "the same if all pages were one population": 0.33
+   },
+   "v12": {
+    "calibration pages": 3552,
+    "test pages": 3807,
+    "highest test page above highest calibration page": 0.51,
+    "point a fails": true,
+    "step s": 0.33,
+    "spread of the collections t": 0.51,
+    "model: a fails at its own sizes": 0.23,
+    "model, V18's sizes: a fails": 0.21,
+    "g fails": 0.02,
+    "a or g fails": 0.22,
+    "the same if all pages were one population": 0.18
+   }
+  },
+  "point a failed, by the record": "3 of 6",
+  "the model expects": 1.9,
+  "its 90% range": [
+   0,
+   4
+  ],
+  "model and record": "agree",
+  "V18's sizes, mean of the versions: a or g fails by luck": 0.27,
+  "lowest and highest version": [
+   0.14,
+   0.38
+  ]
+ },
+ "record": [
+  {
+   "version": "v9",
+   "calibration pages": 2192,
+   "highest calibration page": 0.22,
+   "from": "cal_imgur2",
+   "limit": 0.72,
+   "caught of 160, clean": 140,
+   "photo": 134
+  },
+  {
+   "version": "v9",
+   "calibration pages": 3234,
+   "highest calibration page": 0.51,
+   "from": "cal_web",
+   "limit": 1.01,
+   "caught of 160, clean": 128,
+   "photo": 123
+  },
+  {
+   "version": "v9",
+   "calibration pages": 3552,
+   "highest calibration page": 1.74,
+   "from": "cal_fonts",
+   "limit": 2.24,
+   "caught of 160, clean": 71,
+   "photo": 71
+  },
+  {
+   "version": "v10",
+   "calibration pages": 3234,
+   "highest calibration page": 0.22,
+   "from": "cal_imgur",
+   "limit": 0.73,
+   "caught of 160, clean": 134,
+   "photo": 127
+  },
+  {
+   "version": "v10",
+   "calibration pages": 3552,
+   "highest calibration page": 1.96,
+   "from": "cal_fonts",
+   "limit": 2.46,
+   "caught of 160, clean": 56,
+   "photo": 56
+  }
+ ]
+}

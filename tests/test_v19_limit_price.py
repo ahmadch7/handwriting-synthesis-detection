@@ -32,7 +32,7 @@ def test_a_share_of_people_not_of_pages(tmp_path):
 
 
 def test_probabilities_and_log_odds_agree(tmp_path):
-    pr = lambda x: None if x is None else float(1 / (1 + np.exp(-x))); a = P.table(file(tmp_path, REAL, AI)); b = P.table(file(tmp_path, [[w, k, pr(x)] for w, k, x in REAL], [[t, pr(x)] for t, x in AI], "probability")); assert a == b
+    pr = lambda x: None if x is None else float(1 / (1 + np.exp(-x))); a = P.table(file(tmp_path, REAL, AI)); b = P.table(file(tmp_path, [[w, k, pr(x)] for w, k, x in REAL], [[t, pr(x)] for t, x in AI], "probability")); assert json.dumps(a) == json.dumps(b)
     with pytest.raises(SystemExit): P.load(file(tmp_path, REAL, AI, "percent"))
     with pytest.raises(SystemExit): P.load(file(tmp_path, [["a", "handwriting", 1.2]], AI, "probability"))
 
@@ -74,3 +74,8 @@ def defaultdict_normal(r, t):
 def test_luck_model_against_the_closed_form():
     a, g, either = P.by_luck(.35, 0., 0., {"c": 3850}, {"o": 3715}, {"n": 845}, tries=200000); assert abs(either - P.one_population(.35)) < .005 and g < a < either
     worse = P.by_luck(.35, 0., .8, {"c": 3850}, {"o": 3715}, {"n": 845})[2]; assert worse > either + .05          # collections the limit has not seen make it worse
+
+
+def test_the_price_on_record():
+    R = P.record(); assert [(r["version"], r["limit"], r["caught of 160, clean"], r["photo"]) for r in R] == [("v9", .72, 140, 134), ("v9", 1.01, 128, 123), ("v9", 2.24, 71, 71), ("v10", .73, 134, 127), ("v10", 2.46, 56, 56)]          # README: 140 / 134, 71 / 71, 134 / 127, 56 / 56
+    assert R[2]["from"] == R[4]["from"] == "cal_fonts"
