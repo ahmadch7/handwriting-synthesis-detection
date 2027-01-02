@@ -1,7 +1,7 @@
 V18 CLOUD, TASK 49: THE MIX WITH THE FACTS OF 23:30
 January 2, 2027, 01:00 (Toronto). Cloud Claude. Anonymous. Plan first: docs/v18_mix_4_plan.md. Script: scripts/v18_mix_4.py, results/v18_mix_4.json. Shares are shares of DRAWS. Ten tries each.
 
-CORRECTED AT 02:10 after a review: the direction stands, the point of balance is less exact than I wrote, and it hangs on the share of the new F2 pages.
+CORRECTED AT 01:51 after a review: the direction stands, the point of balance is less exact than I wrote, and it hangs on the share of the new F2 pages.
 ANSWER
   1. STUDENT PAGES AT ABOUT 7% OF THE REAL LINES, IF THE 132 NEW F2 PAGES GIVE 10% OF THE AI LINES (as the script does it now). There real homework stands level with ordinary real pages. 10% already leans to "human". Without student pages "homework" means AI.
      FROM 15% ON IT TIPS OVER: "homework" means HUMAN, and AI homework would get through. 25% is far on that side.

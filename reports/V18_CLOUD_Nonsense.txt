@@ -1,7 +1,7 @@
 V18 CLOUD, TASK 45: NONSENSE WORDS AS A SHORTCUT
 January 2, 2027, 01:40 (Toronto). Cloud Claude. Anonymous. Rule first: docs/v18_nonsense_plan.md. Script: scripts/v18_nonsense.py, 5 tests. Numbers: results/v18_nonsense.json.
 
-CORRECTED AT 02:10 after a review by somebody who had not written it. MY FIRST ANSWER ("not a shortcut, you may draw") WAS TOO STRONG.
+CORRECTED AT 01:51 after a review by somebody who had not written it. MY FIRST ANSWER ("not a shortcut, you may draw") WAS TOO STRONG.
 ANSWER: OPEN FOR NONSENSE WORDS. In 60,000 lines no reader picked them up (0.50 on new lines). But the same readers do not even know THEIR OWN TRAINING LINES (0.52 and 0.53): they learned nothing at all. That means "harder to learn than anything else here", not "cannot be learned". V18 sees three times as many lines. A reader with 192,000 lines comes at about 03:00.
 SMEARED AND TORN LETTERS ARE LEARNED, 0.79. Cleanly overlapping ones hardly (0.53 to 0.58, tried by the reviewer with the same readers): it is the smear, not the touching.
 UNTIL THEN: nonsense words are no reason to throw the 132 pages away, and no permission to draw many more.
