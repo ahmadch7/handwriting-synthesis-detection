@@ -1,0 +1,11 @@
+V18 CLOUD: BEFORE THE SEALED TEST, ONE LINE IN THE JUDGE IS OUT OF DATE
+January 2, 2027, 02:55 (Toronto). Cloud Claude. Found because a test failed when I ran all tests tonight. Nothing changed by me: the rule of the sealed test is yours and the owner's.
+
+THE POINT. scripts/v18_judge.py promises "V9 as it is online". Line 21 says: threshold 0.6734, 4 lines, "no blur check". That was true until you put 0.24 live (efdbe7f). Today V9 on the site stays silent on blurred pages; the V9 in the judge does not.
+WHAT IT WOULD DO. The judge's V9 would answer blurred pages that the real V9 sends back. It may flag people the site no longer flags, and catch blurred AI pages the site no longer catches. V18 would be compared with a V9 that does not exist. The test can be run only ONCE.
+THE FIX (one line, before you freeze the rule):
+    V9_SETTINGS = {"page_threshold": 0.6733651922293105, "min_lines": 4, "min_sharpness": 0.24}
+  and in tests/test_v18_judge.py, test_v9_is_the_one_online: take "min_sharpness" out of the list of settings that must not be there. Then run the tests, and "python scripts/v18_judge.py dry".
+  Look at V18's own settings file too: if V18 goes live with the same blur check, it must be in the V18.json you freeze.
+ALREADY SAID: on my branch src/hwsd/weights/detector_pages.json must take main's value (0.24), not its own 0.27.
+UNTIL THEN test_v9_is_the_one_online fails on purpose. It does its work.
