@@ -20,7 +20,7 @@ LINES, WIDE, SLOTS, TEST_SLOTS, TEST_HANDS = 8, 768, 6, 4, 60
 NOT_HANDS = set("redacted-script rubik-doodle-shadow bonbon codystar londrina-solid lunasima chonburi salsa skranji snippet cherry-bomb-one akronim gideon-roman hubballi hanalei butterfly-kids amarante purple-purse life-savers gotu ruge-boogie fasthand romanesco molle ponnala lakki-reddy zen-loop vibes twinkle-star".split())
 #       arm: (AI side, real side) in shares of pages; pasted = the AI side is drawn with pasted letters
 ARMS = {"control": ({"en": 1}, {"en": 1}), "pure": ({l: .2 for l in FIVE}, {"en": 1}),
-        "20|0": (.20, 0), "8|0": (.08, 0), "20|10": (.20, .10), "20|20": (.20, .20), "20|20 French": (.20, {"en": .8, "fr": .2}),
+        "20|0": (.20, 0), "8|0": (.08, 0), "3|0": (.03, 0), "20|10": (.20, .10), "20|20": (.20, .20), "20|20 French": (.20, {"en": .8, "fr": .2}),
         "pasted 20|0": (.20, 0), "pasted 20|20": (.20, .20)}
 
 

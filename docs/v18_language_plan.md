@@ -35,3 +35,11 @@ Reported without a rule: every language apart, and, if time allows, 20 / 0 and 2
 **I expect:** pure is used, above 0.85. 20 / 0 is not allowed. 20 / 20 is allowed. 20 / 20 French fails for German and Dutch. With pasted letters language matters less, but does not disappear.
 
 **Limits, known before.** Fonts are not people: one font repeats its letter shapes, real hands vary more, so language may look easier here than it is. Real second-language writers also write other shapes; that is not measured. One network, short training.
+
+## Added January 1, 2027, 23:00 Toronto, while the first readers were training and before any result was looked at
+
+New fact from the PC chat: the real side now has 1,084 pages of student writing, nearly all English, and the new AI pages will be English. So the question becomes: how many of the older foreign AI pages may stay?
+- One more arm, **3 / 0**: 3% of the AI side foreign, in the bank's proportions, real side English. Rule 3 as for the other mixes, rule 1 unchanged.
+- The longer runs (1,200 steps, two seeds) are now made for 8 / 0 and 3 / 0, not for 20 / 0 and 20 / 10: a small share could be learned late.
+- The *control* also answers what happens when ALL foreign AI pages go: then neither side has any foreign page. The five languages are read off there too.
+- Deadline 04:00 Toronto. If not all four seeds are ready, the report uses the seeds that are complete for ALL arms.
