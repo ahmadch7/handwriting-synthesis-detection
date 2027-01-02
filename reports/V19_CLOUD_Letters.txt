@@ -17,6 +17,9 @@ PASTED PAGES, 23 people, 8 and 15 lines, 46 pages in each place        caught, a
 WHO: CSAFE. Built on 200 people, limit from 320 (2,658 pages with an answer), judged on 30 others, divided by lot. All letters are cut from real scans of the same person.
 "Blur 1 pixel": of a picture 1,024 pixels long. "Phone photo" is simulated. Value 0 = middle honest page, 1 = one standard deviation.
 PROVE IT: python scripts/v19_letters_study.py report ; python -m pytest -q tests/test_v19_letters.py     TIME: 0.4 s a page, slowest 1.0 s (Python, one core). Chromium runs it too, 1 to 4 s.
+TRIED BY SOMEBODY ELSE (the main chat; not part of the rule, this version and limit):
+  REAL photos, Bongabdo: 111 pages, 110 with an answer, 0 flagged, highest 1.51. Bengali, another script, about 49 writers; not Latin letters.
+  Pasted PEN letters from our older program (UJI, other hands), 1 and 2 examples, exact and bent by 4%, scan and simulated photo: 79 of 80 pages caught.
 WHAT IT CANNOT SAY YET: 0 of 30 people means only: fewer than about 1 in 10. 63 of 300 honest pages got no answer (fewer than 80 separate letters: short or joined writing).
 DO NOT USE IT ON FORMS YET: printed text is NOT left out in this version, a printed form would be flagged. Not tested: real photos, joined letters, 4 lines, stronger bending, other captures.
 LEAST SURE OF: phone photos with letters bent a little (about 60% there), and whether real programs change letters more than 4%.
