@@ -4,6 +4,7 @@ python scripts/v18_smhd.py unpack SMHD-forms.rar DIR      the seven university f
 python scripts/v18_smhd.py judge DIR                      V9 on all pages, once, before training    -> results/v18_smhd.json
 python scripts/v18_smhd.py list DIR                       split and numbers of every page, no text  -> data/v18_smhd_pages.json
 python scripts/v18_smhd.py words DIR OUT.json             the typed lines, for scripts/v18_words.py (keep this file out of the repository)
+python scripts/v18_smhd.py jobs DIR OUT.json              what the drawing tools may write: pieces of 25 to 60 words of these texts (keep out of the repository too)
 python scripts/v18_smhd.py same DIR PICTURES_DIR          which pages are also in another folder, for example the blind test"""
 import hashlib, json, multiprocessing, subprocess, sys
 from concurrent.futures import ProcessPoolExecutor
@@ -57,6 +58,28 @@ def listing(d):
 def words(d, out): Path(out).write_text(json.dumps([{"id": f"smhd-{p.stem}", "side": "real", "lines": lines(p)} for p in files(d)], ensure_ascii=False, indent=1), encoding="utf-8"); print(len(files(d)), "pages")
 
 
+def jobs(d, out=None, least=25, most=60):
+    """Pieces of whole neighbouring lines, as the students broke them, mistakes and all. Left out: pages in which somebody tells about themselves (I, my, me), prayers, poems and stories.
+    "crossed": how many crossed-out places the piece has on the real page; the collection does not say which word. A page gives at most two pieces; they stay in its part (train or practice)."""
+    import re
+    split = {x["page"]: x for x in json.loads(PAGES.read_text())}; res, left = [], []
+    for p in files(d):
+        T = lines(p); whole = " ".join(T)
+        if re.search(r"\b(I|I'm|I've|Iam|my|me|mine|myself)\b", whole) or re.search(r"\b(poem|lord|prayer|once upon)\b", whole, re.I) or "\ufffd" in whole: left.append(p.stem); continue
+        at, n = 0, 0
+        while at < len(T) and n < 2:
+            piece, words = [], 0
+            while at < len(T) and not (words >= 45 and len(piece) >= 5):
+                clean = re.sub(r"\s+([,.;:!?)])", r"\1", re.sub(r"([(])\s+", r"\1", re.sub(r"\s+", " ", T[at].replace("#", " ")).strip())); w = len(clean.split())
+                if words + w > most and len(piece) >= 5: break
+                piece.append((clean, T[at].count("#"))); words += w; at += 1
+            good = [c for c, _ in piece if c]
+            if len(good) >= 5 and least <= words <= most: res.append({"id": f"S{p.stem}{'ab'[n]}", "page": p.stem, "split": split[p.stem]["split"], "level": "college", "subject": split[p.stem]["folder"], "language": "en", "text": "\n".join(good), "crossed": sum(k for _, k in piece), "source": "SMHD, RMIT, CC BY-NC 4.0"}); n += 1
+    print(len(res), "pieces", {s: sum(x["split"] == s for x in res) for s in ("train", "practice")}, "from", len({x["page"] for x in res}), "pages;", len(left), "pages left out (about the writer, poems, prayers)")
+    if out: Path(out).write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+    return res
+
+
 def small(p):
     """The written part only, at one size, so that margins, size and saving again do not matter."""
     g = cv2.imread(str(p), 0)
@@ -76,4 +99,4 @@ def same(d, other):
             c = A @ s; o = np.argsort(-c)[:2]; print(q.name, "SAME" if c[o[0]] > .6 and c[o[0]] > 1.5 * c[o[1]] else "no match", F[ok[o[0]]].parent.name, F[ok[o[0]]].stem, c[o].round(2).tolist())
 
 
-if __name__ == "__main__": {"unpack": unpack, "judge": judge, "list": listing, "words": words, "same": same}[sys.argv[1]](*sys.argv[2:])
+if __name__ == "__main__": {"unpack": unpack, "judge": judge, "list": listing, "words": words, "jobs": jobs, "same": same}[sys.argv[1]](*sys.argv[2:])
