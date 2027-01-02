@@ -23,6 +23,7 @@ HOW OFTEN THE RULE IS WRONG (simulation, 200 tries each; 120 ordinary people, 8 
   A lifts students much (1.5 log-odds)                  100 %                    21.9        10.0
   SO: two readers each see only large differences. A true lead of 5 points is found in one of four cases. "No difference" means "not seen", not "the same". If the two seeds of one version differ by more than 10 points, train a third one of each.
 
+ADDED AT 01:00, NOT A CHANGE OF THE RULE: task 49 says by words that B (25%) makes "homework" mean human (AI homework gets through) and A (7%) is about level. So "AI pages in students' hands" must be there as a tool, with pages no reader was trained on; without them the rule cannot see B's price. If there are none left, hold some back NOW, before the training.
 WHAT TO HAND OVER: for all four readers THE SAME PAGES IN THE SAME ORDER: real pages [person, "student" or "ordinary", score], AI pages [tool, text, score]. The tool refuses other lists. Ordinary: practice pages, as many PEOPLE as possible, phone photos among them.
 NOT ALLOWED AFTERWARDS: another limit, another number, leaving a tool out. Look at the tools one by one as much as you like; they do not decide.
 LIMITS. 8 student people, all from one kind of page (formulas, code), cannot speak for essays. The simulation assumes its own spread. Neither version is released by this rule: that is the pass rule's job.
