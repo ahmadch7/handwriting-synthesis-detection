@@ -1,0 +1,32 @@
+V18 CLOUD, TASK AO (38): THE MIX FOR WHICH THE WORDS CHECK HOLDS
+January 2, 2027. Cloud Claude. Anonymous. Plan first: docs/v18_mix_plan.md. Script: scripts/v18_mix.py, results/v18_mix.json. Shares are shares of DRAWS, not of pages.
+THE OWNER SAID YES, both times: SMHD may be downloaded and used for training, and the AI tools may write the SMHD students' texts (January 1, evening).
+
+ANSWER: 120 PAGES WITH SMHD TEXTS ARE ENOUGH, ON TWO CONDITIONS: they give HALF of the homework draws of Qwen and Mage-Flow (not a third), and the SMHD pages are A QUARTER of the real draws. Drawn page by page alike, the 120 fail.
+THE RULE BEHIND IT: words that stand on one side only, homework words of the bank on the AI side plus CSAFE texts without twins on the real side, may together be at most 20% of the draws.
+
+  MIX                                                                 best possible     page    line    three words     0.60 or less?
+  1  as it stands: 375 homework pages (40% of the AI side), no SMHD        0.70          0.72    0.71    0.72            no
+  2  SMHD only as real pages, 20%                                          0.76          0.72    0.72    0.70            no: real pages alone do not help
+  3  120 of the 375 write SMHD, every page drawn alike                     0.65          0.67    0.61    0.62            no
+  4  the 120 drawn as often as the other 255 together; SMHD 20% real       0.62          0.64    0.55    0.57            no, by the page only
+  6  all homework pages write SMHD                                         0.60          0.60    0.45    0.46            yes, just
+  B  as 4, SMHD 25% OF THE REAL SIDE, pages compared at equal length       0.60          0.55    0.55    0.57            YES. The cheapest that holds
+  D  240 write SMHD, 135 others, all alike; SMHD 30% real, equal length    0.57          0.50    0.50    0.53            YES, with room
+  E  as D, CSAFE texts 10% on both sides (twins)                           0.58          0.51    0.52    0.55            YES
+  7  as 4, CSAFE texts 10% of the real side WITHOUT twins                  0.65          0.68    0.61    0.61            no: the 200 twins must go in
+  "Best possible" is calculated from the shares alone; the other three are word readers on real texts, mean of 3 draws. B to E were tried AFTER 1 to 9 were seen: confirm them on your list.
+  EQUAL LENGTH: an AI page has 25 to 60 words, an SMHD page 105. A reader of whole pages sees that (B: 0.64 without it). Your detector sees lines, at most 8 a page and round, so give the check at most 8 lines of every page. Lines and three words passed in A to F either way.
+
+WHAT TO DRAW AND HOW OFTEN (96,000 AI line draws, F3 and F4 together 38,400)
+  the cheapest (B):  60 pages by Qwen and 60 by Mage-Flow with SMHD texts, about 1.3 + 2.7 hours. Then each of these is drawn 160 times, each of the other 255 75 times. That is twice the 80 of task 31.
+  the better one:    120 + 120 pages, about 2.5 + 5.3 hours, next to the 375 you have. The 240 are drawn 80 times, the 375 51 times. Same shares as B, and no page over 80 on the AI side.
+  Real side: 252 SMHD pages at 25% are drawn 95 times each. At 30% 114 times.
+  BOTH tools need their part, or a run with one family left out has another mix than the others.
+THE LIST IS READY: python scripts/v18_smhd.py jobs DIR OUT.json          371 pieces for training, 91 for practice, 25 to 60 words, whole lines as the students broke them, mistakes and all
+  Left out: 60 pages in which somebody tells about themselves, prayers, poems. "crossed" says how many crossed-out places the real piece has; the collection does not say which words. Do not let the tool correct the spelling. Keep the list out of the repository.
+  A piece and its real page stay in the same part. Use each piece once.
+
+WHAT I DO NOT KNOW, AND IT CAN TURN THE ANSWER
+  The texts of F1, F2, F5 and of the phone photos. I took neutral text, the same on both sides: the friendly case. If 643 FLUX.2 pages share a few dozen texts, these are words of the AI side too and count into the 20%. Please run the check over the real list, weighted by draws, before the plan is in force.
+WHAT WOULD PROVE THIS WRONG: a mix by this rule and your check still over 0.60. Then look at the texts of F2 first.

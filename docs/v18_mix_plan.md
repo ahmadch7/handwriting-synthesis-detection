@@ -14,3 +14,6 @@ January 2, 2027. Script: `scripts/v18_mix.py`. The owner allowed SMHD for traini
 
 **I expect:** the PC's idea fails by a little (H is 27%), half and half just holds, and CSAFE without twins breaks it again.
 **Proves it wrong:** a mix whose best possible value is at most 0.60 and which the word readers still push over 0.62; then texts of one kind can be told apart inside the kind.
+
+## Added after the first nine mixes were seen
+Mixes 1 to 9: only number 6 passes (0.60). Two causes: (1) 0.5 + H/2 holds only if SMHD and the rest stand in the same proportion on both sides; with S = 20% and G = 60% on the AI side the real side needs S = 25%, not 20%. (2) AI pages carry 25 to 60 words, real SMHD pages 105 in the middle: a reader of whole pages sees the length. So mixes A to F: the real share matched, and the same with real pages counted in pieces of the same length. These were chosen after seeing numbers; they are to be confirmed on the PC's real list.

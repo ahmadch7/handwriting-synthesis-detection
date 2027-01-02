@@ -1,0 +1,107 @@
+{
+ "1 today: 375 homework pages, no SMHD": {
+  "best possible": 0.7,
+  "page": 0.717,
+  "line": 0.71,
+  "three words": 0.717,
+  "passes": false
+ },
+ "2 SMHD on the real side only": {
+  "best possible": 0.76,
+  "page": 0.72,
+  "line": 0.722,
+  "three words": 0.7,
+  "passes": false
+ },
+ "3 120 of 375 write SMHD, all pages drawn alike": {
+  "best possible": 0.645,
+  "page": 0.669,
+  "line": 0.611,
+  "three words": 0.618,
+  "passes": false
+ },
+ "4 the same 120 drawn as often as the other 255 together": {
+  "best possible": 0.62,
+  "page": 0.639,
+  "line": 0.554,
+  "three words": 0.568,
+  "passes": false
+ },
+ "5 240 write SMHD, 135 others, all drawn alike": {
+  "best possible": 0.614,
+  "page": 0.61,
+  "line": 0.524,
+  "three words": 0.543,
+  "passes": false
+ },
+ "6 only SMHD texts on the homework pages": {
+  "best possible": 0.6,
+  "page": 0.597,
+  "line": 0.445,
+  "three words": 0.458,
+  "passes": true
+ },
+ "7 as 4, CSAFE texts are 10% of the real side, no twins": {
+  "best possible": 0.65,
+  "page": 0.675,
+  "line": 0.608,
+  "three words": 0.609,
+  "passes": false
+ },
+ "8 as 4, CSAFE 10%, twins of it 10% of the AI side": {
+  "best possible": 0.63,
+  "page": 0.65,
+  "line": 0.567,
+  "three words": 0.57,
+  "passes": false
+ },
+ "9 as 5, CSAFE 10%, twins of it 10% of the AI side": {
+  "best possible": 0.624,
+  "page": 0.646,
+  "line": 0.532,
+  "three words": 0.555,
+  "passes": false
+ },
+ "A as 4, SMHD 25% of the real side": {
+  "best possible": 0.6,
+  "page": 0.644,
+  "line": 0.568,
+  "three words": 0.578,
+  "passes": false
+ },
+ "B as A, real pages in pieces as long as the AI pages": {
+  "best possible": 0.6,
+  "page": 0.547,
+  "line": 0.549,
+  "three words": 0.571,
+  "passes": true
+ },
+ "C as 5, SMHD 30% of the real side": {
+  "best possible": 0.572,
+  "page": 0.639,
+  "line": 0.522,
+  "three words": 0.552,
+  "passes": false
+ },
+ "D as C, real pages in pieces": {
+  "best possible": 0.572,
+  "page": 0.495,
+  "line": 0.504,
+  "three words": 0.533,
+  "passes": true
+ },
+ "E as D, CSAFE 10% with twins": {
+  "best possible": 0.583,
+  "page": 0.509,
+  "line": 0.522,
+  "three words": 0.547,
+  "passes": true
+ },
+ "F bank pages a quarter of the homework draws, SMHD 33%, pieces": {
+  "best possible": 0.551,
+  "page": 0.453,
+  "line": 0.465,
+  "three words": 0.502,
+  "passes": true
+ }
+}
