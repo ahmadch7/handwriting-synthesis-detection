@@ -50,3 +50,9 @@ January 2, 2027, 06:30 (Toronto). Second cloud helper. Anonymous. **Written befo
 **I expect:** case 8 breaks it, unless print is removed first. Cases 9 and 10 break it if it does not leave simple shapes out. Cases 1, 2 and 7 hold. Pages with 5 or more copies a letter get past it.
 
 **Proves me wrong:** case 8 holds at 20% print without any step that removes print.
+
+## Added January 2, 2027, 06:40 Toronto, still before the code of task 58 was seen
+- 37 CSAFE people stand in the PC's practice list. They are out (list in `scripts/v19_pasted_attack.py`). 438 of 475 are left: 20 to try things on, 418 to judge. The 30 most even hands were chosen again among the 418.
+- To be honest about it: before I knew the list, one of the 37 (w0063) was among ten pages on which I tried my own script, and all 37 went once through the OLD measure. No check of task 58 and no detector was involved.
+- Another 196 people only set limits on the PC; they stay in. Who was used to build task 58 is not known yet: until then the people I cannot place are counted apart.
+- 0 of 418 people allows up to 1 wrong accusation in about 140 (95%).

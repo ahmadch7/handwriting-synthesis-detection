@@ -13,6 +13,7 @@ import numpy as np
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parent.parent / "src")]
 from v18_letters import page_numbers  # noqa: E402
 
+PRACTICE = set("w0002 w0004 w0063 w0089 w0093 w0099 w0153 w0175 w0177 w0276 w0284 w0372 w0378 w0428 w0445 w0467 w0501 w0528 w0533 w0537 w0543 w0562 w0571 w0581 w0598 w0619 w0620 w0627 w0637 w0641 w0656 w0660 w0671 w0675 w0678 w0679 w0695".split())          # in the PC's practice list: never used in the attack
 FONT = "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"; HEAD = "Answer the questions below in full sentences. Use the text from the last lesson and write between the lines. Hand this sheet in at the end of the hour. Each answer gives two points, a good example gives one more. "
 
 
@@ -103,6 +104,12 @@ def cases(g, seed):
     return out
 
 
+def people():
+    """(20 to try things on, all others): files of everybody who is not in the practice list. The nine I had looked at before this list was made are among the 20."""
+    fs = [f for f in sorted(Path("data/csafe").glob("*_s01_pLND_r01.png")) if f.name[:5] not in PRACTICE]; seen = "w0001 w0013 w0064 w0066 w0069 w0070 w0071 w0073 w0074".split(); more = [f.name[:5] for f in fs if f.name[:5] not in seen]
+    tried = set(seen) | {more[i] for i in np.random.default_rng(1958).permutation(len(more))[:11]}; return [f for f in fs if f.name[:5] in tried], [f for f in fs if f.name[:5] not in tried]
+
+
 def even(f): n = page_numbers(cv2.imread(str(f), 0)); return Path(f).name[:5], None if n is None else n["closest_quarter"]
 
 
@@ -113,6 +120,6 @@ if __name__ == "__main__":
         while len(T) % 5: T.append(np.full_like(T[0], 255))
         cv2.imwrite(sys.argv[3], np.vstack([np.hstack(T[i:i + 5]) for i in range(0, len(T), 5)])); print(len(C), "cases", list(C))
     else:
-        fs = sorted(Path("data/csafe").glob("*_s01_pLND_r01.png"))
+        fs = people()[1]
         with ProcessPoolExecutor(4) as ex: R = dict(ex.map(even, fs, chunksize=4))
         ok = sorted((v, k) for k, v in R.items() if v is not None); Path("results/v19_attack_even.json").write_text(json.dumps({"people": len(R), "measured": len(ok), "most_even_30": sorted(k for _, k in ok[:30]), "closest_quarter_of_these": [round(ok[0][0], 3), round(ok[29][0], 3)], "median_of_all": round(ok[len(ok) // 2][0], 3)}, indent=1) + "\n"); print(len(R), len(ok), ok[:3])
