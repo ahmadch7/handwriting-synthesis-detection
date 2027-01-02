@@ -94,7 +94,7 @@ V18 had a to i as mandatory. **They stay mandatory, and they are not proof.**
 ### What the development set is, and what it may do
 - **D1, new people on scans:** set 1 and, if it holds whole paragraphs, set 2: **372 people**. One page a person counts. 0 flagged of 372 would show "at most 1 in 125"; half B alone, 186 people, 1 in 62. French and school English, so never training: "French" would come to mean "human".
 - **D2, phone photos:** 30 people of the owner's own, *other* people than the sealed ones, same sheet, one scan and two photos, with a yes to "may be used for development". 0 of 30 shows only 1 in 11, but 60 real phone photos show gross faults and help to set the blur check (section 6; its value on half A, 15 people, so the real photos are few there). Next to it one packed file of HWR200, if the owner allows the size.
-- **D3, AI pages:** the twin of point c and today's tools (`V19_CLOUD_Choice.txt`), plus **one tool that V19 does not train on and that is not reserved: MOSS-Image** (<https://github.com/OpenMOSS/MOSS-Image>, Apache-2.0 [A for the code, B for the weights], 5B, made for long text, FLUX.2's decoder). 40 pages, 40 new texts, prompts by people who do not know ours. It answers "new maker, known decoder". **HiDream, GLM-Image, CogView4 and X-Omni are never used here.** "New decoder" is answered only by the runs with one tool family left out.
+- **D3, AI pages:** the PC's 319 pages of older tools and today's tools (`V19_CLOUD_Choice.txt`), plus **one tool that V19 does not train on and that is not reserved: MOSS-Image** (<https://github.com/OpenMOSS/MOSS-Image>, Apache-2.0 [A for the code, B for the weights], 5B, made for long text, FLUX.2's decoder). 40 pages, 40 new texts, prompts by people who do not know ours. It answers "new maker, known decoder". **HiDream, GLM-Image, CogView4 and X-Omni are never used here.** "New decoder" is answered only by the runs with one tool family left out.
 - **Halves.** Each of D1 to D3 is split by person or text **once**, by a fixed random number. Half A may be looked at as often as wanted. **Half B is used once, by the chosen version, just before test 1.**
 - **Stop signs on half B:** more than 2% of the people flagged (V18's own line), or a left-out tool family under 40%: V19 does not go to test 1, and nobody has used up an old page for it.
 - After that the set counts as used. It is never called a test.
@@ -281,7 +281,7 @@ Days and weeks for people are guesses; nobody here has collected 150 people befo
 
 | Step | Who | When | Stops V19 if |
 |---|---|---|---|
-| 1. Which calibration pages are V18's ten highest; section 5's gap filled; old-tool practice pages made | PC, helper 1 | today, before the first training | the new practice pages do not show V18 behind V9 (8 points): nothing may be chosen with them |
+| 1. Which calibration pages are V18's ten highest; section 5's gap filled; V18 counted on the 319 old-tool practice pages | PC, helper 1 | today, before the first training | these practice pages do not show V18 behind V9 (8 points): nothing may be chosen with them |
 | 2. This draft decided, names of the two tools checked in the manifests, committed with a date | owner, PC | today, before the first training | a tool is found in a training list: take the reserve |
 | 3. Train at most 3 versions, choose by `v19_choice.py` | PC | today | no version passes the gates: **nothing is tested**, V9 stays |
 | 4. Runs with one tool family left out, for the chosen recipe | PC, at night | tomorrow | a family under 40% |

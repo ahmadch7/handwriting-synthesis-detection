@@ -24,6 +24,9 @@ def test_the_rule():
     assert d(a=reader(.90, .60), b=reader(.95, .70)) == "b" and d(a=reader(.90, .60), b=reader(.90, .66)) == "a"          # 3 points are no difference: the plainer one
     assert d(a=reader(.85, .90)) == d(a=reader(.95, .50)) == d(a=reader(.95, .90, real=1)) == "NONE goes to the test"
     assert d(a=reader(.80, .98), b=reader(.90, .56)) == "b"          # the gate comes first, however good the number
+    S = scores(a=reader(.95, .9, real=1)); S["V9"] = reader(.85, .02, real=1); assert C.decide(S)["decision"] == "a"          # as many as V9 on the same pages
+    for R in (S["V9"], S["V18"], S["versions"]["a"]): R["old"] = [x for x in R["old"] if x[2] == "clean"]
+    assert C.decide(S)["decision"] == "a"          # old pages in one capture only
     r = C.decide(scores(a=reader(.9, .6))); assert r["numbers"]["V9"] == {"old": .85, "new": .02, "real pages flagged": 0} and r["value"]["a"] == pytest.approx(.75)
 
 

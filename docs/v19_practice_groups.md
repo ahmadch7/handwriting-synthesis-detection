@@ -1,5 +1,7 @@
 # Practice groups for V19: facts behind reports/V19_CLOUD_Choice.txt
 
+**Correction, January 2, 08:20:** the list below says that no practice group holds V9's old lessons. That was wrong: the PC has 319 practice pages of older tools (V9 catches 264), pasted letters, drawn pages and about 1,600 real pages (`V18_Tasks_for_cloud_Claude.txt`, 06:54). The texts here could not show it.
+
 ```
 PRACTICE GROUPS FOR V19: FACTS, NOT A RULE. Jan 2, 2027. Sources: R = V18_Result.txt, S = V18_status.txt, T = V18_Tasks.txt, P = V18_Training_Plan_Now.txt, F = V18_final_py.txt (v19_material), with line. "?" = not in the material.
 "Used" = results on that group that decided something, counted by me from S. The referee counted about 15 decisions on the real pages by Dec 31 (reports/V18_CLOUD_Referee.txt, point e); at least 8 more came on Jan 1 and 2.
