@@ -1,0 +1,37 @@
+{
+ "no difference": {
+  "B chosen": 0.055,
+  "true-looking mean difference in points": -0.9,
+  "spread of the difference": 6.3
+ },
+ "B better by about 5 points": {
+  "B chosen": 0.235,
+  "true-looking mean difference in points": 4.4,
+  "spread of the difference": 6.1
+ },
+ "B better by about 10 points": {
+  "B chosen": 0.555,
+  "true-looking mean difference in points": 9.1,
+  "spread of the difference": 5.9
+ },
+ "B better by about 15 points": {
+  "B chosen": 0.77,
+  "true-looking mean difference in points": 13.0,
+  "spread of the difference": 5.8
+ },
+ "A better by about 10 points": {
+  "B chosen": 0.0,
+  "true-looking mean difference in points": -13.2,
+  "spread of the difference": 7.0
+ },
+ "A lifts students a little (0.5 log-odds)": {
+  "B chosen": 0.565,
+  "true-looking mean difference in points": 4.6,
+  "spread of the difference": 7.3
+ },
+ "A lifts students much (1.5 log-odds)": {
+  "B chosen": 0.995,
+  "true-looking mean difference in points": 21.9,
+  "spread of the difference": 10.0
+ }
+}
