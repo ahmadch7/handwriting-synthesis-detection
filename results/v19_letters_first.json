@@ -1,0 +1,279 @@
+{
+ "limit": 2.26,
+ "honest": {
+  "as is": {
+   "people": 30,
+   "pages": 100,
+   "answered": 80,
+   "people answered": 29,
+   "people flagged": 0,
+   "pages flagged": 0,
+   "highest": 1.36,
+   "old people flagged": 0,
+   "old answered": 91
+  },
+  "blur 1": {
+   "people": 30,
+   "pages": 100,
+   "answered": 73,
+   "people answered": 28,
+   "people flagged": 0,
+   "pages flagged": 0,
+   "highest": 1.78,
+   "old people flagged": 0,
+   "old answered": 89
+  },
+  "photo 1": {
+   "people": 30,
+   "pages": 100,
+   "answered": 84,
+   "people answered": 29,
+   "people flagged": 0,
+   "pages flagged": 0,
+   "highest": 1.31,
+   "old people flagged": 2,
+   "old answered": 93
+  }
+ },
+ "pasted": {
+  "1 | bend 4 | 8 | separate | as is": {
+   "pages": 23,
+   "answered": 23,
+   "caught": 23,
+   "old caught": 0
+  },
+  "1 | bend 4 | 8 | separate | blur 1": {
+   "pages": 23,
+   "answered": 23,
+   "caught": 23,
+   "old caught": 5
+  },
+  "1 | bend 4 | 8 | separate | photo 1": {
+   "pages": 23,
+   "answered": 23,
+   "caught": 17,
+   "old caught": 1
+  },
+  "1 | bend 4 | 15 | separate | as is": {
+   "pages": 23,
+   "answered": 23,
+   "caught": 23,
+   "old caught": 1
+  },
+  "1 | bend 4 | 15 | separate | blur 1": {
+   "pages": 23,
+   "answered": 23,
+   "caught": 23,
+   "old caught": 10
+  },
+  "1 | bend 4 | 15 | separate | photo 1": {
+   "pages": 23,
+   "answered": 23,
+   "caught": 13,
+   "old caught": 3
+  },
+  "1 | exact | 8 | separate | as is": {
+   "pages": 23,
+   "answered": 23,
+   "caught": 23,
+   "old caught": 23
+  },
+  "1 | exact | 8 | separate | blur 1": {
+   "pages": 23,
+   "answered": 23,
+   "caught": 23,
+   "old caught": 23
+  },
+  "1 | exact | 8 | separate | photo 1": {
+   "pages": 23,
+   "answered": 23,
+   "caught": 22,
+   "old caught": 23
+  },
+  "1 | exact | 15 | separate | as is": {
+   "pages": 23,
+   "answered": 23,
+   "caught": 23,
+   "old caught": 23
+  },
+  "1 | exact | 15 | separate | blur 1": {
+   "pages": 23,
+   "answered": 23,
+   "caught": 23,
+   "old caught": 23
+  },
+  "1 | exact | 15 | separate | photo 1": {
+   "pages": 23,
+   "answered": 23,
+   "caught": 21,
+   "old caught": 23
+  },
+  "3 | bend 4 | 8 | separate | as is": {
+   "pages": 23,
+   "answered": 23,
+   "caught": 23,
+   "old caught": 0
+  },
+  "3 | bend 4 | 8 | separate | blur 1": {
+   "pages": 23,
+   "answered": 23,
+   "caught": 23,
+   "old caught": 1
+  },
+  "3 | bend 4 | 8 | separate | photo 1": {
+   "pages": 23,
+   "answered": 23,
+   "caught": 14,
+   "old caught": 1
+  },
+  "3 | bend 4 | 15 | separate | as is": {
+   "pages": 23,
+   "answered": 23,
+   "caught": 23,
+   "old caught": 0
+  },
+  "3 | bend 4 | 15 | separate | blur 1": {
+   "pages": 23,
+   "answered": 23,
+   "caught": 22,
+   "old caught": 1
+  },
+  "3 | bend 4 | 15 | separate | photo 1": {
+   "pages": 23,
+   "answered": 23,
+   "caught": 14,
+   "old caught": 0
+  },
+  "3 | exact | 8 | separate | as is": {
+   "pages": 23,
+   "answered": 23,
+   "caught": 23,
+   "old caught": 23
+  },
+  "3 | exact | 8 | separate | blur 1": {
+   "pages": 23,
+   "answered": 23,
+   "caught": 23,
+   "old caught": 23
+  },
+  "3 | exact | 8 | separate | photo 1": {
+   "pages": 23,
+   "answered": 23,
+   "caught": 23,
+   "old caught": 23
+  },
+  "3 | exact | 15 | separate | as is": {
+   "pages": 23,
+   "answered": 23,
+   "caught": 23,
+   "old caught": 23
+  },
+  "3 | exact | 15 | separate | blur 1": {
+   "pages": 23,
+   "answered": 23,
+   "caught": 23,
+   "old caught": 23
+  },
+  "3 | exact | 15 | separate | photo 1": {
+   "pages": 23,
+   "answered": 23,
+   "caught": 21,
+   "old caught": 22
+  },
+  "10 | bend 4 | 8 | separate | as is": {
+   "pages": 23,
+   "answered": 23,
+   "caught": 20,
+   "old caught": 0
+  },
+  "10 | bend 4 | 8 | separate | blur 1": {
+   "pages": 23,
+   "answered": 23,
+   "caught": 17,
+   "old caught": 0
+  },
+  "10 | bend 4 | 8 | separate | photo 1": {
+   "pages": 23,
+   "answered": 23,
+   "caught": 13,
+   "old caught": 0
+  },
+  "10 | bend 4 | 15 | separate | as is": {
+   "pages": 23,
+   "answered": 23,
+   "caught": 22,
+   "old caught": 0
+  },
+  "10 | bend 4 | 15 | separate | blur 1": {
+   "pages": 23,
+   "answered": 23,
+   "caught": 21,
+   "old caught": 0
+  },
+  "10 | bend 4 | 15 | separate | photo 1": {
+   "pages": 23,
+   "answered": 23,
+   "caught": 14,
+   "old caught": 0
+  },
+  "10 | exact | 8 | separate | as is": {
+   "pages": 23,
+   "answered": 23,
+   "caught": 23,
+   "old caught": 23
+  },
+  "10 | exact | 8 | separate | blur 1": {
+   "pages": 23,
+   "answered": 23,
+   "caught": 23,
+   "old caught": 23
+  },
+  "10 | exact | 8 | separate | photo 1": {
+   "pages": 23,
+   "answered": 23,
+   "caught": 23,
+   "old caught": 23
+  },
+  "10 | exact | 15 | separate | as is": {
+   "pages": 23,
+   "answered": 23,
+   "caught": 23,
+   "old caught": 23
+  },
+  "10 | exact | 15 | separate | blur 1": {
+   "pages": 23,
+   "answered": 23,
+   "caught": 23,
+   "old caught": 23
+  },
+  "10 | exact | 15 | separate | photo 1": {
+   "pages": 23,
+   "answered": 23,
+   "caught": 23,
+   "old caught": 23
+  }
+ },
+ "people": 30,
+ "people with letters that can be cut": 23,
+ "caught": {
+  "exact": {
+   "1": 0.978,
+   "3": 0.986,
+   "10": 1.0
+  },
+  "bend 4": {
+   "1": 0.884,
+   "3": 0.862,
+   "10": 0.775
+  }
+ },
+ "rule": {
+  "1 nobody flagged": true,
+  "2 exact at least 95%, each": true,
+  "3 bend 4 at least 80, 80, 60%": true
+ },
+ "seconds a page": {
+  "median": 0.43,
+  "slowest": 1.0
+ }
+}
