@@ -56,3 +56,9 @@ January 2, 2027, 06:30 (Toronto). Second cloud helper. Anonymous. **Written befo
 - To be honest about it: before I knew the list, one of the 37 (w0063) was among ten pages on which I tried my own script, and all 37 went once through the OLD measure. No check of task 58 and no detector was involved.
 - Another 196 people only set limits on the PC; they stay in. Who was used to build task 58 is not known yet: until then the people I cannot place are counted apart.
 - 0 of 418 people allows up to 1 wrong accusation in about 140 (95%).
+
+## Added January 2, 2027, 07:20 Toronto, after reading the plan and the code of task 58 (01a36bd), before running it on any person here
+- **The 125 people of the author's full judging are left out.** Running the check on them now would spoil the only clean test that is left. So 306 people judge here: 172 from the group that built the check, 109 that set its limit, 25 of the 30 that are used up. They are reported apart. On pages like those the author used, they can hardly be flagged (the limit was set above them); the attack is in the cases the author did not use.
+- Practice people also stand in the author's groups: 18 in build, 8 in limit, 5 in small judging, 6 in full judging.
+- The author writes that printed text is not left out yet. Case 8 is run all the same, to say how bad it is.
+- "10 copies" often means fewer here, because I have one page a person to cut letters from.
