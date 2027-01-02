@@ -2,8 +2,8 @@
 // cv: the opencv.js of demo/vendor; gray: cv.Mat CV_8UC1, the whole page as it came (not changed, not freed). Flagged: value >= LIMIT.
 // Steps and names as in the Python file. Check against Python, in Chromium:  python scripts/v19_letters_study.py browser   (it runs: node scripts/v19_letters.js DIR)
 const v19Letters = (() => {
-  const SIDE = 1800, LEAST = 40, CAP = 400, FLOOR = .02, NEAR = 5, G = 32, SPAN = 2.4, R = Math.fround;
-  const C = { MEAN: [0, 0, 0], SPREAD: [1, 1, 1], WEIGHT: [1, 1, 1], BIAS: 0, LIMIT: 0 };   // CONSTANTS
+  const SIDE = 1800, LEAST = 80, CAP = 400, FLOOR = .02, NEAR = 5, G = 32, SPAN = 2.4, R = Math.fround;
+  const C = { MEAN: [-0.2979, -0.0769, -0.5062], SPREAD: [0.2447, 0.2586, 0.0955], WEIGHT: [-0.4413, -0.4413, -0.3531], BIAS: -0.153, LIMIT: 2.26 };   // CONSTANTS
   const even = x => { const f = Math.floor(x), d = x - f; return d > .5 ? f + 1 : d < .5 ? f : f % 2 ? f + 1 : f; };
   const pct = (s, q) => { const p = (s.length - 1) * q / 100, i = Math.floor(p); return s[i] + (s[Math.min(i + 1, s.length - 1)] - s[i]) * (p - i); };
   const sorted = a => Float64Array.from(a).sort(), median = a => pct(sorted(a), 50);

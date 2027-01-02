@@ -48,8 +48,8 @@ def files(w): return sorted([*(ROOT / "data/csafe").glob(f"{w}_*.png"), *(ROOT /
 
 # ---------------------------------------------------------------- letters cut from one person's pages
 
-def letters_of(f):
-    """[(letter, ink 0..1, bottom of the letter under the base line in pixels, letter height of the page)] of one page with known text"""
+def letters_of(f, boxes=False):
+    """[(letter, ink 0..1, bottom of the letter under the base line in pixels, letter height of the page)] of one page with known text; boxes: the place instead of the shape"""
     keep = T.CH, T.N, T.SPACE, T.WIDE, T.TALL, T.LOW
     if "pWOZ" in f.name:
         ch, sp = [], []
@@ -74,7 +74,7 @@ def letters_of(f):
             k = 1 + int(np.argmax(st[1:, 4])); use = [k] + [j for j in range(1, n) if j != k and up and cen[j][1] < st[k, 1] and st[j, 4] > 8 and st[j, 3] < .6 * H]
             m = cv2.dilate(np.isin(lab, use).astype(np.uint8), np.ones((5, 5), np.uint8)); im = (box * m).astype(np.float32); ys = np.where(im.max(1) > .1)[0]; xs = np.where(im.max(0) > .1)[0]
             if len(ys) < 5 or len(xs) < 3: continue
-            out.append((c, im[ys[0]:ys[-1] + 1, xs[0]:xs[-1] + 1], float(y0 - up + ys[-1] + 1 - base(x0)), H, p["shapes"][i][0]))
+            out.append((c, im[ys[0]:ys[-1] + 1, xs[0]:xs[-1] + 1], float(y0 - up + ys[-1] + 1 - base(x0)), H, (x0, y0 - up, x1, y1) if boxes else p["shapes"][i][0]))
     return out
 
 
@@ -151,6 +151,87 @@ def pasted(w, k, change, lines=15, no=0, joined=False, full=False):
     return (out, {"letters": used, "wanted": total, "H": H}) if full else out
 
 
+# ---------------------------------------------------------------- honest pages that look most like pasting: all ink real, no stroke used twice
+
+PRINT = ["/usr/share/fonts/truetype/" + f for f in ("dejavu/DejaVuSans.ttf", "liberation/LiberationSerif-Regular.ttf", "liberation/LiberationSans-Regular.ttf", "crosextra/Carlito-Regular.ttf", "freefont/FreeSerif.ttf", "dejavu/DejaVuSansMono.ttf")]
+HARD = ["letter drill", "same word again", "same text twice", "heading and lines", "form, short answer", "worksheet", "squared paper", "list", "table"]
+
+
+def words_of(f, want=("the", "and", "was", "she", "for", "her", "are", "then", "there")):
+    """{word: [ink pictures]}: neighbouring marks that were aligned with the letters of one of these words"""
+    got = []
+    for c, im, low, H, box in letters_of(f, boxes=True): got.append((c, box, H))
+    out, i = {}, 0
+    while i < len(got):
+        for w in sorted(want, key=len, reverse=True):
+            q = got[i:i + len(w)]
+            if "".join(c for c, *_ in q).lower() == w and all(0 <= b[1][0] - a[1][2] < .6 * a[2] and abs(b[1][3] - a[1][3]) < .8 * a[2] for a, b in zip(q, q[1:])): out.setdefault(w, []).append((min(b[0] for _, b, _ in q), min(b[1] for _, b, _ in q), max(b[2] for _, b, _ in q), max(b[3] for _, b, _ in q))); i += len(w) - 1; break
+        i += 1
+    return out
+
+
+def set_rows(w, rows, H, r, gap, width=36):
+    """Real ink pictures (ink 0..1, drop) in rows on the person's own paper"""
+    step = 2.5 * H; page = np.zeros((int((len(rows) + 2) * step + 3 * H), int(width * H)), np.float32); right = 0
+    for i, row in enumerate(rows):
+        x = 2 * H + r.normal(0, .3) * H
+        for im, low in row:
+            h, wd = im.shape; yy, xx = int(2 * H + (i + 1) * step + low - h + r.normal(0, .04) * H), int(x)
+            if yy < 0 or xx + wd >= page.shape[1] or yy + h > page.shape[0]: continue
+            np.maximum(page[yy:yy + h, xx:xx + wd], im, out=page[yy:yy + h, xx:xx + wd]); x += wd + r.normal(gap, .1) * H; right = max(right, x)
+    page = page[:, :int(min(page.shape[1], right + 2 * H))]; return np.clip(paper_of(w, page.shape, r) * (1 - .97 * page), 0, 255).astype(np.uint8)
+
+
+def long_page(w, r):
+    f = [q for q in files(w) if "pLND" in q.name or "pWOZ" in q.name]; return cv2.imread(str(f[int(r.integers(len(f)))]), 0)
+
+
+def text_rows(g):
+    """Cuts a page between its rows of writing: [(top, bottom)]"""
+    e = L.even_ink(g)
+    if e is None: return []
+    b = (L.binarize(e) < 128).sum(1).astype(float); k = max(9, len(b) // 150); b = np.convolve(b, np.ones(k) / k, "same"); on = b > .25 * np.percentile(b[b > 0], 60) if (b > 0).any() else b > 0; edge = np.flatnonzero(np.diff(np.r_[0, on.astype(int), 0])); return [(a, z) for a, z in zip(edge[::2], edge[1::2]) if z - a > .012 * len(b)]
+
+
+def hard(w, kind):
+    r = np.random.default_rng(seed("hard", w, kind)); font = PRINT[int(r.integers(len(PRINT)))]
+    if kind == "letter drill":
+        b = bank(w); c = sorted((k for k in b if k != "size" and len(b[k]) >= 6), key=lambda k: -len(b[k]))[:9]
+        if sum(min(len(b[k]), 24) for k in c) < 50: return None
+        return set_rows(w, [[b[k][i] for i in r.permutation(min(len(b[k]), 24))] for k in c], b["size"], r, .35)
+    if kind == "same word again":
+        W = {}
+        for f in files(w):
+            g = cv2.imread(str(f), 0)
+            for n, q in words_of(f).items():
+                for x0, y0, x1, y1 in q: im = g[max(y0, 0):y1, max(x0, 0):x1]; W.setdefault(n, []).append((np.clip(1 - im / max(float(np.percentile(im, 90)), 1.), 0, 1).astype(np.float32) * (im < .93 * np.percentile(im, 90)), 0))
+        W = {n: q for n, q in W.items() if len(q) >= 3}; H = bank(w)["size"]
+        if sum(len(n) * len(q) for n, q in W.items()) < 50: return None
+        return set_rows(w, [q[i:i + 8] for q in W.values() for i in range(0, len(q), 8)], H, r, 1.)
+    if kind == "same text twice":
+        f = [q for q in files(w) if "pLND" in q.name]
+        if len(f) < 2: return None
+        a, b = (cv2.imread(str(q), 0) for q in f[:2]); k = [t[len(t) // 2 - 1][1] if len(t := text_rows(g)) >= 4 else None for g in (a, b)]
+        if None in k: return None
+        a, b = a[:k[0] + 10], b[:k[1] + 10]; W_ = max(a.shape[1], b.shape[1]); return np.vstack([cv2.copyMakeBorder(x, 0, 0, 0, W_ - x.shape[1], cv2.BORDER_REPLICATE) for x in (a, b)])
+    g = long_page(w, r)
+    if kind == "heading and lines": return M.with_print(M.on_paper(g, "lined", seed("l", w)), font, "header", int(r.integers(36, 58)), seed("h", w) % 1000)
+    if kind == "worksheet": return M.with_print(g, font, "worksheet", int(r.integers(36, 58)), seed("h", w) % 1000)
+    if kind == "squared paper": return M.on_paper(g, "grey grid", seed("g", w))
+    t = text_rows(g)
+    if len(t) < 4: return None
+    if kind == "form, short answer": n = int(r.integers(1, 3)); return M.with_print(g[max(t[0][0] - 30, 0):t[n - 1][1] + 30], font, ["header", "header and footer"][int(r.integers(2))], int(r.integers(36, 58)), seed("h", w) % 1000)
+    half = g.shape[1] // 2; rows = [g[max(a - 12, 0):z + 12, x:x + half] for a, z in t for x in (0, half)]; wid = half + 160; out = []
+    if kind == "list":
+        for i, q in enumerate(rows[:14]): p = np.full((q.shape[0] + 24, wid), 255, np.uint8); p[12:-12, 160:160 + q.shape[1]] = q; cv2.circle(p, (90 + int(r.integers(-3, 4)), p.shape[0] // 2 + int(r.integers(-4, 5))), int(r.integers(7, 11)), int(r.integers(40, 90)), -1, cv2.LINE_AA); out.append(p)
+        return np.vstack(out)
+    if kind == "table":
+        rows = rows[:2 * (len(rows) // 2)]
+        for i in range(0, len(rows), 2): h = max(x.shape[0] for x in rows[i:i + 2]) + 40; p = np.full((h, 2 * half + 120), 255, np.uint8); p[20:20 + rows[i].shape[0], 30:30 + half] = rows[i]; p[20:20 + rows[i + 1].shape[0], 80 + half:80 + 2 * half] = rows[i + 1]; cv2.line(p, (10, 2), (p.shape[1] - 10, 2), 70, 4); [cv2.line(p, (x, 0), (x, h), 70, 4) for x in (12, 55 + half, p.shape[1] - 12)]; out.append(p)
+        return cv2.copyMakeBorder(np.vstack(out), 60, 60, 60, 60, cv2.BORDER_CONSTANT, value=255)
+    raise ValueError(kind)
+
+
 # ---------------------------------------------------------------- captures, the same for honest and pasted pages
 
 def jpeg(g, q): return cv2.imdecode(cv2.imencode(".jpg", g, [1, q])[1], 0)
@@ -182,6 +263,7 @@ def page(spec):
     """("real", person, file) or ("paste", person, examples, change, lines, which text, joined)"""
     if spec[0] == "real": return cv2.imread(str(ROOT / "data" / spec[2]), 0)
     if spec[0] == "paste": return pasted(spec[1], *spec[2:])
+    if spec[0] == "hard": return hard(spec[1], spec[2])
     raise ValueError(spec)
 
 
@@ -216,13 +298,12 @@ SMALL = ["as is", "photo 1", "blur 1"]
 
 
 def fit_weights():
-    """Part 1. Weights from build people (logistic, by person balanced between honest and pasted), limit from build and limit people."""
+    """Part 1. Weights and limit from build and limit people. The value: 0 is the middle honest page, 1 is one standard deviation."""
     import v19_letters as X
     rich_ = rich_people("build", 80); r = np.random.default_rng(1); P = [(("paste", w, k, ch, n, 0, False), SMALL[r.integers(3)]) for w in rich_ for k in (1, 3, 10) for ch in ("moved", "bend 4") for n in (8, 15)]
-    R = run(P + real_pages("build", SMALL) + real_pages("limit", SMALL), "fit1"); b = set(people("build")); K = [k for k, v in R.items() if v and v[0] and k[0][1] in b]; F = np.array([R[k][0] for k in K]); y = np.array([k[0][0] == "paste" for k in K])
-    m, s = F[~y].mean(0), F[~y].std(0); Z = np.c_[(F - m) / s, np.ones(len(F))]; w = np.where(y, 1 / y.sum(), 1 / (~y).sum()); c = np.zeros(Z.shape[1]); ridge = np.r_[np.full(len(c) - 1, 1e-3), 1e-9]
-    for _ in range(60): p = 1 / (1 + np.exp(-Z @ c)); c -= np.linalg.solve((Z.T * (p * (1 - p) * w)) @ Z + np.diag(ridge), Z.T @ ((p - y) * w) + ridge * c)
-    X.MEAN, X.SPREAD, X.WEIGHT, X.BIAS = m.round(4).tolist(), s.round(4).tolist(), c[:-1].round(4).tolist(), round(float(c[-1]), 4); v = {k: X.score(R[k][0]) for k in R if R[k] and R[k][0]}; H = sorted((x, k) for k, x in v.items() if k[0][0] == "real")
+    R = run(P + real_pages("build", SMALL) + real_pages("limit", SMALL), "fit1")
+    K = [k for k in R if R[k] and R[k][0] and R[k][1] >= X.LEAST]; F = np.array([R[k][0] for k in K]); h = np.array([k[0][0] == "real" for k in K]); m, s = F[h].mean(0), F[h].std(0); c = np.array([-.5, -.5, -.4])               # a plain sum: a fitted one leaned on one number only
+    z = (F - m) / s @ c; X.MEAN, X.SPREAD, X.WEIGHT, X.BIAS = m.round(4).tolist(), s.round(4).tolist(), (c / z[h].std()).round(4).tolist(), round(float(-np.median(z[h]) / z[h].std()), 4); v = {k: X.score(R[k][0]) for k in K}; H = sorted((x, k) for k, x in v.items() if k[0][0] == "real")
     top, mid = H[-1][0], float(np.median([x for x, _ in H])); print("MEAN, SPREAD, WEIGHT, BIAS =", X.MEAN, X.SPREAD, X.WEIGHT, X.BIAS); print("highest honest", [(round(x, 2), *k[0][1:], k[1]) for x, k in H[-12:]], "median", round(mid, 2)); print("LIMIT =", round(top + .1 * (top - mid), 2))
     for g in sorted({k[0][2:4] for k in v if k[0][0] == "paste"}): q = [x for k, x in v.items() if k[0][0] == "paste" and k[0][2:4] == g]; print(g, len(q), "over the limit", round(float(np.mean([x >= top + .1 * (top - mid) for x in q])), 3))
 

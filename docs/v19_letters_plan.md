@@ -4,7 +4,9 @@ Code: `scripts/v19_letters.py` (the voter), `scripts/v19_letters_study.py` (page
 
 **Question.** A program cuts a few examples of every letter from one person's real writing and sets a text with them. Every stroke is real, so the readers see nothing wrong. Does comparing the letters inside the page find it, and does it leave honest people alone?
 
-**Method.** Level the ink, lift ruling, cut out separate letter-like marks. Compare every pair of marks: shift, size, width, slant, tilt, stroke width and ink are taken out (tangent distance), and the rest is divided by the sharpness of the picture. So the number says how far two strokes lie apart, and blur hardly changes it. Three numbers a page: the closest tenth, the closest quarter, and the gap (nearest mark against fifth nearest: a hand gives a continuum, pasting gives tight groups). They are added with fixed weights. Fewer than 40 marks: no answer.
+**Method.** Level the ink, lift ruling, cut out separate letter-like marks. Compare every pair of marks: shift, size, width, slant, tilt, stroke width and ink are taken out (tangent distance), and the rest is divided by the sharpness of the picture. So the number says how far two strokes lie apart, and blur hardly changes it. Three numbers a page: the closest tenth, the closest quarter, and the gap (nearest mark against fifth nearest: a hand gives a continuum, pasting gives tight groups). They are added with fixed weights (0.5, 0.5, 0.4 in standard deviations of honest pages). Fewer than 80 marks: no answer. In the value, 0 is the middle honest page and 1 is one standard deviation.
+
+*Changed before judging, after looking at build and limit people only:* 40 marks were too few (the highest honest pages were the shortest ones), and weights fitted by regression leaned on one number only.
 
 **People (CSAFE, CC BY 4.0), by lot and by person** (`results/v19_letters_writers.json`)
 

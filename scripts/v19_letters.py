@@ -18,10 +18,10 @@ from hwsd.preprocess.pipeline import binarize, estimate_skew_deg  # noqa: E402
 from v18_letters import GRID, canon, even_ink  # noqa: E402
 from v18_print import marks, without_grid  # noqa: E402
 
-SIDE, LEAST, CAP, FLOOR, NEAR = 1800, 40, 400, .02, 5
+SIDE, LEAST, CAP, FLOOR, NEAR = 1800, 80, 400, .02, 5
 NAMES = ["tenth", "quarter", "gap"]
-MEAN, SPREAD, WEIGHT, BIAS = None, None, None, None
-LIMIT = None
+MEAN, SPREAD, WEIGHT, BIAS = [-0.2979, -0.0769, -0.5062], [0.2447, 0.2586, 0.0955], [-0.4413, -0.4413, -0.3531], -0.153
+LIMIT = 2.26          # highest of 2,658 honest pages of 320 people, and a tenth more
 
 
 def levelled(gray):
