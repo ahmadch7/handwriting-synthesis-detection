@@ -1,0 +1,37 @@
+V18 CLOUD, NIGHT CHECKS: ONE CLAIM OF EACH NEW REPORT, TRIED HARD
+January 1, 2027, 23:50 (Toronto). Helper 1. Anonymous. Checked: the four reports that stood on claude/tender-archimedes-6dpync by 23:43. Recomputed with their own scripts where that was possible.
+
+ANSWER: one claim fell in each of three reports, one number is open in the fourth. Only the first needs a change BEFORE a training starts.
+
+1. V18_CLOUD_AB_Rule (task 51)          FALLS: "no difference: B is chosen in 6%"
+   I get their 5.5% back with their own script. But their simulation gives a reader the same training luck on student pages as on ordinary ones, and its "no difference" case has students no higher than others.
+   Add what the whole test is about: students stand higher in A AND B alike, and each reader has its own luck with them (0.25 to 0.4 log-odds, MY guess; they use 0.25 for a reader as a whole).
+      A and B truly the same                          B chosen, of 100
+      as in their simulation                            5.5
+      students higher by 0.7 / 1.2, no own luck         7.5 /  8.5
+      the same, own luck 0.25                          13.0 / 15.5
+      the same, own luck 0.4                           16.5 / 17.5          (200 tries each, so give or take 2 to 3)
+   About half of these come through line 3 (homework looks suspicious under A), which has no such error rate in the report.
+   REPAIR, while nothing is trained: line 3 asks for 10 points fewer instead of 5. Then 9 instead of 13 in the same case, and a true harm is still found: 99 instead of 99 of 100 for a large one (1.5), 69 instead of 74 for a middling one (0.8).
+   ALSO, the words: "a limit that at most 5% of the 8 student PEOPLE reach" is not what the script does. It is 5% of their PAGES, people weighted alike. On average 2.4 to 3.1 of the 8 people have a page over that limit, up to 5.
+   HELD: a 1% limit makes the difference jump by 9 points, a 5% limit by 6. I get 9.0 and 6.3.
+
+2. V18_CLOUD_Mix_2 (task 40)          FALLS: "The rule below stays true" (homework words at most one seventh of the AI draws)
+   Their own next table says otherwise. Task 47, homework at 13% = one seventh: over 0.60 in 6 of 10 tries, and in 7 of 10 with the AI answers about "invasive".
+   Why both can be honest: in task 40 the other AI pages wrote the SAME texts as the real ones (twins). In task 47 they write OTHER answers on the same topic. One seventh holds only with true twins. Please put that into the first line of the report;
+   somebody who reads only the rule will plan with 13%.
+
+3. V18_CLOUD_Mix_3 (task 47)          FALLS: 15% ASAP brings more "than any other single step"
+   From their table: real homework above ordinary pages, all at ASAP 8%: with F3 and F4 homework 0.76, without any homework of our own 0.47. That one step is 29 points. ASAP from 0 to 15% is 17 points (0.84 to 0.67).
+   MORE IMPORTANT: THE MIX MARKED "HOLDS" WITH 5% HOMEWORK IS OVER THEIR OWN DANGER LINE. Their plan says "above 0.60 = homework has come to mean AI". That mix stands at 0.65. "HOLDS" speaks only of the words check.
+   The likely cause is in the same table: with AI answers about "invasive" homework goes from 0.60 to 0.71. The 5% row was tried ONLY with these answers, and only at 15% ASAP. So "5%, then 8 to 15% ASAP are fine" was never tried.
+   THE ONLY MIX IN THE TABLE THAT PASSES BOTH LINES IS THE ONE WITHOUT HOMEWORK TEXTS OF OUR OWN. Missing: 5% homework without "invasive", at 8 and 15% ASAP. Not run here, the texts it needs are not in the repository.
+
+4. V18_CLOUD_Training_Review (task 50)          OPEN: the draws of a page in "the numbers with today's pages"
+   The script it reviews is not in the repository, so I could only recalculate. Right: F3 137, 240 lines make 800 rounds, 3.5% a source, 33% with three families, the four learning rates (2.0, 1.71, 1.0, 0.29).
+   Does not fit:  "the 132 new F2 pages 77 draws": 10% of 96,000 lines over 132 pages is 73.   "notes 8": 3.5% is 3,360 lines; over the 734 pages the PC now names that is 4.6, and 8 would mean 420 pages.
+   "answers 17" means about 198 pages, while task 47 reckons with 350 (then 9.6). Perhaps older counts or pages kept back. Harmless for the training, but one of the two reports has the wrong number of answer pages. Look at the count before the start.
+   Its seven points themselves I could NOT check.
+
+WHAT I DID NOT TRY: whether the made-up scores resemble real ones. The second seeds. Anything that was pushed after 23:43.
+Repeat number 1:  python scripts/v18_night_ab_check.py FOLDER_WITH_v18_ab_rule.py [0.10]
