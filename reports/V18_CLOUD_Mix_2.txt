@@ -1,4 +1,7 @@
 V18 CLOUD, TASK 40: THE MIX WITHOUT SMHD
+*** OVERTAKEN ON JANUARY 2 BY NEW FACTS (written after this report): the owner left all bank pages out of V18, SMHD stays a test, and NO student collection is in training: lab records, EWCCE and school notebooks are all test pages. The rule below stays true; the table is replaced by task 47.
+*** Where this report says you "already have" real student words in training (lab records, EWCCE), THAT IS WRONG. Counted by the PC: 0%, at most 11% (GNHK notes). The main risk is then plain: if about 40% of the AI lines are homework and almost no real line is, "homework" can come to mean AI, the worst mistake for a school.
+
 January 2, 2027. Cloud Claude. Anonymous. Plan first: docs/v18_mix_2_plan.md. Script: scripts/v18_mix_2.py, results/v18_mix_2.json. SMHD was not used in any way. Shares are shares of DRAWS.
 
 ANSWER: YES, 0.60 CAN BE REACHED WITHOUT SMHD, BUT NOT WITH THE PAGES YOU HAVE. Homework words that stand only on the AI side (bank, your own texts) may give at most ABOUT 13% of the AI draws; today they give 40%.
