@@ -32,6 +32,6 @@ WHY 3 (simulation, 8,000 tries a row; its assumptions stand at the top of the fu
   the chosen one is truly above V9 on old pages      85%    86%    87%    87%    87%    90%
   its old number looks better than it is, points     3.1    3.0    3.1    3.1    3.1    3.2
   Luck does not forbid 6. Time and worn pages do: today's groups have decided 2 to 8 times each already. From 3 to 4 you win 12 points of chance for one more training.
-  WARNING: even a good version fails point a by luck in about 1 of 3 tests here (one of 4,560 real pages above the limit). That hangs on a guess about the scores; the full plan looks at it.
+  WARNING: even a good version fails point a or g by luck in about 1 of 4 tests (27 of 100, from the real scores of V7 to V12; docs/v19_plan_draft.md, section 7). My first guess here was 1 of 3.
 
 NOT DECIDED BY PRACTICE: points d, h, i, new people, tools nobody has seen. Pasted letters (h) are task 58's work. Students' hands (29 of 31) and real pages (0 of 534) are at the ceiling and separate little.
