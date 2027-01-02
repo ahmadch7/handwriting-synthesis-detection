@@ -1,0 +1,36 @@
+{
+ "lines": 192000,
+ "seeds": [
+  101
+ ],
+ "judge_a2|end": {
+  "value": 0.693,
+  "range_90": [
+   0.658,
+   0.726
+  ],
+  "each seed": [
+   0.693
+  ]
+ },
+ "known_a2|end": {
+  "value": 0.718,
+  "range_90": [
+   0.678,
+   0.759
+  ],
+  "each seed": [
+   0.718
+  ]
+ },
+ "letters_a2|end": {
+  "value": 0.567,
+  "range_90": [
+   0.532,
+   0.605
+  ],
+  "each seed": [
+   0.567
+  ]
+ }
+}
