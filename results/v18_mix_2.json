@@ -1,0 +1,119 @@
+{
+ "1 as it stands: all 375 homework pages carry bank words": {
+  "best possible": 0.7,
+  "page": 0.701,
+  "line": 0.672,
+  "three words": 0.654,
+  "passes": false,
+  "of ten draws over 0.60": 10,
+  "draws of a page: bank, AI page with shared text, real page with shared text": [
+   102,
+   null,
+   null
+  ]
+ },
+ "2 ASAP-SAS only as real pages, 25%": {
+  "best possible": 0.775,
+  "page": 0.717,
+  "line": 0.67,
+  "three words": 0.651,
+  "passes": false,
+  "of ten draws over 0.60": 10,
+  "draws of a page: bank, AI page with shared text, real page with shared text": [
+   102,
+   null,
+   69
+  ]
+ },
+ "3 120 new AI pages write ASAP texts, all pages drawn alike": {
+  "best possible": 0.652,
+  "page": 0.662,
+  "line": 0.625,
+  "three words": 0.614,
+  "passes": false,
+  "of ten draws over 0.60": 10,
+  "draws of a page: bank, AI page with shared text, real page with shared text": [
+   78,
+   78,
+   38
+  ]
+ },
+ "4 120 such pages, half of the homework draws": {
+  "best possible": 0.6,
+  "page": 0.609,
+  "line": 0.581,
+  "three words": 0.571,
+  "passes": false,
+  "of ten draws over 0.60": 9,
+  "draws of a page: bank, AI page with shared text, real page with shared text": [
+   51,
+   160,
+   69
+  ]
+ },
+ "5 240 such pages, half of the homework draws": {
+  "best possible": 0.6,
+  "page": 0.59,
+  "line": 0.572,
+  "three words": 0.564,
+  "passes": true,
+  "of ten draws over 0.60": 3,
+  "draws of a page: bank, AI page with shared text, real page with shared text": [
+   51,
+   80,
+   69
+  ]
+ },
+ "6 240 such pages, two thirds of the homework draws": {
+  "best possible": 0.567,
+  "page": 0.571,
+  "line": 0.55,
+  "three words": 0.545,
+  "passes": true,
+  "of ten draws over 0.60": 0,
+  "draws of a page: bank, AI page with shared text, real page with shared text": [
+   34,
+   107,
+   85
+  ]
+ },
+ "7 no ASAP: 120 new AI pages write ordinary texts of people, half of the draws": {
+  "best possible": 0.6,
+  "page": 0.597,
+  "line": 0.579,
+  "three words": 0.57,
+  "passes": true,
+  "of ten draws over 0.60": 5,
+  "draws of a page: bank, AI page with shared text, real page with shared text": [
+   51,
+   null,
+   null
+  ]
+ },
+ "8 no ASAP: bank words only 10% of the AI side": {
+  "best possible": 0.55,
+  "page": 0.548,
+  "line": 0.538,
+  "three words": 0.531,
+  "passes": true,
+  "of ten draws over 0.60": 0,
+  "draws of a page: bank, AI page with shared text, real page with shared text": [
+   26,
+   null,
+   null
+  ]
+ },
+ "9 as 4, CSAFE 10% with twins": {
+  "best possible": 0.604,
+  "page": 0.599,
+  "line": 0.574,
+  "three words": 0.57,
+  "passes": true,
+  "of ten draws over 0.60": 5,
+  "draws of a page: bank, AI page with shared text, real page with shared text": [
+   51,
+   160,
+   70
+  ]
+ }
+}

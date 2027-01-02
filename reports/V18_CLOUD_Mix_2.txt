@@ -1,0 +1,33 @@
+V18 CLOUD, TASK 40: THE MIX WITHOUT SMHD
+January 2, 2027. Cloud Claude. Anonymous. Plan first: docs/v18_mix_2_plan.md. Script: scripts/v18_mix_2.py, results/v18_mix_2.json. SMHD was not used in any way. Shares are shares of DRAWS.
+
+ANSWER: YES, 0.60 CAN BE REACHED WITHOUT SMHD, BUT NOT WITH THE PAGES YOU HAVE. Homework words that stand only on the AI side (bank, your own texts) may give at most ABOUT 13% of the AI draws; today they give 40%.
+The other two thirds of the Qwen and Mage-Flow draws need AI pages with words that real pages have too: about 240 new pages. At 20% it is a coin toss.
+
+  MIX                                                                    best      page   line   three    fails in     draws of one page:
+                                                                         possible                words    10 tries     bank    new AI page    real page
+  1  as it stands: 375 homework pages, all bank or own texts               0.70     0.70   0.67   0.65        10         102         -            -
+  2  ASAP-SAS only as real pages, 25% of the real side                     0.78     0.72   0.67   0.65        10         102         -           69
+  3  120 new AI pages write ASAP texts, every page drawn alike             0.65     0.66   0.63   0.61        10          78        78           38
+  4  the same, 120 new pages, half of the homework draws                   0.60     0.61   0.58   0.57         9          51       160           69
+  5  240 new pages, half of the homework draws (the same shares as 4)      0.60     0.59   0.57   0.56         3          51        80           69
+  6  240 NEW PAGES, TWO THIRDS OF THE HOMEWORK DRAWS                       0.57     0.57   0.55   0.55         0          34       107           85        HOLDS
+  7  no ASAP: 120 new pages write ordinary texts of people, half           0.60     0.60   0.58   0.57         5          51       160            -
+  8  no ASAP: bank words only 10% of the AI side                           0.55     0.55   0.54   0.53         0          26     (30% others)     -        HOLDS
+  9  as 4, CSAFE texts 10% of both sides (twins)                           0.60     0.60   0.57   0.57         5          51       160           70
+  Ten tries each with other texts. Between 4 and 5 there is only chance: do not trust a check that stands at 0.59 or 0.60 once.
+
+THE RULE: bank words at most one seventh of the AI draws. And texts that both sides have must stand in the same proportion to the rest on both sides (6: 27 to 60 on the AI side, 31 to 69 on the real side).
+
+WHERE THE DRAWS BECOME TOO MANY (80 was my limit in task 31; 160 is twice that)
+  Real side: ASAP-SAS has about 350 short pages. At 31% each is drawn 85 times, with 70 kept for practice 106 times. Short answers give perhaps 5 or 6 lines: one line then comes 15 to 20 times. Just bearable, not more.
+  AI side: 240 new pages 107 times each; 320 pages 80 times. 120 pages would be drawn 213 times: too many.
+  Time: 120 by Qwen about 2.5 hours. 120 by Mage-Flow at today's 7 to 10 minutes a page: 14 to 20 HOURS. If Mage-Flow gets fewer, its bank pages must be drawn less too, or the run without Qwen has another mix than the run without Mage-Flow.
+
+IF THE OWNER SAYS NO TO ASAP-SAS: the same number of new AI pages can write ORDINARY texts of people with an open licence (I have 1,350 passages by adults from before 2022, 330 of them from student notes; list of sources in docs/v18_words_or_strokes_plan.md).
+  That helps only as far as the real phone photos carry similar words. Mix 7 and 8 assume it. YOU can measure it, I cannot: their texts are not typed. Read 50 of them by eye.
+WHAT YOU ALREADY HAVE: lab records and EWCCE are real pages with student words. But they do not cure the bank words: real students write differently from the bank (task 37, 38). They help only together with AI pages that write like them.
+
+BEFORE ANYBODY DRAWS 240 PAGES: WAIT FOR TASK 41. If the line reader hardly uses words, this check is stricter than needed, and the owner may want to know that first.
+MY MISTAKE ON THE WAY: the first run gave values down to 0.15. The same neutral texts stood on both sides in different parts, and the reader learned the opposite. Repaired, run again, and ten tries instead of three. Task 38 had the same fault in a small way: its numbers were somewhat too good.
+LIMITS. ASAP-SAS texts were not here; study texts by adults stood in for them. F1, F2, F5 and phone photos are neutral text: the friendly case. The last word is the check over the real list, weighted by draws.
