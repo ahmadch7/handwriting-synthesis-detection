@@ -1,0 +1,72 @@
+V18 CLOUD, TASK P, SECOND PART: THE PAPERS OPENED, THE TOOL LIST, AND A READY TEST OF IDEA 2
+January 2, 2027 (UTC). Cloud Claude, the second session. Anonymous. Branch claude/affectionate-meitner-gk7x3e.
+
+WHY THIS EXISTS. reports/V18_CLOUD_Unseen_Tools.txt (other cloud chat) is a finished report and I do not repeat it. But arXiv was closed for it: its numbers came from
+search excerpts, one paper from memory, and the list of open tools the owner asked for is missing. Both sites are open here now. OneDrive is not, so I have not read the PC's
+status: if one of these tests is already done there, the PC's result counts.
+
+IN SHORT
+1. The excerpts were right in every number I checked. But three facts from the full texts change how much the ideas are worth (below).
+2. Stopping decoder copies was right. The first paper itself says its method catches only 10 to 26% of FLUX.1-dev pictures.
+3. ERNIE-Image, Ovis-Image and LongCat-Image look like new makers but ship the SAME decoder file as tools you already have. They are poor "strangers".
+4. The best open stranger I found is HiDream-O1-Image: no such decoder at all, MIT licence. Whether it writes a readable handwritten page on 6 GB is NOT tested.
+5. Idea 2 has had no test. It is now one command for the PC, with rules written first.
+
+A. THE PAPERS, READ IN FULL TEXT (every link opened today)
+IDEA 1, COPIES THROUGH A DECODER (closed by the project; this supports it)
+  Rajan et al., https://arxiv.org/abs/2410.11835     On 1,950 FLUX.1-dev pictures: 3% caught by the older method, 10% and 26% by theirs. They name it as the limit: a decoder of another design leaves other traces.
+  Déjà VAE, https://arxiv.org/abs/2611.31036         The trace belongs to the EXACT decoder: the right one finds 94 to 100%, a nearly identical version 7 to 42%. No decoder they tried fits pictures from the web.
+                                                     One resize with JPEG, or a mild blur, costs 19 to 27 points (the excerpt was right). They too had to add blurred human pictures, as our other chat did.
+  https://arxiv.org/abs/2601.20461                   98.83% on average over 22 sets, 100 samples from each of three kinds of decoder (right). Photographs, not text.
+IDEA 2, FROZEN GENERAL NETWORK
+  Zhou et al., https://arxiv.org/abs/2602.01738      In the wild 94.0% against 85.0% for the best special detector (right); nearly blind to pure decoder copies, 0 to 17% caught (right).
+    WHY IT WORKS: the same network trained on satellite pictures fails on AI pictures. So the skill is that it has already SEEN AI pictures from the web. Good for us if they included pages of writing; nobody knows.
+    WARNING FOR PHONE PHOTOS: after photographing a screen or print, AI pictures caught fall from 93 to 95% to 55% (PE) and 65% (DINOv3).
+    A SECOND WARNING: part of the proof is the Chameleon set, and Déjà VAE shows that Chameleon can be solved from the picture's WIDTH alone. Same trap as ours.
+  SimLBR, https://arxiv.org/abs/2602.20412           Mixes AI features into human ones (right). Its big gain is on Chameleon too, so the same warning holds.
+IDEA 3, WORST TOOL FIRST
+  Sagawa et al., https://arxiv.org/abs/1911.08731    Confirmed. Without strong regularisation it is no better than plain training, by the authors' own words. Its groups are all in the training data:
+                                                     it says nothing about a tool nobody has shown the reader. I would drop it for "unseen tools" and keep it only for balance.
+TWO PAPERS THAT WERE MISSING
+  TextFake, https://arxiv.org/abs/2606.01050         20,000 pictures full of text. The average detector falls from 86.7% to 51.8%. Best special detector 79.3%. Two that matter here: decoder copies
+                                                     (DDA) 52.8%, and only 12% of the AI pictures caught; an old frozen network (CLIP) 61.9%. With more text every kind gets worse. The data needs permission, so I did not use it.
+  Community Forensics, https://arxiv.org/abs/2411.04125    With the number of pictures held equal, detection of strangers rises steadily from 3 to about 1,000 generators, then flattens. This is the best
+                                                     published support for "many tools, few pages each" that I found. Their whole networks were trained, not frozen.
+  WHAT I TAKE FROM ALL OF IT: variety of tools has the strongest evidence. Idea 2 is worth one evening. Nothing published shows a detector that handles unseen tools on pages of writing.
+
+B. OPEN TOOLS THAT ARE NOT FLUX OR Z-IMAGE
+Checked today on huggingface.co: licence on the model page, real file sizes, and the checksum of the decoder file. NOT checked by me for any of them: a readable full page of handwriting.
+  TOOL               LICENCE      SIZE OF THE FILES            DECODER (last step)                    6 GB CARD
+  HiDream-O1-Image   MIT          35 GB; 16.4 or 8.1 GB (*)    none, draws pixels directly            not stated. 8.1 GB does not fit at once, needs parts in main memory
+  GLM-Image          MIT          36 GB                        its own; half of it works word by word page says about 23 GB with its simple memory saving. 4-bit copies by others exist, not tried
+  Qwen-Image-2512    Apache-2.0   58 GB                        its own                                you have this family already
+  MOSS-Image         Apache-2.0   27 GB; 13 to 16 GB (*)       FLUX.2's design, by its own page       its makers measured 3.7 GB card memory, 14 GB main memory
+  (*) smaller files by Comfy-Org. Both tools' own pages claim strong long-text writing. MOSS even shows a handwritten note as its example, in Chinese, on a small sheet.
+  LINKS  https://huggingface.co/HiDream-ai/HiDream-O1-Image   https://huggingface.co/Comfy-Org/HiDream-O1-Image   https://huggingface.co/zai-org/GLM-Image
+         https://huggingface.co/Qwen/Qwen-Image-2512   https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT   https://huggingface.co/Comfy-Org/MOSS-Image   https://github.com/OpenMOSS/MOSS-Image
+NOT STRANGERS, THOUGH THE NAMES SUGGEST IT
+  Same decoder file as FLUX.2 klein (same checksum):  ERNIE-Image, ERNIE-Image-Turbo
+  Same decoder file as Z-Image (same checksum):       Ovis-Image-7B, LongCat-Image.   Z-Image's report says it uses the Flux decoder, and its file is labelled "flux-dev".
+  FLUX.1 decoder by their own page or settings:       Lumina-Image-2.0, PRX
+  One shared file does not make them equal: Z-Image and FLUX.1 share it, and your readers catch one and miss the other. But none of them can stand for "a tool V18 has never seen".
+  CHECK: scripts/v18_train.py groups tools by name. A page list with ERNIE or MOSS in a family of its own would leave FLUX.2's decoder in training. Decide it before such pages are added.
+LEFT OUT: SANA (its page says it cannot write complex legible text). FIBO (own restrictive licence, login). Stable Diffusion 3.5 (own licence, login). Emu3.5 (68 GB).
+  FLUX.1-schnell is Apache-2.0 as the other report says, but the download asks for a login.
+
+MY ADVICE: HiDream-O1 for the unseen side, FIRST as an evening's check: 5 prompts, can a person read the page? If not, GLM-Image. If yes, do NOT train on it. Keep it as one of the two tools of the sealed test:
+  it shares no decoder and no maker with anything in training. One relation is left: its network has the design of Qwen's language model (Qwen3-VL), and FLUX.2 klein, Z-Image and Qwen-Image
+  read their prompts with Qwen models too. So "stranger in the picture part", not "stranger in everything". MOSS-Image is the better tool for TRAINING variety: its makers measured it far below 6 GB.
+
+C. IDEA 2, READY TO RUN          rules: docs/v18_frozen_plan.md (committed before the script ran)   code: scripts/v18_frozen_test.py   tests: tests/test_v18_frozen.py (10)
+  pip install timm
+  python scripts/v18_frozen_test.py TRAIN.csv PRACTICE.csv --leave-out F1 F2 Qwen --today TODAY.csv
+  Lists in the format of v18_train.py. TODAY.csv: source,percent, what today's readers catch at 1% on the same practice pages.
+  PROVES IT WRONG: on the worst left-out source with 20 pages or more, less than 10 points above today's readers, or less than 5 points above the same linear head on a plain
+    ImageNet network (the control: is it the big network, or only the simple head?). Out as well if it flags blurred people more than 2 points more often.
+  It stops when a Google or OpenAI page is in the training list, when a blind or sealed page is in either list, or when a result exists already. Unread AI pages count as missed.
+  WHAT I TESTED: the whole path once, on 60 open human pages (CSAFE, CC BY 4.0) and 66 pages drawn with fonts, with the networks' true shapes but RANDOM weights, because the
+    weights are served from an address that is closed here. 7 minutes on 4 processor cores, 1.4 GB memory. So it runs; I have NO detection result, and loading the real weights is untested.
+  MY EXPECTATION, written down: it gains on web FLUX, less than 10 points, and loses on phone photos. About 30% that it passes.
+
+NOT DONE: no picture was made with any tool. No trial of my own on left-out tools: I found no open set of AI pages from several tools with a usable licence, and the PC already has the right pages.
+Full texts were searched for the claims above, not read word for word.

@@ -23,3 +23,5 @@ The number that counts is the **worst left-out source** with at least 20 practic
 
 ## Limits
 One head, one seed for the windows, groups of 24 to 108 pages: one page is 1 to 4 points. The 90% range (people and prompts drawn again 1,000 times) is printed next to every number.
+
+**Added January 2, 2027, before any run with real weights:** the paper's networks are larger (PE at ViT-L size, DINOv3 partly at 7B). A failure here refutes the small versions. By the rule above it is still the end for V18, because nothing larger is planned for the browser.

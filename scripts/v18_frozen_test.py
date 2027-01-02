@@ -6,7 +6,7 @@ Both lists have the columns of scripts/v18_train.py: path,side,family,source,per
 --leave-out   families; one run for each. All practice pages are judged in every run, "left out" says which ones were strangers
 --today       source,percent: what today's readers catch at 1% on the SAME pages. Without it the first rule cannot be read
 
-Features are kept in outputs/v18/frozen, so a second run takes seconds. The networks come from huggingface.co (1.3 GB at most, once).
+Features are kept in outputs/v18/frozen, so a second run takes seconds. The networks come from huggingface.co (about 0.5 GB, once; needs pip install timm).
 The output holds counts and the source names of the list, never a file name."""
 import argparse, csv, hashlib, json, random, re, sys
 from collections import defaultdict
