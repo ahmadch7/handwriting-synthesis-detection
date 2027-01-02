@@ -32,7 +32,8 @@ RULE = {"j": "0 people flagged by V18, a person counts as flagged if the scan or
 SAME = "the same picture is there twice: in two tools, twice in one tool, or with a tool and with a person. Each must be its own"
 CODE = ["scripts/v18_judge.py", "src/hwsd/detector/infer.py", "src/hwsd/detector/lines.py", "src/hwsd/preprocess/pipeline.py", "scripts/v10_build.py", "scripts/v8_build.py", *(f"src/hwsd/{x}.py" for x in ("__init__", "detector/__init__", "preprocess/__init__", "generator/__init__", "generator/base", "generator/onedm"))]          # whatever else gets loaded stops the run before it begins
 ORDER = {"after": "after the new people", "before": "before the new people"}          # blind test 3, point e
-TWO = "a page is flagged by V18 if the reader or the letter check is at or above its own limit, and counts once. It has an answer only if the reader has one: a flag by the letter check counts also where the reader is silent, and letters without a finding are no answer, so points p and the number of people rest on the reader alone"
+TWO = {"two voters": "a page is flagged by V18 if the reader or the letter check is at or above its own limit, and counts once. It has an answer only if the reader has one: a flag by the letter check counts also where the reader is silent, and letters without a finding are no answer, so points p and the number of people rest on the reader alone",
+       "no answer": "a real picture on which the reader is silent is flagged only if the letter check flags it, and is reported; an AI picture on which both are silent is missed"}
 
 
 def stop(why): raise SystemExit("stopped: " + why)
@@ -113,7 +114,7 @@ def frozen(o, N="V18"):
     if not {"page_threshold", "min_lines"} <= set(J) or J["min_lines"] < 4: stop(f"{N}'s settings need page_threshold and min_lines (at least 4)")
     T = tools_of(o); H = {n: {k: sha(f.read_bytes()) for k, f in fs.items()} for n, fs in T.items()}; L = letters_of(o)
     if twice([(h, s / "pictures" / f) for f, h in now.items()] + [(H[n][k], f) for n, fs in T.items() for k, f in fs.items()]): stop(SAME)
-    return {"rule": {k: v.replace("V18", N) for k, v in (RULE | ({"two voters": TWO} if L else {})).items()}, "v9": {"weights": sha(V9_FILE.read_bytes()), "settings": V9_SETTINGS}, N.lower(): {"weights": [sha(w.read_bytes()) for w in ws], "settings": J}, **({"letters": {"script": next(k for k, f in L["files"].items() if f == L["script"]), "settings": L["settings"]}} if L else {}), "code": {c: text_sha(ROOT / c) for c in CODE} | ({k: text_sha(f) for k, f in L["files"].items()} if L else {}), "store": sha(m.read_bytes()), "people sealed": len({f.split("_")[0] for f in M["files"]}), "largest group": M["largest group"],
+    return {"rule": {k: v.replace("V18", N) for k, v in (RULE | (TWO if L else {})).items()}, "v9": {"weights": sha(V9_FILE.read_bytes()), "settings": V9_SETTINGS}, N.lower(): {"weights": [sha(w.read_bytes()) for w in ws], "settings": J}, **({"letters": {"script": next(k for k, f in L["files"].items() if f == L["script"]), "settings": L["settings"]}} if L else {}), "code": {c: text_sha(ROOT / c) for c in CODE} | ({k: text_sha(f) for k, f in L["files"].items()} if L else {}), "store": sha(m.read_bytes()), "people sealed": len({f.split("_")[0] for f in M["files"]}), "largest group": M["largest group"],
                              "tools": {n: sha("".join(f"{k}{h[k]}" for k in sorted(h)).encode()) for n, h in H.items()}}
 
 
