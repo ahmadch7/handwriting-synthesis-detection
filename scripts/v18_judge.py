@@ -18,7 +18,7 @@ import cv2
 import numpy as np
 
 HERE = Path(__file__).resolve().parent; sys.path[:0] = [str(HERE), str(HERE.parent / "src")]
-V9_SETTINGS = {"page_threshold": 0.6733651922293105, "min_lines": 4}          # exactly what main has: no second try, no blur check
+V9_SETTINGS = {"page_threshold": 0.6733651922293105, "min_lines": 4, "min_sharpness": 0.24}          # exactly what main has since 0.5.3: no second try, and no flag on a blurred page
 V9_FILE, V9_SHA = HERE.parent / "src/hwsd/weights/detector_pages.onnx", "cc30fd0fd57ed90d"
 KINDS = ("scan", "phone", "way unknown"); FIRST, PROMPTS, NEEDED, FLOOR, MAX_GROUP, BLURS = "abcdeghimn", 80, 32, 100, 10, (0, .4, .7, 1, 2, "chat")
 REQUIRED, ANSWERS = (.4, .7, 1, 2), .9          # point k: nobody flagged at any of these blurs; "chat" is only reported. Point p: this share of the people must get an answer

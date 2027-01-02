@@ -37,7 +37,16 @@ def test_v9_is_the_one_online():
     import subprocess
     m = subprocess.run(["git", "show", "origin/main:src/hwsd/weights/detector_pages.json"], capture_output=True, text=True)
     if m.returncode: pytest.skip("origin/main is not here")
-    M = json.loads(m.stdout); assert {k: M.get(k) for k in J.V9_SETTINGS} == J.V9_SETTINGS and not {"rescue", "min_sharpness", "level", "real_holes", "paper"} & set(M)
+    M = json.loads(m.stdout); assert {k: v for k, v in M.items() if k not in ("model", "line_mark", "threshold_source")} == J.V9_SETTINGS          # these three only describe; every other setting changes answers
+
+
+def test_v9_in_the_judge_gives_no_flag_on_a_blurred_page(tmp_path, monkeypatch):
+    import cv2
+    from test_blur import blur, page
+    f = tmp_path / "v18.json"; cv2.imwrite(str(tmp_path / "soft.png"), blur(page(bent=.1), 3)); got = []
+    for s in ({}, {"min_sharpness": 0}):          # as it is online, and without the blur check
+        monkeypatch.setattr(J, "V9_SETTINGS", J.V9_SETTINGS | s); f.write_text(json.dumps(J.V9_SETTINGS)); D = J.models([str(f), str(J.V9_FILE)]); monkeypatch.setattr(J, "D", D, raising=False); got.append(J.one((str(tmp_path / "soft.png"), (0,)))[0][1])
+    assert got[0] is None and got[1] >= J.V9_SETTINGS["page_threshold"]
 
 
 def test_first_points_come_first(tmp_path):
