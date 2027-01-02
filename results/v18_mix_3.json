@@ -1,0 +1,226 @@
+{
+ "F3 and F4 homework, ASAP 0%": {
+  "best possible": 0.721,
+  "page": 0.727,
+  "line": 0.694,
+  "three words": 0.663,
+  "tries over 0.60": 10,
+  "holds": false,
+  "real homework above ordinary real pages": 0.836,
+  "draws of a page": {
+   "new F2 page": 24,
+   "ASAP page": 0,
+   "F3 homework page": 137
+  }
+ },
+ "F3 and F4 homework, ASAP 4%": {
+  "best possible": 0.72,
+  "page": 0.718,
+  "line": 0.688,
+  "three words": 0.658,
+  "tries over 0.60": 10,
+  "holds": false,
+  "real homework above ordinary real pages": 0.795,
+  "draws of a page": {
+   "new F2 page": 24,
+   "ASAP page": 11,
+   "F3 homework page": 137
+  }
+ },
+ "F3 and F4 homework, ASAP 8%": {
+  "best possible": 0.719,
+  "page": 0.715,
+  "line": 0.686,
+  "three words": 0.655,
+  "tries over 0.60": 10,
+  "holds": false,
+  "real homework above ordinary real pages": 0.761,
+  "draws of a page": {
+   "new F2 page": 24,
+   "ASAP page": 22,
+   "F3 homework page": 137
+  }
+ },
+ "F3 and F4 homework, ASAP 10%": {
+  "best possible": 0.718,
+  "page": 0.714,
+  "line": 0.688,
+  "three words": 0.655,
+  "tries over 0.60": 10,
+  "holds": false,
+  "real homework above ordinary real pages": 0.734,
+  "draws of a page": {
+   "new F2 page": 24,
+   "ASAP page": 27,
+   "F3 homework page": 137
+  }
+ },
+ "F3 and F4 homework, ASAP 15%": {
+  "best possible": 0.726,
+  "page": 0.715,
+  "line": 0.685,
+  "three words": 0.654,
+  "tries over 0.60": 10,
+  "holds": false,
+  "real homework above ordinary real pages": 0.669,
+  "draws of a page": {
+   "new F2 page": 24,
+   "ASAP page": 41,
+   "F3 homework page": 137
+  }
+ },
+ "only F3 homework, ASAP 0%": {
+  "best possible": 0.621,
+  "page": 0.622,
+  "line": 0.598,
+  "three words": 0.578,
+  "tries over 0.60": 7,
+  "holds": false,
+  "real homework above ordinary real pages": 0.786,
+  "draws of a page": {
+   "new F2 page": 24,
+   "ASAP page": 0,
+   "F3 homework page": 137
+  }
+ },
+ "only F3 homework, ASAP 4%": {
+  "best possible": 0.62,
+  "page": 0.627,
+  "line": 0.598,
+  "three words": 0.577,
+  "tries over 0.60": 9,
+  "holds": false,
+  "real homework above ordinary real pages": 0.746,
+  "draws of a page": {
+   "new F2 page": 24,
+   "ASAP page": 11,
+   "F3 homework page": 137
+  }
+ },
+ "only F3 homework, ASAP 8%": {
+  "best possible": 0.618,
+  "page": 0.624,
+  "line": 0.597,
+  "three words": 0.575,
+  "tries over 0.60": 10,
+  "holds": false,
+  "real homework above ordinary real pages": 0.695,
+  "draws of a page": {
+   "new F2 page": 24,
+   "ASAP page": 22,
+   "F3 homework page": 137
+  }
+ },
+ "only F3 homework, ASAP 10%": {
+  "best possible": 0.62,
+  "page": 0.621,
+  "line": 0.595,
+  "three words": 0.573,
+  "tries over 0.60": 9,
+  "holds": false,
+  "real homework above ordinary real pages": 0.663,
+  "draws of a page": {
+   "new F2 page": 24,
+   "ASAP page": 27,
+   "F3 homework page": 137
+  }
+ },
+ "only F3 homework, ASAP 15%": {
+  "best possible": 0.641,
+  "page": 0.631,
+  "line": 0.601,
+  "three words": 0.578,
+  "tries over 0.60": 10,
+  "holds": false,
+  "real homework above ordinary real pages": 0.584,
+  "draws of a page": {
+   "new F2 page": 24,
+   "ASAP page": 41,
+   "F3 homework page": 137
+  }
+ },
+ "only F3 homework, ASAP 15%, new pages half of F2": {
+  "best possible": 0.643,
+  "page": 0.636,
+  "line": 0.603,
+  "three words": 0.579,
+  "tries over 0.60": 10,
+  "holds": false,
+  "real homework above ordinary real pages": 0.64,
+  "draws of a page": {
+   "new F2 page": 56,
+   "ASAP page": 41,
+   "F3 homework page": 137
+  }
+ },
+ "only F3 homework, ASAP 15%, new pages half of F2, 'invasive' answers by AI 7%": {
+  "best possible": 0.626,
+  "page": 0.653,
+  "line": 0.61,
+  "three words": 0.585,
+  "tries over 0.60": 10,
+  "holds": false,
+  "real homework above ordinary real pages": 0.737,
+  "draws of a page": {
+   "new F2 page": 56,
+   "ASAP page": 41,
+   "F3 homework page": 137
+  }
+ },
+ "homework 13%, ASAP 15%, new pages half of F2": {
+  "best possible": 0.608,
+  "page": 0.601,
+  "line": 0.571,
+  "three words": 0.553,
+  "tries over 0.60": 6,
+  "holds": false,
+  "real homework above ordinary real pages": 0.597,
+  "draws of a page": {
+   "new F2 page": 56,
+   "ASAP page": 41,
+   "F3 homework page": 89
+  }
+ },
+ "homework 13%, ASAP 15%, new pages half of F2, 'invasive' by AI 7%": {
+  "best possible": 0.586,
+  "page": 0.614,
+  "line": 0.575,
+  "three words": 0.558,
+  "tries over 0.60": 7,
+  "holds": false,
+  "real homework above ordinary real pages": 0.705,
+  "draws of a page": {
+   "new F2 page": 56,
+   "ASAP page": 41,
+   "F3 homework page": 89
+  }
+ },
+ "homework 5%, ASAP 15%, new pages half of F2, 'invasive' by AI 7%": {
+  "best possible": 0.54,
+  "page": 0.572,
+  "line": 0.539,
+  "three words": 0.528,
+  "tries over 0.60": 0,
+  "holds": true,
+  "real homework above ordinary real pages": 0.651,
+  "draws of a page": {
+   "new F2 page": 56,
+   "ASAP page": 41,
+   "F3 homework page": 34
+  }
+ },
+ "no homework, ASAP 8%, new pages like the others": {
+  "best possible": 0.52,
+  "page": 0.509,
+  "line": 0.505,
+  "three words": 0.501,
+  "tries over 0.60": 0,
+  "holds": true,
+  "real homework above ordinary real pages": 0.474,
+  "draws of a page": {
+   "new F2 page": 24,
+   "ASAP page": 22,
+   "F3 homework page": 0
+  }
+ }
+}
