@@ -29,3 +29,10 @@ January 2, 2027, before any bench reader was trained. Seen so far: V9's own scor
 5. A lead counts only if all three seeds point the same way.
 
 **Before the arms** only base with another seed (99) may be looked at, to fix the number of lines. **What it cannot show:** whether today's image tools behave like redrawn pages. It chooses what to try on the PC, nothing more.
+
+## Amendments, January 2, 06:15 (Toronto), before any arm was trained; only the old reader had been taught and looked at
+
+1. CREMMA pages are cut to the marked handwriting. They carry a printed form, and a reader that was taught fonts rightly calls print artificial.
+2. Artificial ink was darker than real ink (real pages with felt pens stood highest). It now varies from pale to dark like real ink (0.30 to 0.85 instead of 0.60 to 0.92).
+3. CREMMA people are divided in thirds: training (real side of the old and of the new lessons), limit, judge. Without it "ballpoint scan" was the only real writing the reader knew. The judged people are still in no training.
+4. The old reader is taught with 96,000 lines instead of 32,000; the arms get 64,000.
