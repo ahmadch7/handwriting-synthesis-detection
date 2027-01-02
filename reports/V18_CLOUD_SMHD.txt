@@ -22,7 +22,8 @@ THE PAGES
   Crossed-out words are only MARKED (#) in the texts, not written out. In the report on task 37 I said they were typed out: wrong.
 WHAT YOU HAVE TO DO
   1. Download it yourself: figshare.com, 10.25439/rmt.24312715.v1, 219 MB. Then: python scripts/v18_smhd.py unpack SMHD-forms.rar DIR      (checks the sum, leaves the essays of high school students in the archive; needs bsdtar)
-  2. NINE PAGES WERE IN OUR BLIND TEST 1, and I cannot know which. Take them out: python scripts/v18_smhd.py same DIR FOLDER_OF_THE_BLIND_TEST      (written for this, tried on nothing but itself: look at each pair by eye)
+  2. NINE PAGES WERE IN OUR BLIND TEST 1, and I cannot know which. Take them out: python scripts/v18_smhd.py same DIR FOLDER_OF_THE_BLIND_TEST      
+     Tried on 24 pages made smaller, trimmed and saved again: 21 found, 0 wrong, 3 NOT FOUND; 8 foreign pages: all refused. So it can miss one of the nine: if fewer than nine come out, look at the rest by eye.
   3. Put pale pages on both sides, or "pale" means human: 30 of 315 here.
 THE RULES THAT COME WITH IT
   CC BY-NC 4.0: NOT FOR A PRODUCT THAT IS SOLD. A model trained on it should stay non-commercial, as V9 is because of IAM. Credit: Nisa, Thom, Ciesielski, Tennakoon, RMIT University 2023.

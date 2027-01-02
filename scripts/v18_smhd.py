@@ -57,15 +57,23 @@ def listing(d):
 def words(d, out): Path(out).write_text(json.dumps([{"id": f"smhd-{p.stem}", "side": "real", "lines": lines(p)} for p in files(d)], ensure_ascii=False, indent=1), encoding="utf-8"); print(len(files(d)), "pages")
 
 
-def small(p): g = cv2.imread(str(p), 0); return None if g is None else (lambda s: (s - s.mean()) / (s.std() + 1e-6))(cv2.resize(cv2.GaussianBlur(g, (0, 0), max(g.shape) / 200), (48, 64), interpolation=cv2.INTER_AREA).astype(np.float32))
+def small(p):
+    """The written part only, at one size, so that margins, size and saving again do not matter."""
+    g = cv2.imread(str(p), 0)
+    if g is None: return None
+    k = 900 / max(g.shape); g = cv2.resize(g, None, fx=k, fy=k, interpolation=cv2.INTER_AREA); g = 255. - np.minimum(g / max(float(np.percentile(g, 80)), 1) * 255, 255); ink = (g > 45).astype(np.uint8); n, lab, st, _ = cv2.connectedComponentsWithStats(ink); ok = [s for s in st[1:] if s[4] >= 8 and s[0] > 4 and s[1] > 4 and s[0] + s[2] < g.shape[1] - 4 and s[1] + s[3] < g.shape[0] - 4]
+    if len(ok) < 20: return None
+    a = np.array(ok); x0, y0, x1, y1 = a[:, 0].min(), a[:, 1].min(), (a[:, 0] + a[:, 2]).max(), (a[:, 1] + a[:, 3]).max(); s = cv2.GaussianBlur(cv2.resize(g[y0:y1, x0:x1].astype(np.float32), (120, 160), interpolation=cv2.INTER_AREA), (0, 0), 1.5); s = (s - s.mean()) / (s.std() + 1e-6); return s.ravel() / s.size ** .5
 
 
 def same(d, other):
-    F = files(d); A = np.stack([small(p).ravel() for p in F]) / (48 * 64) ** .5
+    """Prints the nearest page for every picture, and the likeness of the two nearest; the same page stands far above the second."""
+    F = files(d); S = [small(p) for p in F]; ok = [i for i, s in enumerate(S) if s is not None]; A = np.stack([S[i] for i in ok]); print(len(F) - len(ok), "pages could not be compared")
     for q in sorted(Path(other).rglob("*")):
-        if q.suffix.lower() in (".jpg", ".jpeg", ".png") and (s := small(q)) is not None:
-            c = A @ (s.ravel() / (48 * 64) ** .5); i = int(np.argmax(c))
-            if c[i] > .9: print(q.name, "=", F[i].parent.name, F[i].stem, round(float(c[i]), 3))
+        if q.suffix.lower() in (".jpg", ".jpeg", ".png"):
+            s = small(q)
+            if s is None: print(q.name, "cannot be compared"); continue
+            c = A @ s; o = np.argsort(-c)[:2]; print(q.name, "SAME" if c[o[0]] > .6 and c[o[0]] > 1.5 * c[o[1]] else "no match", F[ok[o[0]]].parent.name, F[ok[o[0]]].stem, c[o].round(2).tolist())
 
 
 if __name__ == "__main__": {"unpack": unpack, "judge": judge, "list": listing, "words": words, "same": same}[sys.argv[1]](*sys.argv[2:])
