@@ -1,8 +1,14 @@
 V18 CLOUD, TASK 49: THE MIX WITH THE FACTS OF 23:30
 January 2, 2027, 01:00 (Toronto). Cloud Claude. Anonymous. Plan first: docs/v18_mix_4_plan.md. Script: scripts/v18_mix_4.py, results/v18_mix_4.json. Shares are shares of DRAWS. Ten tries each.
 
+CORRECTED AT 02:10 after a review: the direction stands, the point of balance is less exact than I wrote, and it hangs on the share of the new F2 pages.
 ANSWER
-  1. STUDENT PAGES BELONG AT 7 TO 10% OF THE REAL LINES. There real homework stands level with ordinary real pages. Without them "homework" means AI. FROM 15% ON IT TIPS OVER: "homework" means HUMAN, and AI homework would get through. 25% is far on that side.
+  1. STUDENT PAGES AT ABOUT 7% OF THE REAL LINES, IF THE 132 NEW F2 PAGES GIVE 10% OF THE AI LINES (as the script does it now). There real homework stands level with ordinary real pages. 10% already leans to "human". Without student pages "homework" means AI.
+     FROM 15% ON IT TIPS OVER: "homework" means HUMAN, and AI homework would get through. 25% is far on that side.
+     New F2 pages at 5% of the AI draws: level at about 3 to 7%. At 20%: level at about 10 to 15%. SO: MORE AI PAGES IN STUDENTS' HANDS ALLOW MORE REAL STUDENT PAGES. (Numbers of the reviewer, like the notes / other subjects:
+       new F2   0%: .55/.54 without student pages, .36/.43 at 7%, .31/.40 at 10%      5%: .62/.60, .43/.50, .35/.45      10%: .69/.66, .47/.54, .40/.49      20%: .73/.70, .57/.61, .50/.57, and .39/.52 at 15%)
+     One try differs from the next by about 0.09, so read no second decimal place.
+     AI homework in new texts, which I had not judged: 0.46 at 7%, 0.38 at 10%, 0.32 at 15%. It goes the same way as real homework: that is the price.
   2. THE 140 HOMEWORK PAGES WITH YOUR OWN TEXTS: the words check holds with up to 10% of the AI draws (69 draws a page) if student pages are 7 to 15%; with 5% (34 draws) up to 20% student pages. With none of them it holds from 0 to 25%.
 
   YOUR CASE, NO HOMEWORK PAGES WITH OWN TEXTS                                                 real homework above an ordinary real page (0.5 = level; over = means AI; under = means human)
@@ -25,7 +31,7 @@ ANSWER
 
 WHAT FOLLOWS FOR TONIGHT
   - VERSION A (7%) IS THE BALANCED ONE BY WORDS. Version B (25%) buys safety for real students with blindness for AI homework. The A/B rule (task 51) sees this ONLY IF THE AI PAGES IN STUDENTS' HANDS ARE AMONG THE JUDGED AI PAGES, as a tool of their own. They must be pages NOT trained on.
-  - AI homework pages on the AI side are what allows more student pages. With none, 7 to 10%. If V18 shall have 25% student pages, it needs about as much AI homework in all kinds of subjects, formulas and code too. You do not have that tonight.
+  - AI homework pages on the AI side are what allows more student pages. With none, about 7%. If V18 shall have 25% student pages, it needs about as much AI homework in all kinds of subjects, formulas and code too. You do not have that tonight.
   - A few of the 140 pages (5%, 34 draws) next to 10% student pages are the best balanced mix of the whole table for homework like the notes (0.49 and 0.50), if you want to keep them.
 HOW MUCH THE LINE READER CARES: task 41 says it uses wording, weakly: about a third of what these word readers see. So the tipping will be smaller in truth. The direction stays.
 LIMITS
