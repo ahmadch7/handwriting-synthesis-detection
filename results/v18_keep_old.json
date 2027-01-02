@@ -1,0 +1,672 @@
+{
+ "rule": "docs/v18_keep_old_plan.md",
+ "judged": {
+  "CSAFE images": 436,
+  "CREMMA images": 194
+ },
+ "arms": {
+  "old reader": {
+   "highest + 0.5": {
+    "font": 59.7,
+    "pasted": 48.2,
+    "mono": 57.6,
+    "redraw": 1.8,
+    "smooth": 0.0,
+    "OLD": 55.2,
+    "NEW": 0.9,
+    "OLD by seed": [
+     55.2,
+     55.2,
+     55.2
+    ],
+    "NEW by seed": [
+     0.9,
+     0.9,
+     0.9
+    ],
+    "real flagged, CSAFE and CREMMA, by seed": [
+     [
+      1,
+      5
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      1,
+      5
+     ]
+    ]
+   },
+   "1% of the limit pages": {
+    "font": 72.2,
+    "pasted": 83.6,
+    "mono": 68.8,
+    "redraw": 5.5,
+    "smooth": 0.9,
+    "OLD": 74.9,
+    "NEW": 3.2,
+    "OLD by seed": [
+     74.9,
+     74.9,
+     74.9
+    ],
+    "NEW by seed": [
+     3.2,
+     3.2,
+     3.2
+    ],
+    "real flagged, CSAFE and CREMMA, by seed": [
+     [
+      2,
+      9
+     ],
+     [
+      2,
+      9
+     ],
+     [
+      2,
+      9
+     ]
+    ]
+   }
+  },
+  "base": {
+   "highest + 0.5": {
+    "font": 38.4,
+    "pasted": 0.0,
+    "mono": 40.0,
+    "redraw": 24.1,
+    "smooth": 11.7,
+    "OLD": 26.2,
+    "NEW": 17.9,
+    "OLD by seed": [
+     27.5,
+     25.2,
+     25.7
+    ],
+    "NEW by seed": [
+     18.4,
+     17.5,
+     17.7
+    ],
+    "real flagged, CSAFE and CREMMA, by seed": [
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      3
+     ]
+    ]
+   },
+   "1% of the limit pages": {
+    "font": 51.9,
+    "pasted": 0.5,
+    "mono": 60.6,
+    "redraw": 56.8,
+    "smooth": 44.8,
+    "OLD": 37.7,
+    "NEW": 50.8,
+    "OLD by seed": [
+     38.0,
+     36.7,
+     38.3
+    ],
+    "NEW by seed": [
+     50.2,
+     49.1,
+     53.2
+    ],
+    "real flagged, CSAFE and CREMMA, by seed": [
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      3
+     ]
+    ]
+   }
+  },
+  "none": {
+   "highest + 0.5": {
+    "font": 33.1,
+    "pasted": 0.0,
+    "mono": 35.9,
+    "redraw": 38.8,
+    "smooth": 26.2,
+    "OLD": 23.0,
+    "NEW": 32.5,
+    "OLD by seed": [
+     22.7,
+     24.1,
+     22.2
+    ],
+    "NEW by seed": [
+     34.3,
+     28.2,
+     35.0
+    ],
+    "real flagged, CSAFE and CREMMA, by seed": [
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "1% of the limit pages": {
+    "font": 50.0,
+    "pasted": 0.6,
+    "mono": 55.6,
+    "redraw": 76.2,
+    "smooth": 65.0,
+    "OLD": 35.4,
+    "NEW": 70.6,
+    "OLD by seed": [
+     33.3,
+     36.0,
+     36.9
+    ],
+    "NEW by seed": [
+     69.8,
+     68.2,
+     73.9
+    ],
+    "real flagged, CSAFE and CREMMA, by seed": [
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      1,
+      3
+     ]
+    ]
+   }
+  },
+  "more": {
+   "highest + 0.5": {
+    "font": 45.1,
+    "pasted": 0.0,
+    "mono": 44.4,
+    "redraw": 20.5,
+    "smooth": 9.1,
+    "OLD": 29.9,
+    "NEW": 14.8,
+    "OLD by seed": [
+     29.6,
+     31.0,
+     28.9
+    ],
+    "NEW by seed": [
+     14.1,
+     15.2,
+     15.0
+    ],
+    "real flagged, CSAFE and CREMMA, by seed": [
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      3
+     ]
+    ]
+   },
+   "1% of the limit pages": {
+    "font": 61.3,
+    "pasted": 7.4,
+    "mono": 67.1,
+    "redraw": 53.2,
+    "smooth": 43.0,
+    "OLD": 45.3,
+    "NEW": 48.1,
+    "OLD by seed": [
+     47.0,
+     45.6,
+     43.3
+    ],
+    "NEW by seed": [
+     51.1,
+     47.0,
+     46.1
+    ],
+    "real flagged, CSAFE and CREMMA, by seed": [
+     [
+      1,
+      5
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      3
+     ]
+    ]
+   }
+  },
+  "teacher": {
+   "highest + 0.5": {
+    "font": 41.4,
+    "pasted": 0.0,
+    "mono": 40.7,
+    "redraw": 17.0,
+    "smooth": 6.7,
+    "OLD": 27.4,
+    "NEW": 11.8,
+    "OLD by seed": [
+     30.6,
+     25.9,
+     25.7
+    ],
+    "NEW by seed": [
+     17.5,
+     7.7,
+     10.2
+    ],
+    "real flagged, CSAFE and CREMMA, by seed": [
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      3
+     ]
+    ]
+   },
+   "1% of the limit pages": {
+    "font": 58.1,
+    "pasted": 2.4,
+    "mono": 65.0,
+    "redraw": 48.9,
+    "smooth": 39.1,
+    "OLD": 41.9,
+    "NEW": 44.0,
+    "OLD by seed": [
+     40.4,
+     45.9,
+     39.3
+    ],
+    "NEW by seed": [
+     44.1,
+     48.0,
+     40.0
+    ],
+    "real flagged, CSAFE and CREMMA, by seed": [
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      0,
+      3
+     ]
+    ]
+   }
+  },
+  "small": {
+   "highest + 0.5": {
+    "font": 48.1,
+    "pasted": 0.0,
+    "mono": 43.1,
+    "redraw": 15.6,
+    "smooth": 11.5,
+    "OLD": 30.4,
+    "NEW": 13.6,
+    "OLD by seed": [
+     33.8,
+     28.9,
+     28.5
+    ],
+    "NEW by seed": [
+     18.2,
+     10.9,
+     11.6
+    ],
+    "real flagged, CSAFE and CREMMA, by seed": [
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      3
+     ]
+    ]
+   },
+   "1% of the limit pages": {
+    "font": 60.0,
+    "pasted": 4.1,
+    "mono": 67.8,
+    "redraw": 47.7,
+    "smooth": 43.8,
+    "OLD": 44.0,
+    "NEW": 45.8,
+    "OLD by seed": [
+     44.1,
+     43.9,
+     43.9
+    ],
+    "NEW by seed": [
+     44.8,
+     46.6,
+     45.9
+    ],
+    "real flagged, CSAFE and CREMMA, by seed": [
+     [
+      0,
+      4
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      0,
+      4
+     ]
+    ]
+   }
+  },
+  "short": {
+   "highest + 0.5": {
+    "font": 34.0,
+    "pasted": 0.0,
+    "mono": 18.5,
+    "redraw": 7.6,
+    "smooth": 2.7,
+    "OLD": 17.5,
+    "NEW": 5.2,
+    "OLD by seed": [
+     19.9,
+     14.4,
+     18.3
+    ],
+    "NEW by seed": [
+     5.9,
+     3.0,
+     6.6
+    ],
+    "real flagged, CSAFE and CREMMA, by seed": [
+     [
+      0,
+      4
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      0,
+      3
+     ]
+    ]
+   },
+   "1% of the limit pages": {
+    "font": 43.8,
+    "pasted": 0.0,
+    "mono": 39.6,
+    "redraw": 20.9,
+    "smooth": 15.2,
+    "OLD": 27.8,
+    "NEW": 18.0,
+    "OLD by seed": [
+     30.8,
+     22.7,
+     29.9
+    ],
+    "NEW by seed": [
+     19.5,
+     14.3,
+     20.2
+    ],
+    "real flagged, CSAFE and CREMMA, by seed": [
+     [
+      0,
+      8
+     ],
+     [
+      0,
+      6
+     ],
+     [
+      0,
+      4
+     ]
+    ]
+   }
+  },
+  "two": {
+   "highest + 0.5": {
+    "font": 61.1,
+    "pasted": 48.2,
+    "mono": 62.7,
+    "redraw": 24.5,
+    "smooth": 11.7,
+    "OLD": 57.3,
+    "NEW": 18.1,
+    "OLD by seed": [
+     57.7,
+     57.3,
+     57.0
+    ],
+    "NEW by seed": [
+     18.6,
+     17.7,
+     18.0
+    ],
+    "real flagged, CSAFE and CREMMA, by seed": [
+     [
+      1,
+      6
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      1,
+      6
+     ]
+    ]
+   },
+   "1% of the limit pages": {
+    "font": 75.2,
+    "pasted": 83.6,
+    "mono": 75.7,
+    "redraw": 57.7,
+    "smooth": 44.8,
+    "OLD": 78.2,
+    "NEW": 51.3,
+    "OLD by seed": [
+     78.3,
+     77.9,
+     78.3
+    ],
+    "NEW by seed": [
+     50.7,
+     49.5,
+     53.6
+    ],
+    "real flagged, CSAFE and CREMMA, by seed": [
+     [
+      2,
+      9
+     ],
+     [
+      2,
+      9
+     ],
+     [
+      2,
+      9
+     ]
+    ]
+   }
+  },
+  "two-none": {
+   "highest + 0.5": {
+    "font": 61.8,
+    "pasted": 48.2,
+    "mono": 65.3,
+    "redraw": 39.2,
+    "smooth": 26.2,
+    "OLD": 58.4,
+    "NEW": 32.7,
+    "OLD by seed": [
+     58.2,
+     58.7,
+     58.4
+    ],
+    "NEW by seed": [
+     34.5,
+     28.4,
+     35.2
+    ],
+    "real flagged, CSAFE and CREMMA, by seed": [
+     [
+      1,
+      6
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      1,
+      5
+     ]
+    ]
+   },
+   "1% of the limit pages": {
+    "font": 76.6,
+    "pasted": 83.8,
+    "mono": 75.7,
+    "redraw": 77.1,
+    "smooth": 65.0,
+    "OLD": 78.7,
+    "NEW": 71.1,
+    "OLD by seed": [
+     78.3,
+     78.8,
+     79.0
+    ],
+    "NEW by seed": [
+     70.2,
+     68.6,
+     74.3
+    ],
+    "real flagged, CSAFE and CREMMA, by seed": [
+     [
+      2,
+      9
+     ],
+     [
+      2,
+      9
+     ],
+     [
+      3,
+      9
+     ]
+    ]
+   }
+  }
+ },
+ "right order, pairs": {
+  "old reader": {
+   "font": 0.976,
+   "pasted": 0.988,
+   "mono": 0.979,
+   "redraw": 0.661,
+   "smooth": 0.617
+  },
+  "base": {
+   "font": 0.932,
+   "pasted": 0.853,
+   "mono": 0.992,
+   "redraw": 0.991,
+   "smooth": 0.979
+  },
+  "none": {
+   "font": 0.915,
+   "pasted": 0.52,
+   "mono": 0.984,
+   "redraw": 0.994,
+   "smooth": 0.986
+  },
+  "more": {
+   "font": 0.957,
+   "pasted": 0.966,
+   "mono": 0.994,
+   "redraw": 0.986,
+   "smooth": 0.967
+  },
+  "teacher": {
+   "font": 0.951,
+   "pasted": 0.949,
+   "mono": 0.992,
+   "redraw": 0.984,
+   "smooth": 0.959
+  },
+  "small": {
+   "font": 0.965,
+   "pasted": 0.946,
+   "mono": 0.994,
+   "redraw": 0.987,
+   "smooth": 0.975
+  },
+  "short": {
+   "font": 0.932,
+   "pasted": 0.666,
+   "mono": 0.977,
+   "redraw": 0.949,
+   "smooth": 0.939
+  }
+ }
+}

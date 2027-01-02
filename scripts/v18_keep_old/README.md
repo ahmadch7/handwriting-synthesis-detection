@@ -10,4 +10,4 @@ Rule: `docs/v18_keep_old_plan.md`. Result: `reports/V18_CLOUD_Keep_Old_Lessons.t
     python data.py csafe; python data.py cremma; (in $KEEP_OLD) python pack.py
     python train.py oldreader 0 96000 4; python judge.py v9 oldreader_0
     ./arms.sh 64000 base_1 more_1 ... short_3      four runs at a time, about 12 minutes each
-    python table.py 1 2 3
+    python table.py 1 2 3; python extra.py 1 2 3

@@ -1,0 +1,55 @@
+V18 CLOUD, TASK 54: HOW A NEXT VERSION KEEPS V9'S OLD LESSONS
+January 2, 2027, 07:45 (Toronto). Helper 1. Anonymous. Rule written before the first training: docs/v18_keep_old_plan.md. Numbers: results/v18_keep_old.json.
+
+ANSWER
+  1. ONE READER CANNOT HOLD BOTH on my bench. More older lines, V9 as second teacher, smaller steps, fewer rounds: each still loses 25 to 38 of 55 points on the older tools.
+  2. ONLY TWO READERS SIDE BY SIDE KEEP THEM: 57 to 58% of the older pages, as many as the old reader alone (55%). Best pair: the old reader untouched + a new one that learns ONLY the new tools.
+  3. BY MY OWN RULE EVEN THAT IS "NOT ENOUGH": it flags more real pages, 5 to 6 instead of 3 of 194 CREMMA images and 1 instead of 0 of 436 CSAFE images. Allowed were 0.5 points more, it is 1.4 to 1.5. The extra ones come from the OLD reader, not from the pair.
+
+ONE ADVICE: leave V9 as it is, with its own limit, and train the next reader as a SPECIALIST for today's tools, without older AI lines. A page is flagged if one of the two is over its OWN limit.
+
+THE BENCH: V9's public weights as a network that can be trained. An "old reader" (plays V9) learns fonts and pasted letters. Then new tools come (people's pages redrawn with one pen, or smoothed to even ink), as V18 had them: half real, half AI, a fifth of the AI lines older AI,
+  rate 2e-4 in four steps, averaged weights, last round. 3 seeds each, 64,000 lines. Judged on other people and other fonts. Limit = highest real limit page + 0.5. No page of this project, no image tool.
+
+RESULT (% caught, clean and photo, mean of 3 seeds; real pages flagged of 436 CSAFE and 194 CREMMA images, all of people who were in no training)
+                                          older tools                        today's (redrawn,      real flagged
+                                fonts  pasted  never taught*   MEAN          smoothed)  MEAN       CSAFE  CREMMA
+  old reader alone                60      48        58          55                        1          1      5
+  base = the way of V18           38       0        40          26                       18          0      3
+  more older lines (half)         45       0        44          30                       15          0      3
+  old reader as second teacher    41       0        41          27                       12          0      2 to 3
+  a quarter of the rate           48       0        43          30                       14          0      2 to 3
+  a quarter of the lines          34       0        19          18                        5          0      3 to 4
+  no older lines at all           33       0        36          23                       33          0      0 to 3
+  TWO: old reader + base          61      48        63          57                       18          1      6
+  TWO: old reader + no older      62      48        65          58                       33          1      5 to 6
+  * fonts drawn with one even pen; no reader was ever taught them. They stand where CONSTANT stands for V9.
+  All three seeds point the same way for every sentence above. In the second limit of the rule (1% of the limit pages) the order is the same: pairs 78 to 79, single readers 28 to 45.
+
+TWO DIFFERENT LOSSES, AND THEY NEED DIFFERENT CURES
+  PASTED LETTERS ARE REALLY FORGOTTEN: a pasted page stands above a real one in 99 of 100 pairs before, 85 after base, 52 without older lines. More lines or the teacher bring that back to 95 to 97, but not over the strict limit: still 0 caught.
+  THE NEVER TAUGHT TOOL IS NOT FORGOTTEN AT ALL: 98 before, 99 after. It is lost to the LIMIT, which rises from 3.3 to about 5.3 because a few real felt pen pages rise too.
+  So a "forgotten" tool may only have slipped under a higher limit. For V18 that can be read from saved scores: for each older tool, the share of pairs in the right order, V9 against V18. Much lower = forgotten. The same = the limit.
+
+THE PRICE, MORE EXACTLY (thought of afterwards, so weaker)
+  All false alarms of the pair come from 3 real pages in their different forms, all three flagged by the old reader alone. Three pages are few: the price could be half or double.
+  If the limits of the best pair are raised until it flags only as many as base (3 of 630; the amount was read off the judged pages), it still catches 45 to 57% of the older pages (base 26%) and 15 to 34% of the new ones (base 18%).
+  For the real V9 the price should be smaller: V9 flags 0 of your 3,715 old real pages. A pair flags at most what both flag together.
+
+FOR YOUR TASK, TWO CORRECTIONS
+  CONSTANT is not a "constant-stroke tool". It is a picture model (README, "Third generator") that NO version was trained on, and it has no licence file: older CONSTANT lines cannot and may not be added. Hold its catch with the pair, not with lines.
+  "140 against 107" is not the same yardstick. V9's 140 belong to its limit from 2,192 pages. With the larger calibration of V11 and V12 the SAME V9 caught 71 of 160, CONSTANT 2 of 40 (results/v11_pages.json). The main cloud found the cause before me (docs/v19_practice_groups.md): one computer-font page.
+
+WHAT V9 + TODAY'S V18 WOULD GIVE, without any training: at least 140 / 134 of 160, at least 316 of 461 practice pages, at most 1 of 3,715 real pages. STILL NO PASS: the 1 real page, and pasted letters (1 of 80, 40 needed). Two readers do not help where both are blind: pasted letters need their own check or
+  lines in the new reader. Do not choose V19 with these pages: they have been looked at.
+
+WHAT WOULD PROVE THE ADVICE WRONG, on the PC and on practice or new pages
+  a. A specialist without older AI lines catches over 5 points less of today's tools than V18 does. (Here it caught 15 points MORE, in all three seeds.)
+  b. The pair flags real pages of new people that V9 alone does not flag, more than 1 in 500.
+  c. One reader with half older lines comes within 5 points of V9 on the older tools at its own limit. Then one reader is simpler: one file, half the time in the browser.
+  Cheapest first step: a and c are two trainings with today's script, one without F5, one with F5 at half.
+
+LIMITS: redrawn pages are not image tools, and my readers are weaker than yours (18 to 33% of the new pages). V18's share of older lines I took as a fifth (five equal families). 64,000 lines instead of 196,000. All artificial pages lie on CSAFE paper. One old reader, not three. V9 itself may have seen some of the CSAFE people in its own training.
+  I changed the bench four times BEFORE the first arm, after seeing the old reader on the judged pages: printed forms cut off CREMMA, paler ink, CREMMA people into training, longer teaching. All in the plan, with time. base with seed 99 was looked at first, as the rule allows; it is not in the table.
+  Once the memory ran out: one judging was lost and repeated, the new way of judging gave the same scores to the last digit.
+Repeat: scripts/v18_keep_old/README.md (about 75 minutes of training on 4 cores).
