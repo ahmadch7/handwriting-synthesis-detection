@@ -1,0 +1,367 @@
+{
+ "as in the report, no difference": {
+  "settings": {},
+  "tries": 400,
+  "B chosen, of 100": 8.8,
+  "by line 2, catch": 8.8,
+  "by line 3, harm": 0.0,
+  "B chosen if line 3 asks for 10 fewer": 8.8,
+  "A called clearly better": 6.5,
+  "spread of the catch difference, points": 6.7,
+  "one student left out moves the difference by, points (median)": 1.6,
+  "B chosen if it must also hold with any one student left out": 8.2
+ },
+ "students 0.5 higher in both": {
+  "settings": {
+   "base": 0.5
+  },
+  "tries": 400,
+  "B chosen, of 100": 10.2,
+  "by line 2, catch": 10.2,
+  "by line 3, harm": 0.0,
+  "B chosen if line 3 asks for 10 fewer": 10.2,
+  "A called clearly better": 8.2,
+  "spread of the catch difference, points": 7.2,
+  "one student left out moves the difference by, points (median)": 3.5,
+  "B chosen if it must also hold with any one student left out": 9.8
+ },
+ "students 1.0 higher in both": {
+  "settings": {
+   "base": 1.0
+  },
+  "tries": 400,
+  "B chosen, of 100": 12.2,
+  "by line 2, catch": 12.2,
+  "by line 3, harm": 0.0,
+  "B chosen if line 3 asks for 10 fewer": 12.2,
+  "A called clearly better": 8.5,
+  "spread of the catch difference, points": 7.8,
+  "one student left out moves the difference by, points (median)": 4.4,
+  "B chosen if it must also hold with any one student left out": 11.5
+ },
+ "luck 0.25": {
+  "settings": {
+   "luck": 0.25
+  },
+  "tries": 400,
+  "B chosen, of 100": 12.0,
+  "by line 2, catch": 9.5,
+  "by line 3, harm": 2.5,
+  "B chosen if line 3 asks for 10 fewer": 9.8,
+  "A called clearly better": 8.2,
+  "spread of the catch difference, points": 7.2,
+  "one student left out moves the difference by, points (median)": 2.2,
+  "B chosen if it must also hold with any one student left out": 12.0
+ },
+ "luck 0.4": {
+  "settings": {
+   "luck": 0.4
+  },
+  "tries": 400,
+  "B chosen, of 100": 15.0,
+  "by line 2, catch": 12.2,
+  "by line 3, harm": 2.8,
+  "B chosen if line 3 asks for 10 fewer": 14.2,
+  "A called clearly better": 9.2,
+  "spread of the catch difference, points": 7.9,
+  "one student left out moves the difference by, points (median)": 2.5,
+  "B chosen if it must also hold with any one student left out": 14.2
+ },
+ "0.5 higher, luck 0.15": {
+  "settings": {
+   "base": 0.5,
+   "luck": 0.15
+  },
+  "tries": 400,
+  "B chosen, of 100": 13.5,
+  "by line 2, catch": 11.2,
+  "by line 3, harm": 2.2,
+  "B chosen if line 3 asks for 10 fewer": 11.2,
+  "A called clearly better": 10.2,
+  "spread of the catch difference, points": 7.6,
+  "one student left out moves the difference by, points (median)": 3.7,
+  "B chosen if it must also hold with any one student left out": 13.2
+ },
+ "0.5 higher, luck 0.25": {
+  "settings": {
+   "base": 0.5,
+   "luck": 0.25
+  },
+  "tries": 400,
+  "B chosen, of 100": 17.8,
+  "by line 2, catch": 12.0,
+  "by line 3, harm": 5.8,
+  "B chosen if line 3 asks for 10 fewer": 12.5,
+  "A called clearly better": 11.0,
+  "spread of the catch difference, points": 8.2,
+  "one student left out moves the difference by, points (median)": 3.7,
+  "B chosen if it must also hold with any one student left out": 17.8
+ },
+ "0.5 higher, luck 0.4": {
+  "settings": {
+   "base": 0.5,
+   "luck": 0.4
+  },
+  "tries": 400,
+  "B chosen, of 100": 20.5,
+  "by line 2, catch": 13.0,
+  "by line 3, harm": 7.5,
+  "B chosen if line 3 asks for 10 fewer": 15.8,
+  "A called clearly better": 12.2,
+  "spread of the catch difference, points": 9.4,
+  "one student left out moves the difference by, points (median)": 3.9,
+  "B chosen if it must also hold with any one student left out": 20.5
+ },
+ "1.0 higher, luck 0.25": {
+  "settings": {
+   "base": 1.0,
+   "luck": 0.25
+  },
+  "tries": 400,
+  "B chosen, of 100": 19.8,
+  "by line 2, catch": 13.8,
+  "by line 3, harm": 6.0,
+  "B chosen if line 3 asks for 10 fewer": 14.2,
+  "A called clearly better": 12.0,
+  "spread of the catch difference, points": 9.0,
+  "one student left out moves the difference by, points (median)": 4.7,
+  "B chosen if it must also hold with any one student left out": 19.8
+ },
+ "1.0 higher, luck 0.4": {
+  "settings": {
+   "base": 1.0,
+   "luck": 0.4
+  },
+  "tries": 400,
+  "B chosen, of 100": 22.2,
+  "by line 2, catch": 14.0,
+  "by line 3, harm": 8.2,
+  "B chosen if line 3 asks for 10 fewer": 16.2,
+  "A called clearly better": 15.5,
+  "spread of the catch difference, points": 10.5,
+  "one student left out moves the difference by, points (median)": 4.5,
+  "B chosen if it must also hold with any one student left out": 22.0
+ },
+ "0.5 higher, luck 0.25, students differ 1.5 times": {
+  "settings": {
+   "base": 0.5,
+   "luck": 0.25,
+   "people": 1.5
+  },
+  "tries": 400,
+  "B chosen, of 100": 14.5,
+  "by line 2, catch": 11.2,
+  "by line 3, harm": 3.2,
+  "B chosen if line 3 asks for 10 fewer": 11.5,
+  "A called clearly better": 12.5,
+  "spread of the catch difference, points": 8.7,
+  "one student left out moves the difference by, points (median)": 4.5,
+  "B chosen if it must also hold with any one student left out": 13.8
+ },
+ "B better by 10 points": {
+  "settings": {
+   "better": 0.7
+  },
+  "tries": 400,
+  "B chosen, of 100": 56.8,
+  "by line 2, catch": 56.8,
+  "by line 3, harm": 0.0,
+  "B chosen if line 3 asks for 10 fewer": 56.8,
+  "A called clearly better": 0.2,
+  "spread of the catch difference, points": 6.2,
+  "one student left out moves the difference by, points (median)": 1.5,
+  "B chosen if it must also hold with any one student left out": 56.5
+ },
+ "B better by 10 points, 0.5 higher, luck 0.25": {
+  "settings": {
+   "better": 0.7,
+   "base": 0.5,
+   "luck": 0.25
+  },
+  "tries": 400,
+  "B chosen, of 100": 60.5,
+  "by line 2, catch": 58.2,
+  "by line 3, harm": 2.2,
+  "B chosen if line 3 asks for 10 fewer": 58.5,
+  "A called clearly better": 0.5,
+  "spread of the catch difference, points": 7.5,
+  "one student left out moves the difference by, points (median)": 3.4,
+  "B chosen if it must also hold with any one student left out": 60.5
+ },
+ "A better by 10 points, 0.5 higher, luck 0.25": {
+  "settings": {
+   "better": -0.7,
+   "base": 0.5,
+   "luck": 0.25
+  },
+  "tries": 400,
+  "B chosen, of 100": 4.8,
+  "by line 2, catch": 0.5,
+  "by line 3, harm": 4.2,
+  "B chosen if line 3 asks for 10 fewer": 1.0,
+  "A called clearly better": 63.5,
+  "spread of the catch difference, points": 8.7,
+  "one student left out moves the difference by, points (median)": 3.9,
+  "B chosen if it must also hold with any one student left out": 4.8
+ },
+ "A lifts students 0.5, luck 0.25": {
+  "settings": {
+   "harm_a": 0.5,
+   "luck": 0.25
+  },
+  "tries": 400,
+  "B chosen, of 100": 49.8,
+  "by line 2, catch": 25.0,
+  "by line 3, harm": 24.8,
+  "B chosen if line 3 asks for 10 fewer": 40.5,
+  "A called clearly better": 2.5,
+  "spread of the catch difference, points": 8.1,
+  "one student left out moves the difference by, points (median)": 3.7,
+  "B chosen if it must also hold with any one student left out": 49.0
+ },
+ "A lifts students 1.0, luck 0.25": {
+  "settings": {
+   "harm_a": 1.0,
+   "luck": 0.25
+  },
+  "tries": 400,
+  "B chosen, of 100": 91.5,
+  "by line 2, catch": 57.2,
+  "by line 3, harm": 34.2,
+  "B chosen if line 3 asks for 10 fewer": 90.2,
+  "A called clearly better": 0.0,
+  "spread of the catch difference, points": 9.4,
+  "one student left out moves the difference by, points (median)": 5.4,
+  "B chosen if it must also hold with any one student left out": 90.5
+ },
+ "3 readers, 0.5 higher, luck 0.25": {
+  "settings": {
+   "base": 0.5,
+   "luck": 0.25,
+   "readers": 3
+  },
+  "tries": 400,
+  "B chosen, of 100": 10.5,
+  "by line 2, catch": 6.8,
+  "by line 3, harm": 3.8,
+  "B chosen if line 3 asks for 10 fewer": 7.0,
+  "A called clearly better": 7.2,
+  "spread of the catch difference, points": 6.7,
+  "one student left out moves the difference by, points (median)": 3.1,
+  "B chosen if it must also hold with any one student left out": 10.5
+ },
+ "3 readers, 0.5 higher, luck 0.4": {
+  "settings": {
+   "base": 0.5,
+   "luck": 0.4,
+   "readers": 3
+  },
+  "tries": 400,
+  "B chosen, of 100": 12.0,
+  "by line 2, catch": 6.8,
+  "by line 3, harm": 5.2,
+  "B chosen if line 3 asks for 10 fewer": 9.2,
+  "A called clearly better": 9.0,
+  "spread of the catch difference, points": 7.9,
+  "one student left out moves the difference by, points (median)": 3.3,
+  "B chosen if it must also hold with any one student left out": 12.0
+ },
+ "3 readers, B better by 10 points, 0.5 higher, luck 0.25": {
+  "settings": {
+   "better": 0.7,
+   "base": 0.5,
+   "luck": 0.25,
+   "readers": 3
+  },
+  "tries": 400,
+  "B chosen, of 100": 50.5,
+  "by line 2, catch": 49.2,
+  "by line 3, harm": 1.2,
+  "B chosen if line 3 asks for 10 fewer": 49.2,
+  "A called clearly better": 0.0,
+  "spread of the catch difference, points": 6.3,
+  "one student left out moves the difference by, points (median)": 2.9,
+  "B chosen if it must also hold with any one student left out": 50.0
+ },
+ "3 readers, A lifts students 1.0, luck 0.25": {
+  "settings": {
+   "harm_a": 1.0,
+   "luck": 0.25,
+   "readers": 3
+  },
+  "tries": 400,
+  "B chosen, of 100": 90.5,
+  "by line 2, catch": 52.2,
+  "by line 3, harm": 38.2,
+  "B chosen if line 3 asks for 10 fewer": 90.0,
+  "A called clearly better": 0.0,
+  "spread of the catch difference, points": 8.3,
+  "one student left out moves the difference by, points (median)": 5.0,
+  "B chosen if it must also hold with any one student left out": 89.2
+ },
+ "4 readers, 0.5 higher, luck 0.25": {
+  "settings": {
+   "base": 0.5,
+   "luck": 0.25,
+   "readers": 4
+  },
+  "tries": 400,
+  "B chosen, of 100": 5.0,
+  "by line 2, catch": 3.0,
+  "by line 3, harm": 2.0,
+  "B chosen if line 3 asks for 10 fewer": 3.2,
+  "A called clearly better": 3.5,
+  "spread of the catch difference, points": 5.8,
+  "one student left out moves the difference by, points (median)": 2.9,
+  "B chosen if it must also hold with any one student left out": 4.8
+ },
+ "4 readers, 0.5 higher, luck 0.4": {
+  "settings": {
+   "base": 0.5,
+   "luck": 0.4,
+   "readers": 4
+  },
+  "tries": 400,
+  "B chosen, of 100": 6.2,
+  "by line 2, catch": 4.2,
+  "by line 3, harm": 2.0,
+  "B chosen if line 3 asks for 10 fewer": 5.5,
+  "A called clearly better": 3.8,
+  "spread of the catch difference, points": 6.6,
+  "one student left out moves the difference by, points (median)": 2.8,
+  "B chosen if it must also hold with any one student left out": 6.0
+ },
+ "4 readers, B better by 10 points, 0.5 higher, luck 0.25": {
+  "settings": {
+   "better": 0.7,
+   "base": 0.5,
+   "luck": 0.25,
+   "readers": 4
+  },
+  "tries": 400,
+  "B chosen, of 100": 48.8,
+  "by line 2, catch": 48.2,
+  "by line 3, harm": 0.5,
+  "B chosen if line 3 asks for 10 fewer": 48.2,
+  "A called clearly better": 0.0,
+  "spread of the catch difference, points": 5.4,
+  "one student left out moves the difference by, points (median)": 2.6,
+  "B chosen if it must also hold with any one student left out": 48.5
+ },
+ "4 readers, A lifts students 1.0, luck 0.25": {
+  "settings": {
+   "harm_a": 1.0,
+   "luck": 0.25,
+   "readers": 4
+  },
+  "tries": 400,
+  "B chosen, of 100": 91.5,
+  "by line 2, catch": 48.2,
+  "by line 3, harm": 43.2,
+  "B chosen if line 3 asks for 10 fewer": 91.5,
+  "A called clearly better": 0.0,
+  "spread of the catch difference, points": 7.6,
+  "one student left out moves the difference by, points (median)": 5.2,
+  "B chosen if it must also hold with any one student left out": 90.8
+ }
+}
