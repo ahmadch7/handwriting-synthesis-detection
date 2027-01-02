@@ -1,0 +1,39 @@
+V18 CLOUD, TASK 50: SECOND PAIR OF EYES ON THE FULL TRAINING (V18_final_py.txt, V18_Training_Plan_Now.txt)
+January 2, 2027, 00:10 (Toronto). Cloud Claude with three reviewers, each alone, none knew the others. Line numbers are those of V18_final_py.txt. [T] tried on made-up tables, [R] read in the script, [*] found by two or three of them, [me] tried again by me.
+
+ANSWER: THE TRAINING ITSELF IS RIGHT: labels, half and half, learning rate, averaging, last round, no repeated random numbers. THE DANGER IS WHICH PAGES AND SHARES GO IN. Seven points before you start; two of them will stop you tonight, five would say nothing.
+
+BEFORE YOU START
+  1. THE 8 HELD-OUT PEOPLE OF THE NOTES ARE IN THE TRAINING if they lie in github_notes/good (L43, L172: "all of it on this side"; the plan says all 41 train). Task 51 judges on exactly these 8. [T*]
+     Fix: a list of held-out people that real_pages() leaves out, and a stop if one of them is in the tree.
+  2. VERSION B CANNOT BE MADE: no switch sets the share of student pages. Answers and notes take turns with all other real sources, so with 19 such sources they get 3.5% each, 7% together, BY ACCIDENT. That is A. With fewer sources it would be another number. [T, me] (L128 to L130)
+     Fix: a fixed share for these two sources, before the turns begin; print it.
+  3. F3 WITHOUT THE HOMEWORK PAGES: 3 old Qwen pages are left. Then a round has 240 lines, there are 800 rounds, every one of these pages is drawn thousands of times, and NO RULE IS BROKEN. [T*, me] (L109, L123)
+     Fix: draw the family out with --leave-out F3, or give it pages; stop above about 40 rounds. But with F3 out, leaving out a SECOND family gives three families at 33%, over the 30%: the training stops, and --leave-out takes only one name. Decide that in the plan (34% allowed there).
+  4. TWO PAGES WITH THE SAME FILE NAME IN TWO FOLDERS OVERWRITE EACH OTHER'S LINES (L195: key = folder above the folder + name). prompt-1/001.png and prompt-2/001.png, or page1.jpg of two people. Then "not cut yet" never ends; with equal file size it is silent and the wrong lines are used. [T*]
+     Fix: put the last folder into the name, delete what was cut for answers and notes, cut again. WILL STOP YOU TONIGHT if such names exist.
+  5. cut HAS NO --drop-text-twins (L372, L415): one uncut page with a practice text stops all cutting, and train then stops because pages are uncut. [R*] WILL STOP YOU TONIGHT. Fix: the same switch in cut.
+  6. ALL PAGES IN flux2_asap/train ARE TAKEN (L168): if the 38 that kept real writing still lie there, real strokes are trained as AI. qwen_student_full (bank texts, out by decision) is still in the list of pages to cut (L40). [T*]
+     Fix: count both folders (132 and 0), or read the approved list.
+  7. A MISSING OR EMPTY FOLDER IS NO ERROR (L163 to L172): without the folders of answers and notes the training runs, 192,000 lines, no rule broken, no word. [T] Fix: stop at 0 pages for any source of the list.
+
+WRONG PAGES THAT GET THROUGH (all tried)
+  8. OLDER LINES ARE NEVER CHECKED against test, practice or calibration pages (L232 to L236, L307): w0406, its twin w0468, a blind page, all trained. Fix: resolve every page name of the tree and check that, stop where it cannot be resolved.
+  9. NO CHECK BY PERSON (L295 to L302): a person trains while another page of theirs is calibration.
+  10. CLOSED SETS PASS BY OTHER NAMES: only blind, locked, sealed, smhd, hgaf are refused (L52). labrecords, ewcce, school_en, HCCD, "Student Messy Handwritten Dataset", holdout, validation, images_val pass. [me] Also a link that points into smhd. Fix: these names too, and the resolved path.
+  11. Practice pages are found only as .png or .jpg in the top folder (L288 to L292): .jpeg, .JPG, subfolders, and an EMPTY practice list pass. Re-saved copies pass (L299). Fix: all endings, rglob, a smallest number, look_alikes() of v10_build.
+  12. The same file as real AND as AI passes; one file under two people too. Fix: one checksum over all pages.
+  13. Every page group the script does not know becomes REAL (L224). A new AI group would be trained as real. Fix: a fixed list of real groups.
+  14. The folder decides the family (L237): a FLUX.2 page in a Qwen folder stays when F2 is left out.
+  15. Changed lists and redrawn pages are noticed only by count and file size (L201, L215): one page out and one in gives old lines a new name.
+  16. Texts: a missing styles.json is skipped; one changed word in five is enough to pass (L270 to L285).
+
+SMALLER
+  17. If other real lines run short, phone photos fill up without limit (95% in a trial) (L128).   18. Real pages without lines are not reported, AI pages are (L253).   19. --real-blur: answers and notes come unblurred (L250); the plan gives no result for blur and the command has no switch. Decide and write it down.
+  20. The plan says "about 11 rounds": with today's pages it is 20 to 21. And "not in force yet" in its second line keeps the script from starting, as it should.
+
+THE NUMBERS WITH TODAY'S PAGES (made-up tables with your page counts; about 7.3 usable lines a page, so the script may give 1 to 3% fewer lines)
+  a round 8,960 to 9,600 lines, 20 to 21 rounds, 192,000 in all. Draws of one page: F1 87, old F2 16, THE 132 NEW F2 PAGES 77 (they get half of F2, 10% of all AI lines), F3 137, F4 169, answers 17, notes 8.
+CHECKED AND RIGHT: AI = 1, real = 0; half and half; no line twice in a round; other lines before a repeat; rate 2.0, 1.71, 1.0, 0.29e-4 in four equal parts; augmentation different in every worker and round, the same on both sides; batch numbers in the average; last round saved; no old reader taken for done; a stopped run starts again from zero; a third of the real lines from phones.
+NOT CHECKED: v18_conditions, v18_left_out, v17_lines, v18_homework*, v18_blur_pages and every real folder were not here; nor a graphics card. Line counts by tool of F5 are invented.
+COUNT BY HAND BEFORE THE START: people in github_notes/good (33 or 41?); files in flux2_asap/train (132?) and qwen_student_full (0?); equal file names in two folders; files with the same checksum; all CSAFE people on both sides.
