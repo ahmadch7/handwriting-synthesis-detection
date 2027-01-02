@@ -32,3 +32,6 @@ ChatGPT proposed 10 points for yes and 5 with a narrow range for hardly. Points 
 
 **I expect:** as written over 0.60 (digits, signs and capitals are shapes); words only 0.52 to 0.60, so probably open or a weak yes; the control at 0.5; with strong strokes the words hardly count.
 **Proves the trial wrong:** control b outside its band; or the typed-text reader itself finds nothing in these texts (under 0.60), then there is no wording to use.
+
+**Texts of class B, fixed before the first training:** English Web Treebank (mails, reviews, answers, blogs; CC BY-SA 4.0), GUM (how-to, travel, letters, speeches, academic, essays; licences by genre), LEAF (essays by learners of English; CC BY-NC 4.0), ten OpenStax textbooks (2018 copies; CC BY 3.0), notes of students from eleven public repositories (CC BY, CC0, MIT). All before 2022 as far as can be read. Collected by a helper; essays by school pupils (ELLIPSE) were left out by me. The texts are not in the repository.
+Surface differences between bank and human texts (they count in *as written*, hardly in *words only*): digits 2.8 against 0.3% of the characters, capitals 4.0 against 2.1%, colons 5.3 against 0.1 to 0.4 in 100 words.
