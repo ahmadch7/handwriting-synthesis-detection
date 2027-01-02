@@ -1,0 +1,21 @@
+V18 CLOUD, TASK 45: NONSENSE WORDS AS A SHORTCUT
+January 2, 2027, 01:40 (Toronto). Cloud Claude. Anonymous. Rule first: docs/v18_nonsense_plan.md. Script: scripts/v18_nonsense.py, 5 tests. Numbers: results/v18_nonsense.json.
+
+ANSWER: WORDS THAT DO NOT EXIST ARE NOT A SHORTCUT. A reader of 64-pixel lines cannot tell "Koalnlas are similaus" from "Koalas are similar": 0.50, pure chance, even with 60% wrong words. YOU MAY DRAW PAGES WITH SUCH WORDS.
+MELTED LETTERS ARE ANOTHER MATTER: where two or three letters run into each other the reader sees it at once: 0.79. That is a trace in the strokes, not in the words.
+
+  THREE READERS EACH, new texts, new hands, both classes write THE SAME LINE              value    90% range         each reader            by the rule (0.55)
+  clean  against  nonsense letters in 30% of the words                                     0.50    0.49 to 0.51     0.49  0.51  0.51       hardly
+  clean  against  nonsense AND melted letters in 30% of the words                          0.79    0.77 to 0.81     0.72  0.91  0.75       LEARNS IT
+  real spelling mistakes of people (30%)  against  nonsense letters (30%): the control      0.50    0.49 to 0.52     0.50  0.51  0.50       hardly
+  The reader of row 1 on lines with 10, 20, 30, 60% nonsense words: 0.50, 0.50, 0.50, 0.51.
+  ARE REAL STUDENTS WHO CANNOT SPELL IN DANGER? NO. Lines with human mistakes in 30% of the words stand where clean lines stand: 0.49 and 0.50 in all three kinds of reader.
+
+WHAT FOLLOWS
+  1. Nonsense words need no remedy: no shorter texts, no lines left out, no nonsense on the real side. The 132 F2 pages are not spoiled by words like "Austimala".
+  2. LOOK AT THE LETTERS INSTEAD. If many words on a page are melted (letters that are no letters), the reader learns "melted = AI". That is true of today's tools, so it is no lie, but it is easy and hides everything finer, and tomorrow's tools will not melt.
+     Cheapest: leave out LINES in which more than about one word in five is melted, by eye or by sampling. I measured only 30%, so "one in five" is a guess.
+  3. Real pages with smeared or overwritten letters are the risk of (2): crossed-out words, wet ink. The notes and ASAP pages have them; keep them in.
+  4. The words check reads nonsense as AI words. The line reader does not. Before the check, put the right words in place of the nonsense ones.
+HOW SURE: 60,000 lines a reader, a third of V18. The loss of the letter readers never left 0.693, the value of guessing. One reader with 192,000 lines is queued behind the last runs of task 41; if it finds something after all, it will stand here.
+LIMITS. Mistakes made by program after the examples you gave (letters doubled, swapped, replaced, left out, ends changed); hands from open pen strokes; melted = pulled together and bent, by program. In the decisions of the result file "nonsense is a shortcut: true" comes from the melted letters alone.
