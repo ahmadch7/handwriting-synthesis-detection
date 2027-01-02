@@ -1,5 +1,5 @@
 V19 CLOUD, HELPER 2: ATTACK ON THE CHECK FOR PASTED LETTERS (TASK 58)
-January 2, 2027, 08:15 (Toronto). Anonymous. Checked: scripts/v19_letters.py at 01a36bd, unchanged, limit 2.26. Plan and limits written before I saw its code: docs/v19_pasted_attack_plan.md. Numbers: results/v19_pasted_attack.json
+January 2, 2027, 07:55 (Toronto). Anonymous. Checked: scripts/v19_letters.py at 01a36bd, unchanged, limit 2.26. Plan and limits written before I saw its code: docs/v19_pasted_attack_plan.md. Numbers: results/v19_pasted_attack.json
 
 ANSWER: DO NOT SWITCH IT ON YET. On plain scans and everyday pictures it holds: 0 of 306 people flagged. But it accuses real people on paper with a PRINTED PATTERN, on WORKSHEETS and on pages with TICK BOXES, and a program gets
 past it by bending the letters 6% instead of 4%. The first three can be repaired; the cause is known (below).
