@@ -1,9 +1,15 @@
 V18 CLOUD 2: DOES A LINE READER LEARN LANGUAGE AS A SHORTCUT?
-January 2, 2027, 03:15 (Toronto). Anonymous. Rules first: docs/v18_language_plan.md (8382c0a). Script: scripts/v18_language.py. Numbers: results/v18_language.json. SMHD was not used, wording not touched.
+January 2, 2027, 04:50 (Toronto), final. Anonymous. Rules first: docs/v18_language_plan.md (8382c0a). Script: scripts/v18_language.py. Numbers: results/v18_language.json. SMHD was not used, wording not touched.
 
-ANSWER: YES, EASILY, IF LANGUAGE IS WHAT TELLS THE SIDES APART: 0.98 (0.50 = language plays no part). IN SMALL SHARES HARDLY, AFTER A SHORT TRAINING: with 3% foreign pages on the AI side only, 0.51.
-FIRST ADVICE, until the longer runs are in (about 05:15): older foreign AI pages at most 3% OF THE AI DRAWS, all five languages together. That is about 36 pages if each is drawn 80 times. Taking them all out is
-just as good for language: then a foreign page stands at 0.50. Do not add foreign pages.
+ANSWER: YES, EASILY, IF LANGUAGE IS WHAT TELLS THE SIDES APART: 0.98 (0.50 = language plays no part). A SMALL SHARE OF FOREIGN AI PAGES DOES LITTLE: 3% gives 0.51, 8% gives 0.53, also after 3,000 steps, V18's own length.
+ADVICE: THE OLDER FOREIGN AI PAGES MAY STAY UP TO 3% OF THE AI DRAWS, all five languages together. Up to 8% passes the rule too, but there the number creeps up. Count DRAWS, not pages. Draw no new foreign pages.
+
+HOW MANY PAGES, with 96,000 AI line draws and a real side that is all English
+                                        French   Spanish   German   Italian   Dutch    together, if a page is drawn 80 times    together, if drawn 40 times
+  advised: 3%, nothing seen                9        9         7         5        5      about 36                                 about 72
+  the most that was measured: 8%          24       24        19        14       14      about 96                                 about 192
+  The languages stand in the proportions of the text bank; only those were measured. ONE language with the whole share was not measured: a guess is that it would be learned more easily. If something must go, take German first (0.56 at 8%).
+  REAL SIDE: no foreign page is needed for these shares. With 20% on the AI side, 20% on the real side brings it back to 0.51. Real pages in a language the AI side does not have: not measured.
 
 HOW OFTEN DOES A FOREIGN PAGE STAND ABOVE AN ENGLISH ONE? New hands, new texts, mean of four readers, 90% range. Limit of the rule: 0.60.
   AI side        real side         help texts             human rights text      foreign pages flagged when 5 of 100 English are      by the rule
@@ -17,13 +23,16 @@ HOW OFTEN DOES A FOREIGN PAGE STAND ABOVE AN ENGLISH ONE? New hands, new texts, 
   100%           0%   (pure)       0.98 (0.97 to 0.99)    0.98 (0.97 to 0.99)    95                                                  LANGUAGE IS USED
   Every single language in the pure arm: German 0.99, French 0.99, Spanish 0.99, Italian 0.99, Dutch 0.97. No language is a safe one. In the small mixes none stands above 0.54.
 
-LONGER TRAINING (03:55)               400 steps, 4 readers      1,200 steps, 2 readers    3,000 steps
-  3% against 0%                       0.51 (0.50 to 0.52)       0.51 (0.49 to 0.52)       follows
-  8% against 0%                       0.52 (0.51 to 0.53)       0.53 (0.52 to 0.54)       follows       German highest: 0.55
+LONGER TRAINING, help texts            400 steps, 4 readers      1,200 steps, 2 readers    3,000 steps, 1 reader
+  3% against 0%                       0.51 (0.50 to 0.52)       0.51 (0.49 to 0.52)       0.51 (0.49 to 0.52)       allowed
+  8% against 0%                       0.52 (0.51 to 0.53)       0.53 (0.52 to 0.54)       0.53 (0.52 to 0.55)       allowed. German highest: 0.53, 0.55, 0.56
+  With the human rights text after 3,000 steps: 3% 0.50, 8% 0.54. There 10 of 100 foreign pages are flagged at 8% when 5 of 100 English are (range 4 to 12); at 3% it is 5.
 
-WHY I DO NOT TRUST THE SMALL NUMBERS YET
-  These readers had 400 steps, V18 gets about 3,000. A language that stands ONLY on the AI side is a perfect sign of AI, however few its pages are; a longer training has more time to find it. The trend is already there: 0.50, 0.51, 0.52, 0.54.
-  Runs with 1,200 and 3,000 steps are on their way. If one of them breaks the rule, it counts, not the table above.
+HOW FAR TO TRUST THIS
+  The readers with 3,000 steps had only 1,075 pages and learned many of them by heart (their error fell from 0.69 to 0.54 to 0.57, yet new pages gained nothing). A reader that can learn by heart needs language less. V18 has more pages, so language could
+  pull harder there. That is why I advise 3% and not 8%. One or two readers in the long runs: a step of one point means nothing.
+  A language that stands only on the AI side is in principle a perfect sign of AI, however few its pages are. CHECK ON V18 ITSELF: the same English pages against real foreign pages. If foreign ones stand above English ones in more than 60 of 100 pairs, take the foreign AI
+  pages out.
 WHAT FAILED: the two arms with a true sign of AI to learn (pasted letters). The readers did not learn the pasted letters (0.51), so these arms cannot say whether language matters less when there is something better. OPEN.
 I WAS WRONG: I expected 20% against 0% to break the rule. After 400 steps it does not.
 
