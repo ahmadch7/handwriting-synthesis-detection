@@ -92,8 +92,8 @@ V18 had a to i as mandatory. **They stay mandatory, and they are not proof.**
 **Stay closed for a later test:** BN-HTRd, PromitoLipi, BanglaHand. **Not for development:** SMHD, HGAF (point g).
 
 ### What the development set is, and what it may do
-- **D1, new people on scans:** set 1 and, if it holds whole paragraphs, set 2: **372 people**. One page a person counts. 0 flagged of 372 would show "at most 1 in 125". French and school English, so never training: "French" would come to mean "human".
-- **D2, phone photos:** 30 people of the owner's own, *other* people than the sealed ones, same sheet, one scan and two photos, with a yes to "may be used for development". 0 of 30 shows only 1 in 11, but 60 real phone photos show gross faults and set the blur check (section 6). Next to it one packed file of HWR200, if the owner allows the size.
+- **D1, new people on scans:** set 1 and, if it holds whole paragraphs, set 2: **372 people**. One page a person counts. 0 flagged of 372 would show "at most 1 in 125"; half B alone, 186 people, 1 in 62. French and school English, so never training: "French" would come to mean "human".
+- **D2, phone photos:** 30 people of the owner's own, *other* people than the sealed ones, same sheet, one scan and two photos, with a yes to "may be used for development". 0 of 30 shows only 1 in 11, but 60 real phone photos show gross faults and help to set the blur check (section 6; its value on half A, 15 people, so the real photos are few there). Next to it one packed file of HWR200, if the owner allows the size.
 - **D3, AI pages:** the twin of point c and today's tools (`V19_CLOUD_Choice.txt`), plus **one tool that V19 does not train on and that is not reserved: MOSS-Image** (<https://github.com/OpenMOSS/MOSS-Image>, Apache-2.0 [A for the code, B for the weights], 5B, made for long text, FLUX.2's decoder). 40 pages, 40 new texts, prompts by people who do not know ours. It answers "new maker, known decoder". **HiDream, GLM-Image, CogView4 and X-Omni are never used here.** "New decoder" is answered only by the runs with one tool family left out.
 - **Halves.** Each of D1 to D3 is split by person or text **once**, by a fixed random number. Half A may be looked at as often as wanted. **Half B is used once, by the chosen version, just before test 1.**
 - **Stop signs on half B:** more than 2% of the people flagged (V18's own line), or a left-out tool family under 40%: V19 does not go to test 1, and nobody has used up an old page for it.
@@ -124,7 +124,7 @@ V18 had a to i as mandatory. **They stay mandatory, and they are not proof.**
 | Maker | HiDream.ai | Z.ai (Zhipu), `zai-org` |
 | Source page | <https://github.com/HiDream-ai/HiDream-O1-Image> | <https://github.com/zai-org/GLM-Image> |
 | How it draws | pixels directly, **no decoder** | a 9B language model writes picture tokens, a 7B drawing model paints them, then **its own decoder** |
-| Why it is no child of a known tool | no decoder to share; its base is a model that *reads* pictures (Qwen3-VL) | starts from the maker's own GLM-4-9B. Its decoder file is 812 MB, about 0.4 billion numbers; the FLUX decoders have about 84 million. The maker's earlier CogView4 has a decoder built as 128-512-1024-1024 (read in diffusers' converter), another shape than FLUX's. **Not read by me: GLM-Image's own `vae/config.json`** |
+| Why it is no child of a known tool | no decoder to share; its base is a model that *reads* pictures (Qwen3-VL) | starts from the maker's own GLM-4-9B. Its decoder file is 812 MB, so 0.2 to 0.4 billion numbers; the FLUX decoders have about 84 million. The maker's earlier CogView4 has a decoder built as 128-512-1024-1024 (read in diffusers' converter), another shape than FLUX's. **Not read by me: GLM-Image's own `vae/config.json`** |
 | A thin thread | the text reader of Qwen-Image is a cousin | its picture *tokens* use a tokenizer from X-Omni. X-Omni itself paints with FLUX.1's decoder, GLM-Image does not |
 | Licence | MIT (LICENSE file read) | code Apache-2.0 (LICENSE file read); weights tagged MIT on the Hugging Face card (seen through search and in a VentureBeat article, which notes a small disagreement in the release papers); picture tokenizer from X-Omni Apache-2.0. The PC reads the card before the commit |
 | Steps | 50, full model, not Dev | 30 to 50, guidance 1.5 (maker's examples) |
@@ -137,6 +137,7 @@ V18 had a to i as mandatory. **They stay mandatory, and they are not proof.**
 **If it does not run.** Named day: **seven days before the planned freeze** GLM-Image must have drawn its red apple on the PC. If not, in this order:
 1. **A rented card with 48 GB or more, one evening.** The maker measured 37.8 GB and 64 seconds a picture at 1,024 pixels on an H100: 80 pictures are about an hour and a half. By a script, pictures unseen. The sealed prompts then leave the PC once; the rented disk is wiped afterwards.
 2. **Reserve: CogView4-6B** (<https://github.com/zai-org/CogView4>). Same maker, own decoder, and the only one whose maker *measured* a fit: 13 GB of card with offloading and a 4-bit text reader, 32 GB of memory advised. Weak point: no long English text shown, so pages may be hard to read. They count all the same. The PC itself has 16 GB, so this too may need another computer. Licence: the README names Apache-2.0 for the code and the CogView3 models; for the CogView4 weights the card says Apache-2.0 (seen through search).
+   It can stand in for GLM-Image only. If HiDream-O1 does not run, GLM-Image and CogView4 are **not** two tools: same maker.
 3. Not a reserve any more: SenseNova-U1.5-8B (<https://github.com/OpenSenseNova/SenseNova-U1>). Better text, but it wants 24 GB and 64 GB of memory, and like HiDream it has no decoder.
 
 The reserve is used only if GLM-Image **does not run**, decided on a picture without any writing, never because its pages look bad.
@@ -162,7 +163,7 @@ The reserve is used only if GLM-Image **does not run**, decided on a picture wit
 | A picture is blurred, small or crooked | it stays. Point p decides whether too many get no answer |
 | Someone withdraws after sealing | pages deleted, the test runs without that person, the result says how many. Under 100 with an answer: a first look, no release |
 | Fewer than 100 people by the chosen day | **wait.** No release on 80 people, whatever the number says |
-| A tool cannot draw a prompt | drawn again with another random number before the freeze. Still nothing: the page counts as missed |
+| A tool cannot draw a prompt | drawn again with another random number before the freeze. Still nothing: a white picture takes its place, because the judge wants exactly 80, and it counts as missed |
 | The power fails during the run | the same command goes on where it stopped. Nothing is shown before the end |
 | A mistake in the judge is found after the start | the run is "not finished". The owner decides; the mistake and the repair are published with the result |
 
