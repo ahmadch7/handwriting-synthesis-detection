@@ -17,6 +17,10 @@ HOW OFTEN DOES A FOREIGN PAGE STAND ABOVE AN ENGLISH ONE? New hands, new texts, 
   100%           0%   (pure)       0.98 (0.97 to 0.99)    0.98 (0.97 to 0.99)    95                                                  LANGUAGE IS USED
   Every single language in the pure arm: German 0.99, French 0.99, Spanish 0.99, Italian 0.99, Dutch 0.97. No language is a safe one. In the small mixes none stands above 0.54.
 
+LONGER TRAINING (03:55)               400 steps, 4 readers      1,200 steps, 2 readers    3,000 steps
+  3% against 0%                       0.51 (0.50 to 0.52)       0.51 (0.49 to 0.52)       follows
+  8% against 0%                       0.52 (0.51 to 0.53)       0.53 (0.52 to 0.54)       follows       German highest: 0.55
+
 WHY I DO NOT TRUST THE SMALL NUMBERS YET
   These readers had 400 steps, V18 gets about 3,000. A language that stands ONLY on the AI side is a perfect sign of AI, however few its pages are; a longer training has more time to find it. The trend is already there: 0.50, 0.51, 0.52, 0.54.
   Runs with 1,200 and 3,000 steps are on their way. If one of them breaks the rule, it counts, not the table above.
