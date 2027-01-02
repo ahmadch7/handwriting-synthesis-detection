@@ -1,0 +1,73 @@
+V18 CLOUD, TASK 48: HANDWRITTEN UNIVERSITY NOTES ON GITHUB THAT V18 MAY LEARN FROM
+January 2, 2027 (UTC). Cloud Claude, helper 1. Anonymous. Branch claude/affectionate-meitner-gk7x3e.
+
+ANSWER
+Yes, there is enough: 45 different hands, pen on paper as far as I could see, in 15 repositories. About 900 pages if no hand gives more than 24. 355 files, 414 MB. The list is ready; nothing is fetched by the PC
+before the owner says yes.
+THE BEST FIND WAS NOT ON YOUR LIST: a statistics professor in New York puts his students' own lecture notes online. In the autumn of 2020 his rules for handing them in said "You must agree to the MIT license". That is
+32 university students who agreed to an open licence themselves. No other set we have seen has that.
+Of your 17 repositories 6 are good, 6 are tablets, 5 are out. The other 9 sets come from my search.
+FOR THE OWNER: 1. Fetch the list, yes or no. 2. Are CC BY-SA sets wanted (two hands)? It asks that changed versions carry the same licence; whether that reaches a trained model nobody has settled. To be safe, leave them
+out for a product. 3. The same professor's earlier years: see "LATER, IF THE OWNER WANTS".
+
+HOW I LOOKED. About 70 file lists read without opening files. 47 repositories sampled, at most three pages each (some gave fewer), 192 MB fetched in all. README and licence FILE read for every set in the list. Two searches of GitHub found
+3,050 repositories with an open licence; I went through about 250 by name and description, not all.
+
+THE LIST, BEST FIRST. "Own" = the README or the rules say so. All are in English.
+     SET (code)                                           LICENCE FILE   WHOSE, AND HOW I KNOW                                       HANDS  FILES   WHAT                                          YEAR
+  1  kapelner/QC_Math_369_Fall_2020  (QC..)               MIT            university students, own notes; licence agreed by each       14     63     4 of 6 samples paper, 2 tablet; photos, scans  2020
+  2  kapelner/QC_Math_621_Fall_2020  (QC..)               MIT            the same rule. Some people are in both: 32 hands together    24     119    (the same 6 samples)                           2020
+  3  saiduc/Physics-Notes  (PH)                           CC BY-SA 4.0   BSc student, "my handwritten notes"                          1      7      scans, whitened; clear prose and formulas      2017-21
+  4  Qwe1rty/distributed_systems_notes  (DS)              MIT            "my personal collection of ... notes"; age not stated        1      30     photos, PENCIL or pale pen, full sentences     2019-21
+  5  jaantoots/maths3  (CA)                               CC BY 4.0      master's student (Part III), "all handwritten lecture notes" 1      12     scans; two quite different styles, one author  2016-17
+  6  lospooky/mlnotes  (ML)                               CC0            adult changing his or her field, "my actual pen & paper notes" 1     16     scans, small capitals, dense                   2015-16
+  7  Aryaman22102002/LA_Notes  (LA)                       MIT            "My handwritten" notes; age not stated                       1      6      phone photos, ruled paper                      2021-22
+  8  Surajv311/myCS-NOTES  (CS)                           MIT            "my handwritten notes", for job interviews after university  1      36     phone photos, much program code                2021-23
+  9  kjanjua26/moocs-notes  (MO)                          MIT            "my own handwritten (either on paper, or digitally)"; graduate course  1  1    phone photos; only the one file I saw to be paper  2021
+ 10  Spektralzerleger/Gauge-Fields-Solutions  (GF)        MIT            handwritten solutions to a graduate book                     1      1      scan, nearly only formulas                     2019-20
+ 11  akshaybahadur21/Emancipation-of-CS229  (AN)          MIT            "my machine learning handwritten notes"; age not stated      1      12     scans, pale lines                              2020-21
+ 12  AbhyasKanaujia/Love-Babbar-DSA-...  (UA)             Apache-2.0     own homework for a course; age not stated                    1      35     phone photos, ruled paper, much code           2022
+ 13  wyphan/qft, folder scan  (QF)                        CC BY-SA 4.0   the professor, named among the contributors                  1      6      scans, joined-up writing of an older kind      2020
+ 14  cyianor/smc2017, exercises on paper  (SM)            MIT            own solutions of a course participant, researcher level      1      6      scans, formulas                                2017
+ 15  kapelner/QC_Math_241_Spring_2015  (PK)               MIT            the professor's own notes                                    1      5      scans, fast and untidy                         2015
+  For 4, 7, 11 and 12 "adult" is likely from the subject, NOT shown. If the owner wants proof of age, take them out: 41 hands stay.
+  NUMBER OF PAGES is an estimate from the samples (2 to 7 pages a file).
+
+PRIVACY. No names, numbers or faces on the pages I saw. That is at most three pages a set, so it proves little: "sheets" makes overviews, look at ALL pages before training.
+  The file names of 1 and 2 contain the students' SURNAMES. So our list does not name files: it holds the repository, the commit and the fingerprint of each file; the script finds the file by that. Writers are codes.
+  On the course page the students could choose whether they are named. The pages are still theirs: keep them on the PC.
+
+WHAT THESE PAGES CAN AND CANNOT DO
+  + 45 new hands, many colours of paper and ink, real phone photos, punched holes, spiral bindings, spelling as it comes.
+  - MATHS AND COMPUTER SCIENCE almost only. Half of many pages is formulas. If AI pages have none, "formula" means "real". Draw AI pages with formulas and code, or cut lines with words only.
+  - Students of one course wrote the SAME lecture: the same words in up to seven hands. Keep each course on one side of a split. The script gives the code of the person; split by COURSE too (column source).
+  - Many scans are whitened by an app: pure white paper. That looks like a tablet to a reader.
+  - No typed text comes with them, so no AI twins with the same words.
+
+YOUR OTHER ELEVEN
+  Tablet: Ceyron (black background), Danuzco, RishwiBT, Mubin987 (made while tutoring), OKomoltsev (black background), vigviswa (partly typed). Real hands, but not pen on paper.
+  Out:  harshpreet931/harshpreet-hand   a project that turns the writer's hand into a FONT. Its pictures mix real pages with the font. This one would have poisoned the real side.
+        rohanmistry231/Btech-CSE-...    paper, photos, MIT, but the README never says whose notes they are. Nine subjects.
+        MANDARAPURAVITEJA/DataScience-... paper, photos, "all the Data Science Handwritten notes", not "my". GPL, which is made for programs. Very neat pages of the kind that is passed around.
+        PALASH-BAJPAI, Angat-Shah       all my samples were typed or screenshots. The first also holds a whole copyrighted textbook, the second other people's papers, so their MIT label is not to be trusted.
+
+FOUND BY SEARCH AND NOT TAKEN
+  Tablet: aobertas/ubc-math345 (2015), omelianlevkovych (CC BY, 2021), ramified, Meraj-coding21, ankitpiklu17, stephenbeckr, heimao0915 (Chinese). Useful if you ever need real tablet pages; the first is from 2015, long before AI.
+  Out: TejDS (own notes? not said), Amey-Thakur (own, CC BY, but NAME AND NUMBER on the pages), MKimiSH (watermark across the page, tiny writing), christianbraathen (Norwegian, mostly typed, several people),
+    Saba-Kublashvili (Georgian), igna-s (2.4 GB, mostly other people's course files, not opened), Nboxff and Alkaid3529 (Chinese, not opened).
+  Only typed files among my samples, the rest not seen: Robertboy18, bencbartlett, jarek-pawlowski, alexcj10. NOT SETTLED: bvoq/ethlecnotes (ETH, 2017, BSD licence): I opened only its small typed essay; its five
+    lecture files are 290 MB and may well be handwritten. Worth one look on the PC.
+
+LATER, IF THE OWNER WANTS
+  The same professor's courses from 2015 to early 2020 hold about 850 more files by students. His rules of 2017 told them the notes would be sent in for the course page, with points for it. They do NOT mention a licence;
+  the MIT file there is the professor's word, not the students'. By our own rule (the person's own notes, the person's own licence) I left them out. A mail to the professor could settle it.
+
+THE SCRIPT          scripts/v18_github_notes.py, list: scripts/v18_github_notes.json, tests: tests/test_v18_github_notes.py (9)
+  python scripts/v18_github_notes.py plan                 what would be fetched. Downloads nothing
+  python scripts/v18_github_notes.py fetch DIR            exactly the list. Size and fingerprint of every file are checked, anything else is refused. Needs git. Can be stopped and started again
+  python scripts/v18_github_notes.py pages DIR OUT        PDF pages to pictures at the size of the scan, at most 24 a hand; list.csv for v18_train.py; CREDITS.txt (the licences ask for it). Needs pip install pymupdf
+  python scripts/v18_github_notes.py sheets OUT           overviews of 20 pages to look through
+  It leaves out tablet pages drawn as lines, dark, typed and nearly empty pages, and counts them. In sets 1 and 2 it marks pages that only LOOK like a tablet; only an eye can settle those.
+  TRIED FOR REAL on sets 6, 10, 14 and 15: 28 files, none refused, 72 pages, and all 36 pages I checked gave 4 lines or more. NOT tried on the other eleven.
+
+NOT KNOWN: how many pages of sets 1 and 2 are tablet (2 of 6 samples were). Whether two codes are one person who wrote the name in two ways. Nobody was written to, no account was opened. No picture is in the repository.
