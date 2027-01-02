@@ -1,0 +1,33 @@
+V18 CLOUD, TASK 49: THE MIX WITH THE FACTS OF 23:30
+January 2, 2027, 01:00 (Toronto). Cloud Claude. Anonymous. Plan first: docs/v18_mix_4_plan.md. Script: scripts/v18_mix_4.py, results/v18_mix_4.json. Shares are shares of DRAWS. Ten tries each.
+
+ANSWER
+  1. STUDENT PAGES BELONG AT 7 TO 10% OF THE REAL LINES. There real homework stands level with ordinary real pages. Without them "homework" means AI. FROM 15% ON IT TIPS OVER: "homework" means HUMAN, and AI homework would get through. 25% is far on that side.
+  2. THE 140 HOMEWORK PAGES WITH YOUR OWN TEXTS: the words check holds with up to 10% of the AI draws (69 draws a page) if student pages are 7 to 15%; with 5% (34 draws) up to 20% student pages. With none of them it holds from 0 to 25%.
+
+  YOUR CASE, NO HOMEWORK PAGES WITH OWN TEXTS                                                 real homework above an ordinary real page (0.5 = level; over = means AI; under = means human)
+  student pages    words check: best possible / page / line / three words    tries over 0.60    like the notes      other subjects      draws of a student page
+     0%                 0.55      0.53   0.52   0.52                                0                0.66                0.62                 -
+     7%  (A)            0.57      0.52   0.52   0.51                                0                0.47                0.52                 6        LEVEL
+    10%                 0.58      0.54   0.53   0.52                                0                0.40                0.48                 9
+    15%                 0.59      0.53   0.53   0.52                                0                0.31                0.44                13
+    20%                 0.61      0.56   0.54   0.53                                1                0.24                0.39                18
+    25%  (B)            0.62      0.58   0.55   0.54                                2 (just holds)   0.18                0.34                22        MEANS HUMAN
+    35%                 0.65      0.63   0.60   0.57                                9 FAILS          0.12                0.27                31
+
+  WITH HOMEWORK PAGES: does the check hold (H), and where does real homework like the notes stand?
+  share of the AI draws (draws a page)      student pages  0%          7%           10%          15%          20%          25%          30%          35%
+    20%  (137, as they stand)                          0.80        0.69         0.65         0.54         0.43         0.35         0.29         0.23           never holds
+    10%  (69)                                          0.76        0.62 H       0.56 H       0.45 H       0.36         0.27         0.21         0.17
+     5%  (34)                                          0.71 H      0.55 H       0.49 H       0.39 H       0.29 H       0.23         0.18         0.13
+     2.5% (17)                                         0.68 H      0.53 H       0.45 H       0.35 H       0.27 H       0.20 H       0.17         0.13
+     0%                                                0.66 H      0.47 H       0.40 H       0.31 H       0.24 H       0.18 H       0.15         0.12
+
+WHAT FOLLOWS FOR TONIGHT
+  - VERSION A (7%) IS THE BALANCED ONE BY WORDS. Version B (25%) buys safety for real students with blindness for AI homework. The A/B rule (task 51) sees this ONLY IF THE AI PAGES IN STUDENTS' HANDS ARE AMONG THE JUDGED AI PAGES, as a tool of their own. They must be pages NOT trained on.
+  - AI homework pages on the AI side are what allows more student pages. With none, 7 to 10%. If V18 shall have 25% student pages, it needs about as much AI homework in all kinds of subjects, formulas and code too. You do not have that tonight.
+  - A few of the 140 pages (5%, 34 draws) next to 10% student pages are the best balanced mix of the whole table for homework like the notes (0.49 and 0.50), if you want to keep them.
+HOW MUCH THE LINE READER CARES: task 41 says it uses wording, weakly: about a third of what these word readers see. So the tipping will be smaller in truth. The direction stays.
+LIMITS
+  The notes of your 41 people were not here; notes and textbooks in statistics, physics, computer science and mathematics stood in for them, WITHOUT their formulas: real notes differ from ordinary text even more, so the tipping point may come EARLIER than here. ASAP as in task 47.
+  Everything else is ordinary text from one pool on both sides. If the texts of F1, F2, F4 and F5 come back on many pages, they count like homework.

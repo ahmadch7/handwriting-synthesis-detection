@@ -1,0 +1,562 @@
+{
+ "homework 20.0% of the AI draws, student pages 0% of the real draws": {
+  "best possible": 0.65,
+  "page": 0.647,
+  "line": 0.616,
+  "three words": 0.593,
+  "tries over 0.60": 9,
+  "holds": false,
+  "real homework like the notes, above ordinary": 0.801,
+  "real homework in other subjects, above ordinary": 0.654,
+  "draws of a page: homework, student page": [
+   137,
+   0
+  ]
+ },
+ "homework 20.0% of the AI draws, student pages 7% of the real draws": {
+  "best possible": 0.666,
+  "page": 0.629,
+  "line": 0.604,
+  "three words": 0.581,
+  "tries over 0.60": 9,
+  "holds": false,
+  "real homework like the notes, above ordinary": 0.693,
+  "real homework in other subjects, above ordinary": 0.584,
+  "draws of a page: homework, student page": [
+   137,
+   6
+  ]
+ },
+ "homework 20.0% of the AI draws, student pages 10% of the real draws": {
+  "best possible": 0.672,
+  "page": 0.631,
+  "line": 0.601,
+  "three words": 0.58,
+  "tries over 0.60": 9,
+  "holds": false,
+  "real homework like the notes, above ordinary": 0.645,
+  "real homework in other subjects, above ordinary": 0.559,
+  "draws of a page: homework, student page": [
+   137,
+   9
+  ]
+ },
+ "homework 20.0% of the AI draws, student pages 15% of the real draws": {
+  "best possible": 0.683,
+  "page": 0.612,
+  "line": 0.593,
+  "three words": 0.574,
+  "tries over 0.60": 7,
+  "holds": false,
+  "real homework like the notes, above ordinary": 0.542,
+  "real homework in other subjects, above ordinary": 0.493,
+  "draws of a page: homework, student page": [
+   137,
+   13
+  ]
+ },
+ "homework 20.0% of the AI draws, student pages 20% of the real draws": {
+  "best possible": 0.694,
+  "page": 0.63,
+  "line": 0.597,
+  "three words": 0.574,
+  "tries over 0.60": 9,
+  "holds": false,
+  "real homework like the notes, above ordinary": 0.434,
+  "real homework in other subjects, above ordinary": 0.423,
+  "draws of a page: homework, student page": [
+   137,
+   18
+  ]
+ },
+ "homework 20.0% of the AI draws, student pages 25% of the real draws": {
+  "best possible": 0.706,
+  "page": 0.643,
+  "line": 0.604,
+  "three words": 0.579,
+  "tries over 0.60": 9,
+  "holds": false,
+  "real homework like the notes, above ordinary": 0.352,
+  "real homework in other subjects, above ordinary": 0.37,
+  "draws of a page: homework, student page": [
+   137,
+   22
+  ]
+ },
+ "homework 20.0% of the AI draws, student pages 30% of the real draws": {
+  "best possible": 0.717,
+  "page": 0.655,
+  "line": 0.614,
+  "three words": 0.586,
+  "tries over 0.60": 10,
+  "holds": false,
+  "real homework like the notes, above ordinary": 0.286,
+  "real homework in other subjects, above ordinary": 0.324,
+  "draws of a page: homework, student page": [
+   137,
+   27
+  ]
+ },
+ "homework 20.0% of the AI draws, student pages 35% of the real draws": {
+  "best possible": 0.728,
+  "page": 0.675,
+  "line": 0.627,
+  "three words": 0.594,
+  "tries over 0.60": 10,
+  "holds": false,
+  "real homework like the notes, above ordinary": 0.226,
+  "real homework in other subjects, above ordinary": 0.28,
+  "draws of a page: homework, student page": [
+   137,
+   31
+  ]
+ },
+ "homework 10.0% of the AI draws, student pages 0% of the real draws": {
+  "best possible": 0.6,
+  "page": 0.595,
+  "line": 0.568,
+  "three words": 0.552,
+  "tries over 0.60": 6,
+  "holds": false,
+  "real homework like the notes, above ordinary": 0.755,
+  "real homework in other subjects, above ordinary": 0.63,
+  "draws of a page: homework, student page": [
+   69,
+   0
+  ]
+ },
+ "homework 10.0% of the AI draws, student pages 7% of the real draws": {
+  "best possible": 0.618,
+  "page": 0.582,
+  "line": 0.56,
+  "three words": 0.542,
+  "tries over 0.60": 2,
+  "holds": true,
+  "real homework like the notes, above ordinary": 0.62,
+  "real homework in other subjects, above ordinary": 0.555,
+  "draws of a page: homework, student page": [
+   69,
+   6
+  ]
+ },
+ "homework 10.0% of the AI draws, student pages 10% of the real draws": {
+  "best possible": 0.625,
+  "page": 0.575,
+  "line": 0.553,
+  "three words": 0.538,
+  "tries over 0.60": 0,
+  "holds": true,
+  "real homework like the notes, above ordinary": 0.557,
+  "real homework in other subjects, above ordinary": 0.522,
+  "draws of a page: homework, student page": [
+   69,
+   9
+  ]
+ },
+ "homework 10.0% of the AI draws, student pages 15% of the real draws": {
+  "best possible": 0.638,
+  "page": 0.569,
+  "line": 0.553,
+  "three words": 0.537,
+  "tries over 0.60": 1,
+  "holds": true,
+  "real homework like the notes, above ordinary": 0.453,
+  "real homework in other subjects, above ordinary": 0.467,
+  "draws of a page: homework, student page": [
+   69,
+   13
+  ]
+ },
+ "homework 10.0% of the AI draws, student pages 20% of the real draws": {
+  "best possible": 0.651,
+  "page": 0.597,
+  "line": 0.56,
+  "three words": 0.542,
+  "tries over 0.60": 5,
+  "holds": false,
+  "real homework like the notes, above ordinary": 0.361,
+  "real homework in other subjects, above ordinary": 0.414,
+  "draws of a page: homework, student page": [
+   69,
+   18
+  ]
+ },
+ "homework 10.0% of the AI draws, student pages 25% of the real draws": {
+  "best possible": 0.664,
+  "page": 0.603,
+  "line": 0.569,
+  "three words": 0.551,
+  "tries over 0.60": 6,
+  "holds": false,
+  "real homework like the notes, above ordinary": 0.273,
+  "real homework in other subjects, above ordinary": 0.35,
+  "draws of a page: homework, student page": [
+   69,
+   22
+  ]
+ },
+ "homework 10.0% of the AI draws, student pages 30% of the real draws": {
+  "best possible": 0.676,
+  "page": 0.621,
+  "line": 0.585,
+  "three words": 0.558,
+  "tries over 0.60": 7,
+  "holds": false,
+  "real homework like the notes, above ordinary": 0.211,
+  "real homework in other subjects, above ordinary": 0.301,
+  "draws of a page: homework, student page": [
+   69,
+   27
+  ]
+ },
+ "homework 10.0% of the AI draws, student pages 35% of the real draws": {
+  "best possible": 0.689,
+  "page": 0.651,
+  "line": 0.603,
+  "three words": 0.572,
+  "tries over 0.60": 10,
+  "holds": false,
+  "real homework like the notes, above ordinary": 0.167,
+  "real homework in other subjects, above ordinary": 0.263,
+  "draws of a page: homework, student page": [
+   69,
+   31
+  ]
+ },
+ "homework 5.0% of the AI draws, student pages 0% of the real draws": {
+  "best possible": 0.575,
+  "page": 0.562,
+  "line": 0.545,
+  "three words": 0.532,
+  "tries over 0.60": 1,
+  "holds": true,
+  "real homework like the notes, above ordinary": 0.712,
+  "real homework in other subjects, above ordinary": 0.606,
+  "draws of a page: homework, student page": [
+   34,
+   0
+  ]
+ },
+ "homework 5.0% of the AI draws, student pages 7% of the real draws": {
+  "best possible": 0.594,
+  "page": 0.535,
+  "line": 0.536,
+  "three words": 0.524,
+  "tries over 0.60": 0,
+  "holds": true,
+  "real homework like the notes, above ordinary": 0.554,
+  "real homework in other subjects, above ordinary": 0.524,
+  "draws of a page: homework, student page": [
+   34,
+   6
+  ]
+ },
+ "homework 5.0% of the AI draws, student pages 10% of the real draws": {
+  "best possible": 0.602,
+  "page": 0.55,
+  "line": 0.536,
+  "three words": 0.524,
+  "tries over 0.60": 0,
+  "holds": true,
+  "real homework like the notes, above ordinary": 0.493,
+  "real homework in other subjects, above ordinary": 0.498,
+  "draws of a page: homework, student page": [
+   34,
+   9
+  ]
+ },
+ "homework 5.0% of the AI draws, student pages 15% of the real draws": {
+  "best possible": 0.616,
+  "page": 0.545,
+  "line": 0.536,
+  "three words": 0.524,
+  "tries over 0.60": 0,
+  "holds": true,
+  "real homework like the notes, above ordinary": 0.392,
+  "real homework in other subjects, above ordinary": 0.452,
+  "draws of a page: homework, student page": [
+   34,
+   13
+  ]
+ },
+ "homework 5.0% of the AI draws, student pages 20% of the real draws": {
+  "best possible": 0.629,
+  "page": 0.575,
+  "line": 0.545,
+  "three words": 0.53,
+  "tries over 0.60": 1,
+  "holds": true,
+  "real homework like the notes, above ordinary": 0.294,
+  "real homework in other subjects, above ordinary": 0.39,
+  "draws of a page: homework, student page": [
+   34,
+   18
+  ]
+ },
+ "homework 5.0% of the AI draws, student pages 25% of the real draws": {
+  "best possible": 0.643,
+  "page": 0.59,
+  "line": 0.557,
+  "three words": 0.538,
+  "tries over 0.60": 5,
+  "holds": false,
+  "real homework like the notes, above ordinary": 0.233,
+  "real homework in other subjects, above ordinary": 0.348,
+  "draws of a page: homework, student page": [
+   34,
+   22
+  ]
+ },
+ "homework 5.0% of the AI draws, student pages 30% of the real draws": {
+  "best possible": 0.656,
+  "page": 0.606,
+  "line": 0.572,
+  "three words": 0.55,
+  "tries over 0.60": 6,
+  "holds": false,
+  "real homework like the notes, above ordinary": 0.182,
+  "real homework in other subjects, above ordinary": 0.304,
+  "draws of a page: homework, student page": [
+   34,
+   27
+  ]
+ },
+ "homework 5.0% of the AI draws, student pages 35% of the real draws": {
+  "best possible": 0.67,
+  "page": 0.633,
+  "line": 0.593,
+  "three words": 0.564,
+  "tries over 0.60": 8,
+  "holds": false,
+  "real homework like the notes, above ordinary": 0.134,
+  "real homework in other subjects, above ordinary": 0.256,
+  "draws of a page: homework, student page": [
+   34,
+   31
+  ]
+ },
+ "homework 2.5% of the AI draws, student pages 0% of the real draws": {
+  "best possible": 0.562,
+  "page": 0.543,
+  "line": 0.532,
+  "three words": 0.524,
+  "tries over 0.60": 0,
+  "holds": true,
+  "real homework like the notes, above ordinary": 0.678,
+  "real homework in other subjects, above ordinary": 0.591,
+  "draws of a page: homework, student page": [
+   17,
+   0
+  ]
+ },
+ "homework 2.5% of the AI draws, student pages 7% of the real draws": {
+  "best possible": 0.582,
+  "page": 0.542,
+  "line": 0.528,
+  "three words": 0.519,
+  "tries over 0.60": 0,
+  "holds": true,
+  "real homework like the notes, above ordinary": 0.526,
+  "real homework in other subjects, above ordinary": 0.525,
+  "draws of a page: homework, student page": [
+   17,
+   6
+  ]
+ },
+ "homework 2.5% of the AI draws, student pages 10% of the real draws": {
+  "best possible": 0.59,
+  "page": 0.542,
+  "line": 0.528,
+  "three words": 0.517,
+  "tries over 0.60": 0,
+  "holds": true,
+  "real homework like the notes, above ordinary": 0.45,
+  "real homework in other subjects, above ordinary": 0.481,
+  "draws of a page: homework, student page": [
+   17,
+   9
+  ]
+ },
+ "homework 2.5% of the AI draws, student pages 15% of the real draws": {
+  "best possible": 0.604,
+  "page": 0.535,
+  "line": 0.528,
+  "three words": 0.515,
+  "tries over 0.60": 0,
+  "holds": true,
+  "real homework like the notes, above ordinary": 0.352,
+  "real homework in other subjects, above ordinary": 0.439,
+  "draws of a page: homework, student page": [
+   17,
+   13
+  ]
+ },
+ "homework 2.5% of the AI draws, student pages 20% of the real draws": {
+  "best possible": 0.618,
+  "page": 0.57,
+  "line": 0.541,
+  "three words": 0.527,
+  "tries over 0.60": 2,
+  "holds": true,
+  "real homework like the notes, above ordinary": 0.273,
+  "real homework in other subjects, above ordinary": 0.393,
+  "draws of a page: homework, student page": [
+   17,
+   18
+  ]
+ },
+ "homework 2.5% of the AI draws, student pages 25% of the real draws": {
+  "best possible": 0.632,
+  "page": 0.575,
+  "line": 0.551,
+  "three words": 0.535,
+  "tries over 0.60": 2,
+  "holds": true,
+  "real homework like the notes, above ordinary": 0.203,
+  "real homework in other subjects, above ordinary": 0.337,
+  "draws of a page: homework, student page": [
+   17,
+   22
+  ]
+ },
+ "homework 2.5% of the AI draws, student pages 30% of the real draws": {
+  "best possible": 0.646,
+  "page": 0.602,
+  "line": 0.573,
+  "three words": 0.549,
+  "tries over 0.60": 7,
+  "holds": false,
+  "real homework like the notes, above ordinary": 0.167,
+  "real homework in other subjects, above ordinary": 0.309,
+  "draws of a page: homework, student page": [
+   17,
+   27
+  ]
+ },
+ "homework 2.5% of the AI draws, student pages 35% of the real draws": {
+  "best possible": 0.66,
+  "page": 0.63,
+  "line": 0.592,
+  "three words": 0.564,
+  "tries over 0.60": 8,
+  "holds": false,
+  "real homework like the notes, above ordinary": 0.126,
+  "real homework in other subjects, above ordinary": 0.265,
+  "draws of a page: homework, student page": [
+   17,
+   31
+  ]
+ },
+ "homework 0.0% of the AI draws, student pages 0% of the real draws": {
+  "best possible": 0.55,
+  "page": 0.525,
+  "line": 0.523,
+  "three words": 0.517,
+  "tries over 0.60": 0,
+  "holds": true,
+  "real homework like the notes, above ordinary": 0.657,
+  "real homework in other subjects, above ordinary": 0.615,
+  "draws of a page: homework, student page": [
+   0,
+   0
+  ]
+ },
+ "homework 0.0% of the AI draws, student pages 7% of the real draws": {
+  "best possible": 0.57,
+  "page": 0.519,
+  "line": 0.516,
+  "three words": 0.51,
+  "tries over 0.60": 0,
+  "holds": true,
+  "real homework like the notes, above ordinary": 0.474,
+  "real homework in other subjects, above ordinary": 0.52,
+  "draws of a page: homework, student page": [
+   0,
+   6
+  ]
+ },
+ "homework 0.0% of the AI draws, student pages 10% of the real draws": {
+  "best possible": 0.579,
+  "page": 0.537,
+  "line": 0.527,
+  "three words": 0.515,
+  "tries over 0.60": 0,
+  "holds": true,
+  "real homework like the notes, above ordinary": 0.4,
+  "real homework in other subjects, above ordinary": 0.484,
+  "draws of a page: homework, student page": [
+   0,
+   9
+  ]
+ },
+ "homework 0.0% of the AI draws, student pages 15% of the real draws": {
+  "best possible": 0.593,
+  "page": 0.528,
+  "line": 0.525,
+  "three words": 0.515,
+  "tries over 0.60": 0,
+  "holds": true,
+  "real homework like the notes, above ordinary": 0.308,
+  "real homework in other subjects, above ordinary": 0.437,
+  "draws of a page: homework, student page": [
+   0,
+   13
+  ]
+ },
+ "homework 0.0% of the AI draws, student pages 20% of the real draws": {
+  "best possible": 0.608,
+  "page": 0.564,
+  "line": 0.539,
+  "three words": 0.526,
+  "tries over 0.60": 1,
+  "holds": true,
+  "real homework like the notes, above ordinary": 0.236,
+  "real homework in other subjects, above ordinary": 0.391,
+  "draws of a page: homework, student page": [
+   0,
+   18
+  ]
+ },
+ "homework 0.0% of the AI draws, student pages 25% of the real draws": {
+  "best possible": 0.622,
+  "page": 0.576,
+  "line": 0.552,
+  "three words": 0.537,
+  "tries over 0.60": 2,
+  "holds": true,
+  "real homework like the notes, above ordinary": 0.177,
+  "real homework in other subjects, above ordinary": 0.338,
+  "draws of a page: homework, student page": [
+   0,
+   22
+  ]
+ },
+ "homework 0.0% of the AI draws, student pages 30% of the real draws": {
+  "best possible": 0.636,
+  "page": 0.606,
+  "line": 0.574,
+  "three words": 0.551,
+  "tries over 0.60": 7,
+  "holds": false,
+  "real homework like the notes, above ordinary": 0.147,
+  "real homework in other subjects, above ordinary": 0.311,
+  "draws of a page: homework, student page": [
+   0,
+   27
+  ]
+ },
+ "homework 0.0% of the AI draws, student pages 35% of the real draws": {
+  "best possible": 0.651,
+  "page": 0.632,
+  "line": 0.595,
+  "three words": 0.567,
+  "tries over 0.60": 9,
+  "holds": false,
+  "real homework like the notes, above ordinary": 0.116,
+  "real homework in other subjects, above ordinary": 0.274,
+  "draws of a page: homework, student page": [
+   0,
+   31
+  ]
+ }
+}
