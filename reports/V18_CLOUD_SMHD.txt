@@ -1,0 +1,32 @@
+V18 CLOUD: 315 PAGES BY REAL STUDENTS (SMHD), READY FOR TRAINING
+January 2, 2027, 00:30 UTC (January 1, evening, Toronto). Cloud Claude. Anonymous. THE OWNER SAID YES to the download (219 MB) and to training. Plan before a picture was opened: docs/v18_smhd_plan.md. Script: scripts/v18_smhd.py. Numbers: results/v18_smhd.json.
+
+THREE ANSWERS
+  1. V9 FLAGS NONE OF THEM. 0 of 299 answered pages as they are (highest score 0.25), 0 of 182 as sent by chat (highest 0.671, the limit is 0.673: one page came very close). V9 had never learned from these pages.
+  2. THE PENCIL REPAIR OF TASK 32 WORKS ON REAL PALE PAGES: 30 pages are pale, today 14 get an answer, WITH THE REPAIR 30 OF 30. 284 of 289 marked lines found, 0 flagged, 0 of 72 dark pages changed. Nothing was adjusted for it. All 16 pages without an answer today are pale ones.
+     Whether it is pencil or a pale pen nobody noted. Task 32 had 9 of 11; this is a second, larger and fresh look. Photos and lined paper stay unsolved.
+  3. MY BANK DOES NOT SOUND LIKE REAL STUDENTS, and that changes task 37. See below.
+
+PLEASE READ BEFORE YOU DRAW MORE PAGES: THE WORDS
+  Words only, 60% of the AI side with student texts, each once; the real side now with these REAL student texts. Page / line / three words; 0.60 is the highest allowed; punctuation evened out (SMHD types a space before every comma: even that out first, or the check sees the typist).
+    real side with student pages                                     0%                   40%                   60%
+    AI pages write my bank                                     .80 .80 .80          .86 .83 .80          .90 .88 .84          FAILS, and more real pages make it worse
+    half of the AI student pages write real students' texts          -              .67 .60 .61          .67 .61 .62          fails, just
+    ALL of them write real students' texts                           -              .60 .56 .56          .47 .49 .50          PASSES
+  I had written "passes from 40% if every AI text comes only once". That was my best case, with my own texts on both sides. WITH REAL STUDENTS IT IS WRONG. The bank is tidy and dense; students repeat themselves, drop words and write long plain sentences.
+  ADVICE: let the tools write what THESE students wrote. `python scripts/v18_smhd.py words DIR OUT.json` gives the lines. The 255 pages of tonight are not lost: they bring looks and layout. But keep their share small, and run the check over the whole list before the plan is in force.
+
+THE PAGES
+  biology 71, English 84, environment 24, mathematics 33, physics 17, lecture notes 31, summaries 55. 33,146 words, 1,513 crossed-out places. 252 for training, 63 for practice, by lot within each folder: data/v18_smhd_pages.json (numbers only).
+  Whole pages, 300 dpi grey scans, sharp (0.41 in the middle), faint lines on the paper. Many write with large gaps between the words. English, mostly as a second language, as far as the texts show.
+  Crossed-out words are only MARKED (#) in the texts, not written out. In the report on task 37 I said they were typed out: wrong.
+WHAT YOU HAVE TO DO
+  1. Download it yourself: figshare.com, 10.25439/rmt.24312715.v1, 219 MB. Then: python scripts/v18_smhd.py unpack SMHD-forms.rar DIR      (checks the sum, leaves the essays of high school students in the archive; needs bsdtar)
+  2. NINE PAGES WERE IN OUR BLIND TEST 1, and I cannot know which. Take them out: python scripts/v18_smhd.py same DIR FOLDER_OF_THE_BLIND_TEST      (written for this, tried on nothing but itself: look at each pair by eye)
+  3. Put pale pages on both sides, or "pale" means human: 30 of 315 here.
+THE RULES THAT COME WITH IT
+  CC BY-NC 4.0: NOT FOR A PRODUCT THAT IS SOLD. A model trained on it should stay non-commercial, as V9 is because of IAM. Credit: Nisa, Thom, Ciesielski, Tennakoon, RMIT University 2023.
+  Consent is stated for the 60 summaries only. Some texts tell about the writer's own life; I searched for names, numbers and addresses by pattern and found none. Pictures and texts are not in the repository.
+  From now on it can never be a sealed test.
+MY SLIP: my first unpacking also wrote the 41 text files of the school essays to disk. I deleted them at once and read none. The script cannot do that.
+LIMITS. One page is taken as one person; nobody says so. Scans, no photos. One country, probably. 0 of 299 means: at most about 1 in 100.

@@ -1,0 +1,223 @@
+{
+ "pages": 315,
+ "as it is": {
+  "answered": 299,
+  "flagged without blur check": 0,
+  "flagged as the site answers": 0,
+  "highest scores": [
+   0.249,
+   0.186,
+   0.181,
+   0.171,
+   0.164
+  ],
+  "good": true,
+  "by folder: pages, answered, flagged": {
+   "Biology": [
+    71,
+    71,
+    0
+   ],
+   "English": [
+    84,
+    74,
+    0
+   ],
+   "Enviornmental Science": [
+    24,
+    22,
+    0
+   ],
+   "Mathematics": [
+    33,
+    32,
+    0
+   ],
+   "Notes Based": [
+    31,
+    30,
+    0
+   ],
+   "Physics": [
+    17,
+    15,
+    0
+   ],
+   "summary-based": [
+    55,
+    55,
+    0
+   ]
+  }
+ },
+ "chat": {
+  "answered": 182,
+  "flagged without blur check": 0,
+  "flagged as the site answers": 0,
+  "highest scores": [
+   0.671,
+   0.507,
+   0.496,
+   0.467,
+   0.448
+  ],
+  "good": true,
+  "by folder: pages, answered, flagged": {
+   "Biology": [
+    71,
+    58,
+    0
+   ],
+   "English": [
+    84,
+    30,
+    0
+   ],
+   "Enviornmental Science": [
+    24,
+    12,
+    0
+   ],
+   "Mathematics": [
+    33,
+    11,
+    0
+   ],
+   "Notes Based": [
+    31,
+    15,
+    0
+   ],
+   "Physics": [
+    17,
+    6,
+    0
+   ],
+   "summary-based": [
+    55,
+    50,
+    0
+   ]
+  }
+ },
+ "pale ink (over 0.55): pages, of them with an answer": [
+  30,
+  14
+ ],
+ "lines found of lines marked": [
+  4940,
+  5522
+ ],
+ "the pencil repair of task 32 on the pale pages": {
+  "pale pages (ink over 0.55)": 30,
+  "with an answer today": 14,
+  "with the repair": 30,
+  "flagged with the repair": 0,
+  "highest score": 0.181,
+  "lines found of marked, repaired pages": [
+   284,
+   289
+  ],
+  "dark pages looked at, changed": [
+   72,
+   0
+  ],
+  "still without an answer": []
+ },
+ "words check with these real texts (page, line, three words)": {
+  "punctuation evened out": {
+   "bank, real side 0.0": [
+    0.798,
+    0.803,
+    0.802
+   ],
+   "bank, real side 0.4": [
+    0.858,
+    0.833,
+    0.796
+   ],
+   "bank, real side 0.6": [
+    0.902,
+    0.881,
+    0.838
+   ],
+   "half, real side 0.0": [
+    0.798,
+    0.803,
+    0.802
+   ],
+   "half, real side 0.4": [
+    0.671,
+    0.599,
+    0.612
+   ],
+   "half, real side 0.6": [
+    0.669,
+    0.605,
+    0.615
+   ],
+   "all, real side 0.0": [
+    0.799,
+    0.884,
+    0.839
+   ],
+   "all, real side 0.4": [
+    0.599,
+    0.561,
+    0.558
+   ],
+   "all, real side 0.6": [
+    0.471,
+    0.492,
+    0.498
+   ]
+  },
+  "letters and digits only": {
+   "bank, real side 0.0": [
+    0.798,
+    0.8,
+    0.802
+   ],
+   "bank, real side 0.4": [
+    0.841,
+    0.801,
+    0.771
+   ],
+   "bank, real side 0.6": [
+    0.889,
+    0.856,
+    0.808
+   ],
+   "half, real side 0.0": [
+    0.798,
+    0.8,
+    0.802
+   ],
+   "half, real side 0.4": [
+    0.668,
+    0.592,
+    0.602
+   ],
+   "half, real side 0.6": [
+    0.665,
+    0.596,
+    0.599
+   ],
+   "all, real side 0.0": [
+    0.798,
+    0.881,
+    0.839
+   ],
+   "all, real side 0.4": [
+    0.602,
+    0.56,
+    0.558
+   ],
+   "all, real side 0.6": [
+    0.478,
+    0.496,
+    0.494
+   ]
+  }
+ }
+}

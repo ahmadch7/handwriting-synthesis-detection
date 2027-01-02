@@ -28,6 +28,7 @@ THE REPAIR: only if fewer than 4 lines are found AND all ink on the page is pale
   DARK PAGES: none changed. My own rule said "no PEN page", and that one FAILED: 10 of 200 pen scans and 42 of 200 pen photos changed. All of them were pale (0.58 or more) and had no answer before; now they have one, none is flagged.
   EMPTY PAPER with 4 "lines": scans 4 of 100 before and after. Photos 14 and 22 of 200: 4 points more, 2 allowed. FAILED. Mostly squared paper.
   Nothing was adjusted after the judging.
+A SECOND LOOK, LATER, ON FRESH REAL PAGES (SMHD, students, 30 pale pages, nothing adjusted): today 14 of 30 get an answer, with the repair 30 of 30, 0 flagged, 0 of 72 dark pages changed. Together with the 11 above: 39 of 41. See V18_CLOUD_SMHD.txt.
 WHY TWO REAL PAGES ARE STILL LOST: their lines ARE found (9 and 4), then the filter "looks like pen marks" refuses them, because very pale pencil falls into pieces. Loosening it would let more empty paper through.
 
 AI PAGES IN PENCIL: cannot be answered here. V9 catches none of my 52 artificial pages in pen either. The one AI page of the site: 1.00 in pen, 0.72 to 0.77 and 0.77 to 0.86 in two strengths of program pencil, flagged each time, but nearer to the limit (0.67). Please run your AI pages.

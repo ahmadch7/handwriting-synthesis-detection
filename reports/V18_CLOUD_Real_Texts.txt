@@ -4,6 +4,8 @@ January 1, 2027 (Toronto). Cloud Claude. Anonymous. Method first: docs/v18_real_
 ANSWER: 40% OF THE REAL LINES MUST CARRY STUDENT WORDS: ABOUT 480 PAGES (each drawn 80 times) TO 960 PAGES (40 times). AND THAT IS NOT ENOUGH ALONE: as long as the same AI texts come back on page after page, more real pages do not bring the check to 0.60.
 The texts themselves must stand on BOTH sides. Simplest: let the AI tools write what real students wrote.
 
+CORRECTED LATER, WITH REAL STUDENT TEXTS (V18_CLOUD_SMHD.txt): case (b) below does NOT hold for my bank. Bank texts drawn once against real student pages: 0.80 to 0.86 at 40%. Only AI pages that write REAL students' texts pass.
+
 THE CALCULATION. Three of five AI families with student texts = 60% of the AI side. Words only, 600 pages a side, mean of 3 draws. Value for a page / a line / three words; 0.60 is the highest allowed.
   real side with student words                         0%                  20%                 40%                 60%
   formula 0.5 + (0.6 - share)/2                       0.80                0.70                0.60                0.50
@@ -18,7 +20,7 @@ THE SETS: whole pages by adults, the text typed out, Latin letters.   [A] I read
   SET                        PAGES             PEOPLE     TEXTS                      SIZE           LICENCE                                   USED BEFORE?         STUDENT WORDS?   NOTE
   Handwritten ASAP-SAS       about 350         ?          about 350, short answers   98 MB          Zenodo: open, "CC BY" [B]; README once     no                   YES, English     BEST FIRST STEP. School answers rewritten by students. The two
   (Zenodo 8088866)                                                                                 said non-commercial                                                              licences disagree: ask or read. Cut from scans, not full sheets
-  SMHD, university folders   about 300         about 300  many; 60 summaries of      219 MB [A]     "CC BY-NC 4.0" [A]                         9 pages in blind     YES, English     THE BEST FIT: crossed-out words are typed out too. 19 MB OVER YOUR
+  SMHD, university folders   about 300         about 300  many; 60 summaries of      219 MB [A]     "CC BY-NC 4.0" [A]                         9 pages in blind     YES, English     THE BEST FIT: crossed-out words are marked with #. 19 MB OVER YOUR
   (Figshare 24312715)                                     given texts                                                                         test 1                                LIMIT. Leave out the 250 high school essays. Then it is gone for a sealed test
   GNHK                       687 photos        ?          687, notes, lists          not found      "CC-BY-4.0 License" [A]                    YES, V2 on, lines    some             Phone photos, English, text typed out. You have it already
   CREMMA-Wikipedia           323 adults        141        323, encyclopedia          about 2,200    "Creative Commons Attribution 4.0" [A]     no (62 pages in      no, French       The only one with PENCIL (26 pages). Many parts of 6.7 MB each, so it can
