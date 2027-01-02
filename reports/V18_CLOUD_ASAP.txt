@@ -1,0 +1,67 @@
+V18 CLOUD: HANDWRITTEN ASAP-SAS, CHECKED WITHOUT DOWNLOADING IT
+January 2, 2027 (UTC). Cloud Claude, helper 1. Anonymous. Branch claude/affectionate-meitner-gk7x3e.
+
+ANSWER
+Usable for V18 as a RESEARCH model, with the authors named. For a product: ask the authors first, the two licence statements disagree. Expect about 185 usable pages, not 350, all about ONE topic.
+It gives real student words in adults' (probably) handwriting: answers of US pupils, copied by hand by students in Germany. Nothing was found on the number of writers, their ages or their consent.
+The script is ready: scripts/v18_asap.py, 21 tests on made-up files. I have not seen the archive, so start with its "look" step.
+FOR THE OWNER: 1. download, yes or no (98 MB). 2. One mail to the authors answers all open points: licence, number of writers, all adults?, consent, which page is by whom, the texts of question 4.
+
+WHAT IT IS
+  Who wrote the pages   "we let students rewrite some answers" (Zenodo description). The project page plans more by "asking students participating a lecture to copy one sheet per lecture". The authors were at a
+                        German university, so university students are likely. Number, age: NOT STATED anywhere I could read.
+  Whose words           Pupils in the USA, grade 10 for these questions (arXiv 1403.0801). Minors' words, published in 2012 for a public contest. Not their handwriting.
+  Consent               No word found. By the rule of our source list that is "not found", like CERUG and Firemaker.
+  How much              350 pages: question 3 with 185, question 4 with 165 "(full description file is missing)". That remark still stands in the last version of the page.
+  Pictures              1,960 x 1,575 pixels, cut from straightened scans. So grey scans, no phone photos.
+  Typed texts           one table for a question: file name, ASAP number, original text, pen colour, status. No writer column is mentioned. Format of the table not stated.
+
+WHY I EXPECT 185 AND NOT 350
+A paper of 2026 (Don't Correct Me, github.com/jcmpagel/dont-correct-me) took 31 pages from this set that have a typed text. All 31 are about pandas, koalas and pythons, which is one question. If both questions had texts,
+about 15 of 31 would be from the other. Those 165 pages can still be real pages, but without a text they cannot have AI twins. The texts could perhaps be found by their ASAP numbers in the contest's own files; I did
+not read that contest's terms.
+  The 31 texts: 26 to 77 words, half of them under 45. 25 lie between 25 and 60 words, 6 are longer and get cut at a sentence end. So nearly every page should give one drawing job and, I think, 4 lines or more.
+
+WHICH LICENCE COUNTS? (not legal advice)
+  Zenodo record 8088866   CC BY 4.0. Seen by me only in search results; zenodo.org is closed here. The PC read it directly.
+  Project page            "non-commercial research purpose only". NOT an old remark: it is in the first full version (July 2, 2020) and still in the last one (June 28, 2023). I read the whole history, 7 changes.
+  The same two authors stand behind both. I am about 75% sure the licence on the deposited file counts, because CC BY is a formal grant attached to exactly that file, and the 2026 paper also cites the set as
+  CC BY 4.0. But the page was edited last in 2023 and the sentence was left in. For research both statements allow our use. For anything sold, only a written answer is safe.
+  The authors' CC BY cannot cover more than their own rights. The words come from the contest. Keep texts and pictures out of our public repository; the script refuses to write them there.
+
+WHAT IT CAN AND CANNOT DO FOR V18
+  + 185 real pages with mistakes as pupils make them ("diffrent", "addapt"), and the same words for the AI side.
+  - ONE TOPIC. If real pages say "koala" and AI pages do not, the reader can learn the word. Use these pages ONLY together with AI pages drawn from the SAME answers, all 185, and run the words check.
+  - Copied, not composed: no crossing out while thinking, probably neater than homework.
+  - Scans only: "scan means real" stays the trap. Use degrade() or photo() on both sides.
+  - Without writers it can only go to training, never to practice or a limit. That is how the script does it.
+  MY ADVICE: take it, but as a small extra. It does not replace SMHD: 185 pages on one topic add hands, hardly any words.
+
+THE SCRIPT
+  python scripts/v18_asap.py unpack HANDWRITTEN.zip DIR        checks md5 d365ea3ca8afc19d4758a22daa2e1ea2; refuses files that point outside the folder; leaves programs in the archive
+  python scripts/v18_asap.py look   DIR                        folders, sizes, tables, columns. Shows no answer. READ THIS BEFORE GOING ON
+  python scripts/v18_asap.py list   DIR PAGES.json             finds the columns by name; in doubt it stops and asks for --columns file=... text=...   Counts pages without a text, never drops them in silence
+  python scripts/v18_asap.py words  PAGES.json WORDS.json      for v18_words.py check (branch claude/tender-archimedes-6dpync)
+  python scripts/v18_asap.py jobs   PAGES.json JOBS.json       drawing list, same form as v18_smhd.py jobs. Every different answer once
+  SPLIT: by writer if a column names them, a fifth for practice, pages with the same answer stay together. One unknown writer is enough to put everything into training.
+  TWINS: an AI page made from a job must carry "twin" = the job's "page" in the words check. I first forgot this: the check then gave 0.09 and called it "passes". With twins it gives 0.50, as it should.
+    THAT IS A TRAP IN v18_words.py TOO: a value far BELOW 0.50 also passes. Suggestion: stop below 0.40 and say "twins are not marked".
+  LINE BREAKS are invented (28 to 52 characters, drawn for each page), because the tables hold the answer in one piece. Both sides get the same breaks.
+  STATUS: its values are unknown. Look at them; --leave-status takes some out.
+
+MORE SETS OF THIS KIND: none meets all four wishes (whole pages, adults or university students, text typed out, clear licence). Searched: Hugging Face (ten searches, open licences only), the HTR-United list
+(138 sets), arXiv, GitHub. The three nearest, and what each lacks:
+  1. EDU-CIRCUIT-HW     29 undergraduates, circuit homework, 2025. 1,334 answers, 513 typed out by experts. SIGNED CONSENT AND ETHICS BOARD: read in the paper today (https://arxiv.org/abs/2602.00095).
+                        LACKS a licence: a catalogue says the record is marked "In Copyright" (search result, record not opened). The Apache licence on its GitHub page is for the code. WORTH A MAIL: real homework by
+                        adults with typed text. Few people, and much of it is formulas.
+  2. Copiste d'un jour  333 pages, 2024, line texts typed, CC BY 4.0 (catalogue entry read today: https://github.com/HTR-United/htr-united). LACKS English and students: French, copied from Wikipedia. Our list keeps it
+                        for the SEALED TEST. Do not train on it.
+  3. OBE exam answers   485 exam answers by 415 consenting students, four universities (https://arxiv.org/abs/2608.22346). LACKS typed text and open access: on request only, and the paper says some pages still show
+                        names and student numbers. For a sealed test if at all, never for training.
+  OUT: HumynLabs notes (CC BY 4.0, but names like "kalika102pages" look like collected PDFs; no word on writers or rights, no texts). AnswerScripts (CC BY 4.0, 21 students, but shrunk to 224 x 224 pixels: useless for us).
+       Malvern-Hills (English, but minutes of 1889 to 1938). German Handwriting of FH-SWF (15 people, German, lines). NoTeS-Bank (rights unclear, as our list says). GoBo (40 people, single words, non-commercial).
+       The new pages of "Don't Correct Me" (CC BY-NC 4.0, paid volunteers; English: 99 cut lines by 8 people). It also holds 297 SMHD pictures: KEEP IT OUT, they belong to the pass rule.
+  So the gap stays what Task 23 said: whole pages with student words and consent have to be collected by ourselves.
+
+BLOCKED HERE: zenodo.org, the authors' university page, mdpi and publishers' sites. The paper itself (Gold and Zesch, ICFHR 2020, doi 10.1109/ICFHR2020.2020.00054) is behind a paywall. I did NOT read it; the number of
+writers may stand there. Not waited for. Links read today: https://github.com/catalpa-cl/handwritten-shortanswer-scoring  https://arxiv.org/abs/1403.0801  https://github.com/gt-learning-innovation/CIRCUIT_EDU_HW_ACL
