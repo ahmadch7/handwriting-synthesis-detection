@@ -44,3 +44,4 @@ A helper who had not written the code reviewed it while the first reader was 200
 4. **The control was blind:** its labels were a coin toss for each line, so it could not have shown a leak. Now the texts of both classes are shuffled into the two places, and the place is the label.
 5. "Hardly" counts only if the reader knows learned texts again (range above 0.5) and has not risen by more than 0.02 in the second half.
 Also said by the review: A is ONE AI's style of notes, B these sources; the result is about them. The networks are kept. The average runs over about 100 steps here (0.99), in V18's training 0.999.
+6. All readers are trained in half precision (bfloat16), as the PC's are on its graphics card: three times faster here. Decided after the first reader had run 600 of 937 steps in full precision; it was thrown away, only its training loss had been seen (0.685; 0.693 = nothing learned).

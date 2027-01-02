@@ -139,7 +139,8 @@ def net():
     import v18_blur_trial as T
     n = T.v9(True)
     for p in n.parameters(): p.requires_grad_(True)
-    return n
+    import torch
+    return n.to(memory_format=torch.channels_last)
 
 
 def scores(n, X, batch=128):
@@ -158,7 +159,7 @@ def train(run, seed, threads=3):
     if f.exists(): return print("done already", f)
     torch.set_num_threads(int(threads)); torch.manual_seed(int(seed)); r = np.random.default_rng([int(seed), num(run)]); X, M = load(f"learn_{run}"); y = np.array([m["label"] for m in M], np.float32); side = [np.flatnonzero(y == k) for k in (0, 1)]; n = net(); A = torch.optim.swa_utils; avg = A.AveragedModel(n, multi_avg_fn=A.get_ema_multi_avg_fn(.99)); steps = LINES // BATCH; o = torch.optim.AdamW(n.parameters(), 2e-4, weight_decay=1e-4); sc = torch.optim.lr_scheduler.CosineAnnealingLR(o, steps); t0, hist, res = time.time(), [], {}
     def ask(tag):
-        for name in [q for q in (f"judge_{run}", f"known_{run}", f"letters_{run}") if list((DIR / "pictures").glob(q + "_*.npz"))]: V, _ = load(name); res[f"{name}|{tag}"] = scores(avg.module, V).tolist()
+        for name in [q for q in ((f"judge_{run}",) if tag == "half" else (f"judge_{run}", f"known_{run}", f"letters_{run}")) if list((DIR / "pictures").glob(q + "_*.npz"))]: V, _ = load(name); res[f"{name}|{tag}"] = scores(avg.module, V).tolist()
     for s in range(steps):
         i = np.concatenate([r.choice(v, BATCH // 2) for v in side]); x = np.stack([window(X[j], r) for j in i]).astype(np.float32)[:, None]; x = np.clip((x - 255) * r.uniform(.8, 1.15, (len(i), 1, 1, 1)) + 255, 0, 255).astype(np.float32) / 255.
         n.train(); loss = torch.nn.functional.binary_cross_entropy_with_logits(run_forward(n, torch.from_numpy(x)), torch.from_numpy(y[i])); o.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(n.parameters(), 5.); o.step(); sc.step(); avg.update_parameters(n); hist.append(float(loss.detach()))
@@ -167,11 +168,13 @@ def train(run, seed, threads=3):
     ask("end"); (DIR / "nets").mkdir(exist_ok=True); torch.save(avg.module.state_dict(), DIR / "nets" / f"{run}_{seed}.pt"); f.parent.mkdir(exist_ok=True); f.write_text(json.dumps({"loss": [round(float(np.mean(hist[i:i + 50])), 4) for i in range(0, steps, 50)], "scores": res}))
 
 
-def run_forward(n, x):
+def run_forward(n, x, half=True):
+    """All layers in half precision (three times faster here; the PC's training does the same on its card), the last mean and the sum in full."""
     import torch
-    h = torch.nn.functional.max_pool2d(torch.relu(n.stem(x)), 3, 2, 1)
-    for b in n.b: h = b(h)
-    return n.fc(h.mean((2, 3)))[:, 0]
+    with torch.autocast("cpu", dtype=torch.bfloat16, enabled=half):
+        h = torch.nn.functional.max_pool2d(torch.relu(n.stem(x.to(memory_format=torch.channels_last))), 3, 2, 1)
+        for b in n.b: h = b(h)
+    return n.fc(h.float().mean((2, 3)))[:, 0]
 
 
 # ---- judging
