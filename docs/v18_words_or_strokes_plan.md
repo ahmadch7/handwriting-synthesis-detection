@@ -35,3 +35,12 @@ ChatGPT proposed 10 points for yes and 5 with a narrow range for hardly. Points 
 
 **Texts of class B, fixed before the first training:** English Web Treebank (mails, reviews, answers, blogs; CC BY-SA 4.0), GUM (how-to, travel, letters, speeches, academic, essays; licences by genre), LEAF (essays by learners of English; CC BY-NC 4.0), ten OpenStax textbooks (2018 copies; CC BY 3.0), notes of students from eleven public repositories (CC BY, CC0, MIT). All before 2022 as far as can be read. Collected by a helper; essays by school pupils (ELLIPSE) were left out by me. The texts are not in the repository.
 Surface differences between bank and human texts (they count in *as written*, hardly in *words only*): digits 2.8 against 0.3% of the characters, capitals 4.0 against 2.1%, colons 5.3 against 0.1 to 0.4 in 100 words.
+
+## Changed after a code review, before any result was seen
+A helper who had not written the code reviewed it while the first reader was 200 steps old. That reader was stopped and thrown away; nothing had been judged.
+1. Scores are saved exactly. Rounded to five places, very sure readers would have given ties and looked like "hardly".
+2. **Word lengths are not wording.** Word lengths alone, without any letter, give a typed-text reader 0.69 on these lines. So the readers of a1 and a2 are also asked about the same lines with LETTERS BY CHANCE (word lengths, capitals and signs kept). If that gives as much as the real lines (within 0.03), "uses wording" becomes "open: word lengths and signs give as much".
+3. In *words only* formulas had left crumbs (single letters), mostly in the bank. Pairs with such a crumb are left out on both sides, in learning and judging.
+4. **The control was blind:** its labels were a coin toss for each line, so it could not have shown a leak. Now the texts of both classes are shuffled into the two places, and the place is the label.
+5. "Hardly" counts only if the reader knows learned texts again (range above 0.5) and has not risen by more than 0.02 in the second half.
+Also said by the review: A is ONE AI's style of notes, B these sources; the result is about them. The networks are kept. The average runs over about 100 steps here (0.99), in V18's training 0.999.

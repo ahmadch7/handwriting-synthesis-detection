@@ -27,3 +27,13 @@ def test_range_of_noise_contains_half():
 
 
 def test_reading(): assert [Q.reading({"range_90": v}) for v in ([.56, .7], [.4, .54], [.5, .6])] == ["uses wording", "hardly uses it", "open"]
+
+
+def test_safeguards():
+    hi, lo, k = {"value": .7, "range_90": [.65, .75]}, {"value": .5, "range_90": [.45, .54]}, {"value": .52, "range_90": [.49, .55]}; assert Q.reading(lo, known=k).startswith("open") and Q.reading(lo, half={"value": .45}).startswith("open") and Q.reading(hi, letters={"value": .69}).startswith("open") and Q.reading(hi, letters={"value": .55}) == "uses wording"
+
+
+def test_letters_by_chance_keep_the_shape(): a = "The cell, p. 34!"; b = Q.scrambled(a, np.random.default_rng(0)); assert len(a) == len(b) and a != b and [c.isalpha() for c in a] == [c.isalpha() for c in b] and b[0].isupper() and b[8] == ","
+
+
+def test_pairs_with_crumbs_go_together(): M = [{"line": l, "strokes": None} for l in ("a cell is", "we see it", "x is two b", "he was here")]; assert Q.whole(M).tolist() == [True, True, False, False]; N = [{"line": l, "strokes": s} for l in ("so q", "fine") for s in ("ai", "human")]; assert not Q.whole(N).any()

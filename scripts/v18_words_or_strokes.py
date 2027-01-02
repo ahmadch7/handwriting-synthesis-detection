@@ -80,18 +80,23 @@ def cell(job):
     """One group of pictures: saved as one file, so that a stop loses little."""
     name, path, how, part, ai, mixed, n, block = job; f = DIR / "pictures" / f"{name}_{block}.npz"
     if f.exists(): return
-    cv2.setNumThreads(1); U, new, test = hands(path); T = json.loads((DIR / "texts.json").read_text()); r = np.random.default_rng(num(name, block)); L, near = rows(part, how, T, np.random.default_rng(num(how, part, "broken"))); X, M = [], []
-    H = test if name.startswith(("judge", "known")) else new
+    cv2.setNumThreads(1); U, new, test = hands(path); T = json.loads((DIR / "texts.json").read_text()); r = np.random.default_rng(num(name, block))
+    if mixed:          # the control: the texts of both classes are shuffled into the two places, which stay as different as in the other runs if the code treats them differently
+        a = np.random.default_rng(43)
+        for p in ("learn", "judge"): v = [x for k in "AB" for x in T[k] if x["part"] == p]; v = [v[i] for i in a.permutation(len(v))]; T = {k: [x for x in T[k] if x["part"] != p] + v[i::2] for i, k in enumerate("AB")}
+    L, near = rows(part, how, T, np.random.default_rng(num(how, part, "broken"))); X, M = [], []
+    H = test if name.startswith(("judge", "known", "letters")) else new
     for _ in range(n):
         h = H[r.integers(len(H))]
         while True:
             i, a = L["A"][r.integers(len(L["A"]))]
             if near[len(a)]: break
         j, b = L["B"][near[len(a)][r.integers(len(near[len(a)]))]]
+        if name.startswith("letters"): a, b = scrambled(a, r), scrambled(b, r)
         for k, t, l in (("A", i, a), ("B", j, b)):
             strokes = None if ai is None else (ai if k == "A" else 0.) if name.startswith("learn") else None
             for s in ((None,) if ai is None else (strokes,) if name.startswith("learn") else (ai, 0.)):
-                g = line(U[h], l, style(r), r, s); X.append(g); M.append({"text": k, "number": t, "hand": h, "line": l, "strokes": None if s is None else "ai" if s > 0 else "human", "label": int(r.random() < .5) if mixed else int(k == "A")})
+                g = line(U[h], l, style(r), r, s); X.append(g); M.append({"text": k, "number": t, "hand": h, "line": l, "strokes": None if s is None else "ai" if s > 0 else "human", "label": int(k == "A")})
     w = [x.shape[1] for x in X]; f.parent.mkdir(parents=True, exist_ok=True); np.savez_compressed(f, strip=np.hstack(X), width=np.array(w), meta=json.dumps(M))
 
 
@@ -100,7 +105,7 @@ def draw(path, workers=3):
     for run, (how, ai) in RUNS.items():
         J += [(f"learn_{run}", path, how, "learn", ai, run == "b", PAIRS // 24, b) for b in range(24)]
         if run != "b": J += [(f"judge_{run}", path, how, "judge", ai, False, 250 if ai is None else 200, b) for b in range(12)]
-        if run in ("a1", "a2"): J += [(f"known_{run}", path, how, "learn", None, False, 250, b) for b in range(4)]
+        if run in ("a1", "a2"): J += [(f"known_{run}", path, how, "learn", None, False, 250, b) for b in range(4)] + [(f"letters_{run}", path, how, "judge", None, False, 250, b) for b in range(8)]
     J += [("judge_b", path, "words", "judge", None, True, 250, b) for b in range(12)]
     with Pool(int(workers)) as p: [print(i + 1, "of", len(J), flush=True) for i, _ in enumerate(p.imap_unordered(cell, J)) if i % 20 == 19]
 
@@ -108,7 +113,18 @@ def draw(path, workers=3):
 def load(name):
     X, M = [], []
     for f in sorted((DIR / "pictures").glob(f"{name}_*.npz"), key=lambda f: int(f.stem.rsplit("_", 1)[1])): z = np.load(f); c, strip = np.cumsum([0, *z["width"]]), z["strip"]; X += [strip[:, a:b] for a, b in zip(c, c[1:])]; M += json.loads(str(z["meta"]))
-    return X, M
+    k = whole(M) if "_a1" not in name else np.ones(len(M), bool); return [x for x, q in zip(X, k) if q], [m for m, q in zip(M, k) if q]
+
+
+def whole(M):
+    """Pairs in which a line holds a crumb of a formula (a single letter that is no word) are left out, both lines: crumbs stand mostly in the bank and are no wording."""
+    if not M or "line" not in M[0] or "version" in M[0]: return np.ones(len(M), bool)
+    n = 4 if any(m.get("strokes") for m in M) and {m["strokes"] for m in M[:4]} == {"ai", "human"} and M[0]["line"] == M[1]["line"] else 2; bad = np.array([any(len(w) == 1 and w not in "ai" for w in m["line"].split()) for m in M]).reshape(-1, n).any(1); return ~np.repeat(bad, n)
+
+
+def scrambled(l, r):
+    """Every letter replaced by one drawn by chance (as often as letters come in English), capitals, digits, signs and word lengths kept."""
+    e = "etaoinshrdlcumwfgypbvkjxqz"; f = np.array([127, 91, 82, 75, 70, 67, 63, 61, 60, 43, 40, 28, 28, 24, 24, 22, 20, 20, 19, 15, 10, 8, 2, 2, 1, 1.]); return "".join((lambda q: q.upper() if c.isupper() else q)(e[r.choice(26, p=f / f.sum())]) if c.isalpha() else str(r.integers(10)) if c.isdigit() else c for c in l)
 
 
 def window(x, r=None):
@@ -128,9 +144,9 @@ def net():
 
 def scores(n, X, batch=128):
     import torch
-    n.eval(); w = [window(x) for x in X]; of = np.repeat(np.arange(len(w)), [len(v) for v in w]); w = np.concatenate(w).astype(np.float32)[:, None] / 255.; s = []
+    n.eval(); w = [window(x) for x in X]; of = np.repeat(np.arange(len(w)), [len(v) for v in w]); w = np.concatenate(w)[:, None]; s = []
     with torch.no_grad():
-        for i in range(0, len(w), batch): s.append(torch.sigmoid(run_forward(n, torch.from_numpy(w[i:i + batch]))).numpy())
+        for i in range(0, len(w), batch): s.append(torch.sigmoid(run_forward(n, torch.from_numpy(w[i:i + batch].astype(np.float32) / 255.)).double()).numpy())
     s = np.concatenate(s); return np.bincount(of, s) / np.bincount(of)
 
 
@@ -142,13 +158,13 @@ def train(run, seed, threads=3):
     if f.exists(): return print("done already", f)
     torch.set_num_threads(int(threads)); torch.manual_seed(int(seed)); r = np.random.default_rng([int(seed), num(run)]); X, M = load(f"learn_{run}"); y = np.array([m["label"] for m in M], np.float32); side = [np.flatnonzero(y == k) for k in (0, 1)]; n = net(); A = torch.optim.swa_utils; avg = A.AveragedModel(n, multi_avg_fn=A.get_ema_multi_avg_fn(.99)); steps = LINES // BATCH; o = torch.optim.AdamW(n.parameters(), 2e-4, weight_decay=1e-4); sc = torch.optim.lr_scheduler.CosineAnnealingLR(o, steps); t0, hist, res = time.time(), [], {}
     def ask(tag):
-        for name in [q for q in (f"judge_{run}", f"known_{run}") if list((DIR / "pictures").glob(q + "_*.npz"))]: V, _ = load(name); res[f"{name}|{tag}"] = scores(avg.module, V).round(5).tolist()
+        for name in [q for q in (f"judge_{run}", f"known_{run}", f"letters_{run}") if list((DIR / "pictures").glob(q + "_*.npz"))]: V, _ = load(name); res[f"{name}|{tag}"] = scores(avg.module, V).tolist()
     for s in range(steps):
         i = np.concatenate([r.choice(v, BATCH // 2) for v in side]); x = np.stack([window(X[j], r) for j in i]).astype(np.float32)[:, None]; x = np.clip((x - 255) * r.uniform(.8, 1.15, (len(i), 1, 1, 1)) + 255, 0, 255).astype(np.float32) / 255.
         n.train(); loss = torch.nn.functional.binary_cross_entropy_with_logits(run_forward(n, torch.from_numpy(x)), torch.from_numpy(y[i])); o.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(n.parameters(), 5.); o.step(); sc.step(); avg.update_parameters(n); hist.append(float(loss.detach()))
         if s % 100 == 99: print(run, seed, s + 1, "of", steps, "loss", round(float(np.mean(hist[-100:])), 3), round((s + 1) * BATCH / (time.time() - t0)), "lines/s", flush=True)
         if s + 1 == steps // 2: ask("half")
-    ask("end"); f.parent.mkdir(exist_ok=True); f.write_text(json.dumps({"loss": [round(float(np.mean(hist[i:i + 50])), 4) for i in range(0, steps, 50)], "scores": res}))
+    ask("end"); (DIR / "nets").mkdir(exist_ok=True); torch.save(avg.module.state_dict(), DIR / "nets" / f"{run}_{seed}.pt"); f.parent.mkdir(exist_ok=True); f.write_text(json.dumps({"loss": [round(float(np.mean(hist[i:i + 50])), 4) for i in range(0, steps, 50)], "scores": res}))
 
 
 def run_forward(n, x):
@@ -188,7 +204,12 @@ def typed(how, M):
     T = json.loads((DIR / "texts.json").read_text()); L, _ = rows("learn", how, T, np.random.default_rng(num(how, "learn", "broken"))); learn = [(k == "A", l) for k in "AB" for _, l in L[k]]; X = [V.marks(l) for _, l in learn] + [V.marks(m["line"]) for m in M]; y = np.array([int(a) for a, _ in learn] + [0] * len(M)); part = np.array([1] * len(learn) + [0] * len(M)); return V.read(X, y, part, parts=1)[:, len(learn):]
 
 
-def reading(v): return "uses wording" if v["range_90"][0] > .55 else "hardly uses it" if v["range_90"][1] < .55 else "open"
+def reading(v, known=None, half=None, letters=None):
+    """The rule of the plan, with its safeguards: "hardly" needs a reader that can learn a text at all and has stopped rising; "wording" needs more than the word lengths give."""
+    a = "uses wording" if v["range_90"][0] > .55 else "hardly uses it" if v["range_90"][1] < .55 else "open"
+    if a == "hardly uses it" and ((known and known["range_90"][0] <= .5) or (half and v["value"] - half["value"] > .02)): return "open: trained too little"
+    if a == "uses wording" and letters and letters["value"] >= v["value"] - .03: return "open: word lengths and signs give as much"
+    return a
 
 
 def judge():
@@ -199,11 +220,11 @@ def judge():
         if ai is None:
             q["lines"] = ranged(S, M); q["lines, half the training"] = ranged(H, M, draws=200)
             if run != "b":
-                q["reading"] = reading(q["lines"]); P, N = pages(S, M); q["pages of about 3 lines"] = ranged(P, N); T = json.loads((DIR / "texts.json").read_text()); q.update({f"lines, B only {g}": ranged(S, M, lambda m, g=g: m["text"] == "A" or T["B"][m["number"]]["genre"] == g, draws=300) for g in ("study", "ordinary")})
-                _, K = load(f"known_{run}"); q["lines of texts it has learned, new hands"] = ranged([g["scores"][f"known_{run}|end"] for g in G], K, draws=300); R = typed(how, M); q["the same lines read as typed text: naive Bayes, logistic"] = [ranged([r], M, draws=300) for r in R]
+                P, N = pages(S, M); q["pages of about 3 lines"] = ranged(P, N); T = json.loads((DIR / "texts.json").read_text()); q.update({f"lines, B only {g}": ranged(S, M, lambda m, g=g: m["text"] == "A" or T["B"][m["number"]]["genre"] == g, draws=300) for g in ("study", "ordinary")}); _, Z = load(f"letters_{run}"); q["the same lines with letters by chance (word lengths, capitals and signs kept)"] = ranged([g["scores"][f"letters_{run}|end"] for g in G], Z, draws=300)
+                _, K = load(f"known_{run}"); q["lines of texts it has learned, new hands"] = ranged([g["scores"][f"known_{run}|end"] for g in G], K, draws=300); R = typed(how, M); q["the same lines read as typed text: naive Bayes, logistic"] = [ranged([r], M, draws=300) for r in R]; q["reading"] = reading(q["lines"], q["lines of texts it has learned, new hands"], q["lines, half the training"], q["the same lines with letters by chance (word lengths, capitals and signs kept)"])
         else:
             same = lambda s: lambda m: m["strokes"] == s; isA, isAI = lambda m: int(m["text"] == "A"), lambda m: int(m["strokes"] == "ai"); q["pull of the words within human strokes"] = ranged(S, M, same("human"), isA); q["pull of the words within ai strokes"] = ranged(S, M, same("ai"), isA); q["reading, human strokes"] = reading(q["pull of the words within human strokes"]); q["reading, ai strokes"] = reading(q["pull of the words within ai strokes"])
-            q["strokes alone, same words"] = ranged(S, M, label=isAI, draws=300); q["right pairs (ai strokes + bank, human strokes + human text)"] = ranged(S, M, lambda m: (m["strokes"] == "ai") == (m["text"] == "A"), isAI, draws=300); q["swapped pairs (ai strokes + human text, human strokes + bank)"] = ranged(S, M, lambda m: (m["strokes"] == "ai") != (m["text"] == "A"), isAI, draws=300)
+            q["strokes alone, same words"] = ranged(S, M, label=isAI, draws=300); q["right pairs (ai strokes + bank, human strokes + human text)"] = ranged(S, M, lambda m: (m["strokes"] == "ai") == (m["text"] == "A"), isAI, draws=300); q["swapped pairs (ai strokes + human text, human strokes + bank)"] = ranged(S, M, lambda m: (m["strokes"] == "ai") != (m["text"] == "A"), isAI, draws=300); a, b = (q[k]["value"] for k in q if k.startswith(("right pairs", "swapped pairs"))); q["the drop: right minus swapped"] = round(a - b, 3)
         res[run] = q
     b = res["b"]["lines"]; res["control holds"] = bool(.47 <= b["value"] <= .53 and b["range_90"][0] <= .5 <= b["range_90"][1]); OUT.write_text(json.dumps(res, indent=1) + "\n"); print(json.dumps(res, indent=1))
 
